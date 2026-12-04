@@ -1,5 +1,6 @@
 import type { Cafe, LatLng, TagId } from '../data/tipos';
 import { andando, minutos } from './geo';
+import type { Dimension } from './opiniones';
 
 export const SIN_LIMITE = 3;
 
@@ -8,13 +9,15 @@ export interface Filtros {
   tags: Set<TagId>;
   precioMax: number;      // SIN_LIMITE = me da igual
   zona: string;
-  orden: 'cerca' | 'precio' | 'az';
+  orden: 'cerca' | 'precio' | 'az' | 'nota';
+  /** Con orden «nota»: qué nota manda */
+  notaDe: Dimension;
   soloFavs: boolean;
   minutosMax: number;     // 0 = a cualquier distancia
 }
 
 export const filtrosIniciales = (): Filtros => ({
-  q: '', tags: new Set(), precioMax: SIN_LIMITE, zona: '', orden: 'precio', soloFavs: false, minutosMax: 0,
+  q: '', tags: new Set(), precioMax: SIN_LIMITE, zona: '', orden: 'precio', notaDe: 'general', soloFavs: false, minutosMax: 0,
 });
 
 export function filtrar(cafes: Cafe[], f: Filtros, favs: Set<string>, yo: LatLng | null) {
@@ -43,8 +46,13 @@ export function filtrar(cafes: Cafe[], f: Filtros, favs: Set<string>, yo: LatLng
   const porDistancia = (a: Cafe, b: Cafe) =>
     (andando(yo, a) ?? 1e9) - (andando(yo, b) ?? 1e9) || porPrecio(a, b);
 
+  const nota = (c: Cafe) => c.opinion?.notas[f.notaDe] ?? -1;
+  const porNota = (a: Cafe, b: Cafe) =>
+    nota(b) - nota(a) || (b.opinion?.votos ?? 0) - (a.opinion?.votos ?? 0) || porPrecio(a, b);
+
   lista.sort(
-    f.orden === 'az' ? (a, b) => a.nombre.localeCompare(b.nombre, 'es')
+    f.orden === 'nota' ? porNota
+      : f.orden === 'az' ? (a, b) => a.nombre.localeCompare(b.nombre, 'es')
       : f.orden === 'cerca' && yo ? porDistancia
         : porPrecio,
   );

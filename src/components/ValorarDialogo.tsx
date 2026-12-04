@@ -1,0 +1,152 @@
+import { useEffect, useRef, useState } from 'react';
+import type { Cafe } from '../data/tipos';
+import { DIMENSIONES, backend, comprimir, type Dimension, type Foto, type Valoracion } from '../lib/opiniones';
+import { Estrellas } from './Estrellas';
+
+interface Props {
+  cafe: Cafe;
+  ciudad: string;
+  /** Abre directamente en la pestaña de fotos */
+  enFotos?: boolean;
+  onCerrar: () => void;
+  onGuardado: () => void;
+}
+
+/** Valorar una cafetería (varias notas + precio) y ver/subir fotos. */
+export function ValorarDialogo({ cafe, ciudad, enFotos, onCerrar, onGuardado }: Props) {
+  const dialogo = useRef<HTMLDialogElement>(null);
+  const [pestaña, setPestaña] = useState<'notas' | 'fotos'>(enFotos ? 'fotos' : 'notas');
+  const [v, setV] = useState<Partial<Valoracion>>({});
+  const [precio, setPrecio] = useState('');
+  const [fotos, setFotos] = useState<Foto[] | null>(null);
+  const [estado, setEstado] = useState<{ tipo: 'nada' | 'enviando' | 'ok' | 'error'; msg?: string }>({ tipo: 'nada' });
+  const [ampliada, setAmpliada] = useState<Foto | null>(null);
+  const [denunciadas, setDenunciadas] = useState<Set<string>>(new Set());
+
+  useEffect(() => { dialogo.current?.showModal(); }, []);
+  useEffect(() => {
+    backend.mia(cafe.id).then(m => {
+      if (!m) return;
+      setV(m);
+      if (m.precio) setPrecio(m.precio.toFixed(2).replace('.', ','));
+    }).catch(() => {});
+    backend.fotos(cafe.id).then(setFotos).catch(() => setFotos([]));
+  }, [cafe.id]);
+
+  const dims = DIMENSIONES.filter(d => d.id !== 'roll' || cafe.tags.includes('canela'));
+  const precioNum = precio.trim() ? Number(precio.replace(',', '.')) : null;
+  const precioMal = precioNum !== null && (Number.isNaN(precioNum) || precioNum < 0.5 || precioNum > 9.99);
+
+  const enviar = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!v.general) { setEstado({ tipo: 'error', msg: 'Pon al menos la nota general.' }); return; }
+    if (precioMal) { setEstado({ tipo: 'error', msg: 'El precio tiene que estar entre 0,50 € y 9,99 €.' }); return; }
+    setEstado({ tipo: 'enviando' });
+    try {
+      const val: Valoracion = { general: v.general, cafe: v.cafe ?? null, trabajar: v.trabajar ?? null, trato: v.trato ?? null,
+        insta: v.insta ?? null, roll: v.roll ?? null, precio: precioNum };
+      await backend.guardar(cafe.id, ciudad, val);
+      setEstado({ tipo: 'ok', msg: 'Valoración guardada. ¡Gracias!' });
+      onGuardado();
+    } catch (err) {
+      setEstado({ tipo: 'error', msg: (err as Error).message });
+    }
+  };
+
+  const subir = async (archivo: File | undefined) => {
+    if (!archivo) return;
+    if (!archivo.type.startsWith('image/')) { setEstado({ tipo: 'error', msg: 'Eso no es una foto.' }); return; }
+    setEstado({ tipo: 'enviando', msg: 'Subiendo foto…' });
+    try {
+      await backend.subirFoto(cafe.id, ciudad, await comprimir(archivo));
+      setFotos(await backend.fotos(cafe.id));
+      setEstado({ tipo: 'ok', msg: 'Foto subida.' });
+      onGuardado();
+    } catch (err) {
+      setEstado({ tipo: 'error', msg: (err as Error).message });
+    }
+  };
+
+  const denunciar = async (f: Foto) => {
+    try { await backend.denunciar(f.id); setDenunciadas(s => new Set(s).add(f.id)); } catch (err) { setEstado({ tipo: 'error', msg: (err as Error).message }); }
+  };
+
+  return (
+    <dialog ref={dialogo} className="sos-dialogo perfil-dialogo valorar" onClose={onCerrar} onCancel={onCerrar}>
+      <button className="cerrar" aria-label="Cerrar" onClick={onCerrar}>×</button>
+      <p className="sos-eyebrow">{cafe.zona}</p>
+      <p className="sos-titulo">{cafe.nombre}</p>
+
+      <div className="seg pestañas" role="tablist">
+        <button role="tab" aria-selected={pestaña === 'notas'} aria-pressed={pestaña === 'notas'} onClick={() => setPestaña('notas')}>Valorar</button>
+        <button role="tab" aria-selected={pestaña === 'fotos'} aria-pressed={pestaña === 'fotos'} onClick={() => setPestaña('fotos')}>
+          Fotos{fotos && fotos.length > 0 ? ` (${fotos.length})` : ''}
+        </button>
+      </div>
+
+      {pestaña === 'notas' ? (
+        <form className="editor" onSubmit={enviar}>
+          {dims.map(d => (
+            <div key={d.id} className="dim">
+              <span className="etiqueta" id={`dim-${d.id}-et`}>{d.pregunta}{d.opcional ? '' : ' *'}</span>
+              <Estrellas id={`dim-${d.id}`} etiqueta={d.label} opcional={d.opcional} valor={v[d.id as Dimension]}
+                onCambio={n => setV(prev => ({ ...prev, [d.id]: n }))} />
+            </div>
+          ))}
+          <div className="dim">
+            <label className="etiqueta" htmlFor="precio-pagado">¿Cuánto te costó el café solo?</label>
+            <div className="precio-input">
+              <input id="precio-pagado" inputMode="decimal" placeholder="1,60" value={precio}
+                aria-invalid={precioMal} onChange={e => setPrecio(e.target.value)} />
+              <span>€</span>
+            </div>
+            {precioMal && <span className="error">Entre 0,50 € y 9,99 €.</span>}
+          </div>
+          <p className="nota-gris">Las notas son anónimas. Puedes cambiar tu valoración cuando quieras.</p>
+          <div className="sos-botones">
+            <button className="boton grande" type="submit" disabled={estado.tipo === 'enviando'}>
+              {estado.tipo === 'enviando' ? 'Guardando…' : 'Guardar valoración'}
+            </button>
+          </div>
+        </form>
+      ) : (
+        <div className="editor">
+          <label className="boton subir-foto">
+            Subir una foto
+            <input type="file" accept="image/*" hidden onChange={e => { void subir(e.target.files?.[0]); e.target.value = ''; }} />
+          </label>
+          <p className="nota-gris">Se publica al momento. Sin caras de otra gente, porfa. Quitamos la ubicación GPS de la foto antes de subirla.</p>
+          {fotos === null ? <p className="nota-gris">Cargando fotos…</p>
+            : fotos.length === 0 ? <p className="vacio">Aún no hay fotos. Estrena tú la galería.</p>
+              : (
+                <div className="galeria">
+                  {fotos.map(f => (
+                    <button key={f.id} className="miniatura" onClick={() => setAmpliada(f)} aria-label="Ver foto en grande">
+                      <img src={f.url} alt={`Foto de ${cafe.nombre}`} loading="lazy" />
+                    </button>
+                  ))}
+                </div>
+              )}
+          {ampliada && (
+            <figure className="foto-grande">
+              <img src={ampliada.url} alt={`Foto de ${cafe.nombre}`} />
+              <figcaption>
+                <button className="enlace" onClick={() => setAmpliada(null)}>Cerrar foto</button>
+                {!ampliada.mia && backend.remoto && (
+                  denunciadas.has(ampliada.id)
+                    ? <span className="nota-gris">Denunciada. Gracias por avisar.</span>
+                    : <button className="enlace rojo" onClick={() => denunciar(ampliada)}>Denunciar foto</button>
+                )}
+              </figcaption>
+            </figure>
+          )}
+        </div>
+      )}
+
+      {estado.msg && estado.tipo !== 'nada' && (
+        <p className={estado.tipo === 'error' ? 'error' : 'ok'} role="status">{estado.msg}</p>
+      )}
+      {!backend.remoto && <p className="nota-gris aviso-local">Modo de pruebas: de momento tus notas y fotos solo se guardan en este móvil.</p>}
+    </dialog>
+  );
+}

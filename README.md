@@ -47,3 +47,26 @@ se instala en cualquier Android permitiendo «instalar apps de origen desconocid
 una versión firmada con clave propia y una cuenta de desarrollador.
 
 Iconos y pantalla de carga: `node scripts/iconos-android.mjs` (a partir del logo).
+
+## Valoraciones y fotos (Supabase)
+
+Las notas (general, café, para currar, barista y trato, aesthetic, cinnamon roll), el precio que paga la gente
+y las fotos se guardan en Supabase. Sin configurarlo, la app funciona en **modo local de pruebas** (todo se queda
+en el navegador).
+
+1. En Supabase: crear proyecto, activar **Authentication → Sign In / Providers → Anonymous sign-ins** y ejecutar
+   `supabase/esquema.sql` en el **SQL Editor**.
+2. Los datos del proyecto ya están en `src/lib/supabase-config.ts` (URL y clave publishable). Para usar otro proyecto, crear un `.env` con los datos de **Project Settings → API**:
+
+   ```
+   VITE_SUPABASE_URL=https://TU-PROYECTO.supabase.co
+   VITE_SUPABASE_ANON_KEY=la-clave-anon-public
+   ```
+
+   La clave *anon/publishable* es pública (va dentro de la app); la seguridad la ponen las reglas del esquema.
+   La *service_role/secret* no se pone nunca en la app.
+3. Para la web de GitHub Pages: en el repositorio, **Settings → Secrets and variables → Actions → Variables**,
+   crear `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` con los mismos valores.
+
+Moderación: cada foto se puede denunciar y con 3 denuncias de personas distintas se oculta sola
+(columna `oculta` de la tabla `fotos`; se puede revisar y reactivar desde el panel de Supabase).

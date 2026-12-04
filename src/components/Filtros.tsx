@@ -6,6 +6,7 @@ import { SIN_LIMITE, type Filtros as F } from '../lib/filtrar';
 import { eur } from '../lib/geo';
 import { Icono } from './Icono';
 import { Mascota } from './Mascota';
+import { DIMENSIONES, type Dimension } from '../lib/opiniones';
 
 interface Props {
   ciudad: Ciudad;
@@ -51,10 +52,16 @@ export function Filtros({ ciudad, f, set, hayUbicacion, perfil, onPerfil, onEdit
           {abierto ? 'Cerrar filtros' : 'Más filtros'}{activos > 0 && <span className="contador">{activos}</span>}
         </button>
         <select aria-label="Orden" value={f.orden === 'cerca' && !hayUbicacion ? 'precio' : f.orden} onChange={e => set({ orden: e.target.value as F['orden'] })}>
+          <option value="nota">Mejor valorados</option>
           <option value="cerca" disabled={!hayUbicacion}>Lo más cerca arriba</option>
           <option value="precio">Lo más barato arriba</option>
           <option value="az">De la A a la Z</option>
         </select>
+        {f.orden === 'nota' && (
+          <select aria-label="Nota que manda" value={f.notaDe} onChange={e => set({ notaDe: e.target.value as Dimension })}>
+            {DIMENSIONES.map(d => <option key={d.id} value={d.id}>Nota: {d.label.toLowerCase()}</option>)}
+          </select>
+        )}
         {hayUbicacion && (
           <select aria-label="Distancia andando" value={f.minutosMax} onChange={e => set({ minutosMax: +e.target.value })}>
             <option value={0}>A cualquier distancia</option>

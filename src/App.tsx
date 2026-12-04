@@ -13,6 +13,8 @@ import { Filtros } from './components/Filtros';
 import { Ficha } from './components/Ficha';
 import type { Foco } from './components/Mapa';
 import { Sos, type EstadoSos } from './components/Sos';
+import { ValorarDialogo } from './components/ValorarDialogo';
+import { useOpiniones } from './hooks/useOpiniones';
 
 /* El mapa (MapLibre) pesa: se carga solo al entrar a explorar */
 const Mapa = lazy(() => import('./components/Mapa').then(m => ({ default: m.Mapa })));
@@ -37,6 +39,16 @@ export default function App() {
   const [sos, setSos] = useState<EstadoSos | null>(null);
   const [aviso, setAviso] = useState('');
   const [ayudaIOS, setAyudaIOS] = useState(false);
+  const [valorando, setValorando] = useState<{ cafe: Cafe; fotos: boolean } | null>(null);
+  const { resumen, recargar } = useOpiniones(ciudad.id);
+
+  /* Junta los datos fijos con lo que valora la gente: notas, foto de portada y, si no hay precio, el que pagó la gente */
+  const cafes = useMemo(() => ciudad.cafes.map(c => {
+    const r = resumen[c.id];
+    if (!r) return c;
+    const deGente = !c.precio && r.precioMediano !== null;
+    return { ...c, opinion: r, precio: deGente ? [r.precioMediano!] : c.precio, precioGente: deGente ? r.precios : undefined };
+  }), [ciudad, resumen]);
 
   /* Navegación con el botón atrás del móvil */
   useEffect(() => {
@@ -60,7 +72,7 @@ export default function App() {
     set(quitar ? { tags: new Set() } : filtrosDePerfil(id!, ajustes));
   };
   const guardarPerfil = (a: Ajustes) => { guardarAjustes(a); set(filtrosDePerfil('personalizado', a)); };
-  const { lista, sinPrecio } = useMemo(() => filtrar(ciudad.cafes, f, favs, yo), [ciudad, f, favs, yo]);
+  const { lista, sinPrecio } = useMemo(() => filtrar(cafes, f, favs, yo), [cafes, f, favs, yo]);
   const selValido = lista.some(c => c.id === sel) ? sel : (lista.find(c => c.ll) ?? lista[0])?.id ?? null;
   const cafeSel = lista.find(c => c.id === selValido) ?? null;
 
@@ -94,9 +106,9 @@ export default function App() {
   const abrirSos = (ll: LatLng) => {
     if (ciudadDe(ll)?.id !== ciudad.id) { setSos({ tipo: 'fuera' }); return; }
     /* Respeta tu perfil y tu tope de precio; si nada encaja, el más cercano a secas */
-    const encajan = filtrar(ciudad.cafes, { ...f, minutosMax: 0, zona: '', q: '' }, favs, null).lista;
+    const encajan = filtrar(cafes, { ...f, minutosMax: 0, zona: '', q: '' }, favs, null).lista;
     const conPin = masCercanos(encajan, ll);
-    const cercanos = conPin.length ? conPin : masCercanos(ciudad.cafes, ll);
+    const cercanos = conPin.length ? conPin : masCercanos(cafes, ll);
     setSos(cercanos.length ? { tipo: 'ok', lista: cercanos, i: 0, yo: ll } : { tipo: 'fuera' });
   };
 
@@ -185,7 +197,8 @@ export default function App() {
         <div className="lista">
           {lista.length ? lista.map(c => (
             <Ficha key={c.id} cafe={c} ciudad={ciudad.nombre} yo={yo} tagsActivos={f.tags}
-              fav={favs.has(c.id)} onFav={() => toggle(c.id)} sel={c.id === selValido} onVerMapa={() => verEnMapa(c)} />
+              fav={favs.has(c.id)} onFav={() => toggle(c.id)} sel={c.id === selValido} onVerMapa={() => verEnMapa(c)}
+              onValorar={fotos => setValorando({ cafe: c, fotos })} />
           )) : (
             <div className="vacio"><b>Cero resultados, literal.</b>Afloja algún filtro y vuelve a probar.</div>
           )}
@@ -200,7 +213,8 @@ export default function App() {
           </Suspense>
           <div className="mapa-ficha">
             {cafeSel
-              ? <Ficha cafe={cafeSel} ciudad={ciudad.nombre} yo={yo} tagsActivos={f.tags} fav={favs.has(cafeSel.id)} onFav={() => toggle(cafeSel.id)} />
+              ? <Ficha cafe={cafeSel} ciudad={ciudad.nombre} yo={yo} tagsActivos={f.tags} fav={favs.has(cafeSel.id)} onFav={() => toggle(cafeSel.id)}
+                onValorar={fotos => setValorando({ cafe: cafeSel, fotos })} />
               : <p className="vacio">Toca un pin y te enseñamos el sitio.</p>}
           </div>
         </div>
@@ -208,9 +222,14 @@ export default function App() {
 
       <footer className="pie">
         Precios orientativos ({ciudad.actualizado}). Lo que pone «precio por confirmar» sale de reseñas: mira horario y carta antes de ir.
-        Distancias andando aproximadas. Tu ubicación no sale de tu móvil y tus favs se guardan solo en este dispositivo.
+        Distancias andando aproximadas. Tu ubicación no sale de tu móvil y tus favs se guardan solo en este dispositivo. Las valoraciones son anónimas.
         Mapa: OpenFreeMap con datos de OpenStreetMap.
       </footer>
+
+      {valorando && (
+        <ValorarDialogo cafe={valorando.cafe} ciudad={ciudad.id} enFotos={valorando.fotos}
+          onCerrar={() => setValorando(null)} onGuardado={() => void recargar()} />
+      )}
 
       {sos && (
         <Sos estado={sos} ciudad={ciudad.nombre} onCerrar={() => setSos(null)}

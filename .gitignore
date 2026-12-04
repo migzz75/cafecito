@@ -27,3 +27,6 @@ dist-ssr
 
 # APK generada
 *.apk
+
+# Datos del proyecto de Supabase
+.env

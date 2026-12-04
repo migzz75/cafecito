@@ -112,6 +112,11 @@ export function Mapa({ ciudad, cafes, sel, onSel, yo, marcando, onMarcar, foco }
       const marker = new Marker({ element: el, anchor: 'bottom' }).setLngLat([c.ll[1], c.ll[0]]).addTo(m);
       pines.current.set(c.id, { m: marker, el });
     }
+    /* El precio puede llegar después (precio que pone la gente): se refresca siempre */
+    for (const c of cafes) {
+      const p = pines.current.get(c.id);
+      if (p) p.el.querySelector('.pin-txt')!.textContent = etiquetaPrecio(c);
+    }
     for (const [id, p] of pines.current) {
       p.el.classList.toggle('sel', id === sel);
       p.el.style.zIndex = id === sel ? '5' : '1';

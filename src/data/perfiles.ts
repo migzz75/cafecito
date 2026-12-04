@@ -1,6 +1,7 @@
 import type { TagId } from './tipos';
 import type { IconoId } from '../components/Icono';
 import type { Filtros } from '../lib/filtrar';
+import type { Dimension } from '../lib/opiniones';
 
 export type PerfilId = 'portatil' | 'instagramer' | 'barista' | 'canela' | 'personalizado';
 
@@ -33,8 +34,13 @@ export const AJUSTES_INICIALES: Ajustes = { tags: [], precioMax: 3, minutosMax: 
 /** Filtros que aplica un perfil al elegirlo. */
 export function filtrosDePerfil(id: PerfilId, ajustes: Ajustes): Partial<Filtros> {
   if (id === 'personalizado') {
-    return { tags: new Set(ajustes.tags), precioMax: ajustes.precioMax, minutosMax: ajustes.minutosMax, orden: ajustes.orden };
+    return { tags: new Set(ajustes.tags), precioMax: ajustes.precioMax, minutosMax: ajustes.minutosMax, orden: ajustes.orden, notaDe: 'general' };
   }
   const p = PERFILES.find(x => x.id === id)!;
-  return { tags: new Set(p.tags) };
+  return { tags: new Set(p.tags), notaDe: NOTA_DE_PERFIL[id] };
 }
+
+/** Si ordenas por nota, cada perfil mira la nota que le importa. */
+const NOTA_DE_PERFIL: Record<Exclude<PerfilId, 'personalizado'>, Dimension> = {
+  portatil: 'trabajar', instagramer: 'insta', barista: 'cafe', canela: 'roll',
+};

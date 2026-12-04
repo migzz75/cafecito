@@ -220,5 +220,35 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .pin-iconos { display: inline-flex; gap: 1px; }
 .pin-iconos:empty { display: none; }
 
+/* ---------- Valoraciones y fotos ---------- */
+.valoracion { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.nota-media { display: inline-flex; align-items: center; gap: 4px; font-family: var(--f-display); font-weight: 800; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.nota-media svg { width: 18px; height: 18px; fill: var(--butter); stroke: var(--ink); stroke-width: 1.5; }
+.nota-media small { font-family: var(--f-body); font-weight: 600; font-size: .8rem; color: var(--muted); }
+.sub-nota { font-size: .8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.portada { display: block; padding: 0; border: 0; cursor: pointer; margin: -18px -18px 0; border-radius: 19px 19px 0 0; overflow: hidden; aspect-ratio: 16 / 9; max-width: none; background: var(--chip); }
+.portada img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.estrellas { display: flex; gap: 4px; }
+.estrellas button { cursor: pointer; background: none; border: 0; padding: 2px; border-radius: 8px; }
+.estrellas svg { width: 34px; height: 34px; fill: var(--chip); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; transition: transform .1s; }
+.estrellas button.llena svg { fill: var(--butter); }
+.estrellas button:active svg { transform: scale(.9); }
+.valorar .dim { display: grid; gap: 4px; }
+.valorar .seg.pestañas { display: inline-flex; margin: 8px 0 14px; }
+.precio-input { display: inline-flex; align-items: center; gap: 6px; }
+.precio-input input { width: 6.5ch; padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; }
+.precio-input input[aria-invalid="true"] { border-color: var(--cherry); }
+.valorar .error { color: var(--cherry); font-weight: 700; font-size: .9rem; margin: 8px 0 0; }
+.valorar .ok { color: var(--matcha); font-weight: 700; font-size: .9rem; margin: 8px 0 0; }
+.aviso-local { margin-top: 10px !important; }
+.subir-foto { cursor: pointer; justify-self: start; }
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+.miniatura { padding: 0; border: 0; cursor: pointer; border-radius: 10px; overflow: hidden; aspect-ratio: 1; background: var(--chip); }
+.miniatura img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto-grande { margin: 0; display: grid; gap: 6px; }
+.foto-grande img { width: 100%; max-height: 60svh; object-fit: contain; border-radius: 12px; background: var(--chip); }
+.foto-grande figcaption { display: flex; justify-content: space-between; align-items: center; }
+.enlace.rojo { color: var(--cherry); }
+
 /* Atribución de MapLibre acorde al tema */
 .maplibregl-ctrl-attrib { font-family: var(--f-body); }

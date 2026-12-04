@@ -1,6 +1,8 @@
 import type { Cafe, LatLng, TagId } from '../data/tipos';
 import { DESTACADAS, TAGS } from '../data/etiquetas';
+import { DIMENSIONES } from '../lib/opiniones';
 import { Icono } from './Icono';
+import { Nota } from './Estrellas';
 import { andando, comoLlegarUrl, distanciaTxt, precioTxt } from '../lib/geo';
 
 interface Props {
@@ -12,23 +14,46 @@ interface Props {
   onFav: () => void;
   sel?: boolean;
   onVerMapa?: () => void;
+  onValorar: (enFotos: boolean) => void;
 }
 
-export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVerMapa }: Props) {
+export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVerMapa, onValorar }: Props) {
   const m = andando(yo, c);
   const donde = [c.zona, c.direccion].filter(Boolean).join(' · ');
   const estrellas = c.tags.filter(t => DESTACADAS[t]);
   const resto = c.tags.filter(t => !DESTACADAS[t]);
+  const op = c.opinion;
+  const general = op?.notas.general;
+  const otras = DIMENSIONES.filter(d => d.id !== 'general' && op?.notas[d.id] !== undefined);
+  const fuente = c.precioGente
+    ? `Precio que ha pagado la gente (${c.precioGente})`
+    : c.fuente === 'lista' ? 'Precio del listado' : 'Visto en reseñas · precio por confirmar';
+
   return (
     <article className={`ficha${sel ? ' sel' : ''}`} id={`c-${c.id}`}>
+      {op?.portada && (
+        <button className="portada" onClick={() => onValorar(true)} aria-label={`Ver fotos de ${c.nombre}`}>
+          <img src={op.portada} alt="" loading="lazy" />
+        </button>
+      )}
       <div className="ficha-cab">
         <div>
           <h3>{c.nombre}</h3>
           <div className="donde">{donde}</div>
           {yo && <div className="dist">{m === null ? 'Sin pin, no sabemos a cuánto está' : `A ~${distanciaTxt(m)}`}</div>}
         </div>
-        <span className={`precio${c.precio ? '' : ' nose'}`}>{precioTxt(c.precio)}</span>
+        <span className={`precio${c.precio ? '' : ' nose'}`}>{c.precioGente ? '~' : ''}{precioTxt(c.precio)}</span>
       </div>
+
+      <div className="valoracion">
+        {general !== undefined
+          ? <><Nota valor={general} votos={op!.votos} />
+            {otras.map(d => <span key={d.id} className="sub-nota">{d.label} {op!.notas[d.id]!.toFixed(1).replace('.', ',')}</span>)}</>
+          : <span className="nota-gris">Sin valorar todavía</span>}
+        <button className="enlace verde" onClick={() => onValorar(false)}>Valorar</button>
+        <button className="enlace" onClick={() => onValorar(true)}>Fotos</button>
+      </div>
+
       {estrellas.length > 0 && (
         <div className="pegatinas">
           {estrellas.map(t => (
@@ -46,7 +71,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
         </div>
       )}
       <div className="ficha-pie">
-        <span className="fuente">{c.fuente === 'lista' ? 'Precio del listado' : 'Visto en reseñas · precio por confirmar'}</span>
+        <span className="fuente">{fuente}</span>
         <span className="acciones">
           {onVerMapa && c.ll && <button className="enlace" onClick={onVerMapa}>Ver en mapa</button>}
           <a className="enlace verde" href={comoLlegarUrl(c, ciudad)} target="_blank" rel="noopener">Cómo llegar ↗</a>

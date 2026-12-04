@@ -1,3 +1,5 @@
+import type { Resumen } from '../lib/opiniones';
+
 export type LatLng = [lat: number, lng: number];
 
 export type TagId =
@@ -18,6 +20,10 @@ export interface Cafe {
   descripcion: string;
   tags: TagId[];
   nota?: string;
+  /** Rellenado en la app con lo que valora la gente (no va en los datos fijos) */
+  opinion?: Resumen;
+  /** Si el precio viene de la gente: cuántas personas lo han puesto */
+  precioGente?: number;
 }
 
 export interface Ciudad {
