@@ -1,0 +1,25 @@
+import type { ReactNode } from 'react';
+
+export type IconoId = 'portatil' | 'insta' | 'especialidad' | 'canela' | 'terraza' | 'tieso' | 'ajustes' | 'brunch' | 'vegano';
+
+/* Iconos de trazo propios, en currentColor para que tomen el color del contexto */
+const TRAZOS: Record<IconoId, ReactNode> = {
+  portatil: <><rect x="5" y="5" width="14" height="10" rx="1.5" /><path d="M3 19h18l-2-4H5z" /></>,
+  insta: <><rect x="3.5" y="6" width="17" height="13" rx="3" /><circle cx="12" cy="12.5" r="3.5" /><path d="M8.5 6l1.5-2h4l1.5 2" /></>,
+  especialidad: <><ellipse cx="12" cy="12" rx="6" ry="8.5" transform="rotate(35 12 12)" /><path d="M8.2 6.6c3.6 2.6 4 8.2 7.6 10.8" /></>,
+  canela: <path d="M12.5 12a.5.5 0 1 1-1 0 1.8 1.8 0 0 1 3.6 0 3.4 3.4 0 0 1-6.8 0 5 5 0 0 1 10 0 6.6 6.6 0 0 1-13.2 0" />,
+  terraza: <><path d="M3 10a9 5.5 0 0 1 18 0z" /><path d="M12 10v10M8 20h8" /></>,
+  tieso: <><path d="M17 6.5A6.5 6.5 0 1 0 17 17.5" /><path d="M4.5 10.5h8M4.5 13.5h8" /></>,
+  ajustes: <><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>,
+  brunch: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3" /></>,
+  vegano: <><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" /><path d="M5 19l7-7" /></>,
+};
+
+export function Icono({ id, size = 20, className }: { id: IconoId; size?: number; className?: string }) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {TRAZOS[id]}
+    </svg>
+  );
+}

@@ -1,0 +1,16 @@
+import type { Ciudad, LatLng } from './tipos';
+import { pamplona } from './pamplona';
+
+/** Ciudades activas. Para abrir una nueva: crear su archivo de datos y añadirla aquí. */
+export const CIUDADES: Record<string, Ciudad> = { pamplona };
+
+export const PROXIMAMENTE = [
+  'Madrid', 'Barcelona', 'Valencia', 'Bilbao', 'Donostia', 'Zaragoza',
+  'Sevilla', 'Málaga', 'Logroño', 'Vitoria-Gasteiz',
+];
+
+export function ciudadDe(ll: LatLng): Ciudad | null {
+  const [lat, lng] = ll;
+  return Object.values(CIUDADES).find(c =>
+    lat < c.bbox.n && lat > c.bbox.s && lng > c.bbox.w && lng < c.bbox.e) ?? null;
+}

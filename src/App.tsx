@@ -1,0 +1,233 @@
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import type { Cafe, LatLng } from './data/tipos';
+import { CIUDADES, PROXIMAMENTE, ciudadDe } from './data/ciudades';
+import { filtrar, filtrosIniciales, masCercanos, type Filtros as F } from './lib/filtrar';
+import { useFavs } from './hooks/useFavs';
+import { useUbicacion } from './hooks/useUbicacion';
+import { useInstalar } from './hooks/useInstalar';
+import { usePerfil } from './hooks/usePerfil';
+import { filtrosDePerfil, type Ajustes, type PerfilId } from './data/perfiles';
+import { PerfilDialogo } from './components/PerfilDialogo';
+import { Inicio } from './components/Inicio';
+import { Filtros } from './components/Filtros';
+import { Ficha } from './components/Ficha';
+import type { Foco } from './components/Mapa';
+import { Sos, type EstadoSos } from './components/Sos';
+
+/* El mapa (MapLibre) pesa: se carga solo al entrar a explorar */
+const Mapa = lazy(() => import('./components/Mapa').then(m => ({ default: m.Mapa })));
+
+type Pantalla = 'inicio' | 'explorar';
+const leerPantalla = (): Pantalla => (location.hash === '#explorar' ? 'explorar' : 'inicio');
+
+export default function App() {
+  const [pantalla, setPantalla] = useState<Pantalla>(leerPantalla);
+  const [ciudadId, setCiudadId] = useState('pamplona');
+  const ciudad = CIUDADES[ciudadId];
+  const { perfil, ajustes, elegir, guardarAjustes } = usePerfil();
+  const [f, setF] = useState<F>(() => ({ ...filtrosIniciales(), ...(perfil ? filtrosDePerfil(perfil, ajustes) : {}) }));
+  const [dialogoPerfil, setDialogoPerfil] = useState<null | 'elegir' | 'editar'>(null);
+  const { favs, toggle } = useFavs();
+  const { yo, estado, localizar, ponerManual } = useUbicacion();
+  const instalar = useInstalar();
+  const [sel, setSel] = useState<string | null>(null);
+  const [vista, setVista] = useState<'lista' | 'mapa'>('lista');
+  const [foco, setFoco] = useState<Foco | null>(null);
+  const [marcando, setMarcando] = useState<null | 'normal' | 'sos'>(null);
+  const [sos, setSos] = useState<EstadoSos | null>(null);
+  const [aviso, setAviso] = useState('');
+  const [ayudaIOS, setAyudaIOS] = useState(false);
+
+  /* Navegación con el botón atrás del móvil */
+  useEffect(() => {
+    const h = () => setPantalla(leerPantalla());
+    window.addEventListener('hashchange', h);
+    return () => window.removeEventListener('hashchange', h);
+  }, []);
+  const irA = useCallback((p: Pantalla) => {
+    if (p === 'explorar' && location.hash !== '#explorar') location.hash = 'explorar';
+    if (p === 'inicio' && location.hash) history.pushState(null, '', location.pathname);
+    setPantalla(p);
+    window.scrollTo(0, 0);
+  }, []);
+
+  const set = useCallback((c: Partial<F>) => setF(prev => ({ ...prev, ...c })), []);
+
+  /* Perfiles: al elegir uno se aplican sus filtros; volver a pulsarlo lo quita */
+  const elegirPerfil = (id: PerfilId | null) => {
+    const quitar = id === null || id === perfil;
+    elegir(quitar ? null : id);
+    set(quitar ? { tags: new Set() } : filtrosDePerfil(id!, ajustes));
+  };
+  const guardarPerfil = (a: Ajustes) => { guardarAjustes(a); set(filtrosDePerfil('personalizado', a)); };
+  const { lista, sinPrecio } = useMemo(() => filtrar(ciudad.cafes, f, favs, yo), [ciudad, f, favs, yo]);
+  const selValido = lista.some(c => c.id === sel) ? sel : (lista.find(c => c.ll) ?? lista[0])?.id ?? null;
+  const cafeSel = lista.find(c => c.id === selValido) ?? null;
+
+  const verEnMapa = (c: Cafe) => {
+    if (!c.ll) return;
+    setSel(c.id); setVista('mapa');
+    setFoco({ ll: c.ll, zoom: 16, n: Date.now() });
+  };
+
+  /* Ubicación */
+  const trasUbicarte = (ll: LatLng) => {
+    set({ orden: 'cerca' });
+    if (ciudadDe(ll)?.id !== ciudad.id) {
+      setAviso(`Pareces fuera de ${ciudad.nombre}. Te enseñamos ${ciudad.nombre} igualmente; tu ciudad, pronto.`);
+    } else {
+      setAviso('');
+      setFoco({ ll, zoom: 15, n: Date.now() });
+    }
+  };
+
+  const cercaDeMi = async () => {
+    irA('explorar');
+    const { ll, denegada } = await localizar();
+    if (ll) trasUbicarte(ll);
+    else {
+      setVista('mapa'); setMarcando('normal');
+      setAviso(denegada ? 'Sin permiso de ubicación. Toca en el mapa dónde estás.' : 'No te encontramos. Toca en el mapa dónde estás.');
+    }
+  };
+
+  const abrirSos = (ll: LatLng) => {
+    if (ciudadDe(ll)?.id !== ciudad.id) { setSos({ tipo: 'fuera' }); return; }
+    /* Respeta tu perfil y tu tope de precio; si nada encaja, el más cercano a secas */
+    const encajan = filtrar(ciudad.cafes, { ...f, minutosMax: 0, zona: '', q: '' }, favs, null).lista;
+    const conPin = masCercanos(encajan, ll);
+    const cercanos = conPin.length ? conPin : masCercanos(ciudad.cafes, ll);
+    setSos(cercanos.length ? { tipo: 'ok', lista: cercanos, i: 0, yo: ll } : { tipo: 'fuera' });
+  };
+
+  const pedirSos = async () => {
+    setSos({ tipo: 'buscando' });
+    const { ll, denegada } = await localizar();
+    if (ll) { set({ orden: 'cerca' }); abrirSos(ll); } else setSos({ tipo: 'sin-ubicacion', denegada });
+  };
+
+  const marcar = (ll: LatLng) => {
+    const desdeSos = marcando === 'sos';
+    ponerManual(ll); setMarcando(null); set({ orden: 'cerca' });
+    setAviso('Ubicación puesta a mano. Pulsa «Localízame» para usar el GPS.');
+    if (desdeSos) abrirSos(ll);
+  };
+
+  const sitios = lista.length === 1 ? '1 sitio' : `${lista.length} sitios`;
+  const tienesUbicacion = !!yo;
+
+  if (pantalla === 'inicio') {
+    return (
+      <>
+        <Inicio ciudad={ciudad} perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
+          precioMax={f.precioMax} onPrecio={v => set({ precioMax: v })}
+          onCerca={cercaDeMi} onSos={pedirSos} onExplorar={() => irA('explorar')}
+          instalar={instalar} onAyudaIOS={() => setAyudaIOS(true)} buscando={estado === 'buscando' && !sos} />
+        {dialogoPerfil && (
+          <PerfilDialogo perfil={perfil} ajustes={ajustes} editar={dialogoPerfil === 'editar'}
+            onElegir={elegirPerfil} onGuardarAjustes={guardarPerfil} onCerrar={() => setDialogoPerfil(null)} />
+        )}
+        {sos && (
+          <Sos estado={sos} ciudad={ciudad.nombre} onCerrar={() => setSos(null)}
+            onOtro={() => setSos(s => (s?.tipo === 'ok' ? { ...s, i: (s.i + 1) % Math.min(s.lista.length, 5) } : s))}
+            onVerMapa={c => { setSos(null); irA('explorar'); verEnMapa(c); }}
+            onMarcarMapa={() => { setSos(null); irA('explorar'); setVista('mapa'); setMarcando('sos'); }} />
+        )}
+        {ayudaIOS && <AyudaIOS onCerrar={() => setAyudaIOS(false)} />}
+      </>
+    );
+  }
+
+  return (
+    <div className="app">
+      <header className="barra">
+        <button className="logo" onClick={() => irA('inicio')} aria-label="Ir al inicio">Cafecito</button>
+        <select className="ciudad" aria-label="Ciudad" value={ciudadId}
+          onChange={e => {
+            if (e.target.value.startsWith('pronto:')) { setAviso(`${e.target.value.slice(7)} todavía no, pero está en la lista.`); return; }
+            setCiudadId(e.target.value);
+          }}>
+          {Object.values(CIUDADES).map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}
+          <optgroup label="Próximamente">
+            {PROXIMAMENTE.map(n => <option key={n} value={`pronto:${n}`}>{n} · pronto</option>)}
+          </optgroup>
+        </select>
+        <input className="buscar" type="search" placeholder="Busca un sitio o una calle" aria-label="Buscar cafetería"
+          value={f.q} onChange={e => set({ q: e.target.value })} />
+        <button className="boton" onClick={cercaDeMi} disabled={estado === 'buscando'}>
+          {estado === 'buscando' ? 'Buscándote…' : tienesUbicacion ? 'Actualizar ubicación' : 'Localízame'}
+        </button>
+        <button className="boton sos-mini" onClick={pedirSos}>Cafeína YA</button>
+      </header>
+
+      {aviso && <p className="aviso" role="status">{aviso} <button onClick={() => setAviso('')} aria-label="Cerrar aviso">×</button></p>}
+
+      <Filtros ciudad={ciudad} f={f} set={set} hayUbicacion={tienesUbicacion}
+        perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
+        onReset={() => { elegir(null); set({ ...filtrosIniciales(), orden: f.orden }); }} />
+      {dialogoPerfil && (
+        <PerfilDialogo perfil={perfil} ajustes={ajustes} editar={dialogoPerfil === 'editar'}
+          onElegir={elegirPerfil} onGuardarAjustes={guardarPerfil} onCerrar={() => setDialogoPerfil(null)} />
+      )}
+
+      <div className="resumen">
+        <div>
+          <h2>{sitios}</h2>
+          {sinPrecio > 0 && <p className="nota-gris">+{sinPrecio} que {sinPrecio === 1 ? 'encaja' : 'encajan'}, pero no sabemos lo que cobran</p>}
+        </div>
+        <div className="seg" role="group" aria-label="Vista">
+          <button aria-pressed={vista === 'lista'} onClick={() => setVista('lista')}>Lista</button>
+          <button aria-pressed={vista === 'mapa'} onClick={() => setVista('mapa')}>Mapa</button>
+        </div>
+      </div>
+
+      <div className="explorar" data-vista={vista}>
+        <div className="lista">
+          {lista.length ? lista.map(c => (
+            <Ficha key={c.id} cafe={c} ciudad={ciudad.nombre} yo={yo} tagsActivos={f.tags}
+              fav={favs.has(c.id)} onFav={() => toggle(c.id)} sel={c.id === selValido} onVerMapa={() => verEnMapa(c)} />
+          )) : (
+            <div className="vacio"><b>Cero resultados, literal.</b>Afloja algún filtro y vuelve a probar.</div>
+          )}
+        </div>
+        <div className="mapa-col">
+          {marcando && (
+            <p className="marcando-aviso">Toca en el mapa dónde estás <button onClick={() => setMarcando(null)}>Cancelar</button></p>
+          )}
+          <Suspense fallback={<div className="mapa cargando">Cargando mapa…</div>}>
+            <Mapa ciudad={ciudad} cafes={lista} sel={selValido} onSel={setSel} yo={yo}
+              marcando={!!marcando} onMarcar={marcar} foco={foco} />
+          </Suspense>
+          <div className="mapa-ficha">
+            {cafeSel
+              ? <Ficha cafe={cafeSel} ciudad={ciudad.nombre} yo={yo} tagsActivos={f.tags} fav={favs.has(cafeSel.id)} onFav={() => toggle(cafeSel.id)} />
+              : <p className="vacio">Toca un pin y te enseñamos el sitio.</p>}
+          </div>
+        </div>
+      </div>
+
+      <footer className="pie">
+        Precios orientativos ({ciudad.actualizado}). Lo que pone «precio por confirmar» sale de reseñas: mira horario y carta antes de ir.
+        Distancias andando aproximadas. Tu ubicación no sale de tu móvil y tus favs se guardan solo en este dispositivo.
+        Mapa: OpenFreeMap con datos de OpenStreetMap.
+      </footer>
+
+      {sos && (
+        <Sos estado={sos} ciudad={ciudad.nombre} onCerrar={() => setSos(null)}
+          onOtro={() => setSos(s => (s?.tipo === 'ok' ? { ...s, i: (s.i + 1) % Math.min(s.lista.length, 5) } : s))}
+          onVerMapa={c => { setSos(null); verEnMapa(c); }}
+          onMarcarMapa={() => { setSos(null); setVista('mapa'); setMarcando('sos'); }} />
+      )}
+    </div>
+  );
+}
+
+function AyudaIOS({ onCerrar }: { onCerrar: () => void }) {
+  return (
+    <dialog open className="sos-dialogo" onClose={onCerrar}>
+      <button className="cerrar" aria-label="Cerrar" onClick={onCerrar}>×</button>
+      <p className="sos-titulo">Instálala en tu iPhone</p>
+      <p>Abre esta web en Safari, toca <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b>. Listo: Cafecito como una app más.</p>
+    </dialog>
+  );
+}

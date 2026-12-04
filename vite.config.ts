@@ -1,0 +1,46 @@
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+// https://vite.dev/config/
+export default defineConfig({
+  // En GitHub Pages la web vive en /cafecito/; en local, en la raíz
+  base: process.env.BASE_PATH || '/',
+  worker: { format: 'es' },
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['logo.svg', 'apple-touch-icon-180x180.png', 'favicon.ico'],
+      manifest: {
+        name: 'Cafecito',
+        short_name: 'Cafecito',
+        description: 'Cafeterías cerca de ti y sin dejarte el sueldo.',
+        lang: 'es',
+        theme_color: '#2C7A4C',
+        background_color: '#EEF3EA',
+        display: 'standalone',
+        start_url: './',
+        scope: './',
+        icons: [
+          { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
+          { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            // Teselas y estilos del mapa: se guardan para que vaya rápido y aguante sin cobertura
+            urlPattern: ({ url }) => url.hostname === 'tiles.openfreemap.org',
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'mapa', expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 14 } },
+          },
+        ],
+      },
+    }),
+  ],
+});
