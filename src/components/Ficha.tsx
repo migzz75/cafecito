@@ -53,7 +53,8 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
         {general !== undefined
           ? <><Nota valor={general} votos={op!.votos} />
             {otras.map(d => <span key={d.id} className="sub-nota">{d.label} {op!.notas[d.id]!.toFixed(1).replace('.', ',')}</span>)}</>
-          : <span className="nota-gris">Sin valorar todavía</span>}
+          : <span className="nota-gris">Sin valorar en Cafecito</span>}
+        {c.google && <span className="nota-google" title="Nota en Google Maps">Google {c.google[0].toFixed(1).replace('.', ',')} <small>({c.google[1].toLocaleString('es-ES')})</small></span>}
         <button className="enlace verde" onClick={() => onValorar(false)}>Valorar</button>
         <button className="enlace" onClick={() => onValorar(true)}>Fotos</button>
       </div>

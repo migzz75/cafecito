@@ -231,6 +231,8 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .nota-media { display: inline-flex; align-items: center; gap: 4px; font-family: var(--f-display); font-weight: 800; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 .nota-media svg { width: 18px; height: 18px; fill: var(--butter); stroke: var(--ink); stroke-width: 1.5; }
 .nota-media small { font-family: var(--f-body); font-weight: 600; font-size: .8rem; color: var(--muted); }
+.nota-google { font-size: .8rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.nota-google small { font-weight: 600; }
 .sub-nota { font-size: .8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .portada { display: block; padding: 0; border: 0; cursor: pointer; margin: -18px -18px 0; border-radius: 19px 19px 0 0; overflow: hidden; aspect-ratio: 16 / 9; max-width: none; background: var(--chip); }
 .portada img { width: 100%; height: 100%; object-fit: cover; display: block; }

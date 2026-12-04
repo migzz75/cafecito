@@ -18,6 +18,8 @@ export interface Cafe {
   fuente: 'lista' | 'web' | 'gente';
   /** Coordenadas del pin de Google Maps. null si aún no lo tenemos. */
   ll: LatLng | null;
+  /** Nota y número de reseñas en Google Maps (comprobadas a mano) */
+  google?: [nota: number, resenas: number];
   descripcion: string;
   tags: TagId[];
   nota?: string;

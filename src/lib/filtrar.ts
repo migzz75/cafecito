@@ -46,8 +46,9 @@ export function puntuacion(c: Cafe, p: Preferencias | null, yo: LatLng | null): 
     if (n !== undefined) s += (n - 3) * 1.5;
     if (p.precioIdeal < SIN_LIMITE && c.precio) s += c.precio[0] <= p.precioIdeal + 1e-9 ? 1.5 : -1.5;
   }
-  const g = c.opinion?.notas.general;
-  if (g !== undefined) s += (g - 3);
+  /* Nota general de la gente; si aún no hay votos, la de Google */
+  const g = c.opinion?.notas.general ?? c.google?.[0];
+  if (g !== undefined) s += (g - 3) * 1.5;
   const m = andando(yo, c);
   if (m !== null) {
     const min = minutos(m);
@@ -66,6 +67,8 @@ export function filtrar(cafes: Cafe[], f: Filtros, favs: Set<string>, yo: LatLng
   let sinPrecio = 0;
 
   const lista = cafes.filter(c => {
+    /* Calidad: un sitio añadido por la gente que la gente puntúa mal (menos de 2,5 con 3 votos o más) no se muestra */
+    if (c.fuente === 'gente' && (c.opinion?.votos ?? 0) >= 3 && (c.opinion?.notas.general ?? 5) < 2.5) return false;
     if (q && !`${c.nombre} ${c.direccion} ${c.zona}`.toLowerCase().includes(q)) return false;
     if (f.zona && c.zona !== f.zona) return false;
     if (f.soloFavs && !favs.has(c.id)) return false;
@@ -86,9 +89,9 @@ export function filtrar(cafes: Cafe[], f: Filtros, favs: Set<string>, yo: LatLng
   const porDistancia = (a: Cafe, b: Cafe) =>
     (andando(yo, a) ?? 1e9) - (andando(yo, b) ?? 1e9) || porPrecio(a, b);
 
-  const nota = (c: Cafe) => c.opinion?.notas[f.notaDe] ?? -1;
+  const nota = (c: Cafe) => c.opinion?.notas[f.notaDe] ?? (f.notaDe === 'general' ? c.google?.[0] : undefined) ?? -1;
   const porNota = (a: Cafe, b: Cafe) =>
-    nota(b) - nota(a) || (b.opinion?.votos ?? 0) - (a.opinion?.votos ?? 0) || porPrecio(a, b);
+    nota(b) - nota(a) || (b.opinion?.votos ?? 0) - (a.opinion?.votos ?? 0) || (b.google?.[1] ?? 0) - (a.google?.[1] ?? 0) || porPrecio(a, b);
 
   const pts = new Map(lista.map(c => [c.id, puntuacion(c, f.prefs, yo)]));
   const paraTi = (a: Cafe, b: Cafe) => pts.get(b.id)! - pts.get(a.id)! || porPrecio(a, b);
