@@ -26,6 +26,7 @@ export function NuevoSitioDialogo({ ciudad, cafes, ll, oculto, onMarcarMapa, onU
   const [tags, setTags] = useState<Set<TagId>>(new Set());
   const [precio, setPrecio] = useState('');
   const [descripcion, setDescripcion] = useState('');
+  const [insta, setInsta] = useState('');
   const [error, setError] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [hecho, setHecho] = useState(false);
@@ -39,6 +40,9 @@ export function NuevoSitioDialogo({ ciudad, cafes, ll, oculto, onMarcarMapa, onU
   const zonas = [...new Set(ciudad.cafes.map(c => c.zona))].filter(z => z !== ciudad.nombre).sort((a, b) => a.localeCompare(b, 'es'));
   const precioNum = precio.trim() ? Number(precio.replace(',', '.')) : null;
   const precioMal = precioNum !== null && (Number.isNaN(precioNum) || precioNum < 0.5 || precioNum > 9.99);
+  /* Acepta @usuario, usuario o el enlace completo */
+  const instaLimpio = insta.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
+  const instaMal = instaLimpio !== '' && !/^[A-Za-z0-9._]{1,30}$/.test(instaLimpio);
   const cerca = ll ? cafes.filter(c => c.ll && metros(ll, c.ll) < 40) : [];
   const toggle = (t: TagId) => setTags(s => { const n = new Set(s); if (n.has(t)) n.delete(t); else n.add(t); return n; });
 
@@ -47,11 +51,12 @@ export function NuevoSitioDialogo({ ciudad, cafes, ll, oculto, onMarcarMapa, onU
     if (nombre.trim().length < 2) { setError('Ponle nombre al sitio.'); return; }
     if (!ll) { setError('Falta decir dónde está: usa «Estoy aquí» o márcalo en el mapa.'); return; }
     if (precioMal) { setError('El precio tiene que estar entre 0,50 € y 9,99 €.'); return; }
+    if (instaMal) { setError('El Instagram no parece válido: pon solo el usuario, por ejemplo cafe.pepa'); return; }
     setError(''); setEnviando(true);
     try {
       await backend.proponerSitio(ciudad.id, {
         nombre: nombre.trim().slice(0, 60), direccion: direccion.trim().slice(0, 80), zona: zona.trim().slice(0, 40),
-        ll, precio: precioNum, tags: [...tags], descripcion: descripcion.trim().slice(0, 280),
+        ll, precio: precioNum, tags: [...tags], descripcion: descripcion.trim().slice(0, 280), instagram: instaLimpio,
       });
       setHecho(true);
       onGuardado();
@@ -110,6 +115,10 @@ export function NuevoSitioDialogo({ ciudad, cafes, ll, oculto, onMarcarMapa, onU
               <input id="ns-precio" inputMode="decimal" placeholder="1,80" value={precio} aria-invalid={precioMal} onChange={e => setPrecio(e.target.value)} />
               <span>€</span>
             </div>
+          </div>
+          <div className="dim">
+            <label className="etiqueta" htmlFor="ns-insta">Instagram (si tiene)</label>
+            <input id="ns-insta" className="campo" value={insta} maxLength={80} placeholder="@cafe.pepa" aria-invalid={instaMal} onChange={e => setInsta(e.target.value)} />
           </div>
           <div className="dim">
             <label className="etiqueta" htmlFor="ns-desc">Cuéntalo en una frase</label>

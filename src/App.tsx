@@ -55,7 +55,7 @@ export default function App() {
     const deGente: Cafe[] = sitiosGente.map(s => ({
       id: `u-${s.id}`, nombre: s.nombre, zona: s.zona || ciudad.nombre, direccion: s.direccion,
       precio: s.precio ? [s.precio] : null, fuente: 'gente', ll: s.ll,
-      descripcion: s.descripcion || 'Añadido por la gente.', tags: s.tags, gente: { sitioId: s.id, mio: s.mio },
+      descripcion: s.descripcion || 'Añadido por la gente.', tags: s.tags, instagram: s.instagram || undefined, gente: { sitioId: s.id, mio: s.mio },
     }));
     return [...ciudad.cafes, ...deGente].map(c => {
     const r = resumen[c.id];

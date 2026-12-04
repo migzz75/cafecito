@@ -20,6 +20,8 @@ export interface Cafe {
   ll: LatLng | null;
   /** Nota y número de reseñas en Google Maps (comprobadas a mano) */
   google?: [nota: number, resenas: number];
+  /** Usuario de Instagram, sin @ */
+  instagram?: string;
   descripcion: string;
   tags: TagId[];
   nota?: string;

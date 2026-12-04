@@ -82,6 +82,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
             ? onBorrar && <button className="enlace rojo" onClick={onBorrar}>Borrar</button>
             : onDenunciar && <button className="enlace rojo" onClick={onDenunciar}>Denunciar</button>)}
           {onVerMapa && c.ll && <button className="enlace" onClick={onVerMapa}>Ver en mapa</button>}
+          {c.instagram && <a className="enlace insta" href={`https://www.instagram.com/${c.instagram}/`} target="_blank" rel="noopener" aria-label={`Instagram de ${c.nombre}: @${c.instagram}`}>Instagram ↗</a>}
           <a className="enlace verde" href={comoLlegarUrl(c, ciudad)} target="_blank" rel="noopener">Cómo llegar ↗</a>
           <button className="fav" aria-pressed={fav} aria-label={fav ? 'Quitar de favs' : 'Guardar en favs'} onClick={onFav}>
             <svg viewBox="0 0 24 24" strokeLinejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>

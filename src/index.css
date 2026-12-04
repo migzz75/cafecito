@@ -42,6 +42,7 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .enlace { background: none; border: 0; cursor: pointer; font-weight: 700; font-size: .9rem; padding: 6px 8px; border-radius: 10px; color: var(--ink); text-decoration: none; }
 .enlace:hover { text-decoration: underline; }
 .enlace.verde { color: var(--matcha); }
+.enlace.insta { color: var(--cherry); }
 
 /* ---------- Inicio ---------- */
 .inicio { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 24px;

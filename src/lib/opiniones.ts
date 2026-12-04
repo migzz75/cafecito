@@ -41,6 +41,8 @@ export interface SitioGente {
   precio: number | null;
   tags: TagId[];
   descripcion: string;
+  /** Usuario de Instagram, sin @ */
+  instagram: string;
   mio: boolean;
 }
 export type NuevoSitio = Omit<SitioGente, 'id' | 'mio'>;
@@ -168,14 +170,14 @@ function backendSupabase(url: string, clave: string): Backend {
       return (data ?? []).filter(s => !s.oculta || s.user_id === uid).map(s => ({
         id: s.id, nombre: s.nombre, zona: s.zona, direccion: s.direccion, ll: [s.lat, s.lng] as [number, number],
         precio: s.precio === null ? null : Number(s.precio), tags: (s.tags as string[]).filter(esTag),
-        descripcion: s.descripcion, mio: s.user_id === uid,
+        descripcion: s.descripcion, instagram: s.instagram ?? '', mio: s.user_id === uid,
       }));
     },
     async proponerSitio(ciudad, s) {
       await yo();
       const { error } = await sb.from('sitios').insert({
         ciudad, nombre: s.nombre, zona: s.zona, direccion: s.direccion, lat: s.ll[0], lng: s.ll[1],
-        precio: s.precio, tags: s.tags, descripcion: s.descripcion,
+        precio: s.precio, tags: s.tags, descripcion: s.descripcion, instagram: s.instagram || null,
       });
       if (error) throw new Error(error.message.includes('Demasiados') ? 'Has añadido muchos sitios hoy. Prueba mañana.' : 'No se pudo añadir el sitio. Prueba otra vez.');
     },

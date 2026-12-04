@@ -274,3 +274,6 @@ end $$;
 drop trigger if exists denuncias_sitios_ocultar on public.denuncias_sitios;
 create trigger denuncias_sitios_ocultar after insert on public.denuncias_sitios
   for each row execute function public.ocultar_sitio_denunciado();
+
+-- Instagram del sitio (usuario sin @)
+alter table public.sitios add column if not exists instagram text check (instagram ~ '^[A-Za-z0-9._]{1,30}$');

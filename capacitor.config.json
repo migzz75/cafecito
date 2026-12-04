@@ -3,6 +3,10 @@
   "appName": "Cafecito",
   "webDir": "dist",
   "backgroundColor": "#EEF3EA",
+  "server": {
+    "url": "https://migzz75.github.io/cafecito/",
+    "androidScheme": "https"
+  },
   "android": {
     "webContentsDebuggingEnabled": false
   }
