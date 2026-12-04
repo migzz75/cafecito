@@ -22,22 +22,32 @@ export function useUbicacion() {
     if (!('geolocation' in navigator)) { setEstado('error'); return Promise.resolve({ ll: null, denegada: false }); }
     setEstado('buscando');
     parar();
+    /*
+     * Dos vías a la vez: una posición rápida aproximada (red/wifi, vale una reciente) y el GPS fino,
+     * que dentro de un local puede tardar. Gana la primera que llegue; el GPS sigue afinando después.
+     */
     return new Promise(resolve => {
-      let primera = true;
-      watch.current = navigator.geolocation.watchPosition(
-        pos => {
-          const ll: LatLng = [pos.coords.latitude, pos.coords.longitude];
-          setYo(ll); setEstado('gps');
-          if (primera) { primera = false; resolve({ ll, denegada: false }); }
-        },
-        err => {
-          const denegada = err.code === err.PERMISSION_DENIED;
-          setEstado(denegada ? 'denegada' : 'error');
-          parar();
-          if (primera) { primera = false; resolve({ ll: null, denegada }); }
-        },
-        { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 },
-      );
+      let resuelto = false;
+      const terminar = (ll: LatLng | null, denegada = false) => {
+        if (resuelto) return;
+        resuelto = true; clearTimeout(limite);
+        resolve({ ll, denegada });
+      };
+      const ok = (pos: GeolocationPosition) => {
+        const ll: LatLng = [pos.coords.latitude, pos.coords.longitude];
+        setYo(ll); setEstado('gps');
+        terminar(ll);
+      };
+      const fallo = (err: GeolocationPositionError) => {
+        if (err.code === err.PERMISSION_DENIED) {
+          setEstado('denegada'); parar(); terminar(null, true);
+        }
+        // Si es un timeout de una vía, esperamos a la otra hasta el límite general
+      };
+      const limite = setTimeout(() => { if (!resuelto) { setEstado('error'); parar(); terminar(null); } }, 25000);
+
+      navigator.geolocation.getCurrentPosition(ok, fallo, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+      watch.current = navigator.geolocation.watchPosition(ok, fallo, { enableHighAccuracy: true, timeout: 25000, maximumAge: 30000 });
     });
   }, []);
 
