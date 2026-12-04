@@ -1,7 +1,8 @@
 import type { Ciudad } from './tipos';
 
 /*
- * Cafeterías de Pamplona — listón de calidad: nota de Google Maps 4,3 o más (comprobada a mano en diciembre de 2026).
+ * Cafeterías de Pamplona — listón de calidad en liston.ts: Google 4,3+ (50+ reseñas), o clásico muy popular
+ * (3,8+ con 1.000+ reseñas), o nuevo top (4,6+ con 30+). Notas comprobadas a mano en diciembre de 2026.
  * Coordenadas de los pines de Google Maps. Etiquetas según guías de café de especialidad (donde.cafe, KOFFI Hub,
  * My Coffee Guide), reseñas (Restaurant Guru) y una consulta a Gemini con Google Maps contrastada con la ficha real.
  * google: [nota, número de reseñas]
@@ -177,6 +178,19 @@ export const pamplona: Ciudad = {
       precio: [1.65], fuente: 'lista', ll: [42.8180333,-1.6442769], google: [4.3,75],
       descripcion: 'Panadería renovada en pleno Casco, barra luminosa y café 100 % arábica. Perfecta para el café rápido antes de clase.',
       tags: ['bolleria'],
+    },
+    /* ---------- Clásicos muy populares (entran por volumen de reseñas, ver liston.ts) ---------- */
+    {
+      id: 'eugui', nombre: 'El Panadero de Eugui', zona: 'II Ensanche', direccion: 'Avenida Carlos III',
+      precio: [1.8], fuente: 'lista', ll: [42.8123112,-1.6385499], google: [3.8,2768],
+      descripcion: 'Un clásico: salón rollo años 20 con terraza en la zona peatonal de Carlos III. El fondo de foto ya lo tienes.',
+      tags: ['insta','terraza','bolleria','clasico'],
+    },
+    {
+      id: 'iruna', nombre: 'Café Iruña', zona: 'Casco Antiguo', direccion: 'Plaza del Castillo, 44',
+      precio: null, fuente: 'web', ll: [42.8174311,-1.643297], google: [3.9,8881],
+      descripcion: 'El café histórico de la plaza del Castillo, el de Hemingway. Salón de época y terraza a la plaza: old money vibes.',
+      tags: ['clasico','insta','terraza'],
     },
   ],
 };

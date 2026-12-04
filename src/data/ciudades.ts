@@ -1,8 +1,17 @@
 import type { Ciudad, LatLng } from './tipos';
 import { pamplona } from './pamplona';
+import { pasaListon } from './liston';
 
 /** Ciudades activas. Para abrir una nueva: crear su archivo de datos y añadirla aquí. */
 export const CIUDADES: Record<string, Ciudad> = { pamplona };
+
+/* En desarrollo: avisa si algún sitio de los datos no pasa el listón de calidad */
+if (import.meta.env.DEV) {
+  for (const c of Object.values(CIUDADES)) for (const cafe of c.cafes) {
+    if (!cafe.google) console.warn(`[listón] ${cafe.nombre} (${c.nombre}) no tiene nota de Google`);
+    else if (!pasaListon(cafe.google)) console.warn(`[listón] ${cafe.nombre} (${c.nombre}) no pasa: ${cafe.google.join(' · ')}`);
+  }
+}
 
 export const PROXIMAMENTE = [
   'Madrid', 'Barcelona', 'Valencia', 'Bilbao', 'Donostia', 'Zaragoza',
