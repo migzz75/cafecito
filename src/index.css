@@ -73,6 +73,7 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
   padding: 0 max(16px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
 .barra { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
   padding: max(12px, env(safe-area-inset-top)) 0 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.volver { cursor: pointer; background: var(--chip); border: 0; border-radius: 999px; padding: 8px 12px; font-weight: 800; color: var(--ink); }
 .logo { background: none; border: 0; cursor: pointer; padding: 0; font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; letter-spacing: -.03em; }
 .ciudad { font-family: var(--f-display); font-weight: 700; background: var(--butter); color: var(--on-butter); border: 2px solid var(--ink); border-radius: 999px; }
 .buscar { flex: 1 1 200px; min-width: 0; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--ink); background: var(--surface); }

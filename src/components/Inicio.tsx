@@ -43,7 +43,7 @@ export function Inicio(p: Props) {
                   onClick={() => (x.id === 'personalizado' ? p.onEditarPerfil() : p.onPerfil(x.id))}>
                   <Mascota perfil={x.id} size={76} />
                   <b>{x.nombre}</b>
-                  <span>{n !== null ? `${n} sitios` : x.lema}</span>
+                  <span>{n !== null ? `${n} ${n === 1 ? "sitio" : "sitios"}` : x.lema}</span>
                 </button>
               );
             })}

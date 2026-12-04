@@ -1,4 +1,6 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { App as AppNativa } from '@capacitor/app';
 import type { Cafe, LatLng } from './data/tipos';
 import { CIUDADES, PROXIMAMENTE, ciudadDe } from './data/ciudades';
 import { filtrar, filtrosIniciales, masCercanos, type Filtros as F } from './lib/filtrar';
@@ -18,6 +20,7 @@ import { useOpiniones } from './hooks/useOpiniones';
 import { NuevoSitioDialogo } from './components/NuevoSitioDialogo';
 import { backend } from './lib/opiniones';
 import type { TagId } from './data/tipos';
+import { SIN_LIMITE } from './lib/filtrar';
 
 /* El mapa (MapLibre) pesa: se carga solo al entrar a explorar */
 const Mapa = lazy(() => import('./components/Mapa').then(m => ({ default: m.Mapa })));
@@ -165,6 +168,34 @@ export default function App() {
 
   const sitios = lista.length === 1 ? '1 sitio' : `${lista.length} sitios`;
   const tienesUbicacion = !!yo;
+  const [verFiltros, setVerFiltros] = useState(true);
+  const filtrosActivos = f.tags.size + (f.precioMax < SIN_LIMITE ? 1 : 0) + (f.zona ? 1 : 0) + (f.soloFavs ? 1 : 0) + (f.minutosMax ? 1 : 0);
+
+  const cancelarMarcado = () => {
+    if (marcando === 'sitio') setNuevoSitio(s => (s ? { ...s, oculto: false } : s));
+    setMarcando(null);
+  };
+
+  /* Botón atrás de Android: cierra lo abierto; si no hay nada, vuelve al inicio; desde el inicio, sale */
+  const atras = useRef({ pantalla, marcando: !!marcando, irA, cancelarMarcado });
+  atras.current = { pantalla, marcando: !!marcando, irA, cancelarMarcado };
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    const escucha = AppNativa.addListener('backButton', () => {
+      const d = document.querySelector('dialog[open]') as HTMLDialogElement | null;
+      if (d) {
+        const ev = new Event('cancel', { cancelable: true });
+        d.dispatchEvent(ev);
+        if (d.open && !ev.defaultPrevented) d.close();
+        return;
+      }
+      const s = atras.current;
+      if (s.marcando) { s.cancelarMarcado(); return; }
+      if (s.pantalla === 'explorar') { s.irA('inicio'); return; }
+      void AppNativa.exitApp();
+    });
+    return () => { void escucha.then(x => x.remove()); };
+  }, []);
 
   if (pantalla === 'inicio') {
     return (
@@ -191,6 +222,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="barra">
+        <button className="volver" onClick={() => irA('inicio')} aria-label="Volver al inicio">‹ Inicio</button>
         <button className="logo" onClick={() => irA('inicio')} aria-label="Ir al inicio">Cafecito</button>
         <select className="ciudad" aria-label="Ciudad" value={ciudadId}
           onChange={e => {
@@ -212,9 +244,9 @@ export default function App() {
 
       {aviso && <p className="aviso" role="status">{aviso} <button onClick={() => setAviso('')} aria-label="Cerrar aviso">×</button></p>}
 
-      <Filtros ciudad={ciudad} f={f} set={set} hayUbicacion={tienesUbicacion}
+      {verFiltros && <Filtros ciudad={ciudad} f={f} set={set} hayUbicacion={tienesUbicacion}
         perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
-        onReset={() => { elegir(null); set({ ...filtrosIniciales(), orden: f.orden }); }} />
+        onReset={() => { elegir(null); set({ ...filtrosIniciales(), orden: f.orden }); }} />}
       {dialogoPerfil && (
         <PerfilDialogo perfil={perfil} ajustes={ajustes} editar={dialogoPerfil === 'editar'}
           onElegir={elegirPerfil} onGuardarAjustes={guardarPerfil} onCerrar={() => setDialogoPerfil(null)} />
@@ -226,6 +258,9 @@ export default function App() {
           {sinPrecio > 0 && <p className="nota-gris">+{sinPrecio} que {sinPrecio === 1 ? 'encaja' : 'encajan'}, pero no sabemos lo que cobran</p>}
         </div>
         <button className="boton fantasma anadir" onClick={abrirNuevoSitio}>+ Añadir sitio</button>
+        <button className="boton fantasma" aria-expanded={verFiltros} onClick={() => setVerFiltros(v => !v)}>
+          {verFiltros ? 'Ocultar filtros' : 'Filtros'}{!verFiltros && filtrosActivos > 0 && <span className="contador">{filtrosActivos}</span>}
+        </button>
         <div className="seg" role="group" aria-label="Vista">
           <button aria-pressed={vista === 'lista'} onClick={() => setVista('lista')}>Lista</button>
           <button aria-pressed={vista === 'mapa'} onClick={() => setVista('mapa')}>Mapa</button>
@@ -246,7 +281,7 @@ export default function App() {
         <div className="mapa-col">
           {marcando && (
             <p className="marcando-aviso">{marcando === 'sitio' ? 'Toca en el mapa dónde está el sitio' : 'Toca en el mapa dónde estás'}
-              <button onClick={() => { if (marcando === 'sitio') setNuevoSitio(s => (s ? { ...s, oculto: false } : s)); setMarcando(null); }}>Cancelar</button></p>
+              <button onClick={cancelarMarcado}>Cancelar</button></p>
           )}
           <Suspense fallback={<div className="mapa cargando">Cargando mapa…</div>}>
             <Mapa ciudad={ciudad} cafes={lista} sel={selValido} onSel={setSel} yo={yo}
