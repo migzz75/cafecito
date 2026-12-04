@@ -3,7 +3,7 @@ import type { IconoId } from '../components/Icono';
 import type { Filtros } from '../lib/filtrar';
 import type { Dimension } from '../lib/opiniones';
 
-export type PerfilId = 'portatil' | 'instagramer' | 'barista' | 'canela' | 'personalizado';
+export type PerfilId = 'portatil' | 'instagramer' | 'barista' | 'canela' | 'matcha' | 'personalizado';
 
 export interface Perfil {
   id: PerfilId;
@@ -18,6 +18,7 @@ export const PERFILES: Perfil[] = [
   { id: 'instagramer', nombre: 'Instagramer', lema: 'Si no hay foto, no fue', icono: 'insta', tags: ['insta'] },
   { id: 'barista', nombre: 'Barista', lema: 'Solo café de especialidad', icono: 'especialidad', tags: ['especialidad'] },
   { id: 'canela', nombre: 'Cinnamon lover', lema: 'Vengo por el roll', icono: 'canela', tags: ['canela'] },
+  { id: 'matcha', nombre: 'Matcha lover', lema: 'Verde que te quiero verde', icono: 'matcha', tags: ['matcha'] },
   { id: 'personalizado', nombre: 'Personalizado', lema: 'Tú pinchas, tú mezclas', icono: 'ajustes', tags: [] },
 ];
 
@@ -42,5 +43,5 @@ export function filtrosDePerfil(id: PerfilId, ajustes: Ajustes): Partial<Filtros
 
 /** Si ordenas por nota, cada perfil mira la nota que le importa. */
 const NOTA_DE_PERFIL: Record<Exclude<PerfilId, 'personalizado'>, Dimension> = {
-  portatil: 'trabajar', instagramer: 'insta', barista: 'cafe', canela: 'roll',
+  portatil: 'trabajar', instagramer: 'insta', barista: 'cafe', canela: 'roll', matcha: 'matcha',
 };

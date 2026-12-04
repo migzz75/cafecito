@@ -109,10 +109,12 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; align-content: start; min-width: 0; }
 .mapa-col { display: grid; gap: 12px; align-content: start; min-width: 0; }
 .explorar[data-vista="lista"] .mapa-col { display: none; }
-.explorar[data-vista="mapa"] .lista { display: none; }
+/* En el móvil, vista mapa: mapa arriba (no tan alto), el sitio elegido y debajo el resto de la lista */
+.explorar[data-vista="mapa"] .mapa-col { order: -1; }
+.explorar[data-vista="mapa"] .lista .ficha.sel { display: none; }
 /* Sin esquinas redondeadas en el recorte del mapa: en algunos móviles Android, recortar el lienzo WebGL
    con border-radius hace que el mapa se pinte fuera de su sitio. Capa propia (translateZ) por lo mismo. */
-.mapa { position: relative; height: 62svh; min-height: 320px; border-radius: 0; overflow: hidden; border: 2px solid var(--ink);
+.mapa { position: relative; height: 44svh; min-height: 260px; border-radius: 0; overflow: hidden; border: 2px solid var(--ink);
   box-shadow: var(--shadow); isolation: isolate; transform: translateZ(0); }
 .mapa.cargando { display: grid; place-items: center; color: var(--muted); background: var(--surface); }
 .mapa.marcando { border-color: var(--cherry); box-shadow: 0 0 0 4px color-mix(in srgb, var(--cherry) 30%, transparent); }
@@ -126,6 +128,8 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
   .mapa-col { position: sticky; top: 84px; }
   .mapa { height: calc(100svh - 120px); }
   .mapa-ficha { display: none; }
+  .explorar[data-vista="mapa"] .lista .ficha.sel { display: grid; }
+  .explorar[data-vista] .mapa-col { order: 0; }
 }
 
 /* Pines */
@@ -214,6 +218,7 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .pegatina.p-canela { background: color-mix(in srgb, #C8743A 22%, var(--surface)); }
 .pegatina.p-especialidad { background: color-mix(in srgb, var(--matcha) 18%, var(--surface)); }
 .pegatina.p-insta { background: color-mix(in srgb, var(--cherry) 16%, var(--surface)); }
+.pegatina.p-matcha { background: color-mix(in srgb, #7DBE5A 30%, var(--surface)); }
 .pegatina.p-portatil { background: color-mix(in srgb, var(--butter) 35%, var(--surface)); }
 .pegatina.hit { box-shadow: 0 2px 0 var(--ink); transform: translateY(-1px); }
 .pin-precio { display: inline-flex; align-items: center; gap: 3px; }
@@ -249,6 +254,11 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .foto-grande img { width: 100%; max-height: 60svh; object-fit: contain; border-radius: 12px; background: var(--chip); }
 .foto-grande figcaption { display: flex; justify-content: space-between; align-items: center; }
 .enlace.rojo { color: var(--cherry); }
+
+.de-gente { display: inline-block; margin-top: 4px; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--matcha); }
+.anadir { margin-left: auto; }
+.campo { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; resize: vertical; }
+.resumen { flex-wrap: wrap; }
 
 /* Atribución de MapLibre acorde al tema */
 .maplibregl-ctrl-attrib { font-family: var(--f-body); }

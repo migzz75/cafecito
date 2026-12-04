@@ -13,11 +13,17 @@ export const TAGS: Record<TagId, string> = {
   vegano: 'Vegano',
   tranquilo: 'Chill',
   clasico: 'De toda la vida',
+  matcha: 'Matcha',
+  avena: 'Leche vegetal',
+  iced: 'Iced / cold brew',
+  tartaqueso: 'Tarta de queso',
+  cookies: 'Cookies',
 };
 
 /** Etiquetas estrella: salen como pegatina con icono en fichas y pines. */
 export const DESTACADAS: Partial<Record<TagId, IconoId>> = {
   canela: 'canela',
+  matcha: 'matcha',
   especialidad: 'especialidad',
   insta: 'insta',
   portatil: 'portatil',

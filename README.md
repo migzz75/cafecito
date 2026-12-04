@@ -70,3 +70,13 @@ en el navegador).
 
 Moderación: cada foto se puede denunciar y con 3 denuncias de personas distintas se oculta sola
 (columna `oculta` de la tabla `fotos`; se puede revisar y reactivar desde el panel de Supabase).
+
+### Sitios nuevos y «¿Qué tienen?»
+
+- La gente puede **añadir sitios** (nombre, ubicación con GPS o marcada en el mapa, etiquetas, precio del café con
+  leche y una frase). Se publican al momento; máximo 10 por persona y día; con 3 denuncias se ocultan.
+- Al valorar se marca **qué tiene** el sitio (matcha, leche vegetal, iced/cold brew, tarta de queso, cookies…).
+  Esas etiquetas se suman a las del sitio y sirven para filtrar y para los perfiles.
+- Los precios son siempre de **café con leche**; el que pone la gente manda sobre el del listado inicial.
+- SQL: `supabase/esquema.sql` lo incluye todo; para un proyecto que ya tenía la primera versión basta con
+  ejecutar `supabase/etiquetas.sql` y `supabase/sitios.sql`.

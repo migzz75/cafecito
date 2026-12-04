@@ -75,6 +75,23 @@ const DIBUJOS: Record<PerfilId, string> = {
 <path d="M96 22c-2-3-6-1-4 2l4 3 4-3c2-3-2-5-4-2z" fill="#C9365F"/>
 <path d="M17 28c-1.5-2-4.5-.5-3 1.5l3 2 3-2c1.5-2-1.5-3.5-3-1.5z" fill="#C9365F"/>`,
 
+  matcha: `
+<rect width="116" height="116" rx="26" fill="#E2F0D9"/>
+<path d="M18 30c0-6 5-9 10-9 0 6-4 9-10 9z" fill="#7DBE5A" stroke="#17201A" stroke-width="2"/>
+<path d="M22 44l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z" fill="#FFD449" stroke="#17201A" stroke-width="1.2"/>
+<g transform="rotate(-28 90 30)">
+  <rect x="86" y="6" width="9" height="24" rx="3.5" fill="#D9B26A" stroke="#17201A" stroke-width="2.6"/>
+  <path d="M84 30c-2 8-1 14 6.5 16 7.5-2 8.5-8 6.5-16z" fill="#F0DDB0" stroke="#17201A" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M87 33l1 10M90.5 33v11M94 33l-1 10" stroke="#B8945A" stroke-width="1.6" stroke-linecap="round"/>
+</g>
+<path d="M22 54h72a36 34 0 0 1-72 0z" fill="#F5E6CC" stroke="#17201A" stroke-width="3.5" stroke-linejoin="round"/>
+<ellipse cx="58" cy="54.5" rx="36" ry="6.5" fill="#7DBE5A" stroke="#17201A" stroke-width="3"/>
+<path d="M58 54c-3-4-8-1-4.5 2.5L58 59l4.5-2.5C66 53 61 50 58 54z" fill="#CDE8A8"/>
+<rect x="46" y="86" width="24" height="7" rx="2.5" fill="#F5E6CC" stroke="#17201A" stroke-width="3"/>
+<path d="M44 70q4-5 8 0M64 70q4-5 8 0" fill="none" stroke="#17201A" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="40" cy="76" rx="4" ry="2.5" fill="#F29BB5"/><ellipse cx="76" cy="76" rx="4" ry="2.5" fill="#F29BB5"/>
+<path d="M52 76q6 6 12 0z" fill="#17201A" stroke="#17201A" stroke-width="2" stroke-linejoin="round"/>`,
+
   personalizado: `
 <rect width="116" height="116" rx="26" fill="#E3ECF6"/>
 <path d="M34 24h48v30a24 20 0 0 1-48 0z" fill="#FFD449" stroke="#17201A" stroke-width="3.5" stroke-linejoin="round"/>

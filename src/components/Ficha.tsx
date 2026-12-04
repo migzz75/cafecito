@@ -15,9 +15,11 @@ interface Props {
   sel?: boolean;
   onVerMapa?: () => void;
   onValorar: (enFotos: boolean) => void;
+  onBorrar?: () => void;
+  onDenunciar?: () => void;
 }
 
-export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVerMapa, onValorar }: Props) {
+export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVerMapa, onValorar, onBorrar, onDenunciar }: Props) {
   const m = andando(yo, c);
   const donde = [c.zona, c.direccion].filter(Boolean).join(' · ');
   const estrellas = c.tags.filter(t => DESTACADAS[t]);
@@ -26,8 +28,9 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
   const general = op?.notas.general;
   const otras = DIMENSIONES.filter(d => d.id !== 'general' && op?.notas[d.id] !== undefined);
   const fuente = c.precioGente
-    ? `Precio que ha pagado la gente (${c.precioGente})`
-    : c.fuente === 'lista' ? 'Precio del listado' : 'Visto en reseñas · precio por confirmar';
+    ? `Café con leche, según ${c.precioGente} ${c.precioGente === 1 ? 'persona' : 'personas'}`
+    : c.fuente === 'gente' ? (c.precio ? 'Café con leche, según quien lo añadió' : 'Añadido por la gente · precio por confirmar')
+    : c.fuente === 'lista' ? 'Precio del listado inicial (sin especificar qué café)' : 'Visto en reseñas · precio por confirmar';
 
   return (
     <article className={`ficha${sel ? ' sel' : ''}`} id={`c-${c.id}`}>
@@ -39,6 +42,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
       <div className="ficha-cab">
         <div>
           <h3>{c.nombre}</h3>
+          {c.gente && <span className="de-gente">{c.gente.mio ? 'Lo añadiste tú' : 'Añadido por la gente'}</span>}
           <div className="donde">{donde}</div>
           {yo && <div className="dist">{m === null ? 'Sin pin, no sabemos a cuánto está' : `A ~${distanciaTxt(m)}`}</div>}
         </div>
@@ -73,6 +77,9 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
       <div className="ficha-pie">
         <span className="fuente">{fuente}</span>
         <span className="acciones">
+          {c.gente && (c.gente.mio
+            ? onBorrar && <button className="enlace rojo" onClick={onBorrar}>Borrar</button>
+            : onDenunciar && <button className="enlace rojo" onClick={onDenunciar}>Denunciar</button>)}
           {onVerMapa && c.ll && <button className="enlace" onClick={onVerMapa}>Ver en mapa</button>}
           <a className="enlace verde" href={comoLlegarUrl(c, ciudad)} target="_blank" rel="noopener">Cómo llegar ↗</a>
           <button className="fav" aria-pressed={fav} aria-label={fav ? 'Quitar de favs' : 'Guardar en favs'} onClick={onFav}>

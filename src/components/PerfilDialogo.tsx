@@ -54,7 +54,7 @@ export function PerfilDialogo({ perfil, ajustes, editar, onElegir, onGuardarAjus
             ))}
           </div>
           <div className="precio-rango">
-            <label className="etiqueta" htmlFor="perfil-precio">Tope para el café</label>
+            <label className="etiqueta" htmlFor="perfil-precio">Tope para el café con leche</label>
             <input id="perfil-precio" type="range" min={1} max={SIN_LIMITE} step={0.1} value={a.precioMax}
               onChange={e => setA({ ...a, precioMax: +e.target.value })} />
             <output htmlFor="perfil-precio">{a.precioMax < SIN_LIMITE ? 'hasta ' + eur(a.precioMax) : 'Me da igual'}</output>

@@ -64,7 +64,7 @@ export const pamplona: Ciudad = {
       id: 'fika', nombre: 'Café Fika', zona: 'Casco Antiguo', direccion: 'C. del Pozo Blanco, 12',
       precio: null, fuente: 'web', ll: [42.8169672, -1.6440922],
       descripcion: 'Refugio de especialidad con bollería casera y una vitrina de tartas que pide foto a gritos. Su cinnamon roll es de tamaño exagerado. Ojo: el brunch sale por unos 20 €.',
-      tags: ['especialidad', 'insta', 'canela', 'bolleria', 'brunch'],
+      tags: ['especialidad', 'insta', 'canela', 'bolleria', 'brunch', 'tartaqueso'],
     },
     {
       id: 'blum', nombre: 'Blüm', zona: 'Casco Antiguo', direccion: 'Plaza del Castillo, 6',
@@ -106,7 +106,7 @@ export const pamplona: Ciudad = {
       id: 'frida-roncesvalles', nombre: 'Frida Café Roncesvalles', zona: 'II Ensanche', direccion: 'Av. Roncesvalles, 8',
       precio: null, fuente: 'web', ll: [42.8143453, -1.6423303],
       descripcion: 'Specialty coffee & cookies: café de especialidad y cookies en pleno centro.',
-      tags: ['especialidad'],
+      tags: ['especialidad', 'cookies'],
     },
     {
       id: 'xalba', nombre: 'Xalba Café', zona: 'II Ensanche', direccion: 'C. Francisco Bergamín, 26',
@@ -185,7 +185,7 @@ export const pamplona: Ciudad = {
       id: 'afortunato', nombre: 'Afortunato', zona: 'Lezkairu', direccion: 'C. Manuel López González',
       precio: null, fuente: 'web', ll: [42.8076858, -1.6270837],
       descripcion: 'Tuestan su propio café. Brunch distinto, con matcha latte y tostada de aguacate.',
-      tags: ['especialidad', 'brunch'],
+      tags: ['especialidad', 'brunch', 'matcha'],
     },
     {
       id: 'kfecico', nombre: "Cafetería K'fecico", zona: 'Burlada', direccion: 'Calle Madrid',

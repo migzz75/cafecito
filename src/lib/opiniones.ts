@@ -1,17 +1,21 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config';
+import type { TagId } from '../data/tipos';
+import { TAGS } from '../data/etiquetas';
 
 /* ---------- Qué se puntúa ---------- */
-export type Dimension = 'general' | 'cafe' | 'trabajar' | 'trato' | 'insta' | 'roll';
+export type Dimension = 'general' | 'cafe' | 'trabajar' | 'trato' | 'insta' | 'roll' | 'matcha';
 
-export const DIMENSIONES: { id: Dimension; label: string; pregunta: string; opcional: boolean }[] = [
+export const DIMENSIONES: { id: Dimension; label: string; pregunta: string; opcional: boolean; soloSi?: TagId }[] = [
   { id: 'general', label: 'General', pregunta: '¿Qué tal en general?', opcional: false },
   { id: 'cafe', label: 'Café', pregunta: '¿Qué tal el café?', opcional: true },
   { id: 'trabajar', label: 'Para currar', pregunta: '¿Se puede ir a trabajar? (wifi, enchufes, calma)', opcional: true },
   { id: 'trato', label: 'Barista y trato', pregunta: '¿Qué tal el barista y el trato?', opcional: true },
   { id: 'insta', label: 'Aesthetic', pregunta: '¿Es instagrameable?', opcional: true },
-  { id: 'roll', label: 'Cinnamon roll', pregunta: '¿Y el cinnamon roll?', opcional: true },
+  { id: 'roll', label: 'Cinnamon roll', pregunta: '¿Y el cinnamon roll?', opcional: true, soloSi: 'canela' },
+  { id: 'matcha', label: 'Matcha', pregunta: '¿Y el matcha?', opcional: true, soloSi: 'matcha' },
 ];
+const DIMS: Dimension[] = DIMENSIONES.map(d => d.id);
 
 export type Valoracion = { general: number } & Partial<Record<Exclude<Dimension, 'general'>, number | null>> & { precio?: number | null };
 
@@ -21,20 +25,43 @@ export interface Resumen {
   precios: number;
   precioMediano: number | null;
   portada: string | null;
+  /** Etiquetas que ha marcado la gente y cuántas personas */
+  etiquetas: Partial<Record<TagId, number>>;
 }
 
 export interface Foto { id: string; url: string; mia: boolean }
+
+/** Sitio que añade la gente (en la app se convierte en Cafe). */
+export interface SitioGente {
+  id: string;
+  nombre: string;
+  zona: string;
+  direccion: string;
+  ll: [number, number];
+  precio: number | null;
+  tags: TagId[];
+  descripcion: string;
+  mio: boolean;
+}
+export type NuevoSitio = Omit<SitioGente, 'id' | 'mio'>;
 
 export interface Backend {
   /** true si se comparte con todos (Supabase); false en el modo local de pruebas */
   remoto: boolean;
   resumen(ciudad: string): Promise<Record<string, Resumen>>;
-  mia(cafeId: string): Promise<Valoracion | null>;
-  guardar(cafeId: string, ciudad: string, v: Valoracion): Promise<void>;
+  mia(cafeId: string): Promise<{ v: Valoracion | null; tags: TagId[] }>;
+  guardar(cafeId: string, ciudad: string, v: Valoracion, tags: TagId[]): Promise<void>;
   fotos(cafeId: string): Promise<Foto[]>;
   subirFoto(cafeId: string, ciudad: string, imagen: Blob): Promise<void>;
   denunciar(fotoId: string): Promise<void>;
+  sitios(ciudad: string): Promise<SitioGente[]>;
+  proponerSitio(ciudad: string, s: NuevoSitio): Promise<void>;
+  borrarSitio(id: string): Promise<void>;
+  denunciarSitio(id: string): Promise<void>;
 }
+
+const esTag = (t: string): t is TagId => t in TAGS;
+const vacio = (): Resumen => ({ votos: 0, notas: {}, precios: 0, precioMediano: null, portada: null, etiquetas: {} });
 
 /* ---------- Fotos: se reducen y se vuelven a codificar en el móvil (quita también los datos GPS de la foto) ---------- */
 export async function comprimir(archivo: File, lado = 1600, calidad = 0.82): Promise<Blob> {
@@ -48,59 +75,75 @@ export async function comprimir(archivo: File, lado = 1600, calidad = 0.82): Pro
   return new Promise((ok, mal) => canvas.toBlob(b => (b ? ok(b) : mal(new Error('No se pudo preparar la foto'))), 'image/jpeg', calidad));
 }
 
-const DIMS_NOTA: Dimension[] = ['general', 'cafe', 'trabajar', 'trato', 'insta', 'roll'];
-
 /* ---------- Supabase ---------- */
 function backendSupabase(url: string, clave: string): Backend {
   const sb: SupabaseClient = createClient(url, clave, { auth: { persistSession: true, autoRefreshToken: true } });
 
-  /** Usuario anónimo: se crea la primera vez que alguien valora o sube una foto. */
+  /** Usuario anónimo: se crea la primera vez que alguien valora, sube una foto o añade un sitio. */
   async function yo(): Promise<string> {
     const { data } = await sb.auth.getSession();
-    if (data.session) return data.session.user.id;
+    if (data.session) {
+      const { data: u, error } = await sb.auth.getUser();
+      if (!error && u.user) return u.user.id;
+      await sb.auth.signOut({ scope: 'local' }); // sesión caducada o borrada: empezamos de nuevo
+    }
     const { data: d, error } = await sb.auth.signInAnonymously();
     if (error || !d.user) throw new Error('No se pudo conectar. Prueba otra vez en un momento.');
     return d.user.id;
   }
+  const uidActual = async () => (await sb.auth.getSession()).data.session?.user.id;
   const urlFoto = (ruta: string) => sb.storage.from('fotos').getPublicUrl(ruta).data.publicUrl;
 
   return {
     remoto: true,
     async resumen(ciudad) {
-      const [{ data: filas, error }, { data: fotos }] = await Promise.all([
+      const [{ data: filas, error }, { data: fotos }, { data: etqs }] = await Promise.all([
         sb.from('resumen_valoraciones').select('*').eq('ciudad', ciudad),
         sb.from('fotos').select('cafe_id, ruta').eq('ciudad', ciudad).eq('oculta', false).order('creado', { ascending: false }).limit(300),
+        sb.from('resumen_etiquetas').select('*').eq('ciudad', ciudad),
       ]);
       if (error) throw error;
       const out: Record<string, Resumen> = {};
       for (const f of filas ?? []) {
-        const notas: Resumen['notas'] = {};
-        for (const d of DIMS_NOTA) if (f[d] !== null) notas[d] = Number(f[d]);
-        out[f.cafe_id] = { votos: f.votos, notas, precios: f.precios, precioMediano: f.precio_mediano === null ? null : Number(f.precio_mediano), portada: null };
+        const r = (out[f.cafe_id] = vacio());
+        r.votos = f.votos; r.precios = f.precios;
+        r.precioMediano = f.precio_mediano === null ? null : Number(f.precio_mediano);
+        for (const d of DIMS) if (f[d] !== null && f[d] !== undefined) r.notas[d] = Number(f[d]);
       }
-      for (const f of fotos ?? []) {
-        out[f.cafe_id] ??= { votos: 0, notas: {}, precios: 0, precioMediano: null, portada: null };
-        out[f.cafe_id].portada ??= urlFoto(f.ruta);
+      for (const f of fotos ?? []) (out[f.cafe_id] ??= vacio()).portada ??= urlFoto(f.ruta);
+      for (const e of etqs ?? []) {
+        const tag: string = e.tag;
+        if (esTag(tag)) (out[e.cafe_id] ??= vacio()).etiquetas[tag] = e.votos;
       }
       return out;
     },
     async mia(cafeId) {
-      const { data: s } = await sb.auth.getSession();
-      if (!s.session) return null;
-      const { data } = await sb.from('valoraciones').select('*').eq('cafe_id', cafeId).maybeSingle();
-      return data ? { general: data.general, cafe: data.cafe, trabajar: data.trabajar, trato: data.trato, insta: data.insta, roll: data.roll, precio: data.precio === null ? null : Number(data.precio) } : null;
+      const uid = await uidActual();
+      if (!uid) return { v: null, tags: [] };
+      const [{ data }, { data: etqs }] = await Promise.all([
+        sb.from('valoraciones').select('*').eq('cafe_id', cafeId).maybeSingle(),
+        sb.from('etiquetas_gente').select('tag').eq('cafe_id', cafeId),
+      ]);
+      const v = data ? { general: data.general, cafe: data.cafe, trabajar: data.trabajar, trato: data.trato, insta: data.insta,
+        roll: data.roll, matcha: data.matcha, precio: data.precio === null ? null : Number(data.precio) } : null;
+      return { v, tags: (etqs ?? []).map(e => e.tag).filter(esTag) };
     },
-    async guardar(cafeId, ciudad, v) {
+    async guardar(cafeId, ciudad, v, tags) {
       const user_id = await yo();
       const { error } = await sb.from('valoraciones').upsert(
         { cafe_id: cafeId, ciudad, user_id, ...v, actualizado: new Date().toISOString() },
         { onConflict: 'cafe_id,user_id' },
       );
       if (error) throw new Error('No se pudo guardar tu valoración. Prueba otra vez.');
+      // Etiquetas: se sustituyen las tuyas por las marcadas ahora
+      await sb.from('etiquetas_gente').delete().eq('cafe_id', cafeId).eq('user_id', user_id);
+      if (tags.length) {
+        const { error: e2 } = await sb.from('etiquetas_gente').insert(tags.map(tag => ({ cafe_id: cafeId, ciudad, user_id, tag })));
+        if (e2) throw new Error('Se guardaron las notas, pero no lo que tienen. Prueba otra vez.');
+      }
     },
     async fotos(cafeId) {
-      const { data: s } = await sb.auth.getSession();
-      const uid = s.session?.user.id;
+      const uid = await uidActual();
       const { data, error } = await sb.from('fotos').select('id, ruta, user_id').eq('cafe_id', cafeId).order('creado', { ascending: false }).limit(30);
       if (error) throw error;
       return (data ?? []).map(f => ({ id: f.id, url: urlFoto(f.ruta), mia: f.user_id === uid }));
@@ -118,15 +161,47 @@ function backendSupabase(url: string, clave: string): Backend {
       const { error } = await sb.from('denuncias').insert({ foto_id: fotoId });
       if (error && error.code !== '23505') throw new Error('No se pudo enviar la denuncia.');
     },
+    async sitios(ciudad) {
+      const uid = await uidActual();
+      const { data, error } = await sb.from('sitios').select('*').eq('ciudad', ciudad).order('creado', { ascending: false }).limit(500);
+      if (error) throw error;
+      return (data ?? []).filter(s => !s.oculta || s.user_id === uid).map(s => ({
+        id: s.id, nombre: s.nombre, zona: s.zona, direccion: s.direccion, ll: [s.lat, s.lng] as [number, number],
+        precio: s.precio === null ? null : Number(s.precio), tags: (s.tags as string[]).filter(esTag),
+        descripcion: s.descripcion, mio: s.user_id === uid,
+      }));
+    },
+    async proponerSitio(ciudad, s) {
+      await yo();
+      const { error } = await sb.from('sitios').insert({
+        ciudad, nombre: s.nombre, zona: s.zona, direccion: s.direccion, lat: s.ll[0], lng: s.ll[1],
+        precio: s.precio, tags: s.tags, descripcion: s.descripcion,
+      });
+      if (error) throw new Error(error.message.includes('Demasiados') ? 'Has añadido muchos sitios hoy. Prueba mañana.' : 'No se pudo añadir el sitio. Prueba otra vez.');
+    },
+    async borrarSitio(id) {
+      await yo();
+      const { error } = await sb.from('sitios').delete().eq('id', id);
+      if (error) throw new Error('No se pudo borrar el sitio.');
+    },
+    async denunciarSitio(id) {
+      await yo();
+      const { error } = await sb.from('denuncias_sitios').insert({ sitio_id: id });
+      if (error && error.code !== '23505') throw new Error('No se pudo enviar la denuncia.');
+    },
   };
 }
 
 /* ---------- Modo local de pruebas: todo se queda en este navegador ---------- */
 function backendLocal(): Backend {
   const CLAVE = 'cafecito-local-opiniones';
-  type Datos = { vals: Record<string, Valoracion & { ciudad: string }>; fotos: { id: string; cafeId: string; url: string }[] };
+  type Datos = {
+    vals: Record<string, Valoracion & { ciudad: string; tags?: TagId[] }>;
+    fotos: { id: string; cafeId: string; url: string }[];
+    sitios?: (SitioGente & { ciudad: string })[];
+  };
   const leer = (): Datos => { try { return JSON.parse(localStorage.getItem(CLAVE) || '') as Datos; } catch { return { vals: {}, fotos: [] }; } };
-  const escribir = (d: Datos) => { try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch { throw new Error('No queda espacio en este navegador para más fotos.'); } };
+  const escribir = (d: Datos) => { try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch { throw new Error('No queda espacio en este navegador.'); } };
   const aDataUrl = (b: Blob) => new Promise<string>(ok => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.readAsDataURL(b); });
 
   return {
@@ -136,28 +211,29 @@ function backendLocal(): Backend {
       const out: Record<string, Resumen> = {};
       for (const [id, v] of Object.entries(d.vals)) {
         if (v.ciudad !== ciudad) continue;
-        const notas: Resumen['notas'] = {};
-        for (const k of DIMS_NOTA) { const n = v[k]; if (typeof n === 'number') notas[k] = n; }
-        out[id] = { votos: 1, notas, precios: v.precio ? 1 : 0, precioMediano: v.precio ?? null, portada: null };
+        const r = (out[id] = vacio());
+        r.votos = 1; r.precios = v.precio ? 1 : 0; r.precioMediano = v.precio ?? null;
+        for (const k of DIMS) { const n = v[k]; if (typeof n === 'number') r.notas[k] = n; }
+        for (const t of v.tags ?? []) r.etiquetas[t] = 1;
       }
-      for (const f of [...d.fotos].reverse()) {
-        out[f.cafeId] ??= { votos: 0, notas: {}, precios: 0, precioMediano: null, portada: null };
-        out[f.cafeId].portada ??= f.url;
-      }
+      for (const f of [...d.fotos].reverse()) (out[f.cafeId] ??= vacio()).portada ??= f.url;
       return out;
     },
-    async mia(cafeId) { return leer().vals[cafeId] ?? null; },
-    async guardar(cafeId, ciudad, v) { const d = leer(); d.vals[cafeId] = { ...v, ciudad }; escribir(d); },
+    async mia(cafeId) { const v = leer().vals[cafeId]; return { v: v ?? null, tags: v?.tags ?? [] }; },
+    async guardar(cafeId, ciudad, v, tags) { const d = leer(); d.vals[cafeId] = { ...v, ciudad, tags }; escribir(d); },
     async fotos(cafeId) { return leer().fotos.filter(f => f.cafeId === cafeId).reverse().map(f => ({ id: f.id, url: f.url, mia: true })); },
     async subirFoto(cafeId, _ciudad, imagen) {
       const d = leer();
-      // En local, fotos pequeñas y como mucho 12 para no llenar el navegador
       const pequeña = await comprimir(new File([imagen], 'f.jpg', { type: 'image/jpeg' }), 720, 0.7);
       d.fotos.push({ id: crypto.randomUUID(), cafeId, url: await aDataUrl(pequeña) });
       d.fotos = d.fotos.slice(-12);
       escribir(d);
     },
     async denunciar() { /* en local no hay a quién avisar */ },
+    async sitios(ciudad) { return (leer().sitios ?? []).filter(s => s.ciudad === ciudad); },
+    async proponerSitio(ciudad, s) { const d = leer(); (d.sitios ??= []).push({ ...s, id: crypto.randomUUID(), mio: true, ciudad }); escribir(d); },
+    async borrarSitio(id) { const d = leer(); d.sitios = (d.sitios ?? []).filter(s => s.id !== id); escribir(d); },
+    async denunciarSitio() { /* en local no hay a quién avisar */ },
   };
 }
 

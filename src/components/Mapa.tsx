@@ -32,6 +32,7 @@ const svg = (d: string) =>
 const ICONOS_PIN = {
   canela: svg('<path d="M12.5 12a.5.5 0 1 1-1 0 1.8 1.8 0 0 1 3.6 0 3.4 3.4 0 0 1-6.8 0 5 5 0 0 1 10 0 6.6 6.6 0 0 1-13.2 0"/>'),
   especialidad: svg('<ellipse cx="12" cy="12" rx="6" ry="8.5" transform="rotate(35 12 12)"/><path d="M8.2 6.6c3.6 2.6 4 8.2 7.6 10.8"/>'),
+  matcha: svg('<path d="M3 11h18a9 8 0 0 1-18 0z"/><path d="M12 3c3.5 0 5 2.4 5 5-3.5 0-5-2.4-5-5z"/>'),
   insta: svg('<rect x="3.5" y="6" width="17" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.5"/>'),
 };
 
@@ -105,7 +106,7 @@ export function Mapa({ ciudad, cafes, sel, onSel, yo, marcando, onMarcar, foco }
       el.setAttribute('aria-label', c.nombre);
       el.innerHTML = `<span class="pin-precio"><span class="pin-iconos"></span><span class="pin-txt"></span></span><span class="pin-nombre"></span>`;
       el.querySelector('.pin-txt')!.textContent = etiquetaPrecio(c);
-      el.querySelector('.pin-iconos')!.innerHTML = (['canela', 'especialidad', 'insta'] as const)
+      el.querySelector('.pin-iconos')!.innerHTML = (['canela', 'matcha', 'especialidad', 'insta'] as const)
         .filter(t => c.tags.includes(t)).map(t => ICONOS_PIN[t]).join('');
       el.querySelector('.pin-nombre')!.textContent = c.nombre;
       el.addEventListener('click', ev => { ev.stopPropagation(); cb.current.onSel(c.id); });

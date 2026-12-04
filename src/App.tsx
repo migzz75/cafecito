@@ -15,6 +15,9 @@ import type { Foco } from './components/Mapa';
 import { Sos, type EstadoSos } from './components/Sos';
 import { ValorarDialogo } from './components/ValorarDialogo';
 import { useOpiniones } from './hooks/useOpiniones';
+import { NuevoSitioDialogo } from './components/NuevoSitioDialogo';
+import { backend } from './lib/opiniones';
+import type { TagId } from './data/tipos';
 
 /* El mapa (MapLibre) pesa: se carga solo al entrar a explorar */
 const Mapa = lazy(() => import('./components/Mapa').then(m => ({ default: m.Mapa })));
@@ -35,20 +38,54 @@ export default function App() {
   const [sel, setSel] = useState<string | null>(null);
   const [vista, setVista] = useState<'lista' | 'mapa'>('lista');
   const [foco, setFoco] = useState<Foco | null>(null);
-  const [marcando, setMarcando] = useState<null | 'normal' | 'sos'>(null);
+  const [marcando, setMarcando] = useState<null | 'normal' | 'sos' | 'sitio'>(null);
+  const [nuevoSitio, setNuevoSitio] = useState<{ ll: LatLng | null; oculto: boolean } | null>(null);
   const [sos, setSos] = useState<EstadoSos | null>(null);
   const [aviso, setAviso] = useState('');
   const [ayudaIOS, setAyudaIOS] = useState(false);
   const [valorando, setValorando] = useState<{ cafe: Cafe; fotos: boolean } | null>(null);
-  const { resumen, recargar } = useOpiniones(ciudad.id);
+  const { resumen, sitios: sitiosGente, recargar } = useOpiniones(ciudad.id);
 
   /* Junta los datos fijos con lo que valora la gente: notas, foto de portada y, si no hay precio, el que pagó la gente */
-  const cafes = useMemo(() => ciudad.cafes.map(c => {
+  const cafes = useMemo(() => {
+    /* Sitios que ha añadido la gente */
+    const deGente: Cafe[] = sitiosGente.map(s => ({
+      id: `u-${s.id}`, nombre: s.nombre, zona: s.zona || ciudad.nombre, direccion: s.direccion,
+      precio: s.precio ? [s.precio] : null, fuente: 'gente', ll: s.ll,
+      descripcion: s.descripcion || 'Añadido por la gente.', tags: s.tags, gente: { sitioId: s.id, mio: s.mio },
+    }));
+    return [...ciudad.cafes, ...deGente].map(c => {
     const r = resumen[c.id];
     if (!r) return c;
-    const deGente = !c.precio && r.precioMediano !== null;
-    return { ...c, opinion: r, precio: deGente ? [r.precioMediano!] : c.precio, precioGente: deGente ? r.precios : undefined };
-  }), [ciudad, resumen]);
+    /* Lo que ha marcado la gente en «¿Qué tienen?» se suma a las etiquetas */
+    const tagsGente = (Object.keys(r.etiquetas) as TagId[]).filter(t => !c.tags.includes(t));
+    /* El precio de la gente es de café con leche: manda sobre el del listado inicial, que no decía qué café era */
+    const deGente = r.precioMediano !== null;
+    return { ...c, opinion: r, tags: [...c.tags, ...tagsGente], tagsGente,
+      precio: deGente ? [r.precioMediano!] : c.precio, precioGente: deGente ? r.precios : undefined };
+    });
+  }, [ciudad, resumen, sitiosGente]);
+
+  /* Añadir sitio: el punto se pone con el GPS o tocando el mapa */
+  const abrirNuevoSitio = () => setNuevoSitio({ ll: null, oculto: false });
+  const gpsParaSitio = async () => {
+    const { ll } = await localizar();
+    if (ll) setNuevoSitio(s => (s ? { ...s, ll } : s));
+    else setAviso('No te encontramos. Marca el sitio en el mapa.');
+  };
+  const marcarSitioEnMapa = () => {
+    setNuevoSitio(s => (s ? { ...s, oculto: true } : s));
+    setVista('mapa'); setMarcando('sitio');
+    document.querySelector('.mapa-col')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const borrarSitio = async (c: Cafe) => {
+    if (!c.gente) return;
+    try { await backend.borrarSitio(c.gente.sitioId); setAviso('Sitio borrado.'); void recargar(); } catch (e) { setAviso((e as Error).message); }
+  };
+  const denunciarSitio = async (c: Cafe) => {
+    if (!c.gente) return;
+    try { await backend.denunciarSitio(c.gente.sitioId); setAviso('Denuncia enviada. Gracias por avisar.'); } catch (e) { setAviso((e as Error).message); }
+  };
 
   /* Navegación con el botón atrás del móvil */
   useEffect(() => {
@@ -119,6 +156,7 @@ export default function App() {
   };
 
   const marcar = (ll: LatLng) => {
+    if (marcando === 'sitio') { setMarcando(null); setNuevoSitio(s => ({ ll, oculto: false, ...(s ? {} : {}) })); return; }
     const desdeSos = marcando === 'sos';
     ponerManual(ll); setMarcando(null); set({ orden: 'cerca' });
     setAviso('Ubicación puesta a mano. Pulsa «Localízame» para usar el GPS.');
@@ -187,6 +225,7 @@ export default function App() {
           <h2>{sitios}</h2>
           {sinPrecio > 0 && <p className="nota-gris">+{sinPrecio} que {sinPrecio === 1 ? 'encaja' : 'encajan'}, pero no sabemos lo que cobran</p>}
         </div>
+        <button className="boton fantasma anadir" onClick={abrirNuevoSitio}>+ Añadir sitio</button>
         <div className="seg" role="group" aria-label="Vista">
           <button aria-pressed={vista === 'lista'} onClick={() => setVista('lista')}>Lista</button>
           <button aria-pressed={vista === 'mapa'} onClick={() => setVista('mapa')}>Mapa</button>
@@ -198,14 +237,16 @@ export default function App() {
           {lista.length ? lista.map(c => (
             <Ficha key={c.id} cafe={c} ciudad={ciudad.nombre} yo={yo} tagsActivos={f.tags}
               fav={favs.has(c.id)} onFav={() => toggle(c.id)} sel={c.id === selValido} onVerMapa={() => verEnMapa(c)}
-              onValorar={fotos => setValorando({ cafe: c, fotos })} />
+              onValorar={fotos => setValorando({ cafe: c, fotos })}
+              onBorrar={() => void borrarSitio(c)} onDenunciar={() => void denunciarSitio(c)} />
           )) : (
             <div className="vacio"><b>Cero resultados, literal.</b>Afloja algún filtro y vuelve a probar.</div>
           )}
         </div>
         <div className="mapa-col">
           {marcando && (
-            <p className="marcando-aviso">Toca en el mapa dónde estás <button onClick={() => setMarcando(null)}>Cancelar</button></p>
+            <p className="marcando-aviso">{marcando === 'sitio' ? 'Toca en el mapa dónde está el sitio' : 'Toca en el mapa dónde estás'}
+              <button onClick={() => { if (marcando === 'sitio') setNuevoSitio(s => (s ? { ...s, oculto: false } : s)); setMarcando(null); }}>Cancelar</button></p>
           )}
           <Suspense fallback={<div className="mapa cargando">Cargando mapa…</div>}>
             <Mapa ciudad={ciudad} cafes={lista} sel={selValido} onSel={setSel} yo={yo}
@@ -214,7 +255,8 @@ export default function App() {
           <div className="mapa-ficha">
             {cafeSel
               ? <Ficha cafe={cafeSel} ciudad={ciudad.nombre} yo={yo} tagsActivos={f.tags} fav={favs.has(cafeSel.id)} onFav={() => toggle(cafeSel.id)}
-                onValorar={fotos => setValorando({ cafe: cafeSel, fotos })} />
+                onValorar={fotos => setValorando({ cafe: cafeSel, fotos })}
+                onBorrar={() => void borrarSitio(cafeSel)} onDenunciar={() => void denunciarSitio(cafeSel)} />
               : <p className="vacio">Toca un pin y te enseñamos el sitio.</p>}
           </div>
         </div>
@@ -225,6 +267,13 @@ export default function App() {
         Distancias andando aproximadas. Tu ubicación no sale de tu móvil y tus favs se guardan solo en este dispositivo. Las valoraciones son anónimas.
         Mapa: OpenFreeMap con datos de OpenStreetMap.
       </footer>
+
+      {nuevoSitio && (
+        <NuevoSitioDialogo ciudad={ciudad} cafes={cafes} ll={nuevoSitio.ll} oculto={nuevoSitio.oculto}
+          onMarcarMapa={marcarSitioEnMapa} onUsarGps={() => void gpsParaSitio()} buscandoGps={estado === 'buscando'}
+          onCerrar={() => { setNuevoSitio(null); setMarcando(m => (m === 'sitio' ? null : m)); }}
+          onGuardado={() => void recargar()} />
+      )}
 
       {valorando && (
         <ValorarDialogo cafe={valorando.cafe} ciudad={ciudad.id} enFotos={valorando.fotos}

@@ -75,7 +75,7 @@ export function Inicio(p: Props) {
 
         <p className="datos">
           <b>{ciudad.cafes.length}</b> sitios en {ciudad.nombre} · <b>{cuenta('especialidad')}</b> de especialidad ·{' '}
-          <b>{cuenta('canela')}</b> con cinnamon rolls{desde !== null && <> · café desde <b>{eur(desde)}</b></>}
+          <b>{cuenta('canela')}</b> con cinnamon rolls{desde !== null && <> · café con leche desde <b>{eur(desde)}</b></>}
         </p>
         <p className="pronto">Próximamente: {PROXIMAMENTE.slice(0, 6).join(', ')} y más.</p>
       </div>

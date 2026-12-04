@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export type IconoId = 'portatil' | 'insta' | 'especialidad' | 'canela' | 'terraza' | 'tieso' | 'ajustes' | 'brunch' | 'vegano';
+export type IconoId = 'portatil' | 'insta' | 'especialidad' | 'canela' | 'terraza' | 'tieso' | 'ajustes' | 'brunch' | 'vegano' | 'matcha';
 
 /* Iconos de trazo propios, en currentColor para que tomen el color del contexto */
 const TRAZOS: Record<IconoId, ReactNode> = {
@@ -12,6 +12,7 @@ const TRAZOS: Record<IconoId, ReactNode> = {
   tieso: <><path d="M17 6.5A6.5 6.5 0 1 0 17 17.5" /><path d="M4.5 10.5h8M4.5 13.5h8" /></>,
   ajustes: <><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>,
   brunch: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3" /></>,
+  matcha: <><path d="M3 11h18a9 8 0 0 1-18 0z" /><path d="M9 20h6" /><path d="M12 3c3.5 0 5 2.4 5 5-3.5 0-5-2.4-5-5z" /></>,
   vegano: <><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" /><path d="M5 19l7-7" /></>,
 };
 

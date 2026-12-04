@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Cafe } from '../data/tipos';
+import type { Cafe, TagId } from '../data/tipos';
+import { TAGS } from '../data/etiquetas';
 import { DIMENSIONES, backend, comprimir, type Dimension, type Foto, type Valoracion } from '../lib/opiniones';
 import { Estrellas } from './Estrellas';
 
@@ -18,6 +19,7 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, onCerrar, onGuardado }: 
   const [pestaña, setPestaña] = useState<'notas' | 'fotos'>(enFotos ? 'fotos' : 'notas');
   const [v, setV] = useState<Partial<Valoracion>>({});
   const [precio, setPrecio] = useState('');
+  const [tags, setTags] = useState<Set<TagId>>(new Set());
   const [fotos, setFotos] = useState<Foto[] | null>(null);
   const [estado, setEstado] = useState<{ tipo: 'nada' | 'enviando' | 'ok' | 'error'; msg?: string }>({ tipo: 'nada' });
   const [ampliada, setAmpliada] = useState<Foto | null>(null);
@@ -25,7 +27,8 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, onCerrar, onGuardado }: 
 
   useEffect(() => { dialogo.current?.showModal(); }, []);
   useEffect(() => {
-    backend.mia(cafe.id).then(m => {
+    backend.mia(cafe.id).then(({ v: m, tags: t }) => {
+      setTags(new Set(t));
       if (!m) return;
       setV(m);
       if (m.precio) setPrecio(m.precio.toFixed(2).replace('.', ','));
@@ -33,7 +36,10 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, onCerrar, onGuardado }: 
     backend.fotos(cafe.id).then(setFotos).catch(() => setFotos([]));
   }, [cafe.id]);
 
-  const dims = DIMENSIONES.filter(d => d.id !== 'roll' || cafe.tags.includes('canela'));
+  const dims = DIMENSIONES.filter(d => !d.soloSi || cafe.tags.includes(d.soloSi) || tags.has(d.soloSi));
+  /* Lo que ya sabíamos por los datos de partida (no hace falta marcarlo) */
+  const fijas = new Set(cafe.tags.filter(x => !cafe.tagsGente?.includes(x)));
+  const toggleTag = (x: TagId) => setTags(s => { const n = new Set(s); if (n.has(x)) n.delete(x); else n.add(x); return n; });
   const precioNum = precio.trim() ? Number(precio.replace(',', '.')) : null;
   const precioMal = precioNum !== null && (Number.isNaN(precioNum) || precioNum < 0.5 || precioNum > 9.99);
 
@@ -44,8 +50,8 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, onCerrar, onGuardado }: 
     setEstado({ tipo: 'enviando' });
     try {
       const val: Valoracion = { general: v.general, cafe: v.cafe ?? null, trabajar: v.trabajar ?? null, trato: v.trato ?? null,
-        insta: v.insta ?? null, roll: v.roll ?? null, precio: precioNum };
-      await backend.guardar(cafe.id, ciudad, val);
+        insta: v.insta ?? null, roll: v.roll ?? null, matcha: v.matcha ?? null, precio: precioNum };
+      await backend.guardar(cafe.id, ciudad, val, [...tags]);
       setEstado({ tipo: 'ok', msg: 'Valoración guardada. ¡Gracias!' });
       onGuardado();
     } catch (err) {
@@ -94,9 +100,19 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, onCerrar, onGuardado }: 
             </div>
           ))}
           <div className="dim">
-            <label className="etiqueta" htmlFor="precio-pagado">¿Cuánto te costó el café solo?</label>
+            <span className="etiqueta">¿Qué tienen? Marca lo que hayas visto</span>
+            <div className="chips">
+              {(Object.keys(TAGS) as TagId[]).map(x => (
+                <button key={x} type="button" className="chip" aria-pressed={tags.has(x) || fijas.has(x)}
+                  disabled={fijas.has(x)} title={fijas.has(x) ? 'Ya lo sabíamos' : undefined}
+                  onClick={() => toggleTag(x)}>{TAGS[x]}</button>
+              ))}
+            </div>
+          </div>
+          <div className="dim">
+            <label className="etiqueta" htmlFor="precio-pagado">¿Cuánto te costó el café con leche?</label>
             <div className="precio-input">
-              <input id="precio-pagado" inputMode="decimal" placeholder="1,60" value={precio}
+              <input id="precio-pagado" inputMode="decimal" placeholder="1,80" value={precio}
                 aria-invalid={precioMal} onChange={e => setPrecio(e.target.value)} />
               <span>€</span>
             </div>

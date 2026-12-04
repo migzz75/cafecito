@@ -96,7 +96,7 @@ export function Filtros({ ciudad, f, set, hayUbicacion, perfil, onPerfil, onEdit
   );
 }
 
-export function PrecioSlider({ id, valor, onCambio, titulo = '¿Cuánto te quieres dejar en el café?' }:
+export function PrecioSlider({ id, valor, onCambio, titulo = '¿Cuánto te quieres dejar en el café con leche?' }:
   { id: string; valor: number; onCambio: (v: number) => void; titulo?: string }) {
   return (
     <div className="precio-rango">

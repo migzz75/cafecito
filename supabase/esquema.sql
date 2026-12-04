@@ -15,7 +15,7 @@ create table if not exists public.valoraciones (
   trato      smallint    check (trato between 1 and 5),
   insta      smallint    check (insta between 1 and 5),
   roll       smallint    check (roll between 1 and 5),
-  precio     numeric(4,2) check (precio between 0.5 and 9.99),
+  precio     numeric(4,2) check (precio between 0.5 and 9.99),   -- lo que pagó por un café con leche
   creado     timestamptz not null default now(),
   actualizado timestamptz not null default now(),
   primary key (cafe_id, user_id)
@@ -133,3 +133,144 @@ drop policy if exists "fotos: borrar de tu carpeta" on storage.objects;
 create policy "fotos: borrar de tu carpeta" on storage.objects
   for delete to authenticated
   using (bucket_id = 'fotos' and (storage.foldername(name))[1] = auth.uid()::text);
+
+
+-- Nota de matcha en las valoraciones
+alter table public.valoraciones add column if not exists matcha smallint check (matcha between 1 and 5);
+
+drop view if exists public.resumen_valoraciones;
+create view public.resumen_valoraciones
+with (security_invoker = false) as
+select
+  cafe_id,
+  ciudad,
+  count(*)::int                                    as votos,
+  round(avg(general), 2)                           as general,
+  round(avg(cafe), 2)                              as cafe,
+  round(avg(trabajar), 2)                          as trabajar,
+  round(avg(trato), 2)                             as trato,
+  round(avg(insta), 2)                             as insta,
+  round(avg(roll), 2)                              as roll,
+  round(avg(matcha), 2)                            as matcha,
+  count(precio)::int                               as precios,
+  percentile_cont(0.5) within group (order by precio) as precio_mediano
+from public.valoraciones
+group by cafe_id, ciudad;
+
+grant select on public.resumen_valoraciones to anon, authenticated;
+
+-- «¿Qué tienen?»: cada persona marca lo que ha visto en el sitio (matcha, leche vegetal, cookies…)
+create table if not exists public.etiquetas_gente (
+  cafe_id text not null,
+  ciudad  text not null default 'pamplona',
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  tag     text not null check (tag ~ '^[a-z]{2,20}$'),
+  creado  timestamptz not null default now(),
+  primary key (cafe_id, user_id, tag)
+);
+
+alter table public.etiquetas_gente enable row level security;
+grant select, insert, delete on public.etiquetas_gente to authenticated;
+
+drop policy if exists "etiquetas: cada uno ve las suyas" on public.etiquetas_gente;
+create policy "etiquetas: cada uno ve las suyas" on public.etiquetas_gente
+  for select to authenticated using (user_id = auth.uid());
+
+drop policy if exists "etiquetas: cada uno marca las suyas" on public.etiquetas_gente;
+create policy "etiquetas: cada uno marca las suyas" on public.etiquetas_gente
+  for insert to authenticated with check (user_id = auth.uid());
+
+drop policy if exists "etiquetas: cada uno quita las suyas" on public.etiquetas_gente;
+create policy "etiquetas: cada uno quita las suyas" on public.etiquetas_gente
+  for delete to authenticated using (user_id = auth.uid());
+
+-- Recuento público, sin decir quién marcó
+create or replace view public.resumen_etiquetas
+with (security_invoker = false) as
+select cafe_id, ciudad, tag, count(*)::int as votos
+from public.etiquetas_gente
+group by cafe_id, ciudad, tag;
+
+grant select on public.resumen_etiquetas to anon, authenticated;
+
+
+
+create table if not exists public.sitios (
+  id          uuid        primary key default gen_random_uuid(),
+  ciudad      text        not null default 'pamplona',
+  nombre      text        not null check (char_length(nombre) between 2 and 60),
+  zona        text        not null default '' check (char_length(zona) <= 40),
+  direccion   text        not null default '' check (char_length(direccion) <= 80),
+  lat         double precision not null check (lat between -90 and 90),
+  lng         double precision not null check (lng between -180 and 180),
+  precio      numeric(4,2) check (precio between 0.5 and 9.99),   -- café con leche
+  tags        text[]      not null default '{}' check (cardinality(tags) <= 11),
+  descripcion text        not null default '' check (char_length(descripcion) <= 280),
+  user_id     uuid        not null default auth.uid() references auth.users (id) on delete cascade,
+  creado      timestamptz not null default now(),
+  oculta      boolean     not null default false
+);
+create index if not exists sitios_ciudad on public.sitios (ciudad, creado desc);
+
+alter table public.sitios enable row level security;
+
+grant select on public.sitios to anon, authenticated;
+grant insert, update, delete on public.sitios to authenticated;
+
+drop policy if exists "sitios: todos ven los visibles" on public.sitios;
+create policy "sitios: todos ven los visibles" on public.sitios
+  for select to anon, authenticated using (not oculta or user_id = auth.uid());
+
+drop policy if exists "sitios: cada uno añade los suyos" on public.sitios;
+create policy "sitios: cada uno añade los suyos" on public.sitios
+  for insert to authenticated with check (user_id = auth.uid() and not oculta);
+
+drop policy if exists "sitios: cada uno cambia los suyos" on public.sitios;
+create policy "sitios: cada uno cambia los suyos" on public.sitios
+  for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid() and not oculta);
+
+drop policy if exists "sitios: cada uno borra los suyos" on public.sitios;
+create policy "sitios: cada uno borra los suyos" on public.sitios
+  for delete to authenticated using (user_id = auth.uid());
+
+-- Máximo 10 sitios nuevos por persona y día, para frenar el spam
+create or replace function public.limitar_sitios() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if (select count(*) from public.sitios where user_id = new.user_id and creado > now() - interval '1 day') >= 10 then
+    raise exception 'Demasiados sitios nuevos hoy. Prueba mañana.';
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists sitios_limite on public.sitios;
+create trigger sitios_limite before insert on public.sitios
+  for each row execute function public.limitar_sitios();
+
+-- Denuncias de sitios
+create table if not exists public.denuncias_sitios (
+  sitio_id uuid not null references public.sitios (id) on delete cascade,
+  user_id  uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  creado   timestamptz not null default now(),
+  primary key (sitio_id, user_id)
+);
+
+alter table public.denuncias_sitios enable row level security;
+grant insert on public.denuncias_sitios to authenticated;
+
+drop policy if exists "denuncias_sitios: cada uno una vez" on public.denuncias_sitios;
+create policy "denuncias_sitios: cada uno una vez" on public.denuncias_sitios
+  for insert to authenticated with check (user_id = auth.uid());
+
+create or replace function public.ocultar_sitio_denunciado() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if (select count(*) from public.denuncias_sitios where sitio_id = new.sitio_id) >= 3 then
+    update public.sitios set oculta = true where id = new.sitio_id;
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists denuncias_sitios_ocultar on public.denuncias_sitios;
+create trigger denuncias_sitios_ocultar after insert on public.denuncias_sitios
+  for each row execute function public.ocultar_sitio_denunciado();
