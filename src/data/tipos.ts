@@ -22,6 +22,10 @@ export interface Cafe {
   google?: [nota: number, resenas: number];
   /** Usuario de Instagram, sin @ */
   instagram?: string;
+  /** Marca local con varios locales (p. ej. "Coffing"): es buena señal, no cadena */
+  marca?: string;
+  /** Calculado en la app: cuántos locales de la misma marca hay en la ciudad */
+  locales?: number;
   descripcion: string;
   tags: TagId[];
   nota?: string;

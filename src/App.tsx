@@ -57,7 +57,11 @@ export default function App() {
       precio: s.precio ? [s.precio] : null, fuente: 'gente', ll: s.ll,
       descripcion: s.descripcion || 'Añadido por la gente.', tags: s.tags, instagram: s.instagram || undefined, gente: { sitioId: s.id, mio: s.mio },
     }));
-    return [...ciudad.cafes, ...deGente].map(c => {
+    /* Éxito local: cafés de aquí que han abierto más locales */
+    const porMarca: Record<string, number> = {};
+    for (const c of ciudad.cafes) if (c.marca) porMarca[c.marca] = (porMarca[c.marca] ?? 0) + 1;
+    return [...ciudad.cafes, ...deGente].map(c0 => {
+    const c = c0.marca && porMarca[c0.marca] > 1 ? { ...c0, locales: porMarca[c0.marca] } : c0;
     const r = resumen[c.id];
     if (!r) return c;
     /* Lo que ha marcado la gente en «¿Qué tienen?» se suma a las etiquetas */

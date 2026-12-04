@@ -42,6 +42,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
       <div className="ficha-cab">
         <div>
           <h3>{c.nombre}</h3>
+          {c.locales && <span className="exito-local">Éxito local · {c.locales} locales en {ciudad}</span>}
           {c.gente && <span className="de-gente">{c.gente.mio ? 'Lo añadiste tú' : 'Añadido por la gente'}</span>}
           <div className="donde">{donde}</div>
           {yo && <div className="dist">{m === null ? 'Sin pin, no sabemos a cuánto está' : `A ~${distanciaTxt(m)}`}</div>}
