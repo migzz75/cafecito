@@ -11,14 +11,16 @@ export interface Perfil {
   lema: string;
   icono: IconoId;
   tags: TagId[];
+  /** Perfiles de producto (vienes a por eso): además de ordenar, filtran */
+  filtra?: boolean;
 }
 
 export const PERFILES: Perfil[] = [
   { id: 'portatil', nombre: 'Portátil', lema: 'Vengo a currar: wifi y calma', icono: 'portatil', tags: ['portatil'] },
   { id: 'instagramer', nombre: 'Instagramer', lema: 'Si no hay foto, no fue', icono: 'insta', tags: ['insta'] },
-  { id: 'barista', nombre: 'Barista', lema: 'Solo café de especialidad', icono: 'especialidad', tags: ['especialidad'] },
-  { id: 'canela', nombre: 'Cinnamon lover', lema: 'Vengo por el roll', icono: 'canela', tags: ['canela'] },
-  { id: 'matcha', nombre: 'Matcha lover', lema: 'Verde que te quiero verde', icono: 'matcha', tags: ['matcha'] },
+  { id: 'barista', nombre: 'Barista', lema: 'La especialidad, primero', icono: 'especialidad', tags: ['especialidad'] },
+  { id: 'canela', nombre: 'Cinnamon lover', lema: 'Vengo por el roll', icono: 'canela', tags: ['canela'], filtra: true },
+  { id: 'matcha', nombre: 'Matcha lover', lema: 'Verde que te quiero verde', icono: 'matcha', tags: ['matcha'], filtra: true },
   { id: 'personalizado', nombre: 'Personalizado', lema: 'Tú pinchas, tú mezclas', icono: 'ajustes', tags: [] },
 ];
 
@@ -52,11 +54,23 @@ export function filtrosDePerfil(id: PerfilId, ajustes: Ajustes): Partial<Filtros
   }
   const p = PERFILES.find(x => x.id === id)!;
   const nota = NOTA_DE_PERFIL[id];
-  return { orden: 'parati', notaDe: nota, prefs: { tags: p.tags, nota, precioIdeal: 3, minutosIdeal: 0 } };
+  return {
+    orden: 'parati', notaDe: nota, prefs: { tags: p.tags, nota, precioIdeal: 3, minutosIdeal: 0 },
+    ...(p.filtra ? { tags: new Set(p.tags) } : {}),
+  };
 }
+
+/** Filtros que puso un perfil de producto (para quitarlos al cambiar de perfil). */
+export const tagsQueFiltra = (id: PerfilId | null): TagId[] => PERFILES.find(x => x.id === id && x.filtra)?.tags ?? [];
 
 /** Al quitar el perfil: sin preferencias y, si estabas en «Para ti», vuelta al orden por precio. */
 export const sinPerfil = (f: Filtros): Partial<Filtros> => ({ prefs: null, orden: f.orden === 'parati' ? 'precio' : f.orden });
+
+/** Etiquetas de filtro quitando las que había puesto el perfil anterior. */
+export function tagsSinPerfil(tags: Set<TagId>, anterior: PerfilId | null): Set<TagId> {
+  const quitar = tagsQueFiltra(anterior);
+  return new Set([...tags].filter(t => !quitar.includes(t)));
+}
 
 /** Si ordenas por nota, cada perfil mira la nota que le importa. */
 const NOTA_DE_PERFIL: Record<Exclude<PerfilId, 'personalizado'>, Dimension> = {

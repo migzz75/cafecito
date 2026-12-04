@@ -8,7 +8,7 @@ import { useFavs } from './hooks/useFavs';
 import { useUbicacion } from './hooks/useUbicacion';
 import { useInstalar } from './hooks/useInstalar';
 import { usePerfil } from './hooks/usePerfil';
-import { filtrosDePerfil, sinPerfil, type Ajustes, type PerfilId } from './data/perfiles';
+import { filtrosDePerfil, sinPerfil, tagsSinPerfil, type Ajustes, type PerfilId } from './data/perfiles';
 import { PerfilDialogo } from './components/PerfilDialogo';
 import { Inicio } from './components/Inicio';
 import { Filtros } from './components/Filtros';
@@ -109,9 +109,18 @@ export default function App() {
   const elegirPerfil = (id: PerfilId | null) => {
     const quitar = id === null || id === perfil;
     elegir(quitar ? null : id);
-    setF(prev => ({ ...prev, ...(quitar ? sinPerfil(prev) : filtrosDePerfil(id!, ajustes)) }));
+    setF(prev => {
+      /* Al cambiar de perfil se quita el filtro que hubiera puesto el anterior (p. ej. cinnamon rolls) */
+      const base = { ...prev, tags: tagsSinPerfil(prev.tags, perfil) };
+      if (quitar) return { ...base, ...sinPerfil(base) };
+      const nuevo = filtrosDePerfil(id!, ajustes);
+      return { ...base, ...nuevo, tags: new Set([...base.tags, ...(nuevo.tags ?? [])]) };
+    });
   };
-  const guardarPerfil = (a: Ajustes) => { guardarAjustes(a); set(filtrosDePerfil('personalizado', a)); };
+  const guardarPerfil = (a: Ajustes) => {
+    guardarAjustes(a);
+    setF(prev => ({ ...prev, tags: tagsSinPerfil(prev.tags, perfil), ...filtrosDePerfil('personalizado', a) }));
+  };
   const { lista, sinPrecio } = useMemo(() => filtrar(cafes, f, favs, yo), [cafes, f, favs, yo]);
   const selValido = lista.some(c => c.id === sel) ? sel : (lista.find(c => c.ll) ?? lista[0])?.id ?? null;
   const cafeSel = lista.find(c => c.id === selValido) ?? null;
