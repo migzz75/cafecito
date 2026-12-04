@@ -22,24 +22,41 @@ export const PERFILES: Perfil[] = [
   { id: 'personalizado', nombre: 'Personalizado', lema: 'Tú pinchas, tú mezclas', icono: 'ajustes', tags: [] },
 ];
 
-/** Lo que guarda el perfil personalizado. */
+/** Lo que guarda el perfil personalizado (son preferencias para ordenar, no filtros). */
 export interface Ajustes {
+  /** Lo que te gusta: sube esos sitios */
   tags: TagId[];
+  /** Precio ideal del café con leche (3 = me da igual) */
   precioMax: number;
+  /** Distancia andando que te parece bien (0 = me da igual) */
   minutosMax: number;
-  orden: Filtros['orden'];
+  /** Nota de la gente que más te importa */
+  nota?: Dimension;
+  /** (versiones antiguas) */
+  orden?: string;
 }
 
-export const AJUSTES_INICIALES: Ajustes = { tags: [], precioMax: 3, minutosMax: 0, orden: 'cerca' };
+export const AJUSTES_INICIALES: Ajustes = { tags: [], precioMax: 3, minutosMax: 0, nota: 'general' };
 
-/** Filtros que aplica un perfil al elegirlo. */
+/**
+ * Lo que cambia al elegir un perfil: sus PREFERENCIAS y el orden «Para ti».
+ * No toca los filtros: no desaparece ningún sitio.
+ */
 export function filtrosDePerfil(id: PerfilId, ajustes: Ajustes): Partial<Filtros> {
   if (id === 'personalizado') {
-    return { tags: new Set(ajustes.tags), precioMax: ajustes.precioMax, minutosMax: ajustes.minutosMax, orden: ajustes.orden, notaDe: 'general' };
+    const nota = ajustes.nota ?? 'general';
+    return {
+      orden: 'parati', notaDe: nota,
+      prefs: { tags: ajustes.tags, nota, precioIdeal: ajustes.precioMax, minutosIdeal: ajustes.minutosMax },
+    };
   }
   const p = PERFILES.find(x => x.id === id)!;
-  return { tags: new Set(p.tags), notaDe: NOTA_DE_PERFIL[id] };
+  const nota = NOTA_DE_PERFIL[id];
+  return { orden: 'parati', notaDe: nota, prefs: { tags: p.tags, nota, precioIdeal: 3, minutosIdeal: 0 } };
 }
+
+/** Al quitar el perfil: sin preferencias y, si estabas en «Para ti», vuelta al orden por precio. */
+export const sinPerfil = (f: Filtros): Partial<Filtros> => ({ prefs: null, orden: f.orden === 'parati' ? 'precio' : f.orden });
 
 /** Si ordenas por nota, cada perfil mira la nota que le importa. */
 const NOTA_DE_PERFIL: Record<Exclude<PerfilId, 'personalizado'>, Dimension> = {

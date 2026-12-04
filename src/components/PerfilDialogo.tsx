@@ -5,6 +5,7 @@ import { PERFILES, type Ajustes, type PerfilId } from '../data/perfiles';
 import { SIN_LIMITE } from '../lib/filtrar';
 import { eur } from '../lib/geo';
 import { Mascota } from './Mascota';
+import { DIMENSIONES, type Dimension } from '../lib/opiniones';
 
 interface Props {
   perfil: PerfilId | null;
@@ -47,35 +48,34 @@ export function PerfilDialogo({ perfil, ajustes, editar, onElegir, onGuardarAjus
       ) : (
         <form className="editor" onSubmit={e => { e.preventDefault(); onGuardarAjustes(a); onCerrar(); }}>
           <p className="sos-titulo">Tu perfil a medida</p>
+          <p className="nota-gris">Son tus gustos: no escondemos ningún sitio, solo subimos arriba los que más te pegan.</p>
           <div className="chips">
-            <span className="etiqueta">Lo que no puede faltar</span>
+            <span className="etiqueta">Lo que más te gusta</span>
             {(Object.keys(TAGS) as TagId[]).map(t => (
               <button type="button" key={t} className="chip" aria-pressed={a.tags.includes(t)} onClick={() => toggleTag(t)}>{TAGS[t]}</button>
             ))}
           </div>
           <div className="precio-rango">
-            <label className="etiqueta" htmlFor="perfil-precio">Tope para el café con leche</label>
+            <label className="etiqueta" htmlFor="perfil-precio">Precio ideal del café con leche</label>
             <input id="perfil-precio" type="range" min={1} max={SIN_LIMITE} step={0.1} value={a.precioMax}
               onChange={e => setA({ ...a, precioMax: +e.target.value })} />
             <output htmlFor="perfil-precio">{a.precioMax < SIN_LIMITE ? 'hasta ' + eur(a.precioMax) : 'Me da igual'}</output>
           </div>
           <div className="fila">
-            <label className="etiqueta" htmlFor="perfil-min">Hasta dónde andas</label>
+            <label className="etiqueta" htmlFor="perfil-min">Andando, me va bien</label>
             <select id="perfil-min" value={a.minutosMax} onChange={e => setA({ ...a, minutosMax: +e.target.value })}>
-              <option value={0}>Lo que haga falta</option>
+              <option value={0}>Me da igual</option>
               <option value={5}>5 min</option>
               <option value={10}>10 min</option>
               <option value={15}>15 min</option>
               <option value={25}>25 min</option>
             </select>
-            <label className="etiqueta" htmlFor="perfil-orden">Primero</label>
-            <select id="perfil-orden" value={a.orden} onChange={e => setA({ ...a, orden: e.target.value as Ajustes['orden'] })}>
-              <option value="cerca">Lo más cerca</option>
-              <option value="precio">Lo más barato</option>
-              <option value="az">De la A a la Z</option>
+            <label className="etiqueta" htmlFor="perfil-nota">La nota que más te importa</label>
+            <select id="perfil-nota" value={a.nota ?? 'general'} onChange={e => setA({ ...a, nota: e.target.value as Dimension })}>
+              {DIMENSIONES.map(d => <option key={d.id} value={d.id}>{d.label}</option>)}
             </select>
           </div>
-          <p className="nota-gris">La distancia y «lo más cerca» funcionan cuando te localizamos.</p>
+          <p className="nota-gris">Lo de la distancia cuenta cuando te localizamos.</p>
           <div className="sos-botones">
             <button className="boton grande" type="submit">Guardar mi perfil</button>
             <button className="boton fantasma" type="button" onClick={() => setEditando(false)}>Volver</button>

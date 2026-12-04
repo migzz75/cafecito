@@ -52,6 +52,7 @@ export function Filtros({ ciudad, f, set, hayUbicacion, perfil, onPerfil, onEdit
           {abierto ? 'Cerrar filtros' : 'Más filtros'}{activos > 0 && <span className="contador">{activos}</span>}
         </button>
         <select aria-label="Orden" value={f.orden === 'cerca' && !hayUbicacion ? 'precio' : f.orden} onChange={e => set({ orden: e.target.value as F['orden'] })}>
+          <option value="parati" disabled={!f.prefs}>Para ti{f.prefs ? '' : ' (elige perfil)'}</option>
           <option value="nota">Mejor valorados</option>
           <option value="cerca" disabled={!hayUbicacion}>Lo más cerca arriba</option>
           <option value="precio">Lo más barato arriba</option>

@@ -4,21 +4,61 @@ import type { Dimension } from './opiniones';
 
 export const SIN_LIMITE = 3;
 
+/** Lo que te gusta (viene del perfil): NO quita sitios, solo los ordena. */
+export interface Preferencias {
+  tags: TagId[];
+  /** Nota de la gente que más te importa */
+  nota: Dimension;
+  /** Precio ideal del café con leche (SIN_LIMITE = me da igual) */
+  precioIdeal: number;
+  /** Minutos andando que te parecen bien (0 = me da igual) */
+  minutosIdeal: number;
+}
+
 export interface Filtros {
   q: string;
+  /** Filtro estricto: solo sitios que tengan TODO esto */
   tags: Set<TagId>;
   precioMax: number;      // SIN_LIMITE = me da igual
   zona: string;
-  orden: 'cerca' | 'precio' | 'az' | 'nota';
+  orden: 'parati' | 'cerca' | 'precio' | 'az' | 'nota';
   /** Con orden «nota»: qué nota manda */
   notaDe: Dimension;
   soloFavs: boolean;
   minutosMax: number;     // 0 = a cualquier distancia
+  /** Preferencias del perfil (para el orden «Para ti») */
+  prefs: Preferencias | null;
 }
 
 export const filtrosIniciales = (): Filtros => ({
-  q: '', tags: new Set(), precioMax: SIN_LIMITE, zona: '', orden: 'precio', notaDe: 'general', soloFavs: false, minutosMax: 0,
+  q: '', tags: new Set(), precioMax: SIN_LIMITE, zona: '', orden: 'precio', notaDe: 'general', soloFavs: false, minutosMax: 0, prefs: null,
 });
+
+/**
+ * Puntuación «Para ti»: cuanto más alta, más arriba.
+ * Lo que te gusta pesa mucho; después la nota de la gente, el precio y la cercanía.
+ */
+export function puntuacion(c: Cafe, p: Preferencias | null, yo: LatLng | null): number {
+  let s = 0;
+  if (p) {
+    for (const t of p.tags) if (c.tags.includes(t)) s += 4;
+    const n = c.opinion?.notas[p.nota];
+    if (n !== undefined) s += (n - 3) * 1.5;
+    if (p.precioIdeal < SIN_LIMITE && c.precio) s += c.precio[0] <= p.precioIdeal + 1e-9 ? 1.5 : -1.5;
+  }
+  const g = c.opinion?.notas.general;
+  if (g !== undefined) s += (g - 3);
+  const m = andando(yo, c);
+  if (m !== null) {
+    const min = minutos(m);
+    s -= min / 8;                                   // un poco mejor cuanto más cerca
+    if (p?.minutosIdeal && min <= p.minutosIdeal) s += 1.5;
+  }
+  return s;
+}
+
+/** Cuántas de tus preferencias cumple (para resaltarlo en la ficha). */
+export const encaja = (c: Cafe, p: Preferencias | null) => (p ? p.tags.filter(t => c.tags.includes(t)) : []);
 
 export function filtrar(cafes: Cafe[], f: Filtros, favs: Set<string>, yo: LatLng | null) {
   const limite = f.precioMax < SIN_LIMITE ? f.precioMax : null;
@@ -50,16 +90,24 @@ export function filtrar(cafes: Cafe[], f: Filtros, favs: Set<string>, yo: LatLng
   const porNota = (a: Cafe, b: Cafe) =>
     nota(b) - nota(a) || (b.opinion?.votos ?? 0) - (a.opinion?.votos ?? 0) || porPrecio(a, b);
 
+  const pts = new Map(lista.map(c => [c.id, puntuacion(c, f.prefs, yo)]));
+  const paraTi = (a: Cafe, b: Cafe) => pts.get(b.id)! - pts.get(a.id)! || porPrecio(a, b);
+
   lista.sort(
-    f.orden === 'nota' ? porNota
-      : f.orden === 'az' ? (a, b) => a.nombre.localeCompare(b.nombre, 'es')
-      : f.orden === 'cerca' && yo ? porDistancia
-        : porPrecio,
+    f.orden === 'parati' ? paraTi
+      : f.orden === 'nota' ? porNota
+        : f.orden === 'az' ? (a, b) => a.nombre.localeCompare(b.nombre, 'es')
+          : f.orden === 'cerca' && yo ? porDistancia
+            : porPrecio,
   );
   return { lista, sinPrecio };
 }
 
-/** Los más cercanos con pin, para el botón de emergencia. */
-export function masCercanos(cafes: Cafe[], yo: LatLng): Cafe[] {
-  return cafes.filter(c => c.ll).sort((a, b) => andando(yo, a)! - andando(yo, b)!);
+/**
+ * Para «Necesito cafeína YA»: los cercanos, pero si uno de tu estilo está casi igual de cerca, va antes
+ * (cada cosa que te gusta vale como 3 minutos andando).
+ */
+export function masCercanos(cafes: Cafe[], yo: LatLng, prefs: Preferencias | null = null): Cafe[] {
+  const coste = (c: Cafe) => minutos(andando(yo, c)!) - 3 * encaja(c, prefs).length;
+  return cafes.filter(c => c.ll).sort((a, b) => coste(a) - coste(b) || andando(yo, a)! - andando(yo, b)!);
 }

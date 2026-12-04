@@ -8,7 +8,7 @@ import { useFavs } from './hooks/useFavs';
 import { useUbicacion } from './hooks/useUbicacion';
 import { useInstalar } from './hooks/useInstalar';
 import { usePerfil } from './hooks/usePerfil';
-import { filtrosDePerfil, type Ajustes, type PerfilId } from './data/perfiles';
+import { filtrosDePerfil, sinPerfil, type Ajustes, type PerfilId } from './data/perfiles';
 import { PerfilDialogo } from './components/PerfilDialogo';
 import { Inicio } from './components/Inicio';
 import { Filtros } from './components/Filtros';
@@ -109,7 +109,7 @@ export default function App() {
   const elegirPerfil = (id: PerfilId | null) => {
     const quitar = id === null || id === perfil;
     elegir(quitar ? null : id);
-    set(quitar ? { tags: new Set() } : filtrosDePerfil(id!, ajustes));
+    setF(prev => ({ ...prev, ...(quitar ? sinPerfil(prev) : filtrosDePerfil(id!, ajustes)) }));
   };
   const guardarPerfil = (a: Ajustes) => { guardarAjustes(a); set(filtrosDePerfil('personalizado', a)); };
   const { lista, sinPrecio } = useMemo(() => filtrar(cafes, f, favs, yo), [cafes, f, favs, yo]);
@@ -147,8 +147,8 @@ export default function App() {
     if (ciudadDe(ll)?.id !== ciudad.id) { setSos({ tipo: 'fuera' }); return; }
     /* Respeta tu perfil y tu tope de precio; si nada encaja, el más cercano a secas */
     const encajan = filtrar(cafes, { ...f, minutosMax: 0, zona: '', q: '' }, favs, null).lista;
-    const conPin = masCercanos(encajan, ll);
-    const cercanos = conPin.length ? conPin : masCercanos(cafes, ll);
+    const conPin = masCercanos(encajan, ll, f.prefs);
+    const cercanos = conPin.length ? conPin : masCercanos(cafes, ll, f.prefs);
     setSos(cercanos.length ? { tipo: 'ok', lista: cercanos, i: 0, yo: ll } : { tipo: 'fuera' });
   };
 
@@ -168,6 +168,8 @@ export default function App() {
 
   const sitios = lista.length === 1 ? '1 sitio' : `${lista.length} sitios`;
   const tienesUbicacion = !!yo;
+  /* En las fichas se resalta lo que has filtrado y lo que te gusta */
+  const resaltar = useMemo(() => new Set([...f.tags, ...(f.prefs?.tags ?? [])]), [f.tags, f.prefs]);
   const [verFiltros, setVerFiltros] = useState(true);
   const filtrosActivos = f.tags.size + (f.precioMax < SIN_LIMITE ? 1 : 0) + (f.zona ? 1 : 0) + (f.soloFavs ? 1 : 0) + (f.minutosMax ? 1 : 0);
 
@@ -246,7 +248,7 @@ export default function App() {
 
       {verFiltros && <Filtros ciudad={ciudad} f={f} set={set} hayUbicacion={tienesUbicacion}
         perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
-        onReset={() => { elegir(null); set({ ...filtrosIniciales(), orden: f.orden }); }} />}
+        onReset={() => set({ ...filtrosIniciales(), orden: f.orden, notaDe: f.notaDe, prefs: f.prefs })} />}
       {dialogoPerfil && (
         <PerfilDialogo perfil={perfil} ajustes={ajustes} editar={dialogoPerfil === 'editar'}
           onElegir={elegirPerfil} onGuardarAjustes={guardarPerfil} onCerrar={() => setDialogoPerfil(null)} />
@@ -270,7 +272,7 @@ export default function App() {
       <div className="explorar" data-vista={vista}>
         <div className="lista">
           {lista.length ? lista.map(c => (
-            <Ficha key={c.id} cafe={c} ciudad={ciudad.nombre} yo={yo} tagsActivos={f.tags}
+            <Ficha key={c.id} cafe={c} ciudad={ciudad.nombre} yo={yo} tagsActivos={resaltar}
               fav={favs.has(c.id)} onFav={() => toggle(c.id)} sel={c.id === selValido} onVerMapa={() => verEnMapa(c)}
               onValorar={fotos => setValorando({ cafe: c, fotos })}
               onBorrar={() => void borrarSitio(c)} onDenunciar={() => void denunciarSitio(c)} />
@@ -289,7 +291,7 @@ export default function App() {
           </Suspense>
           <div className="mapa-ficha">
             {cafeSel
-              ? <Ficha cafe={cafeSel} ciudad={ciudad.nombre} yo={yo} tagsActivos={f.tags} fav={favs.has(cafeSel.id)} onFav={() => toggle(cafeSel.id)}
+              ? <Ficha cafe={cafeSel} ciudad={ciudad.nombre} yo={yo} tagsActivos={resaltar} fav={favs.has(cafeSel.id)} onFav={() => toggle(cafeSel.id)}
                 onValorar={fotos => setValorando({ cafe: cafeSel, fotos })}
                 onBorrar={() => void borrarSitio(cafeSel)} onDenunciar={() => void denunciarSitio(cafeSel)} />
               : <p className="vacio">Toca un pin y te enseñamos el sitio.</p>}
