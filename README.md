@@ -33,3 +33,17 @@ Abre http://localhost:5173. La ubicación funciona en `localhost`; en el móvil 
 - `src/hooks/`: ubicación (no se guarda ni se envía), favoritos (en el dispositivo) e instalación
 - `src/data/perfiles.ts`: perfiles (Portátil, Instagramer, Barista, Cinnamon lover y Personalizado)
 - `src/components/`: portada con perfiles y precio, filtros, fichas con pegatinas, mapa y botón «Necesito cafeína YA»
+
+## APK de Android
+
+Se genera con Capacitor 6 y las herramientas de `C:\Users\Locotoo\android-tools` (JDK 17, SDK 35, Gradle 8.9):
+
+```powershell
+scripts\apk.cmd
+```
+
+Deja `Cafecito.apk` en la carpeta del proyecto. Es una APK de pruebas (firmada con la clave de depuración):
+se instala en cualquier Android permitiendo «instalar apps de origen desconocido». Para Google Play hace falta
+una versión firmada con clave propia y una cuenta de desarrollador.
+
+Iconos y pantalla de carga: `node scripts/iconos-android.mjs` (a partir del logo).

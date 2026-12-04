@@ -2,7 +2,7 @@ import type { Ciudad } from '../data/tipos';
 import { PROXIMAMENTE } from '../data/ciudades';
 import { PERFILES, type PerfilId } from '../data/perfiles';
 import { eur } from '../lib/geo';
-import { Icono } from './Icono';
+import { Mascota } from './Mascota';
 import { PrecioSlider } from './Filtros';
 
 interface Props {
@@ -41,7 +41,7 @@ export function Inicio(p: Props) {
               return (
                 <button key={x.id} className="perfil" aria-pressed={p.perfil === x.id}
                   onClick={() => (x.id === 'personalizado' ? p.onEditarPerfil() : p.onPerfil(x.id))}>
-                  <Icono id={x.icono} size={26} />
+                  <Mascota perfil={x.id} size={76} />
                   <b>{x.nombre}</b>
                   <span>{n !== null ? `${n} sitios` : x.lema}</span>
                 </button>

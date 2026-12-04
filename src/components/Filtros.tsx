@@ -5,6 +5,7 @@ import { PERFILES, type PerfilId } from '../data/perfiles';
 import { SIN_LIMITE, type Filtros as F } from '../lib/filtrar';
 import { eur } from '../lib/geo';
 import { Icono } from './Icono';
+import { Mascota } from './Mascota';
 
 interface Props {
   ciudad: Ciudad;
@@ -35,7 +36,7 @@ export function Filtros({ ciudad, f, set, hayUbicacion, perfil, onPerfil, onEdit
         {PERFILES.map(p => (
           <button key={p.id} className="perfil compacto" aria-pressed={perfil === p.id}
             onClick={() => (p.id === 'personalizado' ? onEditarPerfil() : onPerfil(p.id))}>
-            <Icono id={p.icono} size={22} />
+            <Mascota perfil={p.id} size={40} />
             <span><b>{p.nombre}</b><small>{p.lema}</small></span>
           </button>
         ))}

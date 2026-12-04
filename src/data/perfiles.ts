@@ -17,7 +17,7 @@ export const PERFILES: Perfil[] = [
   { id: 'instagramer', nombre: 'Instagramer', lema: 'Si no hay foto, no fue', icono: 'insta', tags: ['insta'] },
   { id: 'barista', nombre: 'Barista', lema: 'Solo café de especialidad', icono: 'especialidad', tags: ['especialidad'] },
   { id: 'canela', nombre: 'Cinnamon lover', lema: 'Vengo por el roll', icono: 'canela', tags: ['canela'] },
-  { id: 'personalizado', nombre: 'Personalizado', lema: 'Tú eliges todo', icono: 'ajustes', tags: [] },
+  { id: 'personalizado', nombre: 'Personalizado', lema: 'Tú pinchas, tú mezclas', icono: 'ajustes', tags: [] },
 ];
 
 /** Lo que guarda el perfil personalizado. */

@@ -1,0 +1,9 @@
+{
+  "appId": "es.cafecito.app",
+  "appName": "Cafecito",
+  "webDir": "dist",
+  "backgroundColor": "#EEF3EA",
+  "android": {
+    "webContentsDebuggingEnabled": false
+  }
+}

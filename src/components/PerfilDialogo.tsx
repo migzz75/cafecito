@@ -4,7 +4,7 @@ import { TAGS } from '../data/etiquetas';
 import { PERFILES, type Ajustes, type PerfilId } from '../data/perfiles';
 import { SIN_LIMITE } from '../lib/filtrar';
 import { eur } from '../lib/geo';
-import { Icono } from './Icono';
+import { Mascota } from './Mascota';
 
 interface Props {
   perfil: PerfilId | null;
@@ -36,7 +36,7 @@ export function PerfilDialogo({ perfil, ajustes, editar, onElegir, onGuardarAjus
             {PERFILES.map(p => (
               <button key={p.id} className="perfil" aria-pressed={perfil === p.id}
                 onClick={() => (p.id === 'personalizado' ? setEditando(true) : (onElegir(p.id), onCerrar()))}>
-                <Icono id={p.icono} size={26} />
+                <Mascota perfil={p.id} size={60} />
                 <b>{p.nombre}</b>
                 <span>{p.lema}</span>
               </button>

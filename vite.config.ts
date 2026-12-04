@@ -3,13 +3,15 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 // https://vite.dev/config/
-export default defineConfig({
-  // En GitHub Pages la web vive en /cafecito/; en local, en la raíz
+export default defineConfig(({ mode }) => ({
+  // En GitHub Pages la web vive en /cafecito/; en local y en la APK, en la raíz
   base: process.env.BASE_PATH || '/',
   worker: { format: 'es' },
   plugins: [
     react(),
     VitePWA({
+      // En la APK (vite build --mode nativo) la app ya va dentro: sin service worker
+      disable: mode === 'nativo',
       registerType: 'autoUpdate',
       includeAssets: ['logo.svg', 'apple-touch-icon-180x180.png', 'favicon.ico'],
       manifest: {
@@ -43,4 +45,4 @@ export default defineConfig({
       },
     }),
   ],
-});
+}));
