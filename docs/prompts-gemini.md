@@ -42,3 +42,25 @@ Devuélveme SOLO un JSON (array) con:
 Reglas: solo la cuenta oficial del local (no fans, no la cadena genérica si el local tiene la suya).
 No inventes usuarios: si no estás seguro, null.
 ```
+
+## 3. Guía de descripciones (tono Cafecito)
+
+Fórmula, 2-3 frases y 220 caracteres como mucho, tono cercano y joven sin pasarse:
+
+1. **Gancho**: qué lo hace especial.
+2. **«Pide:»** lo que hay que probar (solo si sale de reseñas, carta o Instagram).
+3. **Para qué va bien**: currar, la foto, quedar, desayunar antes de clase…
+4. **Aviso útil**, solo si es cierto: horario raro, no aceptan reservas, cierra los lunes, precio alto…
+
+Ejemplo: «Escondida en una plazoleta de Iturrama: especialidad, repostería sana sin gluten ni azúcar
+refinado e iced matcha. Pide: un bowl de açaí. Para currar por la mañana; ojo, cierra a las 14:00.»
+
+Prompt para sacar el «Pide:» y los avisos de una ciudad:
+
+```text
+Para cada cafetería de esta lista de {CIUDAD}, dime qué es lo más recomendado para pedir según sus reseñas,
+su carta o su Instagram (una cosa o dos), y cualquier aviso útil y comprobable (horario raro, no reservan,
+cierra algún día, es caro…). {LISTA}
+Devuélveme SOLO un JSON: [{ "nombre": "", "pide": "", "aviso": "", "fuente": "reseñas | carta | instagram" }].
+Si no lo sabes seguro, deja el campo vacío. No inventes.
+```
