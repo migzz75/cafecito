@@ -28,7 +28,6 @@ export const pamplona: Ciudad = {
       precio: [1.7], fuente: "lista", ll: [42.8074229,-1.6551529], google: [4.9,141],
       descripcion: "Especialidad en una plazoleta tranquila: repostería sana sin gluten ni azúcar refinado, bowls de açaí e iced matcha. Buena para el portátil; ojo, cierra a las 14:00.",
       tags: ["portatil","terraza","tranquilo","especialidad","singluten","matcha","iced","bolleria"],
-      nota: "Se llama Kanela, pero lo del cinnamon roll está sin confirmar.",
     },
     {
       id: "claro", nombre: "CLARO", zona: "Iturrama", direccion: "C. Fuente del Hierro, 21",
