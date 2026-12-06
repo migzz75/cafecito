@@ -73,6 +73,14 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, onCerrar, onGuardado }: 
     }
   };
 
+  const votar = async (f: Foto) => {
+    try {
+      await backend.votarFoto(f.id, !f.votada);
+      setFotos(await backend.fotos(cafe.id));
+      onGuardado(); // la portada de la lista puede cambiar
+    } catch (err) { setEstado({ tipo: 'error', msg: (err as Error).message }); }
+  };
+
   const denunciar = async (f: Foto) => {
     try { await backend.denunciar(f.id); setDenunciadas(s => new Set(s).add(f.id)); } catch (err) { setEstado({ tipo: 'error', msg: (err as Error).message }); }
   };
@@ -135,13 +143,23 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, onCerrar, onGuardado }: 
           {fotos === null ? <p className="nota-gris">Cargando fotos…</p>
             : fotos.length === 0 ? <p className="vacio">Aún no hay fotos. Estrena tú la galería.</p>
               : (
-                <div className="galeria">
-                  {fotos.map(f => (
-                    <button key={f.id} className="miniatura" onClick={() => setAmpliada(f)} aria-label="Ver foto en grande">
-                      <img src={f.url} alt={`Foto de ${cafe.nombre}`} loading="lazy" />
-                    </button>
-                  ))}
-                </div>
+                <>
+                  <p className="nota-gris">Dale ❤️ a la mejor: la foto más votada es la que sale en la lista.</p>
+                  <div className="galeria">
+                    {fotos.map((f, i) => (
+                      <div key={f.id} className={`miniatura${i === 0 && f.votos > 0 ? ' top' : ''}`}>
+                        <button className="ver" onClick={() => setAmpliada(f)} aria-label="Ver foto en grande">
+                          <img src={f.url} alt={`Foto de ${cafe.nombre}`} loading="lazy" />
+                        </button>
+                        <button className="voto" aria-pressed={f.votada} onClick={() => void votar(f)}
+                          aria-label={f.votada ? 'Quitar mi voto a esta foto' : 'Votar esta foto como la mejor'}>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
+                          {f.votos}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </>
               )}
           {ampliada && (
             <figure className="foto-grande">

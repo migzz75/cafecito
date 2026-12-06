@@ -29,7 +29,7 @@ export interface Resumen {
   etiquetas: Partial<Record<TagId, number>>;
 }
 
-export interface Foto { id: string; url: string; mia: boolean }
+export interface Foto { id: string; url: string; mia: boolean; votos: number; votada: boolean }
 
 /** Sitio que añade la gente (en la app se convierte en Cafe). */
 export interface SitioGente {
@@ -56,6 +56,8 @@ export interface Backend {
   fotos(cafeId: string): Promise<Foto[]>;
   subirFoto(cafeId: string, ciudad: string, imagen: Blob): Promise<void>;
   denunciar(fotoId: string): Promise<void>;
+  /** Votar (o quitar el voto) a la mejor foto: la más votada es la portada */
+  votarFoto(fotoId: string, votar: boolean): Promise<void>;
   sitios(ciudad: string): Promise<SitioGente[]>;
   proponerSitio(ciudad: string, s: NuevoSitio): Promise<void>;
   borrarSitio(id: string): Promise<void>;
@@ -101,7 +103,7 @@ function backendSupabase(url: string, clave: string): Backend {
     async resumen(ciudad) {
       const [{ data: filas, error }, { data: fotos }, { data: etqs }] = await Promise.all([
         sb.from('resumen_valoraciones').select('*').eq('ciudad', ciudad),
-        sb.from('fotos').select('cafe_id, ruta').eq('ciudad', ciudad).eq('oculta', false).order('creado', { ascending: false }).limit(300),
+        sb.from('fotos_ranking').select('cafe_id, ruta').eq('ciudad', ciudad).order('votos', { ascending: false }).order('creado', { ascending: false }).limit(500),
         sb.from('resumen_etiquetas').select('*').eq('ciudad', ciudad),
       ]);
       if (error) throw error;
@@ -146,9 +148,21 @@ function backendSupabase(url: string, clave: string): Backend {
     },
     async fotos(cafeId) {
       const uid = await uidActual();
-      const { data, error } = await sb.from('fotos').select('id, ruta, user_id').eq('cafe_id', cafeId).order('creado', { ascending: false }).limit(30);
+      const [{ data, error }, mios] = await Promise.all([
+        sb.from('fotos_ranking').select('id, ruta, user_id, votos').eq('cafe_id', cafeId)
+          .order('votos', { ascending: false }).order('creado', { ascending: false }).limit(30),
+        uid ? sb.from('fotos_votos').select('foto_id') : Promise.resolve({ data: [] as { foto_id: string }[] }),
+      ]);
       if (error) throw error;
-      return (data ?? []).map(f => ({ id: f.id, url: urlFoto(f.ruta), mia: f.user_id === uid }));
+      const votadas = new Set((mios.data ?? []).map(v => v.foto_id));
+      return (data ?? []).map(f => ({ id: f.id, url: urlFoto(f.ruta), mia: f.user_id === uid, votos: f.votos, votada: votadas.has(f.id) }));
+    },
+    async votarFoto(fotoId, votar) {
+      await yo();
+      const { error } = votar
+        ? await sb.from('fotos_votos').insert({ foto_id: fotoId })
+        : await sb.from('fotos_votos').delete().eq('foto_id', fotoId);
+      if (error && error.code !== '23505') throw new Error('No se pudo guardar tu voto.');
     },
     async subirFoto(cafeId, ciudad, imagen) {
       const uid = await yo();
@@ -200,6 +214,7 @@ function backendLocal(): Backend {
   type Datos = {
     vals: Record<string, Valoracion & { ciudad: string; tags?: TagId[] }>;
     fotos: { id: string; cafeId: string; url: string }[];
+    votadas?: string[];
     sitios?: (SitioGente & { ciudad: string })[];
   };
   const leer = (): Datos => { try { return JSON.parse(localStorage.getItem(CLAVE) || '') as Datos; } catch { return { vals: {}, fotos: [] }; } };
@@ -218,12 +233,24 @@ function backendLocal(): Backend {
         for (const k of DIMS) { const n = v[k]; if (typeof n === 'number') r.notas[k] = n; }
         for (const t of v.tags ?? []) r.etiquetas[t] = 1;
       }
-      for (const f of [...d.fotos].reverse()) (out[f.cafeId] ??= vacio()).portada ??= f.url;
+      const votadas = new Set(d.votadas ?? []);
+      const orden = [...d.fotos].reverse().sort((a, b) => Number(votadas.has(b.id)) - Number(votadas.has(a.id)));
+      for (const f of orden) (out[f.cafeId] ??= vacio()).portada ??= f.url;
       return out;
     },
     async mia(cafeId) { const v = leer().vals[cafeId]; return { v: v ?? null, tags: v?.tags ?? [] }; },
     async guardar(cafeId, ciudad, v, tags) { const d = leer(); d.vals[cafeId] = { ...v, ciudad, tags }; escribir(d); },
-    async fotos(cafeId) { return leer().fotos.filter(f => f.cafeId === cafeId).reverse().map(f => ({ id: f.id, url: f.url, mia: true })); },
+    async fotos(cafeId) {
+      const d = leer(); const votadas = new Set(d.votadas ?? []);
+      return d.fotos.filter(f => f.cafeId === cafeId).reverse()
+        .map(f => ({ id: f.id, url: f.url, mia: true, votos: votadas.has(f.id) ? 1 : 0, votada: votadas.has(f.id) }))
+        .sort((a, b) => b.votos - a.votos);
+    },
+    async votarFoto(fotoId, votar) {
+      const d = leer(); const s = new Set(d.votadas ?? []);
+      if (votar) s.add(fotoId); else s.delete(fotoId);
+      d.votadas = [...s]; escribir(d);
+    },
     async subirFoto(cafeId, _ciudad, imagen) {
       const d = leer();
       const pequeña = await comprimir(new File([imagen], 'f.jpg', { type: 'image/jpeg' }), 720, 0.7);

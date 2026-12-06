@@ -252,8 +252,13 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .aviso-local { margin-top: 10px !important; }
 .subir-foto { cursor: pointer; justify-self: start; }
 .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
-.miniatura { padding: 0; border: 0; cursor: pointer; border-radius: 10px; overflow: hidden; aspect-ratio: 1; background: var(--chip); }
+.miniatura { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 1; background: var(--chip); }
+.miniatura.top { outline: 3px solid var(--butter); outline-offset: -3px; }
+.miniatura .ver { padding: 0; border: 0; cursor: pointer; width: 100%; height: 100%; display: block; }
 .miniatura img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.miniatura .voto { position: absolute; right: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 8px 2px 6px; background: var(--surface); color: var(--ink); font-weight: 800; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.miniatura .voto svg { width: 14px; height: 14px; fill: none; stroke: var(--cherry); stroke-width: 2.4; }
+.miniatura .voto[aria-pressed="true"] svg { fill: var(--cherry); }
 .foto-grande { margin: 0; display: grid; gap: 6px; }
 .foto-grande img { width: 100%; max-height: 60svh; object-fit: contain; border-radius: 12px; background: var(--chip); }
 .foto-grande figcaption { display: flex; justify-content: space-between; align-items: center; }
