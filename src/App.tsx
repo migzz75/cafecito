@@ -30,7 +30,10 @@ const leerPantalla = (): Pantalla => (location.hash === '#explorar' ? 'explorar'
 
 export default function App() {
   const [pantalla, setPantalla] = useState<Pantalla>(leerPantalla);
-  const [ciudadId, setCiudadId] = useState('pamplona');
+  const [ciudadId, setCiudadIdRaw] = useState(() => {
+    const g = localStorage.getItem('cafecito:ciudad');
+    return g && CIUDADES[g] ? g : 'pamplona';
+  });
   const ciudad = CIUDADES[ciudadId];
   const { perfil, ajustes, elegir, guardarAjustes } = usePerfil();
   const [f, setF] = useState<F>(() => ({ ...filtrosIniciales(), ...(perfil ? filtrosDePerfil(perfil, ajustes) : {}) }));
@@ -48,6 +51,8 @@ export default function App() {
   const [ayudaIOS, setAyudaIOS] = useState(false);
   const [valorando, setValorando] = useState<{ cafe: Cafe; fotos: boolean } | null>(null);
   const { resumen, sitios: sitiosGente, recargar } = useOpiniones(ciudad.id);
+  /* SOS pedido desde otra ciudad: se resuelve cuando ya se han cargado los sitios de la ciudad nueva */
+  const [sosPendiente, setSosPendiente] = useState<LatLng | null>(null);
 
   /* Junta los datos fijos con lo que valora la gente: notas, foto de portada y, si no hay precio, el que pagó la gente */
   const cafes = useMemo(() => {
@@ -135,10 +140,22 @@ export default function App() {
     setFoco({ ll: c.ll, zoom: 16, n: Date.now() });
   };
 
+  /* Cambiar de ciudad: se recuerda y se quita el barrio, que era de la otra */
+  const cambiarCiudad = (id: string) => {
+    if (!CIUDADES[id] || id === ciudadId) return;
+    localStorage.setItem('cafecito:ciudad', id);
+    setCiudadIdRaw(id); setSel(null); set({ zona: '' });
+  };
+
   /* Ubicación */
   const trasUbicarte = (ll: LatLng) => {
     set({ orden: 'cerca' });
-    if (ciudadDe(ll)?.id !== ciudad.id) {
+    const aqui = ciudadDe(ll);
+    if (aqui && aqui.id !== ciudad.id) {
+      cambiarCiudad(aqui.id);
+      setAviso(`Estás en ${aqui.nombre}: te enseñamos lo de aquí.`);
+      setFoco({ ll, zoom: 15, n: Date.now() });
+    } else if (!aqui) {
       setAviso(`Pareces fuera de ${ciudad.nombre}. Te enseñamos ${ciudad.nombre} igualmente; tu ciudad, pronto.`);
     } else {
       setAviso('');
@@ -157,13 +174,20 @@ export default function App() {
   };
 
   const abrirSos = (ll: LatLng) => {
-    if (ciudadDe(ll)?.id !== ciudad.id) { setSos({ tipo: 'fuera' }); return; }
+    const aqui = ciudadDe(ll);
+    if (!aqui) { setSos({ tipo: 'fuera' }); return; }
+    if (aqui.id !== ciudad.id) { cambiarCiudad(aqui.id); setSosPendiente(ll); return; }
     /* Respeta tu perfil y tu tope de precio; si nada encaja, el más cercano a secas */
     const encajan = filtrar(cafes, { ...f, minutosMax: 0, zona: '', q: '' }, favs, null).lista;
     const conPin = masCercanos(encajan, ll, f.prefs);
     const cercanos = conPin.length ? conPin : masCercanos(cafes, ll, f.prefs);
     setSos(cercanos.length ? { tipo: 'ok', lista: cercanos, i: 0, yo: ll } : { tipo: 'fuera' });
   };
+
+  useEffect(() => {
+    if (sosPendiente && ciudadDe(sosPendiente)?.id === ciudad.id) { setSosPendiente(null); abrirSos(sosPendiente); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sosPendiente, ciudad.id]);
 
   const pedirSos = async () => {
     setSos({ tipo: 'buscando' });
@@ -215,7 +239,7 @@ export default function App() {
   if (pantalla === 'inicio') {
     return (
       <>
-        <Inicio ciudad={ciudad} perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
+        <Inicio ciudad={ciudad} onCiudad={cambiarCiudad} perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
           precioMax={f.precioMax} onPrecio={v => set({ precioMax: v })}
           onCerca={cercaDeMi} onSos={pedirSos} onExplorar={() => irA('explorar')}
           instalar={instalar} onAyudaIOS={() => setAyudaIOS(true)} buscando={estado === 'buscando' && !sos} />
@@ -242,7 +266,7 @@ export default function App() {
         <select className="ciudad" aria-label="Ciudad" value={ciudadId}
           onChange={e => {
             if (e.target.value.startsWith('pronto:')) { setAviso(`${e.target.value.slice(7)} todavía no, pero está en la lista.`); return; }
-            setCiudadId(e.target.value);
+            cambiarCiudad(e.target.value);
           }}>
           {Object.values(CIUDADES).map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}
           <optgroup label="Próximamente">

@@ -51,6 +51,8 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .inicio-texto { display: grid; gap: 18px; justify-items: start; min-width: 0; }
 .ciudad-pegatina { margin: 0; background: var(--butter); color: var(--on-butter); border: 2px solid var(--ink); box-shadow: var(--shadow);
   font-family: var(--f-display); font-weight: 700; padding: 4px 14px; border-radius: 999px; transform: rotate(-4deg); }
+.ciudad-pegatina select { font: inherit; color: inherit; background: transparent; border: 0; padding: 0 2px; cursor: pointer; }
+.ciudad-pegatina select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .inicio h1 { font-size: clamp(3rem, 8.5vw, 6.5rem); font-weight: 800; letter-spacing: -.045em; line-height: .9; }
 .lema { margin: 0; font-size: 1.15rem; color: var(--muted); max-width: 40ch; }
 .inicio-botones { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }

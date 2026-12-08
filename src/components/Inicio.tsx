@@ -1,5 +1,5 @@
 import type { Ciudad } from '../data/tipos';
-import { PROXIMAMENTE } from '../data/ciudades';
+import { CIUDADES, PROXIMAMENTE } from '../data/ciudades';
 import { PERFILES, type PerfilId } from '../data/perfiles';
 import { eur } from '../lib/geo';
 import { Mascota } from './Mascota';
@@ -7,6 +7,7 @@ import { PrecioSlider } from './Filtros';
 
 interface Props {
   ciudad: Ciudad;
+  onCiudad: (id: string) => void;
   perfil: PerfilId | null;
   onPerfil: (id: PerfilId) => void;
   onEditarPerfil: () => void;
@@ -29,7 +30,11 @@ export function Inicio(p: Props) {
   return (
     <main className="inicio">
       <div className="inicio-texto">
-        <p className="ciudad-pegatina">{ciudad.nombre}</p>
+        <label className="ciudad-pegatina">
+          <select aria-label="Ciudad" value={ciudad.id} onChange={e => p.onCiudad(e.target.value)}>
+            {Object.values(CIUDADES).map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}
+          </select>
+        </label>
         <h1>¿Cafe&shy;cito?</h1>
         <p className="lema">Encuentra café cerca de ti sin dejarte el sueldo. Con portátil, con foto, de especialidad o con cinnamon roll.</p>
 

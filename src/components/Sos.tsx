@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { Cafe, LatLng } from '../data/tipos';
-import { PROXIMAMENTE } from '../data/ciudades';
+import { NOMBRES_CIUDADES, PROXIMAMENTE } from '../data/ciudades';
 import { andando, comoLlegarUrl, distanciaTxt, precioTxt } from '../lib/geo';
 
 export type EstadoSos =
@@ -29,7 +29,7 @@ export function Sos({ estado, ciudad, onCerrar, onOtro, onVerMapa, onMarcarMapa 
     cuerpo = (
       <>
         <p className="sos-titulo">Aún no estamos en tu ciudad</p>
-        <p>De momento solo cubrimos {ciudad}. Lo siguiente: {PROXIMAMENTE.slice(0, 5).join(', ')}…</p>
+        <p>De momento cubrimos {NOMBRES_CIUDADES}. Lo siguiente: {PROXIMAMENTE.slice(0, 5).join(', ')}…</p>
         <div className="sos-botones"><button className="boton" onClick={onCerrar}>Ver {ciudad} igualmente</button></div>
       </>
     );
