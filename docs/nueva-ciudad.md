@@ -1,0 +1,46 @@
+# Cómo abrir una ciudad nueva en Cafecito
+
+Método probado con Donostia y Bilbao (diciembre de 2026). Ejemplos de resultado: `src/data/bilbao.ts`, `src/data/donostia.ts`.
+Siguiente ciudad: la primera sin marcar de `docs/ciudades-pendientes.md`.
+
+## Reglas de selección
+
+- **Encaje con gente joven (18-30) por encima de la nota.** Especialidad, brunch, sitios bonitos para la foto, para currar con portátil, cinnamon rolls, matcha, tartas.
+- **Fuera:** bares de pintxos o de copas, restaurantes, tiendas de café en grano sin sitio para sentarse, cadenas sin gracia, sitios cerrados (permanente o temporalmente).
+- **Una marca local con 2-3 locales es buena señal** («Éxito local»): campo `marca` igual en todos sus locales.
+- **Los clásicos se quedan** (café histórico de la ciudad), aunque Gemini diga que no son para gente joven. Llevan la etiqueta `clasico`. Decisión del usuario.
+- **Listón de Google Maps** (`src/data/liston.ts`): 4,3 con 50 reseñas; o nuevo 4,6 con 30; o clásico 3,8 con 1.000.
+- Ciudad pequeña o mediana: 20-30 sitios. Ciudad grande (Madrid, Barcelona): por barrios, en varias tandas.
+
+## Fuentes, y qué fiarse de cada una
+
+1. **Guías web** (búsquedas tipo «mejores cafeterías de especialidad {ciudad}», «brunch {ciudad}», «cinnamon roll {ciudad}»): candidatas.
+2. **Gemini en el Brave del usuario** (Claude in Chrome; ahí Gemini tiene sesión y consulta Google Maps). Prompts en `docs/prompts-gemini.md`.
+   - Acierta en horarios y en descubrir sitios.
+   - **No fiarse** de Instagram ni de precios. Gemini sin sesión (navegador integrado) se inventa sitios: no usarlo.
+   - A veces se queda «generando»: pulsar «Detener respuesta» y reenviar.
+   - Segunda consulta útil: pasarle la lista ya comprobada y pedir JSON con mesas, «pide», matcha, canela, avena, portátil, terraza, encaje joven, aviso, más los arrays «faltan» y «sobran».
+3. **Google Maps (la verdad)**, en el navegador integrado, una pestaña por sitio con `https://www.google.com/maps/search/<nombre dirección ciudad>?hl=es`:
+   - `scripts/maps/ficha.js`: nota, reseñas, categoría, dirección, pin, horario, avisos del propietario, cerrado.
+   - `scripts/maps/resenas.js`: **temas de las reseñas** («cinnamon roll 77; chai 36…»). Es la fuente del «Pide:» y de los avisos.
+   - En el primer acceso, rechazar las cookies no esenciales («Rechazar todo»).
+4. **Instagram:** solo la cuenta enlazada en la web oficial del local (pie de página) o en su ficha de Maps. Si no aparece, se deja sin Instagram.
+5. **Precios:** no se ponen (`precio: null`, `fuente: "web"`); los pone la gente desde la app.
+
+## Descripción (máximo 220 caracteres, sin inventar nada)
+
+Gancho · «Pide:» lo que dicen las reseñas · para qué va bien · aviso útil (día de cierre, cierra pronto, se llena, poco sitio, caro…).
+Tono cercano y joven, sin pasarse. No mostrar nota ni número de reseñas en el texto.
+
+Etiquetas válidas (`src/data/tipos.ts`): especialidad, canela, matcha, avena, iced, tartaqueso, cookies, portatil, terraza, insta, brunch, vegano, singluten, bolleria, tranquilo, clasico. Solo si las reseñas o la ficha lo confirman.
+
+## Pasos en el código
+
+1. Crear `src/data/{id}.ts` copiando la estructura de `bilbao.ts`: `id`, `nombre`, `actualizado`, `centro`, `zoom` (unos 13,8), `bbox` (que cubra la ciudad) y `cafes`.
+2. En `src/data/ciudades.ts`: importarla, añadirla a `CIUDADES` y quitarla de `PROXIMAMENTE`.
+3. Comprobar descripciones ≤ 220 caracteres y `npm run build` (también comprueba los tipos).
+4. Probar con `npm run dev -- --port 5173 --strictPort` en `http://localhost:5173/cafecito/`:
+   - `localStorage.setItem('cafecito:ciudad', '{id}')` y recargar: la portada dice «N sitios en {Ciudad}…».
+   - La consola no debe mostrar avisos `[listón]` de la ciudad nueva.
+5. Marcar la ciudad en `docs/ciudades-pendientes.md`.
+6. Publicar = push a `main` (GitHub Pages despliega solo). El APK carga la web: no hace falta APK nuevo.

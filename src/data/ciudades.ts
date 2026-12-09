@@ -16,8 +16,8 @@ if (import.meta.env.DEV) {
 }
 
 export const PROXIMAMENTE = [
-  'Madrid', 'Barcelona', 'Valencia', 'Zaragoza',
-  'Sevilla', 'Málaga', 'Logroño', 'Vitoria-Gasteiz',
+  'Vitoria-Gasteiz', 'Logroño', 'Zaragoza', 'Valencia', 'Madrid',
+  'Barcelona', 'Granada', 'Salamanca', 'Sevilla', 'Málaga',
 ];
 
 /** «Pamplona, Donostia y Bilbao» */
