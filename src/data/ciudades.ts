@@ -1,10 +1,11 @@
 import type { Ciudad, LatLng } from './tipos';
 import { pamplona } from './pamplona';
 import { donostia } from './donostia';
+import { bilbao } from './bilbao';
 import { pasaListon } from './liston';
 
 /** Ciudades activas. Para abrir una nueva: crear su archivo de datos y añadirla aquí. */
-export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia };
+export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia, bilbao };
 
 /* En desarrollo: avisa si algún sitio de los datos no pasa el listón de calidad */
 if (import.meta.env.DEV) {
@@ -15,11 +16,11 @@ if (import.meta.env.DEV) {
 }
 
 export const PROXIMAMENTE = [
-  'Madrid', 'Barcelona', 'Valencia', 'Bilbao', 'Zaragoza',
+  'Madrid', 'Barcelona', 'Valencia', 'Zaragoza',
   'Sevilla', 'Málaga', 'Logroño', 'Vitoria-Gasteiz',
 ];
 
-/** «Pamplona y Donostia» */
+/** «Pamplona, Donostia y Bilbao» */
 export const NOMBRES_CIUDADES = Object.values(CIUDADES).map(c => c.nombre).join(', ').replace(/, ([^,]*)$/, ' y $1');
 
 export function ciudadDe(ll: LatLng): Ciudad | null {

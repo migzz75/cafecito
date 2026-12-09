@@ -1,0 +1,193 @@
+import type { Ciudad } from './tipos';
+
+/*
+ * Cafeterías de Bilbao, elegidas por encaje con la app (gente joven), no solo por nota.
+ * Candidatas de guías (I Love Bilbao, Very Bilbao, Extract Coffee, Restaurant Guru) y de dos consultas a Gemini con Google Maps;
+ * todo contrastado con la ficha de Google Maps (nota, dirección, pin, horario y temas de las reseñas) en diciembre de 2026.
+ * google: [nota, número de reseñas] · instagram: cuenta enlazada en su web oficial o en su ficha de Maps (diciembre de 2026)
+ */
+export const bilbao: Ciudad = {
+  id: "bilbao",
+  nombre: "Bilbao",
+  actualizado: "diciembre de 2026",
+  centro: [43.2630,-2.9350],
+  zoom: 13.8,
+  bbox: { n: 43.29, s: 43.235, w: -2.99, e: -2.88 },
+  cafes: [
+    {
+      id: "arvo", nombre: "ARVO Specialty Coffee", zona: "Abando", direccion: "Barraincúa Kalea, 9",
+      precio: null, fuente: "web", ll: [43.2664411,-2.9340795], google: [4.6,2015],
+      instagram: "arvobilbao", marca: "ARVO",
+      descripcion: "El brunch de especialidad más famoso de Bilbao, a un paso del Guggenheim. Pide: avocado toast o açaí, y su tarta de queso de pistacho. Para el brunch con colegas; es pequeño y se llena, ve pronto.",
+      tags: ["especialidad","brunch","matcha","vegano","tartaqueso","insta"],
+    },
+    {
+      id: "cokoon", nombre: "Cokooncafé", zona: "Abando", direccion: "Iparraguirre Kalea, 5",
+      precio: null, fuente: "web", ll: [43.2665183,-2.9349705], google: [4.7,1724],
+      instagram: "cokooncafe",
+      descripcion: "Una de las cafeterías más bonitas de Bilbao, junto al Guggenheim. Pide: huevos revueltos con txistorra en brioche o la granola, con un flat white. Para un desayuno top; es pequeña y a veces hay cola.",
+      tags: ["especialidad","brunch","insta"],
+    },
+    {
+      id: "baristas", nombre: "Baristas Club", zona: "Casco Viejo", direccion: "Dendarikale, 30",
+      precio: null, fuente: "web", ll: [43.2569011,-2.9234334], google: [4.5,953],
+      instagram: "baristasclub_bilbao",
+      descripcion: "Especialidad en pleno Casco Viejo, frente a la catedral, con terraza desde las 11:00. Pide: un flat white y algo de pistacho, o el açaí bowl. Para desayunar con calma por lo Viejo; algo caro.",
+      tags: ["especialidad","brunch","terraza","iced"],
+    },
+    {
+      id: "originale", nombre: "Café Originale", zona: "Abando", direccion: "Ercilla Kalea, 19",
+      precio: null, fuente: "web", ll: [43.2633259,-2.9336322], google: [4.6,1360],
+      descripcion: "Especialidad en Ercilla con mesas al fondo para currar. Pide: huevos revueltos, un bikini o su bizcocho, con matcha o flat white. Para trabajar o desayunar; los cafés son pequeños para lo que cuestan.",
+      tags: ["especialidad","portatil","matcha","brunch","cookies"],
+    },
+    {
+      id: "dupla", nombre: "Dupla Specialty Coffee", zona: "Casco Viejo", direccion: "Epaltzaren Alargunaren Kalea, 13",
+      precio: null, fuente: "web", ll: [43.2620631,-2.9228495], google: [4.6,906],
+      instagram: "duplabilbao",
+      descripcion: "Los bagels de Bilbao, con café de especialidad. Pide: bagel de salmón o de pastrami y la galleta de pistacho. Para un brunch rápido; hay poco sitio y de lunes a jueves cierra a las 14:00.",
+      tags: ["especialidad","brunch","cookies"],
+    },
+    {
+      id: "alma", nombre: "Alma Specialty Coffee", zona: "Indautxu", direccion: "Urkixo Zumarkalea, 68",
+      precio: null, fuente: "web", ll: [43.2614692,-2.9419445], google: [4.6,340],
+      descripcion: "Especialidad minimalista en Urquijo, con roll de canela y chai latte. Pide: el roll de canela o la tarta de limón con merengue, con un matcha. Para desayunar tranquilo entre semana; el sábado se llena.",
+      tags: ["especialidad","canela","matcha","avena","brunch"],
+    },
+    {
+      id: "arvo-deusto", nombre: "ARVO Deusto", zona: "Deusto", direccion: "San Pio X Plaza, 2",
+      precio: null, fuente: "web", ll: [43.2710559,-2.9419529], google: [4.6,247],
+      instagram: "arvobilbao", marca: "ARVO",
+      descripcion: "El ARVO de Deusto, al lado de la uni. Pide: tortitas de plátano o shakshuka, y su tarta de queso. Para desayunar antes de clase o quedar a estudiar; solo abre de 9:30 a 14:00.",
+      tags: ["especialidad","brunch","matcha","tartaqueso"],
+    },
+    {
+      id: "bramar", nombre: "Bramar", zona: "San Mamés", direccion: "Plaza Garellano, 8",
+      precio: null, fuente: "web", ll: [43.2599157,-2.9510629], google: [4.8,2933],
+      instagram: "bramarbilbao", marca: "Bramar",
+      descripcion: "Brunch con tartas caseras junto a Termibus. Pide: su tarta de queso o tortitas, y alguna tosta; muchas opciones sin gluten. Para el brunch con amigas; algo apartado del centro y abre solo de 9:00 a 15:30.",
+      tags: ["brunch","tartaqueso","singluten","bolleria"],
+    },
+    {
+      id: "bramar-urkijo", nombre: "Bramar Urkijo", zona: "Abando", direccion: "Urkixo Zumarkalea, 30",
+      precio: null, fuente: "web", ll: [43.2600053,-2.9354857], google: [4.8,454],
+      instagram: "bramarbilbao", marca: "Bramar",
+      descripcion: "El Bramar del centro, abierto todos los días de 9:00 a 21:00. Pide: tortitas o la tostada italiana, y tarta de queso; tienen pan sin gluten. Para desayunar o merendar; si va lleno, mejor reservar.",
+      tags: ["brunch","tartaqueso","singluten"],
+    },
+    {
+      id: "picnic", nombre: "Picnic Café", zona: "Abando", direccion: "Iparraguirre Kalea, 16",
+      precio: null, fuente: "web", ll: [43.2659303,-2.9355738], google: [4.9,266],
+      instagram: "estoespicnic",
+      descripcion: "Brunch nuevo y monísimo en Iparraguirre, cerca del Guggenheim. Pide: tostada de aguacate con huevo y cottage, o pancakes, y su limonada. Para el brunch del finde; a veces hacen talleres.",
+      tags: ["brunch","especialidad","insta"],
+    },
+    {
+      id: "cocolatte", nombre: "Coco Latte Specialty Coffee", zona: "Indautxu", direccion: "Gran Vía, 69",
+      precio: null, fuente: "web", ll: [43.2643119,-2.9416399], google: [4.9,150],
+      instagram: "cocolatte.coffee",
+      descripcion: "Especialidad en Gran Vía con decoración cuqui y música chill. Pide: matcha con leche de coco, una tostada o el açaí bowl. Para un café bonito por el centro; admiten perros.",
+      tags: ["especialidad","matcha","avena","insta"],
+    },
+    {
+      id: "aroma", nombre: "Aroma Specialty Coffee", zona: "Abando", direccion: "Iparraguirre Kalea, 9",
+      precio: null, fuente: "web", ll: [43.2659701,-2.9351857], google: [4.7,237],
+      instagram: "aromabilbao",
+      descripcion: "Especialidad en Iparraguirre que triunfa con sus focaccias. Pide: una focaccia o el bagel de pollo, con un iced matcha. Para comer algo rico cerca del Guggenheim; se llena y hay que esperar.",
+      tags: ["especialidad","matcha","iced","terraza"],
+    },
+    {
+      id: "bizi", nombre: "Bizi Café", zona: "Abando", direccion: "Cosme Echevarrieta Kalea, 1",
+      precio: null, fuente: "web", ll: [43.2662663,-2.9305244], google: [4.8,231],
+      descripcion: "Brunch tranquilo con rollo ciclista. Pide: una tosta o syrniki, con café de especialidad. Para desayunar sin agobios o ir en grupo; cierra los lunes.",
+      tags: ["especialidad","brunch","tranquilo"],
+    },
+    {
+      id: "espiral", nombre: "Espiral Bakery & Specialty Coffee", zona: "Castaños", direccion: "Funikularreko Plaza, 2",
+      precio: null, fuente: "web", ll: [43.2684128,-2.9261429], google: [5.0,295],
+      descripcion: "Panadería de especialidad junto al funicular de Artxanda. Pide: tostada de berenjena y burrata, tarta de queso o tres leches. Para desayunar antes de subir a Artxanda; cierra los lunes y a las 15:00.",
+      tags: ["especialidad","brunch","tartaqueso","bolleria"],
+    },
+    {
+      id: "charamel", nombre: "Charamel Gozotegia", zona: "Casco Viejo", direccion: "Jardines Kalea, 2",
+      precio: null, fuente: "web", ll: [43.2581716,-2.925258], google: [4.5,1876],
+      marca: "Charamel",
+      descripcion: "Obrador a la vista en el Casco Viejo con uno de los cinnamon rolls más famosos de Bilbao. Pide: roll de canela o una palmera, con un chai o chocolate a la taza. Para desayunar o merendar dulce; suele llenarse.",
+      tags: ["canela","bolleria","tartaqueso"],
+    },
+    {
+      id: "charamel-centro", nombre: "Charamel Centro", zona: "Abando", direccion: "Alameda de Recalde, 20",
+      precio: null, fuente: "web", ll: [43.2654089,-2.9342407], google: [4.5,375],
+      marca: "Charamel",
+      descripcion: "El Charamel del centro. Pide: cinnamon roll, palmeras de hojaldre o milhojas, con su chai casero. Para merendar dulce con buena relación calidad-precio; cierra los domingos.",
+      tags: ["canela","bolleria"],
+    },
+    {
+      id: "dulcesalado", nombre: "Bilbo Dulce Salado", zona: "Casco Viejo", direccion: "Dendarikale, 16",
+      precio: null, fuente: "web", ll: [43.2563787,-2.9236729], google: [4.9,375],
+      instagram: "bilbodulce",
+      descripcion: "Pequeño y acogedor junto a la catedral, con repostería casera. Pide: roll de canela, alfajores o tarta de queso vasca; la limonada va de cortesía. Para merendar por lo Viejo; cierra domingos y lunes.",
+      tags: ["canela","bolleria","tartaqueso","cookies"],
+    },
+    {
+      id: "tilo", nombre: "El Tilo de Mami Lou", zona: "Casco Viejo", direccion: "Areatza Kalea, 1",
+      precio: null, fuente: "web", ll: [43.2592335,-2.9243679], google: [4.5,1516],
+      descripcion: "Pastelería histórica de 1910 frente al Teatro Arriaga, con decoración vintage. Pide: cupcakes, tarta de queso o un batido. Para merendar en un sitio bonito; cierra martes y miércoles.",
+      tags: ["clasico","insta","tartaqueso","bolleria"],
+    },
+    {
+      id: "siembra", nombre: "Siembra Coffee Roasters", zona: "Abando", direccion: "Henao Kalea, 16",
+      precio: null, fuente: "web", ll: [43.2645891,-2.9311957], google: [4.9,119],
+      instagram: "siembracoffee",
+      descripcion: "Café de culto con microlotes de Huila (Colombia) que tuestan ellos. Pide: un filtro o un cold brew, y déjate explicar cada café. Para cafeteros curiosos; es pequeño, cierra a mediodía y los domingos.",
+      tags: ["especialidad","iced"],
+    },
+    {
+      id: "nokora", nombre: "Nokora Specialty Coffee", zona: "Abando", direccion: "Museo Plaza, 1",
+      precio: null, fuente: "web", ll: [43.2664768,-2.9373887], google: [4.9,353],
+      instagram: "nokora.coffee",
+      descripcion: "Barra de especialidad entre Bellas Artes y el Guggenheim, donde te dan a probar los cafés de origen. Pide: un flat white, espresso o batch brew. Para un café top al paso; casi sin mesas y cierra los domingos.",
+      tags: ["especialidad","iced"],
+    },
+    {
+      id: "ottos", nombre: "Otto's Coffee", zona: "Indautxu", direccion: "Ercilla Kalea, 40",
+      precio: null, fuente: "web", ll: [43.2611417,-2.9392302], google: [4.9,251],
+      instagram: "coffeeottos",
+      descripcion: "Especialidad chiquitita en Ercilla, con matcha muy bien hecho y buen precio. Pide: matcha o flat white, con una cookie. Para un café rápido; abre a las 7:00 entre semana y cierra los domingos.",
+      tags: ["especialidad","matcha","cookies"],
+    },
+    {
+      id: "eastcrema", nombre: "East Crema Coffee", zona: "Abando", direccion: "Ercilla Kalea, 5",
+      precio: null, fuente: "web", ll: [43.2644067,-2.9316603], google: [4.8,386],
+      instagram: "eastcrema",
+      descripcion: "Especialidad en Ercilla abierta todos los días de 8:00 a 20:00. Pide: matcha con avena o un iced latte. Para un café a cualquier hora; es más de llevar, con pocas mesas.",
+      tags: ["especialidad","matcha","avena","iced"],
+    },
+    {
+      id: "bihotz", nombre: "Bihotz Café", zona: "Bilbao La Vieja", direccion: "Arechaga Kalea, 6",
+      precio: null, fuente: "web", ll: [43.2554974,-2.9263242], google: [4.7,1246],
+      descripcion: "Café de especialidad y cervezas artesanas en Bilbao La Vieja, con rollo hipster. Pide: un V60 o un matcha, y por la tarde una IPA. Para una tarde chill; entre semana no abre hasta las 16:00.",
+      tags: ["especialidad","matcha","insta"],
+    },
+    {
+      id: "kiskali", nombre: "Kiskali", zona: "Indautxu", direccion: "Pérez Galdós Kalea, 10",
+      precio: null, fuente: "web", ll: [43.2591854,-2.9425915], google: [4.9,168],
+      descripcion: "Panadería de masa madre con obrador en Indautxu. Pide: roll de canela, caracola de chocolate o una focaccia, con café. Para un dulce de calidad; es pequeña, más de llevar, y cierra los domingos.",
+      tags: ["canela","bolleria"],
+    },
+    {
+      id: "deleiteria", nombre: "Deleitería", zona: "Indautxu", direccion: "Gregorio de la Revilla Zumarkalea, 3",
+      precio: null, fuente: "web", ll: [43.2634369,-2.9392559], google: [4.9,382],
+      instagram: "deleiteriabilbao",
+      descripcion: "Pastelería argentina en Indautxu. Pide: alfajores, medialunas con dulce de leche o la tarta de zanahoria. Para merendar algo distinto; cierra los lunes.",
+      tags: ["bolleria"],
+    },
+    {
+      id: "iruna", nombre: "Café Iruña", zona: "Abando", direccion: "Colón de Larreátegui Kalea, 13",
+      precio: null, fuente: "web", ll: [43.2624655,-2.9280011], google: [4.2,15732],
+      instagram: "cafeirunabilbao",
+      descripcion: "El café histórico de Bilbao (1903), con azulejos y mosaicos que flipan. Pide: un café o su famoso pincho moruno. Para enseñarle Bilbao a quien venga; hay mucho turista y el servicio va a rachas.",
+      tags: ["clasico","insta"],
+    },
+  ],
+};
