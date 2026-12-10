@@ -324,7 +324,12 @@ export default function App() {
           )}
           <Suspense fallback={<div className="mapa cargando">Cargando mapa…</div>}>
             <Mapa ciudad={ciudad} cafes={lista} sel={selValido} onSel={setSel} yo={yo}
-              marcando={!!marcando} onMarcar={marcar} foco={foco} />
+              marcando={!!marcando} onMarcar={marcar} foco={foco}
+              onCiudad={(id, cafeId) => {
+                cambiarCiudad(id);
+                const c = cafeId ? CIUDADES[id].cafes.find(x => x.id === cafeId) : undefined;
+                if (c?.ll) { setSel(c.id); setFoco({ ll: c.ll, zoom: 15, n: Date.now() }); }
+              }} />
           </Suspense>
           <div className="mapa-ficha">
             {cafeSel

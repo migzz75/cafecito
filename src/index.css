@@ -148,6 +148,9 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .pin:hover .pin-precio { transform: scale(1.08); }
 .pin.sel .pin-precio { background: var(--matcha); color: var(--on-matcha); transform: scale(1.15); }
 .pin.sel .pin-nombre, .pin:focus-visible .pin-nombre { display: block; }
+/* Mapa libre: pines de las otras ciudades, discretos; al tocarlos pasas a esa ciudad */
+.pin.otra .pin-precio { min-width: 0; width: 12px; height: 12px; padding: 0; border-radius: 50%; opacity: .55; }
+.pin.otra .pin-precio::after { display: none; }
 .yo { position: relative; width: 18px; height: 18px; }
 .yo-halo { position: absolute; inset: -14px; border-radius: 50%; background: var(--cherry); opacity: .2; animation: latido 1.8s ease-out infinite; }
 .yo-punto { position: absolute; inset: 0; border-radius: 50%; background: var(--cherry); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .4); }

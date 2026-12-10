@@ -7,6 +7,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 // URL absoluta: con una relativa MapLibre envuelve el worker en un blob y sus imports dejan de resolverse
 setWorkerUrl(new URL(workerUrl, location.href).href);
 import type { Cafe, Ciudad, LatLng } from '../data/tipos';
+import { CIUDADES, ciudadDe } from '../data/ciudades';
 
 /* Mapas gratis: OpenFreeMap (sin clave ni límite de uso), datos de OpenStreetMap. */
 const ESTILO_CLARO = 'https://tiles.openfreemap.org/styles/liberty';
@@ -24,7 +25,22 @@ interface Props {
   marcando: boolean;
   onMarcar: (ll: LatLng) => void;
   foco: Foco | null;
+  /** Mapa libre: al moverte a otra ciudad, o al tocar uno de sus pines, la app cambia a esa ciudad */
+  onCiudad: (id: string, cafeId?: string) => void;
 }
+
+/* Encuadre de una ciudad: que se vean todas sus cafeterías con pin */
+function encuadrar(m: MapLibre, ciudad: Ciudad, animate: boolean) {
+  const conPin = ciudad.cafes.filter(c => c.ll).map(c => c.ll!);
+  if (conPin.length > 1) {
+    const lats = conPin.map(p => p[0]), lngs = conPin.map(p => p[1]);
+    m.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
+      { padding: { top: 60, bottom: 40, left: 50, right: 50 }, animate, maxZoom: 15 });
+  } else m.jumpTo({ center: [ciudad.centro[1], ciudad.centro[0]], zoom: ciudad.zoom });
+}
+
+/** Por debajo de este zoom se ve medio país: no cambiamos de ciudad al mover el mapa */
+const ZOOM_CAMBIO_CIUDAD = 10;
 
 /* Mini iconos dentro del pin (mismos trazos que Icono.tsx) */
 const svg = (d: string) =>
@@ -41,17 +57,23 @@ function etiquetaPrecio(c: Cafe) {
   return c.precio[0].toFixed(2).replace('.', ',');
 }
 
-export function Mapa({ ciudad, cafes, sel, onSel, yo, marcando, onMarcar, foco }: Props) {
+export function Mapa({ ciudad, cafes, sel, onSel, yo, marcando, onMarcar, foco, onCiudad }: Props) {
   const caja = useRef<HTMLDivElement>(null);
   const mapa = useRef<MapLibre | null>(null);
   const pines = useRef(new globalThis.Map<string, { m: Marker; el: HTMLButtonElement }>());
   const pinYo = useRef<Marker | null>(null);
-  const cb = useRef({ onSel, onMarcar, marcando });
-  cb.current = { onSel, onMarcar, marcando };
+  const cb = useRef({ onSel, onMarcar, marcando, onCiudad });
+  cb.current = { onSel, onMarcar, marcando, onCiudad };
+  const ciudadActual = useRef(ciudad.id);
+  ciudadActual.current = ciudad.id;
+  /* Ciudad a la que se ha cambiado desde el propio mapa: no se reencuadra, el mapa se queda donde lo has dejado */
+  const desdeMapa = useRef<string | null>(null);
+  const ciudadInicial = useRef(ciudad);
 
-  /* Crear el mapa una vez */
+  /* Crear el mapa una vez (es un único mapa libre para todas las ciudades) */
   useEffect(() => {
     if (!caja.current) return;
+    const ciudad = ciudadInicial.current;
     const m = new MapLibre({
       container: caja.current,
       style: oscuro() ? ESTILO_OSCURO : ESTILO_CLARO,
@@ -64,17 +86,20 @@ export function Mapa({ ciudad, cafes, sel, onSel, yo, marcando, onMarcar, foco }
     m.touchZoomRotate.disableRotation();
     m.addControl(new NavigationControl({ showCompass: false }), 'top-right');
     m.addControl(new AttributionControl({ compact: true }), 'bottom-right');
-    /* Encuadre inicial: que se vean todas las cafeterías con pin */
-    const conPin = ciudad.cafes.filter(c => c.ll).map(c => c.ll!);
-    if (conPin.length > 1) {
-      const lats = conPin.map(p => p[0]), lngs = conPin.map(p => p[1]);
-      m.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
-        { padding: { top: 60, bottom: 40, left: 50, right: 50 }, animate: false, maxZoom: 15 });
-    }
+    encuadrar(m, ciudad, false);
     m.on('click', e => {
       if (cb.current.marcando) cb.current.onMarcar([e.lngLat.lat, e.lngLat.lng]);
     });
+    /* Mapa libre: si te mueves hasta otra ciudad, la app pasa a esa ciudad */
+    m.on('moveend', () => {
+      if (m.getZoom() < ZOOM_CAMBIO_CIUDAD) return;
+      const c = m.getCenter();
+      const aqui = ciudadDe([c.lat, c.lng]);
+      if (aqui && aqui.id !== ciudadActual.current) { desdeMapa.current = aqui.id; cb.current.onCiudad(aqui.id); }
+    });
     mapa.current = m;
+    /* Solo en desarrollo: acceso al mapa desde la consola para probar */
+    if (import.meta.env.DEV) (window as unknown as { __mapa?: MapLibre }).__mapa = m;
 
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const cambiarTema = () => m.setStyle(mq.matches ? ESTILO_OSCURO : ESTILO_CLARO);
@@ -91,15 +116,37 @@ export function Mapa({ ciudad, cafes, sel, onSel, yo, marcando, onMarcar, foco }
       pines.current.clear();
       pinYo.current = null;
     };
-  }, [ciudad]);
+  }, []);
 
-  /* Pines de las cafeterías filtradas */
+  /* Al cambiar de ciudad desde fuera del mapa (selector, ubicación), el mapa va a esa ciudad */
   useEffect(() => {
     const m = mapa.current; if (!m) return;
-    const visibles = new Set(cafes.filter(c => c.ll).map(c => c.id));
+    if (desdeMapa.current === ciudad.id) { desdeMapa.current = null; return; }
+    if (ciudadInicial.current.id === ciudad.id && !m.loaded()) return;
+    encuadrar(m, ciudad, !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, [ciudad]);
+
+  /* Pines: los de la ciudad (filtrados) y, más discretos, los de las demás ciudades */
+  useEffect(() => {
+    const m = mapa.current; if (!m) return;
+    const clave = (c: Cafe) => `${ciudad.id}:${c.id}`;
+    const otras = Object.values(CIUDADES).filter(o => o.id !== ciudad.id)
+      .flatMap(o => o.cafes.filter(c => c.ll).map(c => ({ clave: `otra:${o.id}:${c.id}`, ciudad: o.id, c })));
+    const visibles = new Set([...cafes.filter(c => c.ll).map(clave), ...otras.map(o => o.clave)]);
     for (const [id, p] of pines.current) if (!visibles.has(id)) { p.m.remove(); pines.current.delete(id); }
+    for (const o of otras) {
+      if (pines.current.has(o.clave)) continue;
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'pin otra';
+      el.setAttribute('aria-label', `${o.c.nombre} (${CIUDADES[o.ciudad].nombre})`);
+      el.innerHTML = '<span class="pin-precio"></span>';
+      el.addEventListener('click', ev => { ev.stopPropagation(); desdeMapa.current = o.ciudad; cb.current.onCiudad(o.ciudad, o.c.id); });
+      const marker = new Marker({ element: el, anchor: 'bottom' }).setLngLat([o.c.ll![1], o.c.ll![0]]).addTo(m);
+      pines.current.set(o.clave, { m: marker, el });
+    }
     for (const c of cafes) {
-      if (!c.ll || pines.current.has(c.id)) continue;
+      if (!c.ll || pines.current.has(clave(c))) continue;
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'pin';
@@ -111,18 +158,19 @@ export function Mapa({ ciudad, cafes, sel, onSel, yo, marcando, onMarcar, foco }
       el.querySelector('.pin-nombre')!.textContent = c.nombre;
       el.addEventListener('click', ev => { ev.stopPropagation(); cb.current.onSel(c.id); });
       const marker = new Marker({ element: el, anchor: 'bottom' }).setLngLat([c.ll[1], c.ll[0]]).addTo(m);
-      pines.current.set(c.id, { m: marker, el });
+      pines.current.set(clave(c), { m: marker, el });
     }
     /* El precio puede llegar después (precio que pone la gente): se refresca siempre */
     for (const c of cafes) {
-      const p = pines.current.get(c.id);
+      const p = pines.current.get(clave(c));
       if (p) p.el.querySelector('.pin-txt')!.textContent = etiquetaPrecio(c);
     }
+    const selClave = sel ? `${ciudad.id}:${sel}` : null;
     for (const [id, p] of pines.current) {
-      p.el.classList.toggle('sel', id === sel);
-      p.el.style.zIndex = id === sel ? '5' : '1';
+      p.el.classList.toggle('sel', id === selClave);
+      p.el.style.zIndex = id === selClave ? '5' : id.startsWith('otra:') ? '0' : '1';
     }
-  }, [cafes, sel]);
+  }, [cafes, sel, ciudad.id]);
 
   /* Tu posición */
   useEffect(() => {

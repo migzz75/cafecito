@@ -183,7 +183,7 @@ export const bilbao: Ciudad = {
       tags: ["bolleria"],
     },
     {
-      id: "iruna", nombre: "Café Iruña", zona: "Abando", direccion: "Colón de Larreátegui Kalea, 13",
+      id: "iruna-bilbao", nombre: "Café Iruña", zona: "Abando", direccion: "Colón de Larreátegui Kalea, 13",
       precio: null, fuente: "web", ll: [43.2624655,-2.9280011], google: [4.2,15732],
       instagram: "cafeirunabilbao",
       descripcion: "El café histórico de Bilbao (1903), con azulejos y mosaicos que flipan. Pide: un café o su famoso pincho moruno. Para enseñarle Bilbao a quien venga; hay mucho turista y el servicio va a rachas.",
