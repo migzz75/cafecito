@@ -193,12 +193,6 @@ export const pamplona: Ciudad = {
       tags: ["brunch"],
     },
     {
-      id: "olle", nombre: "Pastelería Ollé", zona: "Barañáin", direccion: "Pl. de los Castaños, 2",
-      precio: null, fuente: "web", ll: [42.8050464,-1.6872288], google: [4.9,113],
-      descripcion: "Local sencillo, nada de foto: aquí se viene a por el café de especialidad y su obrador. Pide: tarta de queso (varios sabores) u hojaldre. Para cafeteros; no tiene baño y cierra lunes y de 14:00 a 17:00.",
-      tags: ["especialidad","tartaqueso","bolleria"],
-    },
-    {
       id: "gosaria", nombre: "Gosaria", zona: "II Ensanche", direccion: "Plaza Salesianos, 8",
       precio: null, fuente: "web", ll: [42.8145276,-1.6363488], google: [4.3,307],
       instagram: "gosariapamplona",

@@ -1,7 +1,7 @@
 # Cómo abrir una ciudad nueva en Cafecito
 
 Método probado con Donostia y Bilbao (diciembre de 2026). Ejemplos de resultado: `src/data/bilbao.ts`, `src/data/donostia.ts`.
-Siguiente ciudad: la primera sin marcar de `docs/ciudades-pendientes.md`.
+Siguiente ciudad: la primera sin marcar de `docs/ciudades-pendientes.md`. Antes de añadir nada, mira `docs/descartados.md`.
 
 ## Reglas de selección
 
@@ -42,5 +42,5 @@ Etiquetas válidas (`src/data/tipos.ts`): especialidad, canela, matcha, avena, i
 4. Probar con `npm run dev -- --port 5173 --strictPort` en `http://localhost:5173/cafecito/`:
    - `localStorage.setItem('cafecito:ciudad', '{id}')` y recargar: la portada dice «N sitios en {Ciudad}…».
    - La consola no debe mostrar avisos `[listón]` de la ciudad nueva.
-5. Marcar la ciudad en `docs/ciudades-pendientes.md`.
+5. Marcar la ciudad en `docs/ciudades-pendientes.md` y apuntar en `docs/descartados.md` lo que se queda fuera y por qué.
 6. Publicar = push a `main` (GitHub Pages despliega solo). El APK carga la web: no hace falta APK nuevo.
