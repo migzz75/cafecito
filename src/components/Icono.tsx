@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
-export type IconoId = 'portatil' | 'insta' | 'especialidad' | 'canela' | 'terraza' | 'tieso' | 'ajustes' | 'brunch' | 'vegano' | 'matcha';
+export type IconoId = 'portatil' | 'insta' | 'especialidad' | 'canela' | 'terraza' | 'tieso' | 'ajustes' | 'brunch' | 'vegano' | 'matcha'
+  | 'buscar' | 'cerca' | 'mapa' | 'pin' | 'rayo' | 'flecha';
 
 /* Iconos de trazo propios, en currentColor para que tomen el color del contexto */
 const TRAZOS: Record<IconoId, ReactNode> = {
@@ -14,6 +15,12 @@ const TRAZOS: Record<IconoId, ReactNode> = {
   brunch: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3" /></>,
   matcha: <><path d="M3 11h18a9 8 0 0 1-18 0z" /><path d="M9 20h6" /><path d="M12 3c3.5 0 5 2.4 5 5-3.5 0-5-2.4-5-5z" /></>,
   vegano: <><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" /><path d="M5 19l7-7" /></>,
+  buscar: <><circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4.5 4.5" /></>,
+  cerca: <><circle cx="12" cy="12" r="6.5" /><circle cx="12" cy="12" r="1.5" fill="currentColor" /><path d="M12 2.5v3m0 13v3M2.5 12h3m13 0h3" /></>,
+  mapa: <path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zm6-2v14m6-12v14" />,
+  pin: <><path d="M18.5 9.5c0 4.4-6.5 10.5-6.5 10.5S5.5 13.9 5.5 9.5a6.5 6.5 0 1 1 13 0Z" /><circle cx="12" cy="9.5" r="2" /></>,
+  rayo: <path d="m13.5 2.5-8 10h6l-.8 9 8.3-11h-6z" />,
+  flecha: <path d="M4.5 12h15m-5.5-5.5 5.5 5.5-5.5 5.5" />,
 };
 
 export function Icono({ id, size = 20, className }: { id: IconoId; size?: number; className?: string }) {

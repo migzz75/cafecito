@@ -14,14 +14,17 @@ interface Props {
   onFav: () => void;
   sel?: boolean;
   onVerMapa?: () => void;
+  resumen?: boolean;
+  onVerFicha?: () => void;
   onValorar: (enFotos: boolean) => void;
   onBorrar?: () => void;
   onDenunciar?: () => void;
 }
 
-export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVerMapa, onValorar, onBorrar, onDenunciar }: Props) {
+const ETIQUETAS_CORTAS: Partial<Record<TagId, string>> = { portatil: 'Portátil', especialidad: 'Especialidad' };
+
+export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVerMapa, resumen, onVerFicha, onValorar, onBorrar, onDenunciar }: Props) {
   const m = andando(yo, c);
-  const donde = [c.zona, c.direccion].filter(Boolean).join(' · ');
   const estrellas = c.tags.filter(t => DESTACADAS[t]);
   const resto = c.tags.filter(t => !DESTACADAS[t]);
   const op = c.opinion;
@@ -30,64 +33,80 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
   const fuente = c.precioGente
     ? `Café con leche, según ${c.precioGente} ${c.precioGente === 1 ? 'persona' : 'personas'}`
     : c.fuente === 'gente' ? (c.precio ? 'Café con leche, según quien lo añadió' : 'Añadido por la gente · precio por confirmar')
-    : c.fuente === 'lista' ? 'Precio del listado inicial (sin especificar qué café)' : 'Visto en reseñas · precio por confirmar';
+    : c.fuente === 'lista' ? 'Precio del listado inicial · tipo de café sin confirmar' : 'Visto en reseñas · precio por confirmar';
 
   return (
-    <article className={`ficha${sel ? ' sel' : ''}`} id={`c-${c.id}`}>
-      {op?.portada && (
+    <article className={`ficha${sel ? ' sel' : ''}${resumen ? ' ficha-resumen' : ''}`} id={`${onVerFicha ? 'mapa-' : ''}c-${c.id}`}>
+      {!resumen && op?.portada && (
         <button className="portada" onClick={() => onValorar(true)} aria-label={`Ver fotos de ${c.nombre}`}>
           <img src={op.portada} alt="" loading="lazy" />
         </button>
       )}
       <div className="ficha-cab">
         <div>
+          {c.zona && <p className="ficha-zona"><Icono id="pin" size={16} /> {c.zona}</p>}
           <h3>{c.nombre}</h3>
+          {c.direccion && <div className="donde">{c.direccion}</div>}
           {c.locales && <span className="exito-local">Éxito local · {c.locales} locales en {ciudad}</span>}
           {c.gente && <span className="de-gente">{c.gente.mio ? 'Lo añadiste tú' : 'Añadido por la gente'}</span>}
-          <div className="donde">{donde}</div>
           {yo && <div className="dist">{m === null ? 'Sin pin, no sabemos a cuánto está' : `A ~${distanciaTxt(m)}`}</div>}
         </div>
         <span className={`precio${c.precio ? '' : ' nose'}`}>{c.precioGente ? '~' : ''}{precioTxt(c.precio)}</span>
-      </div>
-
-      <div className="valoracion">
-        {general !== undefined
-          ? <><Nota valor={general} votos={op!.votos} />
-            {otras.map(d => <span key={d.id} className="sub-nota">{d.label} {op!.notas[d.id]!.toFixed(1).replace('.', ',')}</span>)}</>
-          : <span className="nota-gris">Sin valorar en Cafecito</span>}
-        <button className="enlace verde" onClick={() => onValorar(false)}>Valorar</button>
-        <button className="enlace" onClick={() => onValorar(true)}>Fotos</button>
       </div>
 
       {estrellas.length > 0 && (
         <div className="pegatinas">
           {estrellas.map(t => (
             <span key={t} className={`pegatina p-${t}${tagsActivos.has(t) ? ' hit' : ''}`}>
-              <Icono id={DESTACADAS[t]!} size={16} /> {TAGS[t]}
+              <Icono id={DESTACADAS[t]!} size={16} /> {ETIQUETAS_CORTAS[t] ?? TAGS[t]}
             </span>
           ))}
         </div>
       )}
-      <p>{c.descripcion}</p>
-      {c.nota && <p className="nota">{c.nota}</p>}
-      {resto.length > 0 && (
-        <div className="tags">
-          {resto.map(t => <span key={t} className={tagsActivos.has(t) ? 'hit' : ''}>{TAGS[t]}</span>)}
-        </div>
+      {!resumen && (
+        <>
+          <p>{c.descripcion}</p>
+          {c.nota && <p className="nota">{c.nota}</p>}
+          {resto.length > 0 && (
+            <div className="tags">
+              {resto.map(t => <span key={t} className={tagsActivos.has(t) ? 'hit' : ''}>{TAGS[t]}</span>)}
+            </div>
+          )}
+        </>
       )}
       <div className="ficha-pie">
-        <span className="fuente">{fuente}</span>
-        <span className="acciones">
-          {c.gente && (c.gente.mio
-            ? onBorrar && <button className="enlace rojo" onClick={onBorrar}>Borrar</button>
-            : onDenunciar && <button className="enlace rojo" onClick={onDenunciar}>Denunciar</button>)}
-          {onVerMapa && c.ll && <button className="enlace" onClick={onVerMapa}>Ver en mapa</button>}
-          {c.instagram && <a className="enlace insta" href={`https://www.instagram.com/${c.instagram}/`} target="_blank" rel="noopener" aria-label={`Instagram de ${c.nombre}: @${c.instagram}`}>Instagram ↗</a>}
-          <a className="enlace verde" href={comoLlegarUrl(c, ciudad)} target="_blank" rel="noopener">Cómo llegar ↗</a>
+        {!resumen && (
+          <div className="valoracion">
+            <div className="ficha-notas">
+              {general !== undefined
+                ? <><Nota valor={general} votos={op!.votos} />
+                  {otras.map(d => <span key={d.id} className="sub-nota">{d.label} {op!.notas[d.id]!.toFixed(1).replace('.', ',')}</span>)}</>
+                : <span className="nota-gris">Sin valorar en Cafecito</span>}
+            </div>
+            <button className="enlace verde" onClick={() => onValorar(false)}>Valorar</button>
+            <button className="enlace" onClick={() => onValorar(true)}>Fotos</button>
+          </div>
+        )}
+        <div className="ficha-acciones">
+          {onVerMapa && c.ll && <button className="boton boton-verde" onClick={onVerMapa}><Icono id="mapa" size={18} /> Ver en mapa</button>}
+          <a className={`boton ${onVerMapa && c.ll ? 'fantasma' : 'boton-verde'}`}
+            href={comoLlegarUrl(c, ciudad)} target="_blank" rel="noopener">Cómo llegar ↗</a>
+          {onVerFicha && <button className="boton fantasma" aria-expanded={!resumen} onClick={onVerFicha}>
+            {resumen ? 'Ver ficha' : 'Cerrar ficha'}
+          </button>}
           <button className="fav" aria-pressed={fav} aria-label={fav ? 'Quitar de favs' : 'Guardar en favs'} onClick={onFav}>
             <svg viewBox="0 0 24 24" strokeLinejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
           </button>
-        </span>
+        </div>
+        {!resumen && (c.instagram || c.gente) && (
+          <div className="ficha-enlaces">
+            {c.instagram && <a className="enlace insta" href={`https://www.instagram.com/${c.instagram}/`} target="_blank" rel="noopener" aria-label={`Instagram de ${c.nombre}: @${c.instagram}`}>Instagram ↗</a>}
+            {c.gente && (c.gente.mio
+              ? onBorrar && <button className="enlace rojo" onClick={onBorrar}>Borrar</button>
+              : onDenunciar && <button className="enlace rojo" onClick={onDenunciar}>Denunciar</button>)}
+          </div>
+        )}
+        <span className="fuente">{fuente}</span>
       </div>
     </article>
   );

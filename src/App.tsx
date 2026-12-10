@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { App as AppNativa } from '@capacitor/app';
 import type { Cafe, LatLng } from './data/tipos';
@@ -11,8 +11,9 @@ import { usePerfil } from './hooks/usePerfil';
 import { filtrosDePerfil, sinPerfil, tagsSinPerfil, type Ajustes, type PerfilId } from './data/perfiles';
 import { PerfilDialogo } from './components/PerfilDialogo';
 import { Inicio } from './components/Inicio';
-import { Filtros } from './components/Filtros';
+import { Filtros, Orden } from './components/Filtros';
 import { Ficha } from './components/Ficha';
+import { Icono } from './components/Icono';
 import type { Foco } from './components/Mapa';
 import { Sos, type EstadoSos } from './components/Sos';
 import { ValorarDialogo } from './components/ValorarDialogo';
@@ -20,13 +21,19 @@ import { useOpiniones } from './hooks/useOpiniones';
 import { NuevoSitioDialogo } from './components/NuevoSitioDialogo';
 import { backend } from './lib/opiniones';
 import type { TagId } from './data/tipos';
-import { SIN_LIMITE } from './lib/filtrar';
 
 /* El mapa (MapLibre) pesa: se carga solo al entrar a explorar */
 const Mapa = lazy(() => import('./components/Mapa').then(m => ({ default: m.Mapa })));
 
 type Pantalla = 'inicio' | 'explorar';
 const leerPantalla = (): Pantalla => (location.hash === '#explorar' ? 'explorar' : 'inicio');
+const consultaEscritorio = '(min-width: 960px)';
+const esEscritorio = () => window.matchMedia(consultaEscritorio).matches;
+function escucharEscritorio(cambio: () => void) {
+  const media = window.matchMedia(consultaEscritorio);
+  media.addEventListener('change', cambio);
+  return () => media.removeEventListener('change', cambio);
+}
 
 export default function App() {
   const [pantalla, setPantalla] = useState<Pantalla>(leerPantalla);
@@ -43,6 +50,8 @@ export default function App() {
   const instalar = useInstalar();
   const [sel, setSel] = useState<string | null>(null);
   const [vista, setVista] = useState<'lista' | 'mapa'>('lista');
+  const escritorio = useSyncExternalStore(escucharEscritorio, esEscritorio);
+  const [fichaMapaAbierta, setFichaMapaAbierta] = useState<string | null>(null);
   const [foco, setFoco] = useState<Foco | null>(null);
   const [marcando, setMarcando] = useState<null | 'normal' | 'sos' | 'sitio'>(null);
   const [nuevoSitio, setNuevoSitio] = useState<{ ll: LatLng | null; oculto: boolean } | null>(null);
@@ -88,7 +97,7 @@ export default function App() {
   const marcarSitioEnMapa = () => {
     setNuevoSitio(s => (s ? { ...s, oculto: true } : s));
     setVista('mapa'); setMarcando('sitio');
-    document.querySelector('.mapa-col')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    requestAnimationFrame(() => document.querySelector('.mapa-col')?.scrollIntoView({ block: 'start' }));
   };
   const borrarSitio = async (c: Cafe) => {
     if (!c.gente) return;
@@ -137,14 +146,16 @@ export default function App() {
   const verEnMapa = (c: Cafe) => {
     if (!c.ll) return;
     setSel(c.id); setVista('mapa');
+    setFichaMapaAbierta(null);
     setFoco({ ll: c.ll, zoom: 16, n: Date.now() });
+    if (!escritorio) requestAnimationFrame(() => document.querySelector('.mapa-col')?.scrollIntoView({ block: 'start' }));
   };
 
   /* Cambiar de ciudad: se recuerda y se quita el barrio, que era de la otra */
   const cambiarCiudad = (id: string) => {
     if (!CIUDADES[id] || id === ciudadId) return;
     localStorage.setItem('cafecito:ciudad', id);
-    setCiudadIdRaw(id); setSel(null); set({ zona: '' });
+    setCiudadIdRaw(id); setSel(null); setFichaMapaAbierta(null); set({ zona: '' });
   };
 
   /* Ubicación */
@@ -207,8 +218,7 @@ export default function App() {
   const tienesUbicacion = !!yo;
   /* En las fichas se resalta lo que has filtrado y lo que te gusta */
   const resaltar = useMemo(() => new Set([...f.tags, ...(f.prefs?.tags ?? [])]), [f.tags, f.prefs]);
-  const [verFiltros, setVerFiltros] = useState(true);
-  const filtrosActivos = f.tags.size + (f.precioMax < SIN_LIMITE ? 1 : 0) + (f.zona ? 1 : 0) + (f.soloFavs ? 1 : 0) + (f.minutosMax ? 1 : 0);
+  const etiquetaUbicacion = estado === 'buscando' ? 'Buscándote…' : tienesUbicacion ? 'Actualizar ubicación' : 'Localízame';
 
   const cancelarMarcado = () => {
     if (marcando === 'sitio') setNuevoSitio(s => (s ? { ...s, oculto: false } : s));
@@ -241,7 +251,7 @@ export default function App() {
       <>
         <Inicio ciudad={ciudad} onCiudad={cambiarCiudad} perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
           precioMax={f.precioMax} onPrecio={v => set({ precioMax: v })}
-          onCerca={cercaDeMi} onSos={pedirSos} onExplorar={() => irA('explorar')}
+          onCerca={cercaDeMi} onSos={pedirSos} onExplorar={() => { setVista('mapa'); irA('explorar'); }}
           instalar={instalar} onAyudaIOS={() => setAyudaIOS(true)} buscando={estado === 'buscando' && !sos} />
         {dialogoPerfil && (
           <PerfilDialogo perfil={perfil} ajustes={ajustes} editar={dialogoPerfil === 'editar'}
@@ -259,7 +269,7 @@ export default function App() {
   }
 
   return (
-    <div className="app">
+    <div className="app" data-vista={vista}>
       <header className="barra">
         <button className="volver" onClick={() => irA('inicio')} aria-label="Volver al inicio">‹ Inicio</button>
         <button className="logo" onClick={() => irA('inicio')} aria-label="Ir al inicio">Cafecito</button>
@@ -273,37 +283,40 @@ export default function App() {
             {PROXIMAMENTE.map(n => <option key={n} value={`pronto:${n}`}>{n} · pronto</option>)}
           </optgroup>
         </select>
-        <input className="buscar" type="search" placeholder="Busca un sitio o una calle" aria-label="Buscar cafetería"
-          value={f.q} onChange={e => set({ q: e.target.value })} />
-        <button className="boton" onClick={cercaDeMi} disabled={estado === 'buscando'}>
-          {estado === 'buscando' ? 'Buscándote…' : tienesUbicacion ? 'Actualizar ubicación' : 'Localízame'}
+        <div className="buscar-campo">
+          <Icono id="buscar" size={20} />
+          <input className="buscar" type="search" placeholder="Busca un sitio o una calle" aria-label="Buscar cafetería"
+            value={f.q} onChange={e => set({ q: e.target.value })} />
+        </div>
+        <button className="boton localizar" onClick={cercaDeMi} disabled={estado === 'buscando'}
+          aria-label={etiquetaUbicacion} title={etiquetaUbicacion}>
+          <Icono id="cerca" size={22} />
+          <span>{etiquetaUbicacion}</span>
         </button>
-        <button className="boton sos-mini" onClick={pedirSos}>Cafeína YA</button>
       </header>
 
       {aviso && <p className="aviso" role="status">{aviso} <button onClick={() => setAviso('')} aria-label="Cerrar aviso">×</button></p>}
 
-      {verFiltros && <Filtros ciudad={ciudad} f={f} set={set} hayUbicacion={tienesUbicacion}
+      <Filtros ciudad={ciudad} f={f} set={set} hayUbicacion={tienesUbicacion}
         perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
-        onReset={() => set({ ...filtrosIniciales(), orden: f.orden, notaDe: f.notaDe, prefs: f.prefs })} />}
+        onSos={pedirSos} buscando={estado === 'buscando'}
+        onReset={() => set({ ...filtrosIniciales(), orden: f.orden, notaDe: f.notaDe, prefs: f.prefs })} />
       {dialogoPerfil && (
         <PerfilDialogo perfil={perfil} ajustes={ajustes} editar={dialogoPerfil === 'editar'}
           onElegir={elegirPerfil} onGuardarAjustes={guardarPerfil} onCerrar={() => setDialogoPerfil(null)} />
       )}
 
       <div className="resumen">
-        <div>
+        <div className="resumen-total">
           <h2>{sitios}</h2>
           {sinPrecio > 0 && <p className="nota-gris">+{sinPrecio} que {sinPrecio === 1 ? 'encaja' : 'encajan'}, pero no sabemos lo que cobran</p>}
         </div>
         <button className="boton fantasma anadir" onClick={abrirNuevoSitio}>+ Añadir sitio</button>
-        <button className="boton fantasma" aria-expanded={verFiltros} onClick={() => setVerFiltros(v => !v)}>
-          {verFiltros ? 'Ocultar filtros' : 'Filtros'}{!verFiltros && filtrosActivos > 0 && <span className="contador">{filtrosActivos}</span>}
-        </button>
         <div className="seg" role="group" aria-label="Vista">
           <button aria-pressed={vista === 'lista'} onClick={() => setVista('lista')}>Lista</button>
           <button aria-pressed={vista === 'mapa'} onClick={() => setVista('mapa')}>Mapa</button>
         </div>
+        <Orden f={f} set={set} hayUbicacion={tienesUbicacion} />
       </div>
 
       <div className="explorar" data-vista={vista}>
@@ -322,18 +335,20 @@ export default function App() {
             <p className="marcando-aviso">{marcando === 'sitio' ? 'Toca en el mapa dónde está el sitio' : 'Toca en el mapa dónde estás'}
               <button onClick={cancelarMarcado}>Cancelar</button></p>
           )}
-          <Suspense fallback={<div className="mapa cargando">Cargando mapa…</div>}>
-            <Mapa ciudad={ciudad} cafes={lista} sel={selValido} onSel={setSel} yo={yo}
+          {(escritorio || vista === 'mapa') && <Suspense fallback={<div className="mapa cargando">Cargando mapa…</div>}>
+            <Mapa ciudad={ciudad} cafes={lista} sel={selValido} onSel={id => { setSel(id); setFichaMapaAbierta(null); }} yo={yo}
               marcando={!!marcando} onMarcar={marcar} foco={foco}
               onCiudad={(id, cafeId) => {
                 cambiarCiudad(id);
                 const c = cafeId ? CIUDADES[id].cafes.find(x => x.id === cafeId) : undefined;
                 if (c?.ll) { setSel(c.id); setFoco({ ll: c.ll, zoom: 15, n: Date.now() }); }
               }} />
-          </Suspense>
+          </Suspense>}
           <div className="mapa-ficha">
             {cafeSel
               ? <Ficha cafe={cafeSel} ciudad={ciudad.nombre} yo={yo} tagsActivos={resaltar} fav={favs.has(cafeSel.id)} onFav={() => toggle(cafeSel.id)}
+                resumen={fichaMapaAbierta !== cafeSel.id}
+                onVerFicha={() => setFichaMapaAbierta(id => id === cafeSel.id ? null : cafeSel.id)}
                 onValorar={fotos => setValorando({ cafe: cafeSel, fotos })}
                 onBorrar={() => void borrarSitio(cafeSel)} onDenunciar={() => void denunciarSitio(cafeSel)} />
               : <p className="vacio">Toca un pin y te enseñamos el sitio.</p>}

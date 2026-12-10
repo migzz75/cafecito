@@ -17,9 +17,11 @@ interface Props {
   onPerfil: (id: PerfilId) => void;
   onEditarPerfil: () => void;
   onReset: () => void;
+  onSos: () => void;
+  buscando: boolean;
 }
 
-export function Filtros({ ciudad, f, set, hayUbicacion, perfil, onPerfil, onEditarPerfil, onReset }: Props) {
+export function Filtros({ ciudad, f, set, hayUbicacion, perfil, onPerfil, onEditarPerfil, onReset, onSos, buscando }: Props) {
   const [abierto, setAbierto] = useState(false);
   const zonas = [...new Set(ciudad.cafes.map(c => c.zona))].sort((a, b) => a.localeCompare(b, 'es'));
   const activos = f.tags.size + (f.precioMax < SIN_LIMITE ? 1 : 0) + (f.zona ? 1 : 0) + (f.soloFavs ? 1 : 0) + (f.minutosMax ? 1 : 0);
@@ -32,47 +34,28 @@ export function Filtros({ ciudad, f, set, hayUbicacion, perfil, onPerfil, onEdit
   };
 
   return (
-    <section className="filtros" aria-label="Filtros">
+    <section className="filtros" aria-label="Filtros" data-abierto={abierto}>
+      <div className="filtros-barra">
+        <button className="boton sos-mini" onClick={onSos} disabled={buscando}>
+          <Icono id="rayo" size={16} /> Cafeína YA
+        </button>
+        <button className="chip con-icono" aria-pressed={tieso}
+          onClick={() => set({ precioMax: tieso ? SIN_LIMITE : PRECIO_TIESO })}>
+          <Icono id="tieso" size={16} /> Modo tieso
+        </button>
+        <button className="boton fantasma" aria-expanded={abierto} onClick={() => setAbierto(v => !v)}>
+          <Icono id="ajustes" size={16} />
+          {abierto ? 'Cerrar filtros' : 'Más filtros'}{activos > 0 && <span className="contador">{activos}</span>}
+        </button>
+      </div>
       <div className="perfiles fila-perfiles" role="group" aria-label="Tu perfil">
         {PERFILES.map(p => (
           <button key={p.id} className="perfil compacto" aria-pressed={perfil === p.id}
             onClick={() => (p.id === 'personalizado' ? onEditarPerfil() : onPerfil(p.id))}>
             <Mascota perfil={p.id} size={40} />
-            <span><b>{p.nombre}</b><small>{p.lema}</small></span>
+            <span><b>{p.nombre}</b></span>
           </button>
         ))}
-      </div>
-
-      <div className="filtros-barra">
-        <button className="chip con-icono" aria-pressed={tieso}
-          onClick={() => set({ precioMax: tieso ? SIN_LIMITE : PRECIO_TIESO })}>
-          <Icono id="tieso" size={16} /> Modo tieso
-        </button>
-        <button className="boton fantasma" aria-expanded={abierto} onClick={() => setAbierto(!abierto)}>
-          {abierto ? 'Cerrar filtros' : 'Más filtros'}{activos > 0 && <span className="contador">{activos}</span>}
-        </button>
-        <select aria-label="Orden" value={f.orden === 'cerca' && !hayUbicacion ? 'precio' : f.orden} onChange={e => set({ orden: e.target.value as F['orden'] })}>
-          <option value="parati" disabled={!f.prefs}>Para ti{f.prefs ? '' : ' (elige perfil)'}</option>
-          <option value="nota">Mejor valorados</option>
-          <option value="cerca" disabled={!hayUbicacion}>Lo más cerca arriba</option>
-          <option value="precio">Lo más barato arriba</option>
-          <option value="az">De la A a la Z</option>
-        </select>
-        {f.orden === 'nota' && (
-          <select aria-label="Nota que manda" value={f.notaDe} onChange={e => set({ notaDe: e.target.value as Dimension })}>
-            {DIMENSIONES.map(d => <option key={d.id} value={d.id}>Nota: {d.label.toLowerCase()}</option>)}
-          </select>
-        )}
-        {hayUbicacion && (
-          <select aria-label="Distancia andando" value={f.minutosMax} onChange={e => set({ minutosMax: +e.target.value })}>
-            <option value={0}>A cualquier distancia</option>
-            <option value={5}>A 5 min andando</option>
-            <option value={10}>A 10 min andando</option>
-            <option value={15}>A 15 min andando</option>
-            <option value={25}>A 25 min andando</option>
-          </select>
-        )}
-        {activos > 0 && <button className="boton fantasma" onClick={onReset}>Reset</button>}
       </div>
 
       {abierto && (
@@ -90,10 +73,39 @@ export function Filtros({ ciudad, f, set, hayUbicacion, perfil, onPerfil, onEdit
               {zonas.map(z => <option key={z}>{z}</option>)}
             </select>
             <button className="chip" aria-pressed={f.soloFavs} onClick={() => set({ soloFavs: !f.soloFavs })}>Solo mis favs</button>
+            {activos > 0 && <button className="boton fantasma" onClick={onReset}>Limpiar filtros</button>}
           </div>
+          {(hayUbicacion || f.orden === 'nota') && (
+            <div className="fila">
+              {f.orden === 'nota' && (
+                <select aria-label="Nota que manda" value={f.notaDe} onChange={e => set({ notaDe: e.target.value as Dimension })}>
+                  {DIMENSIONES.map(d => <option key={d.id} value={d.id}>Nota: {d.label.toLowerCase()}</option>)}
+                </select>
+              )}
+              {hayUbicacion && (
+                <select aria-label="Distancia andando" value={f.minutosMax} onChange={e => set({ minutosMax: +e.target.value })}>
+                  <option value={0}>A cualquier distancia</option>
+                  {[5, 10, 15, 25].map(min => <option key={min} value={min}>A {min} min andando</option>)}
+                </select>
+              )}
+            </div>
+          )}
         </div>
       )}
     </section>
+  );
+}
+
+export function Orden({ f, set, hayUbicacion }: Pick<Props, 'f' | 'set' | 'hayUbicacion'>) {
+  return (
+    <select className="orden" aria-label="Orden" value={f.orden === 'cerca' && !hayUbicacion ? 'precio' : f.orden}
+      onChange={e => set({ orden: e.target.value as F['orden'] })}>
+      <option value="parati" disabled={!f.prefs}>Para ti{f.prefs ? '' : ' (elige perfil)'}</option>
+      <option value="nota">Mejor valorados</option>
+      <option value="cerca" disabled={!hayUbicacion}>Más cerca</option>
+      <option value="precio">Precio más bajo</option>
+      <option value="az">De la A a la Z</option>
+    </select>
   );
 }
 
@@ -103,8 +115,8 @@ export function PrecioSlider({ id, valor, onCambio, titulo = '¿Cuánto te quier
     <div className="precio-rango">
       <label className="etiqueta" htmlFor={id}>{titulo}</label>
       <input id={id} type="range" min={1} max={SIN_LIMITE} step={0.1} value={valor} onChange={e => onCambio(+e.target.value)} />
-      <output htmlFor={id}>{valor < SIN_LIMITE ? 'hasta ' + eur(valor) : 'Me da igual'}</output>
-      <div className="marcas" aria-hidden="true"><span>1 €</span><span>2 €</span><span>Me da igual</span></div>
+      <output htmlFor={id}>{valor < SIN_LIMITE ? 'hasta ' + eur(valor) : 'Sin tope'}</output>
+      <div className="marcas" aria-hidden="true"><span>1 €</span><span>2 €</span><span>Sin tope</span></div>
     </div>
   );
 }
