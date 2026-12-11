@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { Capacitor } from '@capacitor/core';
+import { abrirGoogleEnMovil } from './googleMovil';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config';
 import type { TagId } from '../data/tipos';
 import { TAGS } from '../data/etiquetas';
@@ -118,11 +119,9 @@ function backendSupabase(url: string, clave: string): Backend {
       ? await sb.auth.linkIdentity({ provider: 'google', options })
       : await sb.auth.signInWithOAuth({ provider: 'google', options });
     if (r.error) return false;
-    const destino = (r.data as { url?: string } | null)?.url;
-    if (nativo && destino) {
-      const { Browser } = await import('@capacitor/browser');
-      await Browser.open({ url: destino });
-    }
+    const destino = r.data?.url;
+    if (!destino) return false;
+    if (nativo) await abrirGoogleEnMovil(destino);
     return true;
   }
 
@@ -168,27 +167,28 @@ function backendSupabase(url: string, clave: string): Backend {
       const u = new URL(enlace ?? location.href);
       const q = new URLSearchParams(u.search);
       const h = new URLSearchParams(u.hash.slice(1));
-      if (enlace) {
-        const { Browser } = await import('@capacitor/browser');
-        void Browser.close().catch(() => {});
-      } else if (q.has('error') || h.has('error')) {
+      if (enlace && Capacitor.getPlatform() === 'ios') {
+        void import('@capacitor/browser').then(({ Browser }) => Browser.close()).catch(() => {});
+      }
+      if (!enlace && (q.has('error') || h.has('error'))) {
         history.replaceState(null, '', location.pathname);
       }
       const codigo = q.get('error_code') || h.get('error_code');
       const error = codigo || q.get('error') || h.get('error');
       if (!error) {
-        // En la web, supabase-js canjea el código solo; en el APK hay que hacerlo a mano
-        const code = q.get('code');
-        if (enlace && code) {
-          const { error: e } = await sb.auth.exchangeCodeForSession(code);
-          if (e) return 'No se pudo entrar con Google. Prueba otra vez.';
+        // En la web, supabase-js canjea el código de la URL; en el APK lo recibe Capacitor.
+        if (!enlace) return null;
+        const code = q.get('code') || h.get('code');
+        if (!code) return 'Google volvió a Cafecito sin completar el acceso. Vuelve a intentarlo.';
+        const { error: e } = await sb.auth.exchangeCodeForSession(code);
+        if (e?.code === 'pkce_code_verifier_not_found' || e?.code === 'flow_state_not_found' || e?.code === 'flow_state_expired') {
+          return 'No se pudo recuperar el intento de acceso. Inícialo otra vez desde Cafecito.';
         }
-        return null;
+        return e ? 'Cafecito no pudo guardar la sesión de Google. Vuelve a intentarlo.' : null;
       }
       // Esa cuenta de Google ya estaba en Cafecito (p. ej. desde otro móvil): se entra en ella
       if (codigo === 'identity_already_exists') {
-        await abrirGoogle(false);
-        return null;
+        return await abrirGoogle(false) ? null : 'No se pudo volver a abrir Google. Vuelve a intentarlo.';
       }
       return error === 'access_denied' ? 'Has cancelado la entrada con Google.' : 'No se pudo entrar con Google. Prueba otra vez.';
     },
