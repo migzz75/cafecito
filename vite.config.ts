@@ -34,6 +34,8 @@ export default defineConfig(({ mode }) => ({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        // La política de privacidad es una página aparte: que no la sustituya la app
+        navigateFallbackDenylist: [/privacidad\.html$/],
         runtimeCaching: [
           {
             // Teselas y estilos del mapa: se guardan para que vaya rápido y aguante sin cobertura
