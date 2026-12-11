@@ -5,7 +5,7 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [x] Pamplona
 - [x] Donostia
 - [x] Bilbao
-- [ ] Vitoria-Gasteiz (`vitoria`): cierra el triángulo vasco, a 1 h de Pamplona, campus de la UPV. ~20 sitios
+- [~] Vitoria-Gasteiz (`vitoria`): cierra el triángulo vasco, a 1 h de Pamplona, campus de la UPV. ~20 sitios
 - [ ] Logroño (`logrono`): a 1 h de Pamplona, rápida. ~15
 - [ ] Zaragoza (`zaragoza`): universitaria grande. ~30
 - [ ] Valencia (`valencia`): gran escena de especialidad, Erasmus. ~40
