@@ -84,6 +84,7 @@ export function Inicio(p: Props) {
           </button>
         )}
         <CuentaGoogle />
+        <a className="enlace privacidad" href="privacidad.html">Privacidad</a>
       </div>
 
       <div className="inicio-taza" aria-hidden="true">
