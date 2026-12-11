@@ -11,9 +11,7 @@ import { CIUDADES, ciudadDe } from '../data/ciudades';
 import { eur } from '../lib/geo';
 
 /* Mapas gratis: OpenFreeMap (sin clave ni límite de uso), datos de OpenStreetMap. */
-const ESTILO_CLARO = 'https://tiles.openfreemap.org/styles/liberty';
-const ESTILO_OSCURO = 'https://tiles.openfreemap.org/styles/dark';
-const oscuro = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
+const ESTILO = 'https://tiles.openfreemap.org/styles/liberty';
 
 export interface Foco { ll: LatLng; zoom?: number; n: number }
 
@@ -91,7 +89,7 @@ export function Mapa({ ciudad, cafes, sel, onSel, yo, marcando, onMarcar, foco, 
     try {
       m = new MapLibre({
         container: caja.current,
-        style: oscuro() ? ESTILO_OSCURO : ESTILO_CLARO,
+        style: ESTILO,
         center: [ciudad.centro[1], ciudad.centro[0]],
         zoom: ciudad.zoom,
         attributionControl: false,
@@ -120,16 +118,11 @@ export function Mapa({ ciudad, cafes, sel, onSel, yo, marcando, onMarcar, foco, 
     /* Solo en desarrollo: acceso al mapa desde la consola para probar */
     if (import.meta.env.DEV) (window as unknown as { __mapa?: MapLibre }).__mapa = m;
 
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const cambiarTema = () => m.setStyle(mq.matches ? ESTILO_OSCURO : ESTILO_CLARO);
-    mq.addEventListener('change', cambiarTema);
-
     const ro = new ResizeObserver(() => m.resize());
     ro.observe(caja.current);
     const marcadores = pines.current;
 
     return () => {
-      mq.removeEventListener('change', cambiarTema);
       ro.disconnect();
       m.remove();
       mapa.current = null;

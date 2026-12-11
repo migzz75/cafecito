@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { App as AppNativa } from '@capacitor/app';
 import type { Cafe, LatLng } from './data/tipos';
@@ -35,6 +35,23 @@ function escucharEscritorio(cambio: () => void) {
   return () => media.removeEventListener('change', cambio);
 }
 
+type AnclaLista = { scroll: number; fichas: { id: string; top: number }[] };
+
+function leerAnclaLista(): AnclaLista | null {
+  const lista = document.querySelector('.lista');
+  const bordeBarra = document.querySelector('.barra')?.getBoundingClientRect().bottom ?? 0;
+  if (!lista || window.scrollY === 0 || lista.getBoundingClientRect().top > bordeBarra) return null;
+
+  const fichas = [];
+  for (const ficha of lista.querySelectorAll('.ficha')) {
+    const { top, bottom, height } = ficha.getBoundingClientRect();
+    if (!height) continue;
+    if (top >= window.innerHeight) break;
+    if (bottom > bordeBarra) fichas.push({ id: ficha.id, top });
+  }
+  return fichas.length ? { scroll: window.scrollY, fichas } : null;
+}
+
 export default function App() {
   const [pantalla, setPantalla] = useState<Pantalla>(leerPantalla);
   const [ciudadId, setCiudadIdRaw] = useState(() => {
@@ -46,7 +63,9 @@ export default function App() {
   const [f, setF] = useState<F>(() => ({ ...filtrosIniciales(), ...(perfil ? filtrosDePerfil(perfil, ajustes) : {}) }));
   const [dialogoPerfil, setDialogoPerfil] = useState<null | 'elegir' | 'editar'>(null);
   const { favs, toggle } = useFavs();
-  const { yo, estado, localizar, ponerManual } = useUbicacion();
+  const anclaLista = useRef<AnclaLista | null>(null);
+  const guardarAnclaLista = useCallback(() => { anclaLista.current ??= leerAnclaLista(); }, []);
+  const { yo, estado, localizar, ponerManual } = useUbicacion(guardarAnclaLista);
   const instalar = useInstalar();
   const [sel, setSel] = useState<string | null>(null);
   const [vista, setVista] = useState<'lista' | 'mapa'>('lista');
@@ -90,7 +109,8 @@ export default function App() {
   /* Añadir sitio: el punto se pone con el GPS o tocando el mapa */
   const abrirNuevoSitio = () => setNuevoSitio({ ll: null, oculto: false });
   const gpsParaSitio = async () => {
-    const { ll } = await localizar();
+    const { ll, cancelada } = await localizar();
+    if (cancelada) return;
     if (ll) setNuevoSitio(s => (s ? { ...s, ll } : s));
     else setAviso('No te encontramos. Marca el sitio en el mapa.');
   };
@@ -115,10 +135,14 @@ export default function App() {
     return () => window.removeEventListener('hashchange', h);
   }, []);
   const irA = useCallback((p: Pantalla) => {
+    const cambiaPantalla = leerPantalla() !== p;
     if (p === 'explorar' && location.hash !== '#explorar') location.hash = 'explorar';
     if (p === 'inicio' && location.hash) history.pushState(null, '', location.pathname);
     setPantalla(p);
-    window.scrollTo(0, 0);
+    if (cambiaPantalla) {
+      anclaLista.current = null;
+      window.scrollTo(0, 0);
+    }
   }, []);
 
   const set = useCallback((c: Partial<F>) => setF(prev => ({ ...prev, ...c })), []);
@@ -140,6 +164,18 @@ export default function App() {
     setF(prev => ({ ...prev, tags: tagsSinPerfil(prev.tags, perfil), ...filtrosDePerfil('personalizado', a) }));
   };
   const { lista, sinPrecio } = useMemo(() => filtrar(cafes, f, favs, yo), [cafes, f, favs, yo]);
+  useLayoutEffect(() => {
+    const ancla = anclaLista.current;
+    anclaLista.current = null;
+    if (!ancla) return;
+    for (const { id, top } of ancla.fichas) {
+      const rect = document.getElementById(id)?.getBoundingClientRect();
+      if (!rect?.height) continue;
+      const desplazamiento = rect.top - top + window.scrollY - ancla.scroll;
+      if (Math.abs(desplazamiento) >= 1) window.scrollBy(0, desplazamiento);
+      break;
+    }
+  }, [lista]);
   const selValido = lista.some(c => c.id === sel) ? sel : (lista.find(c => c.ll) ?? lista[0])?.id ?? null;
   const cafeSel = lista.find(c => c.id === selValido) ?? null;
 
@@ -154,12 +190,14 @@ export default function App() {
   /* Cambiar de ciudad: se recuerda y se quita el barrio, que era de la otra */
   const cambiarCiudad = (id: string) => {
     if (!CIUDADES[id] || id === ciudadId) return;
+    anclaLista.current = null;
     localStorage.setItem('cafecito:ciudad', id);
     setCiudadIdRaw(id); setSel(null); setFichaMapaAbierta(null); set({ zona: '' });
   };
 
   /* Ubicación */
   const trasUbicarte = (ll: LatLng) => {
+    guardarAnclaLista();
     set({ orden: 'cerca' });
     const aqui = ciudadDe(ll);
     if (aqui && aqui.id !== ciudad.id) {
@@ -176,7 +214,8 @@ export default function App() {
 
   const cercaDeMi = async () => {
     irA('explorar');
-    const { ll, denegada } = await localizar();
+    const { ll, denegada, cancelada } = await localizar();
+    if (cancelada) return;
     if (ll) trasUbicarte(ll);
     else {
       setVista('mapa'); setMarcando('normal');
@@ -202,7 +241,8 @@ export default function App() {
 
   const pedirSos = async () => {
     setSos({ tipo: 'buscando' });
-    const { ll, denegada } = await localizar();
+    const { ll, denegada, cancelada } = await localizar();
+    if (cancelada) return;
     if (ll) { set({ orden: 'cerca' }); abrirSos(ll); } else setSos({ tipo: 'sin-ubicacion', denegada });
   };
 
