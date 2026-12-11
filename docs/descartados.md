@@ -57,7 +57,7 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 
 ## Logroño
 
-- **Melt Cakes** (Hermanos Moroy 12) · 4,6 (914) · tienda de tartas de queso, no está claro que tenga sitio para sentarse (como bascake); revisar · dic 2026
+- **Melt Cakes** (Hermanos Moroy 12) · 4,6 (914) · tienda de tartas de queso, sin mesas claras; fuera de momento por decisión del usuario · dic 2026
 - **Latorta** (Portales 24) · 4,7 (62) · pastelería de tortas para llevar · dic 2026
 - **Gula** (Siervas de Jesús 2) · 4,4 (153) · tienda de postres (fresas con toppings, porciones) · dic 2026
 - **Tartas Caseras Sevda** (Calvo Sotelo 55) · 4,8 (51) · obrador de tartas, sin sitio de cafetería claro · dic 2026

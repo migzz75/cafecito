@@ -9,6 +9,10 @@ Siguiente ciudad: la primera sin marcar de `docs/ciudades-pendientes.md`. Antes 
 - **Fuera:** bares de pintxos o de copas, restaurantes, tiendas de café en grano sin sitio para sentarse, cadenas sin gracia, sitios cerrados (permanente o temporalmente).
 - **Una marca local con 2-3 locales es buena señal** («Éxito local»): campo `marca` igual en todos sus locales.
 - **Los clásicos se quedan** (café histórico de la ciudad), aunque Gemini diga que no son para gente joven. Llevan la etiqueta `clasico`. Decisión del usuario.
+- **Cafetería de día y bar o restaurante de noche: dentro si el café es bueno**, es decir, si las reseñas hablan sobre todo de café, brunch o dulces. La descripción avisa de la parte de bar. Decisión del usuario (12 dic 2026).
+- **Tiendas de tartas o dulces sin mesas: fuera, de momento**, aunque tengan muy buena nota (Melt Cakes, bascake, Bassk). Decisión del usuario (12 dic 2026).
+- **Cafetería de barrio con buena nota pero sin ambiente joven: fuera.** Prima el encaje, aunque la ciudad quede corta. Decisión del usuario (12 dic 2026).
+- Cada cambio del usuario al revisar una ciudad se apunta en `docs/decisiones-seleccion.md`; si un motivo se repite, se convierte en regla aquí.
 - **Listón de Google Maps** (`src/data/liston.ts`): 4,3 con 50 reseñas; o nuevo 4,6 con 30; o clásico 3,8 con 1.000.
 - Ciudad pequeña o mediana: 20-30 sitios. Ciudad grande (Madrid, Barcelona): por barrios, en varias tandas.
 
