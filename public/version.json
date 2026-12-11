@@ -1,8 +1,8 @@
 {
   "apk": {
-    "code": 2,
-    "version": "1.1",
+    "code": 3,
+    "version": "1.2",
     "url": "https://github.com/migzz75/cafecito/releases/latest/download/Cafecito.apk",
-    "notas": "Entrar con Google, notificaciones y logo nuevo."
+    "notas": "Entrar con Google más fiable (también en GrapheneOS y con Brave), bienvenida nueva y logo nuevo."
   }
 }

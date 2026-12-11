@@ -3,11 +3,11 @@
  * Para anunciar algo nuevo: cambia el id (la fecha) y los puntos. Quien instala la app por primera vez no las ve.
  */
 export const NOVEDADES = {
-  id: '2026-12-11',
+  id: '2026-12-11b',
   titulo: 'Novedades en Cafecito',
   puntos: [
     'Nueva ciudad: Vitoria-Gasteiz, con 14 cafeterías.',
-    'Ya puedes entrar con Google: tus valoraciones y fotos se guardan en tu cuenta.',
-    'Logo nuevo, con su latte y todo.',
+    'Para valorar, subir fotos o proponer sitios ahora se entra con Google: así cada persona cuenta una vez.',
+    'Tu cuenta, arriba, junto a la ciudad. Y logo nuevo, con su latte y todo.',
   ],
 };
