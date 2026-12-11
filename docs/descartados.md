@@ -54,3 +54,23 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 - **bascake** (Sancho el Sabio 17) · 4,8 (220) · tienda de tartas de queso, no cafetería · dic 2026
 - **Trike Koffee Roasters** (Bruselas 11) · 4,7 (26) · tostador y tienda; su café se toma en Cafetaza · dic 2026
 - **Black&White** (Armentiagana 44) · 4,7 (30) · sin reseñas legibles para valorar el encaje · dic 2026
+
+## Logroño
+
+- **Melt Cakes** (Hermanos Moroy 12) · 4,6 (914) · tienda de tartas de queso, sin mesas claras; fuera de momento por decisión del usuario · dic 2026
+- **Latorta** (Portales 24) · 4,7 (62) · pastelería de tortas para llevar · dic 2026
+- **Gula** (Siervas de Jesús 2) · 4,4 (153) · tienda de postres (fresas con toppings, porciones) · dic 2026
+- **Tartas Caseras Sevda** (Calvo Sotelo 55) · 4,8 (51) · obrador de tartas, sin sitio de cafetería claro · dic 2026
+- **Café Electi** (Pérez Galdós 43) · 4,9 (59) · tienda de café de especialidad, horario de comercio · dic 2026
+- **Ícaro Café, Nalúa, Puerta 19, Timber Café, Black Sea urban coffe** · bares con pinchos, hamburguesas o raciones · dic 2026
+- **Cafetería Lorca, Café Avenida, cafferico, Crema Night (Lardero)** · bares de pinchos y vermú · dic 2026
+- **Cafetería Robusta** · 4,6 (773) · bar famoso por la tortilla, no cafetería para la app · dic 2026
+- **Cafetería Confitería Moka** (Marqués de Murrieta 60) · 4,6 (253) · confitería de barrio con pinchos, solo mañanas · dic 2026
+- **Cafés El Pato** (Calvo Sotelo 41) · 4,8 (231) · cafetería de barrio; se queda el local de Hermanos Moroy · dic 2026
+- **Café Bombón** (Vara de Rey 32) · 4,4 (256) · cafetería clásica de barrio, encaje joven flojo; revisar · dic 2026
+- **CAKAO Corner Lounge Café** · 3,9 (548) · no pasa el listón · dic 2026
+- **CU4TRO** · 3,9 (1.531) · no pasa el listón · dic 2026
+- **Café Moderno** (Pl. Martínez Zaporta) · 3,7 (3.145) · no llega al listón de clásico y hoy es restaurante de menú · dic 2026
+- **Santagloria Coffee & Bakery** (Gran Vía 10) · cadena barcelonesa, mismo criterio que en Vitoria · dic 2026
+- **Plumo** · sale en guías pero Maps no lo encuentra · dic 2026
+- **La Casa del Café** · 4,8 (26) · aún pocas reseñas · dic 2026
