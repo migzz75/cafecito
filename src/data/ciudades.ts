@@ -2,10 +2,11 @@ import type { Ciudad, LatLng } from './tipos';
 import { pamplona } from './pamplona';
 import { donostia } from './donostia';
 import { bilbao } from './bilbao';
+import { vitoria } from './vitoria';
 import { pasaListon } from './liston';
 
 /** Ciudades activas. Para abrir una nueva: crear su archivo de datos y añadirla aquí. */
-export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia, bilbao };
+export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia, bilbao, vitoria };
 
 /* En desarrollo: avisa si algún sitio de los datos no pasa el listón de calidad */
 if (import.meta.env.DEV) {
@@ -16,7 +17,7 @@ if (import.meta.env.DEV) {
 }
 
 export const PROXIMAMENTE = [
-  'Vitoria-Gasteiz', 'Logroño', 'Zaragoza', 'Valencia', 'Madrid',
+  'Logroño', 'Zaragoza', 'Valencia', 'Madrid',
   'Barcelona', 'Granada', 'Salamanca', 'Sevilla', 'Málaga',
 ];
 

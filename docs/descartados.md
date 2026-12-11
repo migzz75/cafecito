@@ -38,3 +38,19 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 - **Café Boulevard** (Arenal 3) · ahora es Aitaren, restaurante de parrilla · dic 2026
 - **beans Bilbao / TAULA Brunch** (Mazarredo 20) · mismo local y pin en Maps, no está claro cuál sigue abierto · dic 2026
 - **MILOS Coffee** (General Concha 4) · 5,0 (42) · tienda de café, poco sitio; revisar más adelante · dic 2026
+
+## Vitoria-Gasteiz
+
+- **Kafe Batzarre** (Valladolid 12) · 4,6 (614) · cerrado permanentemente (su gente lleva ahora ONest) · dic 2026
+- **Corassant Coffee Bar** (Postas 32) · 4,5 (112) · cerrado temporalmente · dic 2026
+- **Cafetería La Crème** (Pl. de España 5) · 4,0 (605) · no pasa el listón · dic 2026
+- **Amatter café** (San Francisco 5) · 3,8 (682) · no pasa el listón · dic 2026
+- **Santagloria Coffee & Bakery** (Francia 4 · 4,2; Independencia 2 · 4,4) · cadena barcelonesa; la de Francia tampoco pasa el listón · dic 2026
+- **Marvelous Café** (Av. Gasteiz 59) · 4,3 · bar restaurante con menú degustación · dic 2026
+- **Om Café & Club** (Oion 14) · 4,3 · restaurante con pintxos, menú del día, copas y DJ · dic 2026
+- **Kafe El Vagón, Mallory, Café e'jazz, Av.Sie7e, Café Trianas** · bares de pintxos · dic 2026
+- **Panadería Zubi** (Errementari 36) · 4,8 (140) · panadería de barrio, sin encaje joven claro · dic 2026
+- **Obrador Lanuza, Lulu's Bakery** · panaderías sin sitio de cafetería claro · dic 2026
+- **bascake** (Sancho el Sabio 17) · 4,8 (220) · tienda de tartas de queso, no cafetería · dic 2026
+- **Trike Koffee Roasters** (Bruselas 11) · 4,7 (26) · tostador y tienda; su café se toma en Cafetaza · dic 2026
+- **Black&White** (Armentiagana 44) · 4,7 (30) · sin reseñas legibles para valorar el encaje · dic 2026
