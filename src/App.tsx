@@ -19,6 +19,7 @@ import { Sos, type EstadoSos } from './components/Sos';
 import { ValorarDialogo } from './components/ValorarDialogo';
 import { useOpiniones } from './hooks/useOpiniones';
 import { NuevoSitioDialogo } from './components/NuevoSitioDialogo';
+import { Avisos } from './components/Avisos';
 import { backend } from './lib/opiniones';
 import type { TagId } from './data/tipos';
 
@@ -304,6 +305,7 @@ export default function App() {
             onMarcarMapa={() => { setSos(null); irA('explorar'); setVista('mapa'); setMarcando('sos'); }} />
         )}
         {ayudaIOS && <AyudaIOS onCerrar={() => setAyudaIOS(false)} />}
+        <Avisos />
       </>
     );
   }

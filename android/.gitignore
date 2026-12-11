@@ -62,7 +62,8 @@ captures/
 .cxx/
 
 # Google Services (e.g. APIs or Firebase)
-# google-services.json
+# Firebase: se queda en local (va dentro del APK, pero no en el repositorio público)
+app/google-services.json
 
 # Freeline
 freeline.py

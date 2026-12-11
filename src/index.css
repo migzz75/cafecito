@@ -228,6 +228,7 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
   background: var(--surface); color: var(--ink); box-shadow: 0 6px 0 var(--ink); position: fixed; inset: 0; margin: auto; }
 .sos-dialogo::backdrop { background: rgba(10, 14, 11, .55); }
 .sos-dialogo p { margin: 0 0 10px; }
+.novedades { margin: 4px 0 6px; padding-left: 1.2em; display: grid; gap: 6px; }
 .sos-eyebrow { font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--cherry); }
 .sos-titulo { font-family: var(--f-display); font-weight: 800; font-size: 1.9rem; line-height: 1.05; letter-spacing: -.02em; }
 .sos-dist { font-weight: 800; color: var(--cherry); }

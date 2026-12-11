@@ -22,6 +22,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- Vuelta del inicio de sesión con Google (se abre en el navegador del sistema) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="es.cafecito.app" android:host="login" />
+            </intent-filter>
+
         </activity>
 
         <provider
@@ -38,6 +46,8 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 13+: permiso para enseñar notificaciones -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Para «Cerca de mí» y «Necesito cafeína YA» -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />

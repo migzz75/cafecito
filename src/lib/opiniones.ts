@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { Capacitor } from '@capacitor/core';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config';
 import type { TagId } from '../data/tipos';
 import { TAGS } from '../data/etiquetas';
@@ -62,8 +63,8 @@ export interface Backend {
   alCambiarCuenta(cb: () => void): () => void;
   /** Lleva a Google. Si eras anónimo, tus valoraciones y fotos pasan a tu cuenta. */
   entrarGoogle(): Promise<void>;
-  /** Al volver de Google: resuelve los casos raros. Devuelve un aviso para enseñar, o null. */
-  vueltaDeGoogle(): Promise<string | null>;
+  /** Al volver de Google (en el APK, con el enlace de vuelta): cierra la sesión pendiente y resuelve los casos raros. Devuelve un aviso para enseñar, o null. */
+  vueltaDeGoogle(enlace?: string): Promise<string | null>;
   salir(): Promise<void>;
   resumen(ciudad: string): Promise<Record<string, Resumen>>;
   mia(cafeId: string): Promise<{ v: Valoracion | null; tags: TagId[] }>;
@@ -77,7 +78,12 @@ export interface Backend {
   proponerSitio(ciudad: string, s: NuevoSitio): Promise<void>;
   borrarSitio(id: string): Promise<void>;
   denunciarSitio(id: string): Promise<void>;
+  /** Guarda el token de notificaciones de este móvil (FCM) para poder avisarle */
+  guardarDispositivo(token: string, plataforma: 'android' | 'web'): Promise<void>;
 }
+
+/** Enlace con el que Google vuelve al APK (declarado en AndroidManifest.xml y permitido en Supabase) */
+export const VUELTA_APP = 'es.cafecito.app://login';
 
 const esTag = (t: string): t is TagId => t in TAGS;
 const vacio = (): Resumen => ({ votos: 0, notas: {}, precios: 0, precioMediano: null, portada: null, etiquetas: {} });
@@ -100,6 +106,25 @@ function backendSupabase(url: string, clave: string): Backend {
   const sb: SupabaseClient = createClient(url, clave, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' } });
   /** Google devuelve aquí: la misma página en la que se estaba (web publicada o localhost) */
   const volver = () => location.origin + location.pathname;
+
+  /**
+   * Abre Google para entrar (o para enlazar Google al usuario anónimo). En el APK, Google no deja
+   * entrar dentro de la WebView: se abre en el navegador del sistema y vuelve con es.cafecito.app://login.
+   */
+  async function abrirGoogle(enlazar: boolean): Promise<boolean> {
+    const nativo = Capacitor.isNativePlatform();
+    const options = { redirectTo: nativo ? VUELTA_APP : volver(), skipBrowserRedirect: nativo };
+    const r = enlazar
+      ? await sb.auth.linkIdentity({ provider: 'google', options })
+      : await sb.auth.signInWithOAuth({ provider: 'google', options });
+    if (r.error) return false;
+    const destino = (r.data as { url?: string } | null)?.url;
+    if (nativo && destino) {
+      const { Browser } = await import('@capacitor/browser');
+      await Browser.open({ url: destino });
+    }
+    return true;
+  }
 
   /** Usuario anónimo: se crea la primera vez que alguien valora, sube una foto o añade un sitio. */
   async function yo(): Promise<string> {
@@ -134,25 +159,35 @@ function backendSupabase(url: string, clave: string): Backend {
     },
     async entrarGoogle() {
       const u = (await sb.auth.getSession()).data.session?.user;
-      const options = { redirectTo: volver() };
       // Anónimo: se le añade Google a su mismo usuario, así no pierde valoraciones, fotos ni sitios
-      if (u?.is_anonymous) {
-        const { error } = await sb.auth.linkIdentity({ provider: 'google', options });
-        if (!error) return;
-      }
-      const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options });
-      if (error) throw new Error('No se pudo abrir Google. Prueba otra vez.');
+      if (u?.is_anonymous && await abrirGoogle(true)) return;
+      if (!await abrirGoogle(false)) throw new Error('No se pudo abrir Google. Prueba otra vez.');
     },
-    async vueltaDeGoogle() {
-      const q = new URLSearchParams(location.search);
-      const h = new URLSearchParams(location.hash.slice(1));
+    async vueltaDeGoogle(enlace) {
+      // Web: Google vuelve a esta misma página. APK: vuelve con el enlace es.cafecito.app://login
+      const u = new URL(enlace ?? location.href);
+      const q = new URLSearchParams(u.search);
+      const h = new URLSearchParams(u.hash.slice(1));
+      if (enlace) {
+        const { Browser } = await import('@capacitor/browser');
+        void Browser.close().catch(() => {});
+      } else if (q.has('error') || h.has('error')) {
+        history.replaceState(null, '', location.pathname);
+      }
       const codigo = q.get('error_code') || h.get('error_code');
       const error = codigo || q.get('error') || h.get('error');
-      if (!error) return null;
-      history.replaceState(null, '', location.pathname);
+      if (!error) {
+        // En la web, supabase-js canjea el código solo; en el APK hay que hacerlo a mano
+        const code = q.get('code');
+        if (enlace && code) {
+          const { error: e } = await sb.auth.exchangeCodeForSession(code);
+          if (e) return 'No se pudo entrar con Google. Prueba otra vez.';
+        }
+        return null;
+      }
       // Esa cuenta de Google ya estaba en Cafecito (p. ej. desde otro móvil): se entra en ella
       if (codigo === 'identity_already_exists') {
-        await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: volver() } });
+        await abrirGoogle(false);
         return null;
       }
       return error === 'access_denied' ? 'Has cancelado la entrada con Google.' : 'No se pudo entrar con Google. Prueba otra vez.';
@@ -265,6 +300,14 @@ function backendSupabase(url: string, clave: string): Backend {
       const { error } = await sb.from('denuncias_sitios').insert({ sitio_id: id });
       if (error && error.code !== '23505') throw new Error('No se pudo enviar la denuncia.');
     },
+    async guardarDispositivo(token, plataforma) {
+      await yo();
+      const { error } = await sb.from('dispositivos').upsert(
+        { token, plataforma, actualizado: new Date().toISOString() },
+        { onConflict: 'token' },
+      );
+      if (error) throw new Error('No se pudieron activar los avisos. Prueba otra vez.');
+    },
   };
 }
 
@@ -328,6 +371,7 @@ function backendLocal(): Backend {
     async proponerSitio(ciudad, s) { const d = leer(); (d.sitios ??= []).push({ ...s, id: crypto.randomUUID(), mio: true, ciudad }); escribir(d); },
     async borrarSitio(id) { const d = leer(); d.sitios = (d.sitios ?? []).filter(s => s.id !== id); escribir(d); },
     async denunciarSitio() { /* en local no hay a quién avisar */ },
+    async guardarDispositivo() { /* en local no hay avisos */ },
   };
 }
 
