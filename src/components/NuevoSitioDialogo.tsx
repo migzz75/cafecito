@@ -126,7 +126,7 @@ export function NuevoSitioDialogo({ ciudad, cafes, ll, oculto, onMarcarMapa, onU
               placeholder="Mini, con plantas por todas partes y matcha latte de 10." onChange={e => setDescripcion(e.target.value)} />
           </div>
           {error && <p className="error" role="alert">{error}</p>}
-          <p className="nota-gris">Se publica al momento y de forma anónima. Si alguien ve algo raro, puede denunciarlo.</p>
+          <p className="nota-gris">Se publica al momento, sin tu nombre. Si alguien ve algo raro, puede denunciarlo.</p>
           <div className="sos-botones">
             <button className="boton grande" type="submit" disabled={enviando}>{enviando ? 'Añadiendo…' : 'Añadir sitio'}</button>
           </div>

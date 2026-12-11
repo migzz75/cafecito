@@ -5,7 +5,7 @@ import { eur } from '../lib/geo';
 import { Mascota } from './Mascota';
 import { PrecioSlider } from './Filtros';
 import { Icono } from './Icono';
-import { CuentaGoogle } from './CuentaGoogle';
+import type { Cuenta } from '../lib/opiniones';
 
 interface Props {
   ciudad: Ciudad;
@@ -21,6 +21,8 @@ interface Props {
   instalar: { puede: boolean; esIOS: boolean; instalada: boolean; instalar: () => Promise<boolean> };
   onAyudaIOS: () => void;
   buscando: boolean;
+  cuenta: Cuenta | null;
+  onCuenta: () => void;
 }
 
 export function Inicio(p: Props) {
@@ -32,11 +34,19 @@ export function Inicio(p: Props) {
   return (
     <main className="inicio">
       <div className="inicio-texto">
-        <label className="ciudad-pegatina">
-          <select aria-label="Ciudad" value={ciudad.id} onChange={e => p.onCiudad(e.target.value)}>
-            {Object.values(CIUDADES).map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}
-          </select>
-        </label>
+        <div className="inicio-pegatinas">
+          <label className="ciudad-pegatina">
+            <select aria-label="Ciudad" value={ciudad.id} onChange={e => p.onCiudad(e.target.value)}>
+              {Object.values(CIUDADES).map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}
+            </select>
+          </label>
+          <button className="cuenta-pegatina" onClick={p.onCuenta} aria-label={p.cuenta?.google ? 'Tu cuenta' : 'Entrar con Google'}>
+            {p.cuenta?.google && p.cuenta.foto
+              ? <img src={p.cuenta.foto} alt="" width={26} height={26} referrerPolicy="no-referrer" />
+              : <Icono id="persona" size={18} />}
+            <span>{p.cuenta?.google ? (p.cuenta.nombre?.split(' ')[0] ?? 'Tú') : 'Entrar'}</span>
+          </button>
+        </div>
         <h1>¿Cafe&shy;cito?</h1>
         <p className="lema">Encuentra café cerca de ti sin dejarte el sueldo. Con portátil, con foto, de especialidad o con cinnamon roll.</p>
 
@@ -83,17 +93,18 @@ export function Inicio(p: Props) {
             Instalar app
           </button>
         )}
-        <CuentaGoogle />
         <a className="enlace privacidad" href="privacidad.html">Privacidad</a>
       </div>
 
       <div className="inicio-taza" aria-hidden="true">
         <svg viewBox="0 0 200 200">
-          <path className="vapor" d="M78 52c-8-12 8-18 0-32M100 48c-8-12 8-18 0-32M122 52c-8-12 8-18 0-32" />
-          <path className="taza" d="M44 72h112v42a52 52 0 0 1-52 52h-8a52 52 0 0 1-52-52z" />
-          <path className="asa" d="M156 86h10a20 20 0 0 1 0 40h-14" />
-          <ellipse className="cafe" cx="100" cy="74" rx="52" ry="7" />
-          <path className="plato" d="M28 176h144" />
+          <path className="vapor" d="M76 34c-8-12 8-18 0-30M96 30c-8-12 8-18 0-30M116 34c-8-12 8-18 0-30" />
+          <circle className="plato" cx="96" cy="118" r="76" />
+          <path className="asa" d="M150 102h18a16 16 0 0 1 0 32h-18" />
+          <circle className="taza" cx="96" cy="118" r="57" />
+          <circle className="cafe" cx="96" cy="118" r="43" />
+          <path className="corazon" transform="translate(96 118) scale(.36) translate(-256 -256)"
+            d="M256 330c-40-26-70-52-70-86a34 34 0 0 1 70-14 34 34 0 0 1 70 14c0 34-30 60-70 86z" />
         </svg>
       </div>
     </main>

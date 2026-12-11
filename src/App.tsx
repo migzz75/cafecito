@@ -20,7 +20,9 @@ import { ValorarDialogo } from './components/ValorarDialogo';
 import { useOpiniones } from './hooks/useOpiniones';
 import { NuevoSitioDialogo } from './components/NuevoSitioDialogo';
 import { Avisos } from './components/Avisos';
-import { backend } from './lib/opiniones';
+import { Bienvenida, bienvenidaPendiente, type ModoBienvenida } from './components/Bienvenida';
+import { useCuenta } from './hooks/useCuenta';
+import { backend, PEDIR_CUENTA } from './lib/opiniones';
 import type { TagId } from './data/tipos';
 
 /* El mapa (MapLibre) pesa: se carga solo al entrar a explorar */
@@ -108,7 +110,28 @@ export default function App() {
   }, [ciudad, resumen, sitiosGente]);
 
   /* Añadir sitio: el punto se pone con el GPS o tocando el mapa */
-  const abrirNuevoSitio = () => setNuevoSitio({ ll: null, oculto: false });
+  /* Cuenta: la bienvenida sale la primera vez; aportar sin cuenta abre el login */
+  const { cuenta } = useCuenta();
+  const [bienvenida, setBienvenida] = useState<{ modo: ModoBienvenida; paso?: 'cuenta' | 'permisos' } | null>(() => {
+    const paso = bienvenidaPendiente();
+    return paso ? { modo: 'inicio', paso } : null;
+  });
+  useEffect(() => {
+    const pedir = () => setBienvenida(b => b ?? { modo: 'aportar' });
+    window.addEventListener(PEDIR_CUENTA, pedir);
+    return () => window.removeEventListener(PEDIR_CUENTA, pedir);
+  }, []);
+  const cerrarBienvenida = useCallback(() => setBienvenida(null), []);
+  /** Antes de abrir algo para aportar: sin cuenta de Google, se pide primero */
+  const conCuenta = (accion: () => void) => {
+    if (backend.remoto && !cuenta?.google) { setBienvenida({ modo: 'aportar' }); return; }
+    accion();
+  };
+  const dialogoBienvenida = bienvenida && (
+    <Bienvenida key={bienvenida.modo} modo={bienvenida.modo} paso={bienvenida.paso} onCerrar={cerrarBienvenida} />
+  );
+
+  const abrirNuevoSitio = () => conCuenta(() => setNuevoSitio({ ll: null, oculto: false }));
   const gpsParaSitio = async () => {
     const { ll, cancelada } = await localizar();
     if (cancelada) return;
@@ -293,7 +316,8 @@ export default function App() {
         <Inicio ciudad={ciudad} onCiudad={cambiarCiudad} perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
           precioMax={f.precioMax} onPrecio={v => set({ precioMax: v })}
           onCerca={cercaDeMi} onSos={pedirSos} onExplorar={() => { setVista('mapa'); irA('explorar'); }}
-          instalar={instalar} onAyudaIOS={() => setAyudaIOS(true)} buscando={estado === 'buscando' && !sos} />
+          instalar={instalar} onAyudaIOS={() => setAyudaIOS(true)} buscando={estado === 'buscando' && !sos}
+          cuenta={cuenta} onCuenta={() => setBienvenida({ modo: 'cuenta' })} />
         {dialogoPerfil && (
           <PerfilDialogo perfil={perfil} ajustes={ajustes} editar={dialogoPerfil === 'editar'}
             onElegir={elegirPerfil} onGuardarAjustes={guardarPerfil} onCerrar={() => setDialogoPerfil(null)} />
@@ -305,7 +329,7 @@ export default function App() {
             onMarcarMapa={() => { setSos(null); irA('explorar'); setVista('mapa'); setMarcando('sos'); }} />
         )}
         {ayudaIOS && <AyudaIOS onCerrar={() => setAyudaIOS(false)} />}
-        <Avisos />
+        {dialogoBienvenida ?? <Avisos />}
       </>
     );
   }
@@ -314,7 +338,7 @@ export default function App() {
     <div className="app" data-vista={vista}>
       <header className="barra">
         <button className="volver" onClick={() => irA('inicio')} aria-label="Volver al inicio">‹ Inicio</button>
-        <button className="logo" onClick={() => irA('inicio')} aria-label="Ir al inicio">Cafecito</button>
+        <button className="logo" onClick={() => irA('inicio')} aria-label="Ir al inicio"><img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" />Cafecito</button>
         <select className="ciudad" aria-label="Ciudad" value={ciudadId}
           onChange={e => {
             if (e.target.value.startsWith('pronto:')) { setAviso(`${e.target.value.slice(7)} todavía no, pero está en la lista.`); return; }
@@ -366,7 +390,7 @@ export default function App() {
           {lista.length ? lista.map(c => (
             <Ficha key={c.id} cafe={c} ciudad={ciudad.nombre} yo={yo} tagsActivos={resaltar}
               fav={favs.has(c.id)} onFav={() => toggle(c.id)} sel={c.id === selValido} onVerMapa={() => verEnMapa(c)}
-              onValorar={fotos => setValorando({ cafe: c, fotos })}
+              onValorar={fotos => (fotos ? setValorando({ cafe: c, fotos }) : conCuenta(() => setValorando({ cafe: c, fotos })))}
               onBorrar={() => void borrarSitio(c)} onDenunciar={() => void denunciarSitio(c)} />
           )) : (
             <div className="vacio"><b>Cero resultados, literal.</b>Afloja algún filtro y vuelve a probar.</div>
@@ -391,7 +415,7 @@ export default function App() {
               ? <Ficha cafe={cafeSel} ciudad={ciudad.nombre} yo={yo} tagsActivos={resaltar} fav={favs.has(cafeSel.id)} onFav={() => toggle(cafeSel.id)}
                 resumen={fichaMapaAbierta !== cafeSel.id}
                 onVerFicha={() => setFichaMapaAbierta(id => id === cafeSel.id ? null : cafeSel.id)}
-                onValorar={fotos => setValorando({ cafe: cafeSel, fotos })}
+                onValorar={fotos => (fotos ? setValorando({ cafe: cafeSel, fotos }) : conCuenta(() => setValorando({ cafe: cafeSel, fotos })))}
                 onBorrar={() => void borrarSitio(cafeSel)} onDenunciar={() => void denunciarSitio(cafeSel)} />
               : <p className="vacio">Toca un pin y te enseñamos el sitio.</p>}
           </div>
@@ -422,6 +446,7 @@ export default function App() {
           onVerMapa={c => { setSos(null); verEnMapa(c); }}
           onMarcarMapa={() => { setSos(null); setVista('mapa'); setMarcando('sos'); }} />
       )}
+      {dialogoBienvenida}
     </div>
   );
 }

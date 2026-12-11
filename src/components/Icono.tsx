@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 export type IconoId = 'portatil' | 'insta' | 'especialidad' | 'canela' | 'terraza' | 'tieso' | 'ajustes' | 'brunch' | 'vegano' | 'matcha'
-  | 'buscar' | 'cerca' | 'mapa' | 'pin' | 'rayo' | 'flecha';
+  | 'buscar' | 'cerca' | 'mapa' | 'pin' | 'rayo' | 'flecha' | 'persona';
 
 /* Iconos de trazo propios, en currentColor para que tomen el color del contexto */
 const TRAZOS: Record<IconoId, ReactNode> = {
@@ -21,6 +21,7 @@ const TRAZOS: Record<IconoId, ReactNode> = {
   pin: <><path d="M18.5 9.5c0 4.4-6.5 10.5-6.5 10.5S5.5 13.9 5.5 9.5a6.5 6.5 0 1 1 13 0Z" /><circle cx="12" cy="9.5" r="2" /></>,
   rayo: <path d="m13.5 2.5-8 10h6l-.8 9 8.3-11h-6z" />,
   flecha: <path d="M4.5 12h15m-5.5-5.5 5.5 5.5-5.5 5.5" />,
+  persona: <><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6" /></>,
 };
 
 export function Icono({ id, size = 20, className }: { id: IconoId; size?: number; className?: string }) {

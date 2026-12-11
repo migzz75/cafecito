@@ -86,6 +86,9 @@ export interface Backend {
 /** Enlace con el que Google vuelve al APK (declarado en AndroidManifest.xml y permitido en Supabase) */
 export const VUELTA_APP = 'es.cafecito.app://login';
 
+/** Evento que lanza el acceso a datos cuando hace falta entrar con Google para aportar */
+export const PEDIR_CUENTA = 'cafecito:pedir-cuenta';
+
 const esTag = (t: string): t is TagId => t in TAGS;
 const vacio = (): Resumen => ({ votos: 0, notas: {}, precios: 0, precioMediano: null, portada: null, etiquetas: {} });
 
@@ -125,7 +128,18 @@ function backendSupabase(url: string, clave: string): Backend {
     return true;
   }
 
-  /** Usuario anónimo: se crea la primera vez que alguien valora, sube una foto o añade un sitio. */
+  /**
+   * Aportar (valorar, fotos, votos, denuncias, sitios) exige cuenta de Google: así no se puede votar con multicuentas.
+   * Si no la hay, se pide a la app que abra el login (evento PEDIR_CUENTA) y la acción no sigue.
+   */
+  async function conCuenta(): Promise<string> {
+    const u = (await sb.auth.getSession()).data.session?.user;
+    if (u && !u.is_anonymous) return u.id;
+    window.dispatchEvent(new CustomEvent(PEDIR_CUENTA));
+    throw new Error('Entra con Google para valorar, subir fotos o proponer sitios.');
+  }
+
+  /** Usuario anónimo (solo para registrar el móvil para avisos): se crea la primera vez que hace falta. */
   async function yo(): Promise<string> {
     const { data } = await sb.auth.getSession();
     if (data.session) {
@@ -228,7 +242,7 @@ function backendSupabase(url: string, clave: string): Backend {
       return { v, tags: (etqs ?? []).map(e => e.tag).filter(esTag) };
     },
     async guardar(cafeId, ciudad, v, tags) {
-      const user_id = await yo();
+      const user_id = await conCuenta();
       const { error } = await sb.from('valoraciones').upsert(
         { cafe_id: cafeId, ciudad, user_id, ...v, actualizado: new Date().toISOString() },
         { onConflict: 'cafe_id,user_id' },
@@ -253,14 +267,14 @@ function backendSupabase(url: string, clave: string): Backend {
       return (data ?? []).map(f => ({ id: f.id, url: urlFoto(f.ruta), mia: f.user_id === uid, votos: f.votos, votada: votadas.has(f.id) }));
     },
     async votarFoto(fotoId, votar) {
-      await yo();
+      await conCuenta();
       const { error } = votar
         ? await sb.from('fotos_votos').insert({ foto_id: fotoId })
         : await sb.from('fotos_votos').delete().eq('foto_id', fotoId);
       if (error && error.code !== '23505') throw new Error('No se pudo guardar tu voto.');
     },
     async subirFoto(cafeId, ciudad, imagen) {
-      const uid = await yo();
+      const uid = await conCuenta();
       const ruta = `${uid}/${cafeId}-${Date.now()}.jpg`;
       const up = await sb.storage.from('fotos').upload(ruta, imagen, { contentType: 'image/jpeg', upsert: false });
       if (up.error) throw new Error('No se pudo subir la foto. Prueba con otra o más tarde.');
@@ -268,7 +282,7 @@ function backendSupabase(url: string, clave: string): Backend {
       if (error) throw new Error('La foto se subió pero no se pudo guardar. Prueba otra vez.');
     },
     async denunciar(fotoId) {
-      await yo();
+      await conCuenta();
       const { error } = await sb.from('denuncias').insert({ foto_id: fotoId });
       if (error && error.code !== '23505') throw new Error('No se pudo enviar la denuncia.');
     },
@@ -283,7 +297,7 @@ function backendSupabase(url: string, clave: string): Backend {
       }));
     },
     async proponerSitio(ciudad, s) {
-      await yo();
+      await conCuenta();
       const { error } = await sb.from('sitios').insert({
         ciudad, nombre: s.nombre, zona: s.zona, direccion: s.direccion, lat: s.ll[0], lng: s.ll[1],
         precio: s.precio, tags: s.tags, descripcion: s.descripcion, instagram: s.instagram || null,
@@ -291,12 +305,12 @@ function backendSupabase(url: string, clave: string): Backend {
       if (error) throw new Error(error.message.includes('Demasiados') ? 'Has añadido muchos sitios hoy. Prueba mañana.' : 'No se pudo añadir el sitio. Prueba otra vez.');
     },
     async borrarSitio(id) {
-      await yo();
+      await conCuenta();
       const { error } = await sb.from('sitios').delete().eq('id', id);
       if (error) throw new Error('No se pudo borrar el sitio.');
     },
     async denunciarSitio(id) {
-      await yo();
+      await conCuenta();
       const { error } = await sb.from('denuncias_sitios').insert({ sitio_id: id });
       if (error && error.code !== '23505') throw new Error('No se pudo enviar la denuncia.');
     },
