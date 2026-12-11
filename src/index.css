@@ -111,6 +111,8 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .resumen .anadir { padding-inline: 12px; }
 .orden { margin-left: auto; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .nota-gris { margin: 0; font-size: .88rem; color: var(--muted); }
+.cuenta { display: grid; gap: 6px; justify-items: start; }
+.cuenta-foto { width: 24px; height: 24px; border-radius: 50%; vertical-align: middle; margin-right: 6px; }
 .seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--chip); }
 .seg button { cursor: pointer; border: 0; background: none; min-height: 38px; padding: 6px 13px; border-radius: 9px; font-weight: 700; }
 .seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .15); }

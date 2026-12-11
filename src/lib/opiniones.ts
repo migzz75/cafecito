@@ -47,9 +47,24 @@ export interface SitioGente {
 }
 export type NuevoSitio = Omit<SitioGente, 'id' | 'mio'>;
 
+/** Cuenta con la que se ha entrado. Sin cuenta de Google se sigue siendo anónimo. */
+export interface Cuenta {
+  google: boolean;
+  nombre: string | null;
+  foto: string | null;
+}
+
 export interface Backend {
   /** true si se comparte con todos (Supabase); false en el modo local de pruebas */
   remoto: boolean;
+  cuenta(): Promise<Cuenta | null>;
+  /** Avisa cuando se entra o se sale. Devuelve la función para dejar de escuchar. */
+  alCambiarCuenta(cb: () => void): () => void;
+  /** Lleva a Google. Si eras anónimo, tus valoraciones y fotos pasan a tu cuenta. */
+  entrarGoogle(): Promise<void>;
+  /** Al volver de Google: resuelve los casos raros. Devuelve un aviso para enseñar, o null. */
+  vueltaDeGoogle(): Promise<string | null>;
+  salir(): Promise<void>;
   resumen(ciudad: string): Promise<Record<string, Resumen>>;
   mia(cafeId: string): Promise<{ v: Valoracion | null; tags: TagId[] }>;
   guardar(cafeId: string, ciudad: string, v: Valoracion, tags: TagId[]): Promise<void>;
@@ -81,7 +96,10 @@ export async function comprimir(archivo: File, lado = 1600, calidad = 0.82): Pro
 
 /* ---------- Supabase ---------- */
 function backendSupabase(url: string, clave: string): Backend {
-  const sb: SupabaseClient = createClient(url, clave, { auth: { persistSession: true, autoRefreshToken: true } });
+  // PKCE: Google vuelve con ?code= y no pisa el #explorar de la navegación de la app
+  const sb: SupabaseClient = createClient(url, clave, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' } });
+  /** Google devuelve aquí: la misma página en la que se estaba (web publicada o localhost) */
+  const volver = () => location.origin + location.pathname;
 
   /** Usuario anónimo: se crea la primera vez que alguien valora, sube una foto o añade un sitio. */
   async function yo(): Promise<string> {
@@ -100,6 +118,48 @@ function backendSupabase(url: string, clave: string): Backend {
 
   return {
     remoto: true,
+    async cuenta() {
+      const u = (await sb.auth.getSession()).data.session?.user;
+      if (!u) return null;
+      const m = u.user_metadata ?? {};
+      return {
+        google: (u.identities ?? []).some(i => i.provider === 'google'),
+        nombre: m.full_name || m.name || null,
+        foto: m.avatar_url || m.picture || null,
+      };
+    },
+    alCambiarCuenta(cb) {
+      const { data } = sb.auth.onAuthStateChange(() => { setTimeout(cb, 0); });
+      return () => data.subscription.unsubscribe();
+    },
+    async entrarGoogle() {
+      const u = (await sb.auth.getSession()).data.session?.user;
+      const options = { redirectTo: volver() };
+      // Anónimo: se le añade Google a su mismo usuario, así no pierde valoraciones, fotos ni sitios
+      if (u?.is_anonymous) {
+        const { error } = await sb.auth.linkIdentity({ provider: 'google', options });
+        if (!error) return;
+      }
+      const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options });
+      if (error) throw new Error('No se pudo abrir Google. Prueba otra vez.');
+    },
+    async vueltaDeGoogle() {
+      const q = new URLSearchParams(location.search);
+      const h = new URLSearchParams(location.hash.slice(1));
+      const codigo = q.get('error_code') || h.get('error_code');
+      const error = codigo || q.get('error') || h.get('error');
+      if (!error) return null;
+      history.replaceState(null, '', location.pathname);
+      // Esa cuenta de Google ya estaba en Cafecito (p. ej. desde otro móvil): se entra en ella
+      if (codigo === 'identity_already_exists') {
+        await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: volver() } });
+        return null;
+      }
+      return error === 'access_denied' ? 'Has cancelado la entrada con Google.' : 'No se pudo entrar con Google. Prueba otra vez.';
+    },
+    async salir() {
+      await sb.auth.signOut({ scope: 'local' });
+    },
     async resumen(ciudad) {
       const [{ data: filas, error }, { data: fotos }, { data: etqs }] = await Promise.all([
         sb.from('resumen_valoraciones').select('*').eq('ciudad', ciudad),
@@ -223,6 +283,11 @@ function backendLocal(): Backend {
 
   return {
     remoto: false,
+    async cuenta() { return null; },
+    alCambiarCuenta() { return () => {}; },
+    async entrarGoogle() { throw new Error('En el modo local de pruebas no hay cuentas.'); },
+    async vueltaDeGoogle() { return null; },
+    async salir() { /* en local no hay cuentas */ },
     async resumen(ciudad) {
       const d = leer();
       const out: Record<string, Resumen> = {};

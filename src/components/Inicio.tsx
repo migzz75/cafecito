@@ -5,6 +5,7 @@ import { eur } from '../lib/geo';
 import { Mascota } from './Mascota';
 import { PrecioSlider } from './Filtros';
 import { Icono } from './Icono';
+import { CuentaGoogle } from './CuentaGoogle';
 
 interface Props {
   ciudad: Ciudad;
@@ -82,6 +83,7 @@ export function Inicio(p: Props) {
             Instalar app
           </button>
         )}
+        <CuentaGoogle />
       </div>
 
       <div className="inicio-taza" aria-hidden="true">
