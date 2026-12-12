@@ -74,3 +74,23 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 - **Santagloria Coffee & Bakery** (Gran Vía 10) · cadena barcelonesa, mismo criterio que en Vitoria · dic 2026
 - **Plumo** · sale en guías pero Maps no lo encuentra · dic 2026
 - **La Casa del Café** · 4,8 (26) · aún pocas reseñas · dic 2026
+
+## Zaragoza
+
+- **Veintiuno Coffee** (P.º Fernando el Católico 21) · 4,5 (2.190) · cerrado temporalmente en Maps; entran los de Lagasca y Albareda · dic 2026
+- **Q' Chevere Café 2D** (Santa Catalina 1) · 4,7 (669) · cerrado temporalmente · dic 2026
+- **Fika by la mar de dulce** · 4,7 (519) · cerrado temporalmente · dic 2026
+- **BOH.CAFFÈ, Crazy Cakes, Le Petit Coin** · cerrados permanentemente · dic 2026
+- **Marianela** (Manifestación 23) · 4,5 (1.661) · en las reseñas pesan más las copas y la cerveza que el café; revisar · dic 2026
+- **Palmaria Café** (Pl. San Pedro Nolasco 6) · 4,3 (919) · tema principal «copas», más bar que cafetería; revisar · dic 2026
+- **La Bendita** (Coso 66) · 4,2 (4.972) · no llega al 4,3 y no es café histórico (aunque sus tartas son famosas); revisar · dic 2026
+- **Gran Café Zaragozano** · 3,9 (3.569) · ficha de pub; no consta que sea café histórico · dic 2026
+- **Pistacho Bakery & Coffee** · 4,2 (626) · no pasa el listón · dic 2026
+- **Le Cocó Café** · 3,3 · **Doña Hipólita** · 3,5-4,0 · no pasan el listón · dic 2026
+- **La Clandestina, Tik Tak House** · restaurantes · dic 2026
+- **Formidable Café Bar** · 4,6 (417) · ficha de bar que no carga en Maps para comprobarla · dic 2026
+- **La Ciclería** (Gavín 6) · 4,7 (541) · taller de bicis con cafetería; curioso, pero no es cafetería · dic 2026
+- **Dulce Tentación** (Escoriaza y Fabro 22) · 4,9 (356) · cafetería venezolana de barrio, encaje joven flojo · dic 2026
+- **Cafetería Goldie, La Tartine Gourmande** · 4,5-4,6 (~100) · pocas reseñas de café, más barrio o catering · dic 2026
+- **Maje Sandwich Club** · 6 reseñas, recién abierto · dic 2026
+- **Deseo Espresso** · tienda de café sin cafetería, 41 reseñas · dic 2026
