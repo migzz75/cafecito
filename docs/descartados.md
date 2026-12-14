@@ -94,3 +94,23 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 - **Cafetería Goldie, La Tartine Gourmande** · 4,5-4,6 (~100) · pocas reseñas de café, más barrio o catering · dic 2026
 - **Maje Sandwich Club** · 6 reseñas, recién abierto · dic 2026
 - **Deseo Espresso** · tienda de café sin cafetería, 41 reseñas · dic 2026
+
+## Valencia
+
+- **Casa Raíz** (Pintor Salvador Abril 34) · 4,2 (685) · no pasa el listón · dic 2026
+- **La Más Bonita Ruzafa** (Cadis 61) · 4,2 (1.925) · no pasa el listón · dic 2026
+- **Federal Café** (Ambaixador Vich 15) · 3,9 (4.010) · no pasa el listón y no es café histórico · dic 2026
+- **Ubik Café** (Literat Azorín 13) · 4,3 (4.939) · librería-bar abierta hasta la 0:30; las reseñas hablan de libros, conciertos y vermut, no de café; revisar · dic 2026
+- **Café de las Horas** (Comte d'Almodóvar 1) · 4,5 (11.126) · ficha de coctelería, famosa por el agua de Valencia; revisar (decoración muy de foto) · dic 2026
+- **El Siglo** (Pl. Santa Caterina 11) · 3,6 (694) · hoy es restaurante de paellas · dic 2026
+- **Retrogusto Coffeemates** · Maps solo da la dirección, sin ficha de local · dic 2026
+- **Alice Coffee & Brunch, Paz Café** (por su nombre) · Maps no los encontraba bien; Paz Café (Pl. d'Hondures 20, 4,9 (210)) sí aparece, pero sus reseñas hablan de parque infantil y juguetes: más familiar; revisar · dic 2026
+- **Westy Speciality Coffee Roasters** · 4,9 (181) · cerrado temporalmente · dic 2026
+- **HAVEN** (Quatre Carreres) · 4,5 (246) · ficha de restaurante y reseñas de familias con niños; encaje joven flojo · dic 2026
+- **Brewtalist Coffee Hub** (Baldoví 2) · 4,9 (189) · más tienda y escuela de café (talleres, máquinas) que cafetería; revisar · dic 2026
+- **Ikore Kofi Ruzafa** (Mercado de Ruzafa) · 4,6 (231) · barra dentro del mercado, ficha de «Tienda de café»; revisar · dic 2026
+- **Enrolla2** (Gran Vía Ramón y Cajal 37) · 5,0 (497) · pastelería de rollos de canela; no consta que tenga mesas · dic 2026
+- **Sahiala Cakes** (Dr. Manuel Candela 65) · 4,9 (935) · pastelería-cafetería venezolana (tres leches, tartas de cumpleaños), mismo criterio que Dulce Tentación en Zaragoza; revisar · dic 2026
+- **Syra Coffee** · cadena barcelonesa, mismo criterio que Santagloria · dic 2026
+- **Elixir, Riot** · solo para llevar · dic 2026
+- **Sin comprobar todavía** (salieron en Vereda o Gemini; para una segunda tanda): Cítrico, Singular Coffee, Quesarte, Mascarpone Tiramisú, Vibracafe, Chill Coffee, Brass Coffee, La Carta Café, CYNA LAB, El Coffi del Carmen, Cookie Vlc, La Croissanteria Paris, Mayan, Bikini Cabanyal, Raíces, Five Coffee, CoffeeCycle, Coffee and Bikes, VUKA, Nico, % Kopi, esco, Aires Café, Paper Cup, Oh My God · dic 2026

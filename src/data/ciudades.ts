@@ -5,10 +5,11 @@ import { bilbao } from './bilbao';
 import { vitoria } from './vitoria';
 import { logrono } from './logrono';
 import { zaragoza } from './zaragoza';
+import { valencia } from './valencia';
 import { pasaListon } from './liston';
 
 /** Ciudades activas. Para abrir una nueva: crear su archivo de datos y añadirla aquí. */
-export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia, bilbao, vitoria, logrono, zaragoza };
+export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia, bilbao, vitoria, logrono, zaragoza, valencia };
 
 /* En desarrollo: avisa si algún sitio de los datos no pasa el listón de calidad */
 if (import.meta.env.DEV) {
@@ -19,7 +20,7 @@ if (import.meta.env.DEV) {
 }
 
 export const PROXIMAMENTE = [
-  'Valencia', 'Madrid',
+  'Madrid',
   'Barcelona', 'Granada', 'Salamanca', 'Sevilla', 'Málaga',
 ];
 
