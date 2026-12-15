@@ -146,3 +146,16 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 - **Croissaluna, Martín Tostador, Sana Locura, Logic Coffee, Breaking Coffee, Osom Chamberí** · Maps no da la ficha buscando por nombre · dic 2026
 - **Nolita** (Chamberí 4,5 (954) y Fuencarral 4,5 (345)) y **Friends in Common** (4,4 (177)) · la ficha no se pudo leer; revisar a mano · dic 2026
 - **Petit Pum Pum, Monkee Koffee** · café para llevar o sitio mínimo (barra y una mesa, según las guías); sin comprobar en Maps · dic 2026
+
+## Barcelona (tandas 1-2)
+
+- **Federal Cafè Sant Antoni** (Parlament 39) · 4,0 (3.710) · no pasa el listón · dic 2026
+- **Right Side Coffee Bar** (Arc de Sant Ramon del Call 11) · 4,2 (3.052) · no pasa el listón, aunque las guías lo ponen entre los mejores · dic 2026
+- **NEØ Coffee House** (Olzinelles 29, Sants) · cerrado permanentemente · dic 2026
+- **Cafés El Magnífico** (Argenteria 64) · 4,6 (1.754) · la ficha es de tienda de café y la guía dice que es un tostadero que también sirve café; sin sitio claro para sentarse, revisar · dic 2026
+- **Elsa y Fred** (Rec Comtal 11) · 4,5 (6.798) · restaurante (bravas, pulpo, sangría) · dic 2026
+- **Milk** (Gignàs 21) · 4,7 (7.772) · ficha de taberna, brunch de día y bar de noche; no se pudieron leer las reseñas, revisar · dic 2026
+- **Onna Coffee** (Gràcia) y **Alsur Café** (Born) · salen en guías pero Maps no da la ficha buscando por nombre · dic 2026
+- **Dalston Coffee, Bon Mercat** · según Time Out, para llevar o con apenas sitio; sin comprobar en Maps · dic 2026
+- **Syra Coffee** · cadena barcelonesa con más de 40 locales; mismo criterio que Santagloria · dic 2026
+- **Billy Brunch, Berry Brunch, Imperio Brunch, EatMyTrip** · cadenas de brunch muy turísticas con miles de reseñas; sin comprobar · dic 2026
