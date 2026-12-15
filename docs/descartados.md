@@ -135,5 +135,14 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 - **FELIZ COFFEE TO GO** (Lope de Vega 2) · 4,8 (217) · café para llevar, sitio muy pequeño; revisar más adelante · dic 2026
 - **Chocolat Madrid** (Huertas 59) · 4,4 (3.251) · churrería de desayunos para turistas; ya está San Ginés como clásico · dic 2026
 - **Pastelería La Mallorquina** (Puerta del Sol 8) · 4,1 (14.015) · clásico, pero la ficha es de pastelería y no confirma sitio para sentarse; revisar · dic 2026
-- **Para la tanda de Chamberí / Salamanca:** Maison Matcha (Covarrubias 13 · 4,7 (146)), NAJI Specialty Coffee (Cardenal Cisneros 39 · 4,8 (3.130)), East Crema Conde (Conde de Peñalver 20 · 4,8 (326)), y de las guías The Fix, Monkee Koffee, Santa Kafeina, Hola Coffee Lagasca · dic 2026
-- **Sin comprobar aún (búsqueda por zona en Maps, Centro):** Despacito, Maanna café.cacao, MASAMUNE, Sole Mio, ZÉFIR, Mö Matcha, Rut Café, Doku toku, ALCHEMY, DABOV, Pastora, Lilo Brunch, BYOKO, Le Praliné, Zenith Caffè, Costanza Café · dic 2026
+
+## Madrid (tandas 2-5: Chamberí, resto del Centro, Salamanca, Retiro, Arganzuela)
+
+- **Toma Café 2** (Santa Feliciana 5) · 4,1 (1.987) · no pasa el listón (el de la Palma sí está) · dic 2026
+- **Toma Café 3 / Proper Sound** (Raimundo Lulio 16) · 4,3 (208) · café de mañana y vino con DJ por la noche; las reseñas hablan sobre todo del vino · dic 2026
+- **Rebel Café** (Ponzano 90), **Coco Mocca** (P.º de las Acacias 49) · cerrados permanentemente · dic 2026
+- **Café Run Run Run** (Pl. de Juan Zorrilla 1) · 4,7 (3.465) · restaurante de menú del día · dic 2026
+- **Kavovar** (Pl. Luca de Tena 11) · 4,9 (638) · restaurante ucraniano · dic 2026
+- **Croissaluna, Martín Tostador, Sana Locura, Logic Coffee, Breaking Coffee, Osom Chamberí** · Maps no da la ficha buscando por nombre · dic 2026
+- **Nolita** (Chamberí 4,5 (954) y Fuencarral 4,5 (345)) y **Friends in Common** (4,4 (177)) · la ficha no se pudo leer; revisar a mano · dic 2026
+- **Petit Pum Pum, Monkee Koffee** · café para llevar o sitio mínimo (barra y una mesa, según las guías); sin comprobar en Maps · dic 2026

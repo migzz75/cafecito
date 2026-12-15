@@ -2,8 +2,8 @@ import type { Ciudad } from './tipos';
 
 /*
  * Cafeterías de Madrid, elegidas por encaje con la app (gente joven), no solo por nota.
- * PRIMERA TANDA: distrito Centro (Malasaña, Conde Duque, Chueca, Salesas, Lavapiés, La Latina, Las Letras, Sol).
- * Faltan Chamberí, Salamanca, Arganzuela y demás barrios (siguientes tandas).
+ * Tandas: 1) distrito Centro; 2) Chamberí; 3) resto del Centro; 4) Salamanca, Retiro y Arganzuela; 5) repaso.
+ * Faltan barrios más alejados (Tetuán, Usera, Carabanchel…).
  * Candidatas de guías (Madrid Secreto, Trendencias, Devour Tours, IFEMA, Time Out y otras búsquedas web)
  * y de búsquedas por zona en Google Maps; todo contrastado con la ficha de Google Maps
  * (nota, dirección, pin, horario y temas de las reseñas) en diciembre de 2026. Sin Gemini en esta tanda.
@@ -455,6 +455,44 @@ export const madrid: Ciudad = {
       id: "plenti", nombre: "Plenti", zona: "Retiro", direccion: "C. de Moreto, 17",
       precio: null, fuente: "web", ll: [40.413014,-3.690169], google: [4.6,2990],
       descripcion: "Brunch con toque mexicano a un paso del Prado y del Retiro. Pide: huevos al plato, shakshuka, molletes o huevos a la mexicana. Para antes del museo; cierra a las 17:00.",
+      tags: ["brunch"],
+    },
+    /* ---- Repaso: Chamberí, Argüelles y Centro ---- */
+    {
+      id: "punto-kafe", nombre: "punto Kafé", zona: "Argüelles", direccion: "C. de Ventura Rodríguez, 3",
+      precio: null, fuente: "web", ll: [40.4258178,-3.713413], google: [4.8,883],
+      descripcion: "Especialidad y brunch junto a Plaza de España. Pide: la tarta de queso, el tiramisú o un capuchino de lavanda; hay opciones sin gluten. Para merendar con buen rollo.",
+      tags: ["especialidad","tartaqueso","brunch","singluten"],
+    },
+    {
+      id: "matematico", nombre: "MATEMATICO. Café", zona: "Chamberí", direccion: "P.º del General Martínez Campos, 23",
+      precio: null, fuente: "web", ll: [40.435184,-3.6952529], google: [4.9,118],
+      instagram: "matematico.coffee",
+      descripcion: "Especialidad de precisión en Chamberí. Pide: un flat white o un matcha, y charla con quien te lo prepara. Para el café de la mañana: abre a las 7:30; cierra los domingos.",
+      tags: ["especialidad","matcha"],
+    },
+    {
+      id: "the-miners-san-bernardo", nombre: "The Miners Coffee", zona: "Chamberí", direccion: "Glorieta de Ruiz Giménez, 5",
+      precio: null, fuente: "web", ll: [40.4297257,-3.7052314], google: [5.0,224],
+      descripcion: "Café muy de matcha en la glorieta de San Bernardo. Pide: un matcha de fresa o con leche de coco, o un iced latte. Para un café rápido; abre todos los días.",
+      tags: ["matcha","iced"],
+    },
+    {
+      id: "porte", nombre: "PORTE Coffee & Cream", zona: "Chamberí", direccion: "C. de Santa Engracia, 39",
+      precio: null, fuente: "web", ll: [40.4319312,-3.6975985], google: [4.9,307],
+      descripcion: "Especialidad y helado en Chamberí. Pide: un affogato, un matcha o un flat white, con alfajores o banana bread. Para merendar; cierra los lunes y a las 17:00.",
+      tags: ["especialidad","matcha"],
+    },
+    {
+      id: "circulo-coffee", nombre: "Círculo Coffee Studio", zona: "Chueca", direccion: "C. de las Infantas, 30",
+      precio: null, fuente: "web", ll: [40.4203812,-3.6985889], google: [4.6,849],
+      descripcion: "Café de especialidad en Chueca. Pide: un capuchino con banana bread, roll de canela o baklava; también grilled cheese. Para currar un rato con ordenador; abre todos los días.",
+      tags: ["especialidad","canela","portatil"],
+    },
+    {
+      id: "zenith-desengano", nombre: "Zenith Caffè", zona: "Malasaña", direccion: "C. del Desengaño, 24",
+      precio: null, fuente: "web", ll: [40.4211393,-3.7040696], google: [4.8,4368],
+      descripcion: "Brunch muy popular junto a Gran Vía. Pide: pancakes, shakshuka, huevos benedict, un bagel o un açaí bowl. Para el brunch del finde; cierra a las 17:00 (18:00 los findes).",
       tags: ["brunch"],
     },
   ],
