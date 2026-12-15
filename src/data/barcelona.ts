@@ -265,5 +265,73 @@ export const barcelona: Ciudad = {
       descripcion: "Especialidad con alma argentina en Poblenou. Pide: medialunas, empanadas, alfajores o un bagel. Para desayunar; cierra los domingos y los sábados a las 14:00.",
       tags: ["especialidad","bolleria"],
     },
+    /* ---- Tanda 4: repaso por zonas ---- */
+    {
+      id: "charcha", nombre: "Charcha", zona: "Gòtic", direccion: "C/ d'Avinyó, 24",
+      precio: null, fuente: "web", ll: [41.3809997,2.1770144], google: [4.8,489],
+      descripcion: "Café con mucho ambiente artístico en el Gòtic. Pide: un matcha o algo de cardamomo o pistacho. Para un café con buena música; ojo, cierra martes y miércoles y tiene horario partido.",
+      tags: ["matcha","insta"],
+    },
+    {
+      id: "dema-cafe", nombre: "Demà Café", zona: "Born", direccion: "C/ de la Barra de Ferro, 7",
+      precio: null, fuente: "web", ll: [41.3850703,2.1805789], google: [4.8,328],
+      descripcion: "Cafetería con encanto junto al Museu Picasso. Pide: un brownie o banana bread con un espresso. Para leer o escribir con buena música; abre a las 10:30 y cierra los lunes.",
+      tags: ["tranquilo","bolleria"],
+    },
+    {
+      id: "bari-coffee", nombre: "Bari Coffee", zona: "Poblenou", direccion: "C/ de Ramon Turró, 105",
+      precio: null, fuente: "web", ll: [41.3954496,2.1967861], google: [4.9,705],
+      instagram: "bari.coffeebcn",
+      descripcion: "Especialidad en Poblenou con una tarta de queso muy comentada. Pide: la tarta de queso con un matcha o un flat white; también avocado toast. Entre semana cierra a las 15:30.",
+      tags: ["especialidad","tartaqueso","matcha"],
+    },
+    {
+      id: "parcelona", nombre: "Parcelona Coffee Bar", zona: "Poblenou", direccion: "C/ de Bilbao, 68",
+      precio: null, fuente: "web", ll: [41.4040809,2.2021302], google: [4.8,542],
+      descripcion: "Café colombiano en Poblenou. Pide: pandebonos, arepas o empanadas, con un tinto; también tartas. Para un desayuno distinto; cierra los domingos.",
+      tags: ["especialidad","bolleria"],
+    },
+    {
+      id: "uli-cafe", nombre: "uli café y brunch", zona: "Poblenou", direccion: "Pg. del Taulat, 138",
+      precio: null, fuente: "web", ll: [41.4020821,2.2096236], google: [4.8,613],
+      descripcion: "Brunch cerca de la playa de Poblenou, con mucha opción vegana. Pide: un bagel, avocado toast o el cinnamon roll. Para después de la playa; cierra martes y miércoles y abre a las 11:00.",
+      tags: ["brunch","vegano","canela"],
+    },
+    {
+      id: "back-to-back", nombre: "Back to back", zona: "Poblenou", direccion: "C/ de Ramon Turró, 212",
+      precio: null, fuente: "web", ll: [41.4001589,2.2035072], google: [4.9,490],
+      descripcion: "Especialidad de barrio en Poblenou. Pide: avocado toast, un bocadillo o alfajores con un flat white; opciones veganas. Para desayunar; entre semana cierra a las 16:00.",
+      tags: ["especialidad","brunch","vegano"],
+    },
+    {
+      id: "ivettes", nombre: "Ivette's Coffee", zona: "Sant Antoni", direccion: "Av. del Paral·lel, 152",
+      precio: null, fuente: "web", ll: [41.3752688,2.1578108], google: [4.8,880],
+      descripcion: "Café de mañana con hojaldre muy comentado. Pide: algo de hojaldre, una empanada o el roll de canela. Para desayunar temprano: abre a las 7:00 y entre semana cierra a las 21:00.",
+      tags: ["bolleria","canela"],
+    },
+    {
+      id: "drops-of-jupiter", nombre: "Drops of Jupiter", zona: "Eixample", direccion: "C/ de València, 350",
+      precio: null, fuente: "web", ll: [41.3971815,2.1696206], google: [4.9,2588],
+      descripcion: "Brunch muy popular en el Eixample. Pide: huevos benedict, shakshuka, katsu-sando o los gofres de boniato. Para el brunch con amigos; abre a las 9:00.",
+      tags: ["brunch"],
+    },
+    {
+      id: "casa-taos", nombre: "CASA TAOS", zona: "Poblenou", direccion: "C/ de Pere IV, 100",
+      precio: null, fuente: "web", ll: [41.3983452,2.194277], google: [4.7,480],
+      descripcion: "Café con mucho diseño en Poblenou que de noche funciona como restaurante. Pide: huevos revueltos, quiche o french toast, con un café de especialidad. Ojo: cierra lunes y martes.",
+      tags: ["especialidad","brunch","insta","portatil"],
+    },
+    {
+      id: "bandido-cafe", nombre: "Bandido Café", zona: "Raval", direccion: "C/ de la Unió, 22",
+      precio: null, fuente: "web", ll: [41.379516,2.1731364], google: [4.9,362],
+      descripcion: "Especialidad junto a la Rambla con baristas muy queridos. Pide: un matcha, un espresso tonic o un iced latte, con medialunas o banana bread. Para un café rico; abre todos los días.",
+      tags: ["especialidad","matcha","iced"],
+    },
+    {
+      id: "laboyana", nombre: "Laboyana", zona: "Sant Antoni", direccion: "C/ de Tamarit, 115",
+      precio: null, fuente: "web", ll: [41.3765021,2.1577705], google: [4.9,190],
+      descripcion: "Café colombiano de especialidad con taller de cerámica. Pide: el cinnamon roll, pandebono o un matcha. Para un café creativo; cierra los lunes.",
+      tags: ["especialidad","canela","matcha","insta"],
+    },
   ],
 };

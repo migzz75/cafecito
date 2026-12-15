@@ -160,3 +160,5 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 - **Syra Coffee** · cadena barcelonesa con más de 40 locales; mismo criterio que Santagloria · dic 2026
 - **Billy Brunch, Berry Brunch, Imperio Brunch, EatMyTrip** · cadenas de brunch muy turísticas con miles de reseñas; sin comprobar · dic 2026
 - **Morrow Coffee** (Gran Via 403) · 4,5 (2.022) · no se pudieron leer los temas de las reseñas; revisar · dic 2026
+- **Mono Café Poblenou** (Pujades 134) · 4,6 (793) · no se pudieron leer los temas de las reseñas; revisar · dic 2026
+- **Mute Cafeteria** (Nàpols 18) · 4,9 (259) · desayunos de bocata y tapas, poco encaje joven · dic 2026
