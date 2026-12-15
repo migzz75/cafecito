@@ -114,3 +114,26 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 - **Syra Coffee** · cadena barcelonesa, mismo criterio que Santagloria · dic 2026
 - **Elixir, Riot** · solo para llevar · dic 2026
 - **Sin comprobar todavía** (salieron en Vereda o Gemini; para una segunda tanda): Cítrico, Singular Coffee, Quesarte, Mascarpone Tiramisú, Vibracafe, Chill Coffee, Brass Coffee, La Carta Café, CYNA LAB, El Coffi del Carmen, Cookie Vlc, La Croissanteria Paris, Mayan, Bikini Cabanyal, Raíces, Five Coffee, CoffeeCycle, Coffee and Bikes, VUKA, Nico, % Kopi, esco, Aires Café, Paper Cup, Oh My God · dic 2026
+
+## Madrid (tanda 1: distrito Centro)
+
+- **ACID Café** (Verónica 9) · 3,9 (2.195) · no pasa el listón · dic 2026
+- **EN BRUTO** (San Lucas 13) · 4,1 (1.386) · no pasa el listón · dic 2026
+- **La Bicicleta Café** (Pl. de San Ildefonso 9) · 4,0 (6.072) · no pasa el listón; además, copas de noche · dic 2026
+- **FEDERAL Comendadoras** (Pl. de las Comendadoras 9) · 4,0 (4.956) · no pasa el listón · dic 2026
+- **Café de la Luz** (Puebla 8) · 4,2 (4.340) · no pasa el listón; bar de cócteles por la noche · dic 2026
+- **Café del Art** (Pl. de Cascorro 9) · 4,2 (3.067) · no pasa el listón · dic 2026
+- **Demasié** (Augusto Figueroa 23) · 4,2 (485) · no pasa el listón · dic 2026
+- **Celicioso** (Hortaleza 3) · 3,8 (2.424) · no pasa el listón · dic 2026
+- **Gran Café Gijón** (P.º de Recoletos 21) · 3,5 (7.450) · no llega ni al listón de clásico · dic 2026
+- **Lolina Vintage Café** (Espíritu Santo 9) · 4,3 (1.210) · las reseñas hablan sobre todo de cócteles y vermut: bar de noche · dic 2026
+- **Boconó** (Embajadores 3), **MÜR Café** (Pl. de Cristino Martos 2), **Cafebrería ad Hoc**, **Mama Framboise** · cerrados permanentemente · dic 2026
+- **Delish Vegan Doughnuts** (Corredera Alta de San Pablo 12) · cerrado temporalmente · dic 2026
+- **Borbeen** (Concepción Jerónima 30) · en esa dirección Maps da otro local (Fuego Pampa) · dic 2026
+- **El Gordito** (Malasaña) y **Umiko Bake** · salen en guías pero Maps no los encuentra · dic 2026
+- **MadRolls** (Bernardo López García 10) · 4,5 (595) · tienda de cinnamon rolls, sin mesas claras; fuera de momento como las tiendas de tartas · dic 2026
+- **FELIZ COFFEE TO GO** (Lope de Vega 2) · 4,8 (217) · café para llevar, sitio muy pequeño; revisar más adelante · dic 2026
+- **Chocolat Madrid** (Huertas 59) · 4,4 (3.251) · churrería de desayunos para turistas; ya está San Ginés como clásico · dic 2026
+- **Pastelería La Mallorquina** (Puerta del Sol 8) · 4,1 (14.015) · clásico, pero la ficha es de pastelería y no confirma sitio para sentarse; revisar · dic 2026
+- **Para la tanda de Chamberí / Salamanca:** Maison Matcha (Covarrubias 13 · 4,7 (146)), NAJI Specialty Coffee (Cardenal Cisneros 39 · 4,8 (3.130)), East Crema Conde (Conde de Peñalver 20 · 4,8 (326)), y de las guías The Fix, Monkee Koffee, Santa Kafeina, Hola Coffee Lagasca · dic 2026
+- **Sin comprobar aún (búsqueda por zona en Maps, Centro):** Despacito, Maanna café.cacao, MASAMUNE, Sole Mio, ZÉFIR, Mö Matcha, Rut Café, Doku toku, ALCHEMY, DABOV, Pastora, Lilo Brunch, BYOKO, Le Praliné, Zenith Caffè, Costanza Café · dic 2026

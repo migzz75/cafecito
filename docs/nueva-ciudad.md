@@ -19,6 +19,8 @@ Siguiente ciudad: la primera sin marcar de `docs/ciudades-pendientes.md`. Antes 
 ## Fuentes, y qué fiarse de cada una
 
 1. **Guías web** (búsquedas tipo «mejores cafeterías de especialidad {ciudad}», «brunch {ciudad}», «cinnamon roll {ciudad}»): candidatas.
+   - **Leer las guías, no solo los títulos de la búsqueda:** artículos y webs de cafeterías chic, bonitas y de especialidad (Time Out, Madrid Secreto, Trendencias, blogs locales…). Petición del usuario (15 dic 2026).
+   - Complemento útil: búsqueda por zona en Google Maps («café de especialidad», «brunch» con el mapa centrado en cada barrio) para descubrir sitios que las guías no traen.
 2. **Gemini en el Brave del usuario** (Claude in Chrome; ahí Gemini tiene sesión y consulta Google Maps). Prompts en `docs/prompts-gemini.md`.
    - Acierta en horarios y en descubrir sitios.
    - **No fiarse** de Instagram ni de precios. Gemini sin sesión (navegador integrado) se inventa sitios: no usarlo.

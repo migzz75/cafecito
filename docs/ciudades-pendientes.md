@@ -9,7 +9,7 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [x] Logroño (`logrono`): a 1 h de Pamplona, rápida. ~15
 - [x] Zaragoza (`zaragoza`): universitaria grande. ~30
 - [x] Valencia (`valencia`): gran escena de especialidad, Erasmus. ~40
-- [ ] Madrid (`madrid`): por barrios, en 2-3 tandas (Malasaña, Lavapiés, Chamberí, La Latina…). 80-100
+- [~] Madrid (`madrid`): por barrios, en 2-3 tandas (Malasaña, Lavapiés, Chamberí, La Latina…). 80-100. Tanda 1 (distrito Centro, 27 sitios) en la rama `ciudad/madrid`; faltan Chamberí, Salamanca, Arganzuela…
 - [ ] Barcelona (`barcelona`): por barrios, en 2-3 tandas (Gràcia, Eixample, Born…). 80-100
 - [ ] Granada (`granada`): ciudad estudiante. ~20
 - [ ] Salamanca (`salamanca`): universitaria y compacta. ~15
