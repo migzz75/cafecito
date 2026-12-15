@@ -159,3 +159,4 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 - **Dalston Coffee, Bon Mercat** · según Time Out, para llevar o con apenas sitio; sin comprobar en Maps · dic 2026
 - **Syra Coffee** · cadena barcelonesa con más de 40 locales; mismo criterio que Santagloria · dic 2026
 - **Billy Brunch, Berry Brunch, Imperio Brunch, EatMyTrip** · cadenas de brunch muy turísticas con miles de reseñas; sin comprobar · dic 2026
+- **Morrow Coffee** (Gran Via 403) · 4,5 (2.022) · no se pudieron leer los temas de las reseñas; revisar · dic 2026

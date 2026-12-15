@@ -2,8 +2,8 @@ import type { Ciudad } from './tipos';
 
 /*
  * Cafeterías de Barcelona, elegidas por encaje con la app (gente joven), no solo por nota.
- * Tandas: 1) Gràcia, Eixample y Sant Antoni; 2) Born, Gòtic, Raval, Barceloneta y Poblenou.
- * Faltan Poble-sec, Sants, Sant Gervasi y barrios más alejados.
+ * Tandas: 1) Gràcia, Eixample y Sant Antoni; 2) Born, Gòtic, Raval, Barceloneta y Poblenou; 3) repaso por zonas.
+ * Faltan Sants, Sant Gervasi, Les Corts y barrios más alejados.
  * Candidatas de guías (Time Out Barcelona, Barcelona Urbana y otras búsquedas web) y de búsquedas por zona
  * en Google Maps; todo contrastado con la ficha de Google Maps (nota, dirección, pin, horario y temas de
  * las reseñas) en diciembre de 2026. Sin Gemini.
@@ -190,6 +190,80 @@ export const barcelona: Ciudad = {
       precio: null, fuente: "web", ll: [41.3809489,2.173778], google: [4.0,2676],
       descripcion: "Café histórico frente al Liceu, en plena Rambla. Pide: chocolate con churros o crema catalana. Para un café con historia; ojo, zona muy turística.",
       tags: ["clasico"],
+    },
+    /* ---- Tanda 3: más Born, Raval, Sant Antoni, Poble-sec y Poblenou ---- */
+    {
+      id: "xiloteca", nombre: "Xiloteca", zona: "Born", direccion: "C/ de la Neu de Sant Cugat, 6",
+      precio: null, fuente: "web", ll: [41.3861787,2.1804826], google: [4.9,729],
+      descripcion: "Café de especialidad y cerámica artesana en el Born, con baristas muy queridos. Pide: un flat white o un iced latte. Para un café bonito; abre todos los días.",
+      tags: ["especialidad","iced","insta"],
+    },
+    {
+      id: "sweet-lima", nombre: "Sweet Lima", zona: "Born", direccion: "C/ de la Fusina, 5",
+      precio: null, fuente: "web", ll: [41.3863924,2.1829845], google: [4.8,1358],
+      descripcion: "Café peruano en el Born con dulces que enganchan. Pide: cheesecake, algo de lúcuma o maracuyá, pie de limón, alfajores o un smoothie. Para merendar; abre todos los días.",
+      tags: ["tartaqueso","bolleria"],
+    },
+    {
+      id: "indo", nombre: "INDO Specialty Coffee", zona: "Born", direccion: "C/ del General Álvarez de Castro, 5",
+      precio: null, fuente: "web", ll: [41.3869195,2.1779715], google: [4.9,708],
+      descripcion: "Especialidad y brunch sano en el Born. Pide: un açaí bowl, gofres o avocado toast, con un matcha; opciones veganas y sin gluten. Para un brunch ligero; cierra a las 17:00.",
+      tags: ["especialidad","brunch","matcha","vegano","singluten"],
+    },
+    {
+      id: "coffee-casa", nombre: "Coffee Casa", zona: "Born", direccion: "C/ dels Carders, 25",
+      precio: null, fuente: "web", ll: [41.3868096,2.1801767], google: [4.8,2311],
+      descripcion: "Café de barrio en el Born con mucha opción vegana. Pide: el chai latte, banana bread o un latte de tiramisú; hay leche de avena. Abre todos los días hasta las 21:00.",
+      tags: ["especialidad","vegano","avena"],
+    },
+    {
+      id: "vera-cafe", nombre: "Vera Café", zona: "Born", direccion: "C/ d'En Mònec, 6",
+      precio: null, fuente: "web", ll: [41.3884151,2.1779033], google: [4.7,1229],
+      descripcion: "Especialidad y brunch en el Born, muy de portátil. Pide: un bagel, banana bread o avocado toast; también hummus. Para currar un rato; abre todos los días desde las 9:00.",
+      tags: ["especialidad","brunch","portatil"],
+    },
+    {
+      id: "nori-matcha", nombre: "NORI Matcha Stone", zona: "Raval", direccion: "C/ del Pintor Fortuny, 24",
+      precio: null, fuente: "web", ll: [41.3826745,2.1692252], google: [4.8,195],
+      descripcion: "Matcha bar con mucho diseño en el Raval. Pide: un matcha latte de blueberry o con leche de coco, un houjicha o un brownie. Para la foto; cierra los lunes.",
+      tags: ["matcha","insta"],
+    },
+    {
+      id: "casa-primate", nombre: "Casa Primate", zona: "Eixample", direccion: "C/ del Bruc, 6",
+      precio: null, fuente: "web", ll: [41.3896105,2.1760911], google: [4.8,254],
+      descripcion: "Panadería de masa madre con cafetería. Pide: una omelette, medialunas o algo de pan de masa madre. Para desayunar cerca de Urquinaona; los findes cierra a las 16:00.",
+      tags: ["bolleria","brunch"],
+    },
+    {
+      id: "paradero", nombre: ".paradero", zona: "Sant Antoni", direccion: "C/ del Comte Borrell, 107",
+      precio: null, fuente: "web", ll: [41.3797222,2.1591667], google: [4.7,1663],
+      descripcion: "Especialidad y brunch en Sant Antoni. Pide: avocado toast, un bagel, el bikini o huevos turcos, con una kombucha. Ojo: cierra lunes y martes.",
+      tags: ["especialidad","brunch"],
+    },
+    {
+      id: "flipa", nombre: "FLIPÁ", zona: "Sant Antoni", direccion: "C/ del Marquès de Campo Sagrado, 28",
+      precio: null, fuente: "web", ll: [41.37641,2.1652677], google: [4.9,1899],
+      instagram: "flipa_co",
+      descripcion: "Brunch de focaccia en Sant Antoni. Pide: focaccia, huevos benedictinos, un gofre salado o un açaí; el finde, vermut. Para el brunch con amigos; entre semana cierra a las 17:00.",
+      tags: ["brunch"],
+    },
+    {
+      id: "molinet", nombre: "Molinet Cafè Antic", zona: "Poble-sec", direccion: "C/ d'Elkano, 69",
+      precio: null, fuente: "web", ll: [41.3740653,2.1599452], google: [4.8,1466],
+      descripcion: "Brunch en un local con mucho interiorismo en Poble-sec. Pide: un bagel, waffles, la torrija o un smoothie. Para desayunar; horario partido y algunos días cierra a las 13:00.",
+      tags: ["brunch","insta"],
+    },
+    {
+      id: "season-coffee", nombre: "Season Coffee", zona: "Eixample", direccion: "C/ del Consell de Cent, 106",
+      precio: null, fuente: "web", ll: [41.3806992,2.1520824], google: [4.9,450],
+      descripcion: "Especialidad con fama de buen matcha. Pide: un matcha (también de melón), un café raf o un iced latte, con una galleta. Para un café rico; abre todos los días.",
+      tags: ["especialidad","matcha","iced","cookies"],
+    },
+    {
+      id: "ombu", nombre: "Ombú Café", zona: "Poblenou", direccion: "C/ d'Àvila, 51",
+      precio: null, fuente: "web", ll: [41.3960589,2.1963907], google: [4.9,1211],
+      descripcion: "Especialidad con alma argentina en Poblenou. Pide: medialunas, empanadas, alfajores o un bagel. Para desayunar; cierra los domingos y los sábados a las 14:00.",
+      tags: ["especialidad","bolleria"],
     },
   ],
 };
