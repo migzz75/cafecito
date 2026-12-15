@@ -1,4 +1,4 @@
-﻿# Ciudades pendientes, por orden
+# Ciudades pendientes, por orden
 
 Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de revisar y publicar.
 
