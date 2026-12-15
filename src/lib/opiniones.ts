@@ -92,16 +92,29 @@ export const PEDIR_CUENTA = 'cafecito:pedir-cuenta';
 const esTag = (t: string): t is TagId => t in TAGS;
 const vacio = (): Resumen => ({ votos: 0, notas: {}, precios: 0, precioMediano: null, portada: null, etiquetas: {} });
 
-/* ---------- Fotos: se reducen y se vuelven a codificar en el móvil (quita también los datos GPS de la foto) ---------- */
-export async function comprimir(archivo: File, lado = 1600, calidad = 0.82): Promise<Blob> {
+/* ---------- Fotos: se reducen y se vuelven a codificar en el móvil (quita también los datos GPS de la foto) ----------
+ * Objetivo: unos 150-250 KB por foto, para que el almacenamiento y el tráfico gratis de Supabase duren.
+ * Si con el tamaño y la calidad pedidos pasa de `maxBytes`, prueba con menos calidad y luego con menos lado. */
+export async function comprimir(archivo: File, lado = 1280, calidad = 0.72, maxBytes = 250_000): Promise<Blob> {
   const bmp = await createImageBitmap(archivo);
-  const k = Math.min(1, lado / Math.max(bmp.width, bmp.height));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(bmp.width * k);
-  canvas.height = Math.round(bmp.height * k);
-  canvas.getContext('2d')!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-  bmp.close();
-  return new Promise((ok, mal) => canvas.toBlob(b => (b ? ok(b) : mal(new Error('No se pudo preparar la foto'))), 'image/jpeg', calidad));
+  const codificar = (l: number, q: number) => {
+    const k = Math.min(1, l / Math.max(bmp.width, bmp.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bmp.width * k);
+    canvas.height = Math.round(bmp.height * k);
+    canvas.getContext('2d')!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    return new Promise<Blob>((ok, mal) => canvas.toBlob(b => (b ? ok(b) : mal(new Error('No se pudo preparar la foto'))), 'image/jpeg', q));
+  };
+  try {
+    let blob = await codificar(lado, calidad);
+    for (const [l, q] of [[lado, 0.6], [Math.round(lado * 0.8), 0.6]] as const) {
+      if (blob.size <= maxBytes) break;
+      blob = await codificar(l, q);
+    }
+    return blob;
+  } finally {
+    bmp.close();
+  }
 }
 
 /* ---------- Supabase ---------- */

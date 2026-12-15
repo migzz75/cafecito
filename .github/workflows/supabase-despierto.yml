@@ -1,0 +1,27 @@
+name: Mantener Supabase despierto
+
+# Supabase pausa los proyectos gratis que pasan una semana sin uso.
+# Cada 3 días hace una consulta mínima de lectura con la clave pública (la misma que lleva la app),
+# así el proyecto nunca llega a pausarse aunque nadie use la app esos días.
+on:
+  schedule:
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  despertar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consulta mínima a Supabase
+        env:
+          URL: ${{ vars.VITE_SUPABASE_URL || 'https://dxckjpdjbdjkaklvbnad.supabase.co' }}
+          CLAVE: ${{ vars.VITE_SUPABASE_ANON_KEY || 'sb_publishable_0FhlDHo7yxpJoo9042Hdhg_NNEy5BZv' }}
+        run: |
+          codigo=$(curl -s -o respuesta.txt -w '%{http_code}' \
+            "$URL/rest/v1/resumen_valoraciones?select=cafe_id&limit=1" \
+            -H "apikey: $CLAVE" -H "Authorization: Bearer $CLAVE")
+          echo "Respuesta de Supabase: $codigo"
+          head -c 200 respuesta.txt; echo
+          test "$codigo" = 200
