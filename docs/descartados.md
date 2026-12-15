@@ -162,3 +162,10 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 - **Morrow Coffee** (Gran Via 403) · 4,5 (2.022) · no se pudieron leer los temas de las reseñas; revisar · dic 2026
 - **Mono Café Poblenou** (Pujades 134) · 4,6 (793) · no se pudieron leer los temas de las reseñas; revisar · dic 2026
 - **Mute Cafeteria** (Nàpols 18) · 4,9 (259) · desayunos de bocata y tapas, poco encaje joven · dic 2026
+
+## Granada
+
+- **Cafetería Massay** (Tórtola 9) · 4,7 (1.412) · cafetería de desayunos de barrio (tostadas), encaje joven flojo; revisar · dic 2026
+- **Toma Te Pan** · sale en Love Granada pero Maps no lo encuentra · dic 2026
+- **El Huerto San Antón** (San Antón 48) · 4,8 (1.012) · brunch; no se pudieron leer los temas de las reseñas, revisar · dic 2026
+- **Sin comprobar aún:** Barrio Specialty Coffee, Le Katar, Wabiyu, Café Origen, 90grados, Baki's, Stories, Epicureum, Cafetería d'Sano, La Platea, Sur Coffee Corner, Cafetería Castilla (mollete) · dic 2026
