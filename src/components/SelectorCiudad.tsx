@@ -3,7 +3,7 @@ import type { Ciudad } from '../data/tipos';
 import { CIUDADES, PROXIMAMENTE } from '../data/ciudades';
 import { Icono } from './Icono';
 
-/** Un pueblo de ejemplo para la pista del buscador */
+/** Una ciudad que no sale en la lista (p. ej. Estella), de ejemplo para la pista del buscador */
 const unPueblo = Object.values(CIUDADES).find(c => c.pueblo);
 
 /** Quita tildes y mayúsculas para buscar «malaga» o «GRACIA» igual que «Málaga». */
@@ -45,7 +45,7 @@ export function SelectorCiudad(p: Props) {
     const t = normal(q);
     const todas = Object.values(CIUDADES).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
     return {
-      /* Sin escribir nada: solo ciudades (los pueblos salen al buscarlos o si es la ciudad elegida) */
+      /* Sin escribir nada: solo las ciudades grandes (las pequeñas salen al buscarlas o si es la elegida) */
       activas: todas.filter(c => t ? normal(c.nombre).includes(t) : !c.pueblo || c.id === p.ciudad.id),
       pronto: t ? PROXIMAMENTE.filter(n => normal(n).includes(t)) : [],
     };
@@ -98,7 +98,7 @@ export function SelectorCiudad(p: Props) {
               ))}
             </ul>
             {!q && unPueblo && (
-              <p className="selector-vacio">¿Un pueblo? Búscalo: también estamos en algunos, como {unPueblo.nombre}.</p>
+              <p className="selector-vacio">¿No está en la lista? Búscala: también estamos en otras, como {unPueblo.nombre}.</p>
             )}
             {!activas.length && !pronto.length && (
               <p className="selector-vacio">Aún no estamos en «{q}». Vamos ciudad a ciudad: pronto.</p>

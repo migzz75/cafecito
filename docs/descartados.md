@@ -291,7 +291,7 @@ Ciudad corta: muchas cafeterías son de tapas o no llegan al listón.
 - Tu Tentación, Amorena, Lumi, Socium, Nero Brunch: sin comprobar; mirar en otra tanda.
 ## Estella-Lizarra (diciembre de 2026, a petición del usuario)
 
-Pueblo pequeño sin cafeterías de especialidad; entran 4 sitios con café y mesas.
+Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mesas.
 - Orreaga Cafetería, La Era (4,2), Bar/Cafetería El Rincón, Café Bar XANTI: pinchos, bocatas y cenas.
 - NamasTé: cerrado permanentemente.
 - Pastelería Ángela y La Mayorquina: pastelerías; las reseñas no confirman sitio para tomar café.

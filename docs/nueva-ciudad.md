@@ -15,7 +15,7 @@ Siguiente ciudad: la primera sin marcar de `docs/ciudades-pendientes.md`. Antes 
 - Cada cambio del usuario al revisar una ciudad se apunta en `docs/decisiones-seleccion.md`; si un motivo se repite, se convierte en regla aquí.
 - **Listón de Google Maps** (`src/data/liston.ts`): 4,3 con 50 reseñas; o nuevo 4,6 con 30; o clásico 3,8 con 1.000.
 - **La ciudad incluye los municipios pegados** (área metropolitana continua): Pamplona con Burlada, Villava, Huarte, Barañáin, Zizur, Ansoáin…; Bilbao con Getxo, Barakaldo, Leioa… El `bbox` debe cubrirlos y hay que hacer búsquedas de Maps centradas en cada uno; `zona` = nombre del municipio. Petición del usuario (16 dic 2026).
-- **Pueblos y ciudades pequeñas** (Estella, pueblos turísticos) llevan `pueblo: true`: no salen en la lista del selector, solo al buscarlos o al detectar que estás allí. La lista sin buscar queda para capitales y ciudades grandes. Decisión del usuario (16 dic 2026).
+- **Ciudades pequeñas y pueblos** (Estella, pueblos turísticos) llevan `pueblo: true`; en los textos de la app no se les llama «pueblo»: no salen en la lista del selector, solo al buscarlos o al detectar que estás allí. La lista sin buscar queda para capitales y ciudades grandes. Decisión del usuario (16 dic 2026).
 - Ciudad pequeña o mediana: 20-30 sitios. Ciudad grande (Madrid, Barcelona): por barrios, en varias tandas.
 
 ## Fuentes, y qué fiarse de cada una

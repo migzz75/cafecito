@@ -8,6 +8,6 @@ export const NOVEDADES = {
   puntos: [
     'Nuevas: Palma, A Coruña, Vigo, Valladolid, Alicante y Estella-Lizarra.',
     'Barcelona crece: 16 sitios más en Les Corts, Sants y Sant Gervasi.',
-    '¿Un pueblo como Estella? Búscalo en el selector de ciudad.',
+    '¿No ves tu ciudad en la lista? Búscala: también estamos en Estella-Lizarra.',
   ],
 };

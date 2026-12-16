@@ -57,7 +57,7 @@ export interface Ciudad {
   actualizado: string;
   centro: LatLng;
   zoom: number;
-  /** Pueblo o ciudad pequeña: no sale en la lista del selector, solo al buscarlo o al detectar que estás allí */
+  /** Ciudad pequeña o pueblo (p. ej. Estella): no sale en la lista del selector, solo al buscarla o al detectar que estás allí. En los textos no se le llama «pueblo». */
   pueblo?: boolean;
   /** Zona de cobertura: si te localizamos fuera, te avisamos. */
   bbox: { n: number; s: number; w: number; e: number };

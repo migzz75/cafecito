@@ -4,7 +4,7 @@ import type { Ciudad } from './tipos';
  * Cafeterías de Estella-Lizarra, elegidas por encaje con la app, no solo por nota.
  * Candidatas de búsquedas web (Gastroranking, HappyCow, Wanderlog) y de búsquedas por zona en Google Maps;
  * todo contrastado con la ficha de Google Maps (nota, dirección, pin, horario y temas de las reseñas)
- * en diciembre de 2026. Sin Gemini. Pueblo pequeño, sin cafeterías de especialidad: se queda en lo que
+ * en diciembre de 2026. Sin Gemini. Ciudad pequeña, sin cafeterías de especialidad: se queda en lo que
  * tiene sitio para sentarse y encaja (ver docs/descartados.md).
  * google: [nota, número de reseñas]
  */
