@@ -29,7 +29,10 @@ if (import.meta.env.DEV) {
   }
 }
 
-export const PROXIMAMENTE: string[] = [];
+export const PROXIMAMENTE: string[] = [
+  'A Coruña', 'Vigo', 'Valladolid', 'Alicante', 'Palma', 'Murcia',
+  'Las Palmas', 'Córdoba', 'Cádiz', 'Tenerife', 'León', 'Burgos', 'Girona', 'Tarragona',
+];
 
 /** «Pamplona, Donostia y Bilbao» */
 export const NOMBRES_CIUDADES = Object.values(CIUDADES).map(c => c.nombre).join(', ').replace(/, ([^,]*)$/, ' y $1');

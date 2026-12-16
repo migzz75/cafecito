@@ -19,3 +19,20 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [x] Oviedo (`oviedo`). Hecha (13 sitios) (publicada)
 - [x] Gijón (`gijon`). Hecha (12 sitios) (publicada)
 - [x] Santander (`santander`). Hecha (13 sitios) (publicada)
+
+## Siguiente lista (aprobada el 16 dic 2026)
+
+- [ ] A Coruña (`coruna`): completa Galicia junto a Santiago. ~25
+- [ ] Vigo (`vigo`). ~20
+- [ ] Valladolid (`valladolid`): universitaria. ~20
+- [ ] Alicante (`alicante`): Erasmus y nómadas digitales. ~25
+- [ ] Palma (`palma`): mucha especialidad. ~30
+- [ ] Murcia (`murcia`): universitaria. ~20
+- [ ] Las Palmas de Gran Canaria (`laspalmas`): nómadas digitales, mucho portátil. ~20
+- [ ] Córdoba (`cordoba`). ~15
+- [ ] Cádiz (`cadiz`). ~15
+- [ ] Santa Cruz de Tenerife y La Laguna (`tenerife`): La Laguna es universitaria. ~15
+- [ ] León (`leon`) y Burgos (`burgos`). ~12-15 cada una
+- [ ] Girona (`girona`) y Tarragona (`tarragona`). ~12-15 cada una
+- [ ] Castellón, Almería, Cáceres y Toledo. ~10-15 cada una
+- [ ] Más barrios de Barcelona (Sants, Sant Gervasi, Les Corts…) y otra tanda de Madrid
