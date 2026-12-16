@@ -14,6 +14,7 @@ export const estella: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [42.6712,-2.0310],
   zoom: 15.6,
+  pueblo: true,
   bbox: { n: 42.69, s: 42.655, w: -2.05, e: -2.01 },
   cafes: [
     {

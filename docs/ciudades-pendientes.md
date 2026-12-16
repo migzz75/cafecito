@@ -26,7 +26,7 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [x] Vigo (`vigo`). Hecha (13 sitios) (publicada)
 - [x] Valladolid (`valladolid`): universitaria. Hecha (10 sitios) (publicada)
 - [x] Alicante (`alicante`): Erasmus y nómadas digitales. Hecha (20 sitios) (publicada)
-- [ ] Palma (`palma`): mucha especialidad. ~30
+- [~] Palma (`palma`): mucha especialidad. Hecha (15 sitios), rama `ciudad/palma`
 - [ ] Murcia (`murcia`): universitaria. ~20
 - [ ] Las Palmas de Gran Canaria (`laspalmas`): nómadas digitales, mucho portátil. ~20
 - [ ] Córdoba (`cordoba`). ~15

@@ -45,6 +45,8 @@ export interface Ciudad {
   actualizado: string;
   centro: LatLng;
   zoom: number;
+  /** Pueblo o ciudad pequeña: no sale en la lista del selector, solo al buscarlo o al detectar que estás allí */
+  pueblo?: boolean;
   /** Zona de cobertura: si te localizamos fuera, te avisamos. */
   bbox: { n: number; s: number; w: number; e: number };
   cafes: Cafe[];

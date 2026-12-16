@@ -296,3 +296,10 @@ Pueblo pequeño sin cafeterías de especialidad; entran 4 sitios con café y mes
 - NamasTé: cerrado permanentemente.
 - Pastelería Ángela y La Mayorquina: pastelerías; las reseñas no confirman sitio para tomar café.
 - Cafetería Panadería Los Llanos (43 reseñas): la ficha no trae temas de reseñas; mirar más adelante.
+
+## Palma (diciembre de 2026)
+
+- Santina Brunch: 4,2, por debajo del listón.
+- Ca'n Joan de s'Aigo (clásico de ensaimadas y chocolate) y El Perrito: la ficha de Maps no cargó; mirar más adelante.
+- Focaccería Da Vinci, El Términus: restaurantes.
+- Natibo (15 reseñas): pocas reseñas; mirar más adelante.
