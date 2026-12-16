@@ -241,3 +241,14 @@ Muchas cafeterías con buena nota son de pinchos y tortilla: fuera por falta de 
 - La Mirindina (29 reseñas): por debajo del listón de reseñas.
 
 Con Santander se acaba la lista de ciudades pendientes: `PROXIMAMENTE` queda vacío y la portada deja de mostrar «Próximamente».
+
+## Barcelona, tanda 5: Les Corts, Sants y Sant Gervasi (diciembre de 2026)
+
+- NEØ Coffee House (Sants): cerrado permanentemente.
+- Cumbé (Sants): restaurante peruano y cócteles.
+- Chandigarh Café (Les Corts): restaurante con terraza, más de cenas.
+- Bendito (Sant Gervasi): bar de tapas.
+- Insignia Café Botiga, Yeh Coffee & Alimentación: tiendas de café.
+- MoreThanCoffee Plaza de España: quiosco sin mesas propias.
+- AptoCafe (19 reseñas), Twenty Two Coffee (24), Jem Bar (29): por debajo del listón de reseñas; mirar más adelante.
+- Santagloria y Syra Coffee: cadenas.

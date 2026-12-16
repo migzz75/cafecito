@@ -35,4 +35,5 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [ ] León (`leon`) y Burgos (`burgos`). ~12-15 cada una
 - [ ] Girona (`girona`) y Tarragona (`tarragona`). ~12-15 cada una
 - [ ] Castellón, Almería, Cáceres y Toledo. ~10-15 cada una
-- [ ] Más barrios de Barcelona (Sants, Sant Gervasi, Les Corts…) y otra tanda de Madrid
+- [~] Barcelona tanda 5 (Les Corts, Sants, Sant Gervasi; 16 sitios, 67 en total), rama `ciudad/barcelona-barrios`
+- [ ] Otra tanda de Madrid; más adelante, barrios alejados de Barcelona (Sarrià, Horta, Sant Andreu…)

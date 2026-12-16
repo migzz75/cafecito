@@ -2,8 +2,9 @@ import type { Ciudad } from './tipos';
 
 /*
  * Cafeterías de Barcelona, elegidas por encaje con la app (gente joven), no solo por nota.
- * Tandas: 1) Gràcia, Eixample y Sant Antoni; 2) Born, Gòtic, Raval, Barceloneta y Poblenou; 3) repaso por zonas.
- * Faltan Sants, Sant Gervasi, Les Corts y barrios más alejados.
+ * Tandas: 1) Gràcia, Eixample y Sant Antoni; 2) Born, Gòtic, Raval, Barceloneta y Poblenou; 3) repaso por zonas;
+ * 4) repaso; 5) Les Corts, Sants y Sant Gervasi.
+ * Faltan barrios más alejados (Sarrià, Horta, Sant Andreu, Nou Barris…).
  * Candidatas de guías (Time Out Barcelona, Barcelona Urbana y otras búsquedas web) y de búsquedas por zona
  * en Google Maps; todo contrastado con la ficha de Google Maps (nota, dirección, pin, horario y temas de
  * las reseñas) en diciembre de 2026. Sin Gemini.
@@ -332,6 +333,106 @@ export const barcelona: Ciudad = {
       precio: null, fuente: "web", ll: [41.3765021,2.1577705], google: [4.9,190],
       descripcion: "Café colombiano de especialidad con taller de cerámica. Pide: el cinnamon roll, pandebono o un matcha. Para un café creativo; cierra los lunes.",
       tags: ["especialidad","canela","matcha","insta"],
+    },
+    /* ---- Tanda 5: Les Corts, Sants y Sant Gervasi ---- */
+    {
+      id: "anapana", nombre: "anapana", zona: "Les Corts", direccion: "Gran Via de Carles III, 21-25",
+      precio: null, fuente: "web", ll: [41.3807746,2.1283879], google: [4.9,402],
+      descripcion: "Especialidad con baristas muy cuidadosos y buena música. Pide: un matcha o un espresso con banana bread; hay opciones veganas. Cierra los lunes.",
+      tags: ["especialidad","matcha","vegano"],
+    },
+    {
+      id: "garage-coffee", nombre: "Garage Coffee", zona: "Les Corts", direccion: "C/ de Joan Gamper, 13",
+      precio: null, fuente: "web", ll: [41.3871307,2.133928], google: [4.9,1898],
+      instagram: "garagecoffeebcn",
+      descripcion: "Brunch muy completo con café de especialidad. Pide: huevos benedict, el de pulled pork, huevos rancheros o un açaí bowl, con un chai. Cierra los lunes; hasta las 16:00.",
+      tags: ["brunch","especialidad"],
+    },
+    {
+      id: "oh-mommy", nombre: "¡Oh Mommy!", zona: "Les Corts", direccion: "C/ de Batista i Roca, 8",
+      precio: null, fuente: "web", ll: [41.386896,2.1364059], google: [4.8,549],
+      descripcion: "Brunch casero en Les Corts. Pide: pancakes, scones o el cinnamon roll, con un matcha o un chai latte.",
+      tags: ["brunch","canela","matcha"],
+    },
+    {
+      id: "hidden-les-corts", nombre: "Hidden Coffee Roasters", zona: "Les Corts", direccion: "C/ Constança con Déu i Mata",
+      precio: null, fuente: "web", ll: [41.3883431,2.1358581], google: [4.5,2750], marca: "Hidden Coffee",
+      descripcion: "El local grande de los tostadores Hidden, cerca de L'Illa Diagonal. Pide: un flat white con carrot cake. Mucha gente con ordenador; abre todos los días.",
+      tags: ["especialidad","portatil"],
+    },
+    {
+      id: "the-coffee-time", nombre: "The coffee time", zona: "Les Corts", direccion: "C/ de Joan Güell, 180",
+      precio: null, fuente: "web", ll: [41.3846088,2.1308122], google: [4.8,187],
+      descripcion: "Cafetería de barrio con buen ambiente. Pide: tostadas, una empanada o alfajores, con un zumo. Cierra los domingos y el sábado a las 14:00.",
+      tags: ["brunch"],
+    },
+    {
+      id: "behaus", nombre: "BEHAUS café & bistró", zona: "Les Corts", direccion: "C/ de l'Equador, 89",
+      precio: null, fuente: "web", ll: [41.3877853,2.1380696], google: [5.0,158],
+      descripcion: "Café y bistró de mediodía. Pide: un bagel o un bikini con café de especialidad; también hay vermut. Solo entre semana, hasta las 15:30.",
+      tags: ["especialidad"],
+    },
+    {
+      id: "el-slo", nombre: "El Slo Café", zona: "Sants", direccion: "C/ del Forn, 1",
+      precio: null, fuente: "web", ll: [41.3766157,2.1437099], google: [4.9,258],
+      descripcion: "Especialidad tranquila en Sants. Pide: medialunas, un sándwich (el de kimchi) o un matcha. Cierra los domingos.",
+      tags: ["especialidad","matcha","tranquilo"],
+    },
+    {
+      id: "mitzi", nombre: "Mitzi Coffee & Brunch", zona: "Sants", direccion: "C/ d'en Blanco, 5",
+      precio: null, fuente: "web", ll: [41.3757959,2.1346036], google: [4.7,303],
+      descripcion: "Brunch con mucha opción vegana y café de especialidad. Pide: avocado toast, un smoothie o un matcha. Admiten perros.",
+      tags: ["brunch","especialidad","vegano","matcha"],
+    },
+    {
+      id: "mys-atelier", nombre: "Mys Atelier", zona: "Sants", direccion: "Rambla de Badal, 70",
+      precio: null, fuente: "web", ll: [41.3687891,2.1333546], google: [4.9,82],
+      descripcion: "Especialidad con pastelería latina. Pide: empanadas, pan de yuca o chipa con tu café. Abre todos los días desde temprano.",
+      tags: ["especialidad","bolleria"],
+    },
+    {
+      id: "k-specialty", nombre: "K Specialty Coffee", zona: "Sants", direccion: "C/ d'Aragó, 12",
+      precio: null, fuente: "web", ll: [41.3800147,2.1490155], google: [5.0,158],
+      descripcion: "Especialidad pequeña cerca de plaza de Espanya. Pide: un croissant, un matcha o un cold brew; para comer, sándwich de pastrami. Cierra a las 16:00.",
+      tags: ["especialidad","matcha","iced","bolleria"],
+    },
+    {
+      id: "gekko-matcha", nombre: "Gekko Matcha", zona: "Sant Gervasi", direccion: "C/ d'Artesa de Segre, 5",
+      precio: null, fuente: "web", ll: [41.4033522,2.1345852], google: [5.0,114],
+      instagram: "gekkomatchaes",
+      descripcion: "Para fans del matcha: ceremonial, de fresa, de mango o latte de ube, con leche de coco. Cierra a mediodía, los lunes y los domingos.",
+      tags: ["matcha","especialidad"],
+    },
+    {
+      id: "the-llama", nombre: "The Llama", zona: "Sant Gervasi", direccion: "C/ dels Vergós, 55",
+      precio: null, fuente: "web", ll: [41.3967112,2.1269553], google: [4.7,1069],
+      instagram: "the.llama.cafe",
+      descripcion: "Brunch con baristas de nivel en Sarrià-Sant Gervasi. Pide: croissants, huevos benedict, syrniki o pavlova. Cierra los sábados; abre desde las 7:00.",
+      tags: ["brunch","especialidad","bolleria"],
+    },
+    {
+      id: "green-love", nombre: "Green Love", zona: "Sant Gervasi", direccion: "C/ de Muntaner, 514",
+      precio: null, fuente: "web", ll: [41.4042774,2.1363529], google: [4.7,168],
+      descripcion: "Brunch con buen producto en la parte alta. Pide: tostadas, un gofre o huevos benedictinos con café de especialidad.",
+      tags: ["brunch","especialidad"],
+    },
+    {
+      id: "miners-via-augusta", nombre: "The Miners Coffee", zona: "Sant Gervasi", direccion: "Via Augusta, 105",
+      precio: null, fuente: "web", ll: [41.4010719,2.14843], google: [4.4,856],
+      descripcion: "Especialidad con sitio para sentarse y currar con portátil. Pide: un matcha, syrniki o avocado toast con un flat white.",
+      tags: ["especialidad","portatil","matcha","brunch"],
+    },
+    {
+      id: "coco-social-house", nombre: "Coco Social House", zona: "Gràcia", direccion: "Av. de la Riera de Cassoles, 56",
+      precio: null, fuente: "web", ll: [41.4052564,2.1502334], google: [4.9,13223],
+      descripcion: "Uno de los brunch más famosos de Barcelona. Pide: huevos turcos, un açaí bowl, la shakshuka de halloumi o el sándwich de pastrami.",
+      tags: ["brunch","especialidad"],
+    },
+    {
+      id: "eatmytrip", nombre: "EatMyTrip", zona: "Eixample", direccion: "C/ del Consell de Cent, 378",
+      precio: null, fuente: "web", ll: [41.395175,2.171434], google: [4.7,11391],
+      descripcion: "Brunch creativo y muy de foto. Pide: huevos benedict, pavlova, panqueques canadienses o un açaí bowl. Abre todos los días hasta las 16:00.",
+      tags: ["brunch","insta"],
     },
   ],
 };
