@@ -27,6 +27,7 @@ export const pamplona: Ciudad = {
     {
       id: "kanela", nombre: "Café Kanela", zona: "Iturrama", direccion: "Fuente del Hierro",
       precio: [1.7], fuente: "lista", ll: [42.8074229,-1.6551529], google: [4.9,141],
+      promo: { texto: "Promo de prueba: iced matcha a mitad de precio", condiciones: "Solo para probar la app: no es una oferta real del local.", hasta: "2026-12-17T17:00:00+01:00" },
       descripcion: "Escondida en una plazoleta de Iturrama: especialidad, repostería sana sin gluten ni azúcar refinado e iced matcha. Pide: un bowl de açaí. Para currar por la mañana; ojo, cierra a las 14:00.",
       tags: ["portatil","terraza","tranquilo","especialidad","singluten","matcha","iced","bolleria"],
     },
