@@ -1,8 +1,8 @@
 /* Cafecito · tokens: matcha + mantequilla sobre verde salvia; tipografía Bricolage (display) + Figtree (texto) */
-/* Marca «Cafecito»: Yellowtail (Apache 2.0, sin atribución; licencia junto al archivo). Solo latín. */
-@font-face { font-family: "Yellowtail"; src: url("./assets/fuentes/yellowtail.woff") format("woff"); font-display: swap; }
+/* Marca «Cafecito»: Damion (OFL, sin atribución; licencia junto al archivo). Solo latín. */
+@font-face { font-family: "Damion"; src: url("./assets/fuentes/damion.woff") format("woff"); font-display: swap; }
 :root {
-  --f-marca: "Yellowtail", "Brush Script MT", cursive;
+  --f-marca: "Damion", "Brush Script MT", cursive;
   --bg: #EEF3EA; --surface: #FFFFFF; --ink: #17201A; --muted: #58675B; --line: #D3DDD0;
   --matcha: #2C7A4C; --accion: #22623E; --on-matcha: #FFFFFF; --butter: #FFD449; --on-butter: #2A2100;
   --cherry: #C9365F; --on-cherry: #FFFFFF; --chip: #E1E9DD; --shadow: 0 2px 0 rgba(23, 32, 26, .9);

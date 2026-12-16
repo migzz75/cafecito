@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1180" width="1800" height="1180" font-family="'Segoe UI', Inter, Arial, sans-serif">
+  <defs>
+    <style>
+      @font-face { font-family: 'F1'; src: url('fuentes/Damion-Regular.ttf'); }
+      @font-face { font-family: 'F2'; src: url('fuentes/Norican-Regular.ttf'); }
+      @font-face { font-family: 'F3'; src: url('fuentes/GrandHotel-Regular.ttf'); }
+      @font-face { font-family: 'F4'; src: url('fuentes/KaushanScript-Regular.ttf'); }
+      @font-face { font-family: 'F5'; src: url('fuentes/Pacifico-Regular.ttf'); }
+    </style>
+    <radialGradient id="crema" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#C98E5A"/><stop offset="0.55" stop-color="#A86C3D"/>
+      <stop offset="0.88" stop-color="#7A4A27"/><stop offset="1" stop-color="#5A3419"/>
+    </radialGradient>
+    <linearGradient id="bronce" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9967A"/><stop offset="0.35" stop-color="#A4492A"/>
+      <stop offset="0.65" stop-color="#5E2412"/><stop offset="1" stop-color="#C46A4A"/>
+    </linearGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#2A160A" flood-opacity="0.5"/>
+    </filter>
+    <g id="taza">
+      <circle r="150" fill="url(#bronce)"/>
+      <circle r="134" fill="url(#crema)"/>
+      <circle r="134" fill="none" stroke="#3F2310" stroke-opacity="0.5" stroke-width="5"/>
+    </g>
+  </defs>
+
+  <rect width="1800" height="1180" fill="#F4EEDC"/>
+  <text x="90" y="80" font-size="40" font-weight="800" fill="#2A1A0E">«Cafecito»: 5 fuentes libres de pincel</text>
+  <text x="90" y="122" font-size="22" fill="#5C4A3B">Todas con licencia OFL: gratis, uso comercial, sin atribución. La sexta es la que te gustó, como referencia.</text>
+
+  <!-- 1 Damion -->
+  <g transform="translate(320,350)">
+    <use href="#taza"/>
+    <text y="22" font-family="F1" font-size="78" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+    <text y="232" font-family="F1" font-size="64" fill="#6E3B1C" text-anchor="middle">Cafecito</text>
+    <text y="278" font-size="22" font-weight="700" fill="#2A1A0E" text-anchor="middle">1 · Damion</text>
+  </g>
+  <!-- 2 Norican -->
+  <g transform="translate(900,350)">
+    <use href="#taza"/>
+    <text y="22" font-family="F2" font-size="66" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+    <text y="232" font-family="F2" font-size="54" fill="#6E3B1C" text-anchor="middle">Cafecito</text>
+    <text y="278" font-size="22" font-weight="700" fill="#2A1A0E" text-anchor="middle">2 · Norican</text>
+  </g>
+  <!-- 3 Grand Hotel -->
+  <g transform="translate(1480,350)">
+    <use href="#taza"/>
+    <text y="24" font-family="F3" font-size="84" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+    <text y="232" font-family="F3" font-size="68" fill="#6E3B1C" text-anchor="middle">Cafecito</text>
+    <text y="278" font-size="22" font-weight="700" fill="#2A1A0E" text-anchor="middle">3 · Grand Hotel</text>
+  </g>
+  <!-- 4 Kaushan Script -->
+  <g transform="translate(320,830)">
+    <use href="#taza"/>
+    <text y="20" font-family="F4" font-size="60" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+    <text y="232" font-family="F4" font-size="50" fill="#6E3B1C" text-anchor="middle">Cafecito</text>
+    <text y="278" font-size="22" font-weight="700" fill="#2A1A0E" text-anchor="middle">4 · Kaushan Script</text>
+  </g>
+  <!-- 5 Pacifico -->
+  <g transform="translate(900,830)">
+    <use href="#taza"/>
+    <text y="16" font-family="F5" font-size="52" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+    <text y="226" font-family="F5" font-size="44" fill="#6E3B1C" text-anchor="middle">Cafecito</text>
+    <text y="278" font-size="22" font-weight="700" fill="#2A1A0E" text-anchor="middle">5 · Pacifico</text>
+  </g>
+  <!-- Referencia: Brush Script (no libre) -->
+  <g transform="translate(1480,830)">
+    <use href="#taza"/>
+    <text y="24" font-family="'Brush Script MT', cursive" font-size="84" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+    <text y="232" font-family="'Brush Script MT', cursive" font-size="68" fill="#6E3B1C" text-anchor="middle">Cafecito</text>
+    <text y="278" font-size="22" font-weight="700" fill="#8A7A6C" text-anchor="middle">Referencia · Brush Script (no libre)</text>
+  </g>
+</svg>

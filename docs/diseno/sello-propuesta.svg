@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1240" width="1800" height="1240" font-family="'Segoe UI', Inter, Arial, sans-serif">
   <defs>
-    <style>@font-face { font-family: 'Yellowtail'; src: url('../../src/assets/fuentes/Yellowtail-Regular.ttf'); }</style>
+    <style>@font-face { font-family: 'Damion'; src: url('fuentes/Damion-Regular.ttf'); }</style>
     <radialGradient id="crema" cx="50%" cy="46%" r="55%">
       <stop offset="0" stop-color="#C98E5A"/>
       <stop offset="0.55" stop-color="#A86C3D"/>
@@ -68,14 +68,14 @@
 
   <rect width="1800" height="1240" fill="#F4EEDC"/>
 
-  <text x="90" y="88" font-size="42" font-weight="800" fill="#2A1A0E">Sello Cafecito 2027 · versión 8</text>
-  <text x="90" y="132" font-size="24" fill="#5C4A3B">Bronce cobrizo, plata fría y oro amarillo. «Cafecito» en Yellowtail: libre para uso comercial, sin atribución.</text>
+  <text x="90" y="88" font-size="42" font-weight="800" fill="#2A1A0E">Sello Cafecito 2027 · versión 9</text>
+  <text x="90" y="132" font-size="24" fill="#5C4A3B">Bronce cobrizo, plata fría y oro amarillo. «Cafecito» en Damion: libre para uso comercial, sin atribución.</text>
 
   <g transform="translate(320,470)">
     <circle r="240" fill="url(#bronce)"/>
     <circle r="236" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2"/>
     <use href="#cafe"/>
-    <text y="-96" font-family="Yellowtail, cursive" font-size="108" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+    <text y="-96" font-family="Damion, cursive" font-size="100" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
     <use href="#onBronce" x="-150" y="-50" width="96" height="80"/>
     <use href="#off" x="-48" y="-50" width="96" height="80"/>
     <use href="#off" x="54" y="-50" width="96" height="80"/>
@@ -87,7 +87,7 @@
     <circle r="240" fill="url(#plata)"/>
     <circle r="236" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="2"/>
     <use href="#cafe"/>
-    <text y="-96" font-family="Yellowtail, cursive" font-size="108" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+    <text y="-96" font-family="Damion, cursive" font-size="100" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
     <use href="#onPlata" x="-150" y="-50" width="96" height="80"/>
     <use href="#onPlata" x="-48" y="-50" width="96" height="80"/>
     <use href="#off" x="54" y="-50" width="96" height="80"/>
@@ -99,7 +99,7 @@
     <circle r="240" fill="url(#oro)"/>
     <circle r="236" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="2"/>
     <use href="#cafe"/>
-    <text y="-96" font-family="Yellowtail, cursive" font-size="108" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+    <text y="-96" font-family="Damion, cursive" font-size="100" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
     <use href="#onOro" x="-150" y="-50" width="96" height="80"/>
     <use href="#onOro" x="-48" y="-50" width="96" height="80"/>
     <use href="#onOro" x="54" y="-50" width="96" height="80"/>
@@ -126,8 +126,8 @@
     </g>
     <g transform="translate(440,205)">
       <circle r="118" fill="url(#bronce)"/><circle r="106" fill="url(#crema)"/>
-      <text y="18" font-family="Yellowtail, cursive" font-size="62" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
-      <text y="152" font-size="18" fill="#5C4A3B" text-anchor="middle">2 · Yellowtail (libre)</text>
+      <text y="18" font-family="Damion, cursive" font-size="58" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+      <text y="152" font-size="18" fill="#5C4A3B" text-anchor="middle">2 · Damion (libre)</text>
     </g>
     <g transform="translate(720,205)">
       <circle r="118" fill="url(#bronce)"/><circle r="106" fill="url(#crema)"/>
