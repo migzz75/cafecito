@@ -182,3 +182,13 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 - **La Drupa** (Pl. San Juan Bautista 18) · cerrado permanentemente (en su local está Zeri's) · dic 2026
 - **Caramelo & Sal** (José Jáuregui 7) · 4,6 (1.136) · no se pudieron leer los temas de las reseñas; revisar · dic 2026
 - **Valor** · cadena nacional de chocolaterías · dic 2026
+
+## Sevilla
+
+- **COLETTE** (San Eloy 13) · 4,2 (933) · no pasa el listón · dic 2026
+- **East Crema Santa María** (Santa María de Gracia 1) · 4,1 (490) · no pasa el listón · dic 2026
+- **Dakar Cafetería Especialidad** (Economía 2) · 4,6 (491) · en un polígono y solo entre semana por la mañana · dic 2026
+- **Café Virgen** (Regina 1) · 4,9 (748) · ficha de tienda de café, solo mañanas y mucho vaso de cartón: sobre todo para llevar; revisar · dic 2026
+- **Plácido y Grata, Only YOU, Bambú, Gallery, Vicenta** · salen en Sevilla Secreta pero Maps no da su ficha buscando por nombre (o no se buscó); revisar · dic 2026
+- **Syra Coffee, Santagloria** · cadenas barcelonesas · dic 2026
+- **Billy Brunch, Brunchit** · cadenas de brunch con miles de reseñas; sin comprobar · dic 2026
