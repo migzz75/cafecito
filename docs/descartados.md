@@ -197,3 +197,14 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 
 - **Julia Bakery, Santa Roaster, Mi Cafecito, Café Central** · Maps no da su ficha buscando por nombre; revisar · dic 2026
 - **Sin comprobar aún:** Santa Victoria, MILTO, Mr you Coffee, Expresso Café&Pan, La Hacienda, Next Level 2, Brunchit, The Club, Begobé, Blend Café 1983, Bartola, La Galga, Taybo, Ana La Fantástica, Café & Té Larios · dic 2026
+
+## Santiago de Compostela (diciembre de 2026)
+
+Fuera:
+- Café La Carrilana: las reseñas hablan sobre todo de copas y cócteles (bar de noche más que cafetería).
+- Café Sar y El Cafetín de Santiago: buena nota, pero de barrio, de tortilla y tapas; sin ambiente joven.
+- Choiva Café: mezcla de brunch y tapas; las reseñas no destacan el café.
+- Serendipia: café para llevar, sin sitio para sentarse.
+- Liam Brunch (Xeneral Pardiñas, 6): 4,2, por debajo del listón (sí entra Liam Café Boutique).
+
+Pendientes de mirar: Fran Ca Fe (4,9 con 48 reseñas), Meigas 12s, Veggie Sue, Master coffee, Café Venecia, La Flor.

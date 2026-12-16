@@ -15,4 +15,6 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [x] Salamanca (`salamanca`): universitaria y compacta. ~15. Hecha (14 sitios) (publicada)
 - [x] Sevilla (`sevilla`). ~35. Hecha (28 sitios) (publicada)
 - [x] Málaga (`malaga`): nómadas digitales, mucho portátil. ~30. Hecha (20 sitios) (publicada)
-- [ ] Santiago, Oviedo/Gijón, Santander. ~15-20 cada una
+- [~] Santiago (`santiago`). ~15-20. Hecha (25 sitios), rama `ciudad/santiago`
+- [ ] Oviedo/Gijón. ~15-20 cada una
+- [ ] Santander. ~15-20
