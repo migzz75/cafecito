@@ -22,10 +22,10 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 
 ## Siguiente lista (aprobada el 16 dic 2026)
 
-- [ ] A Coruña (`coruna`): completa Galicia junto a Santiago. ~25
-- [ ] Vigo (`vigo`). ~20
-- [ ] Valladolid (`valladolid`): universitaria. ~20
-- [ ] Alicante (`alicante`): Erasmus y nómadas digitales. ~25
+- [x] A Coruña (`coruna`): completa Galicia junto a Santiago. Hecha (20 sitios) (publicada)
+- [x] Vigo (`vigo`). Hecha (13 sitios) (publicada)
+- [x] Valladolid (`valladolid`): universitaria. Hecha (10 sitios) (publicada)
+- [x] Alicante (`alicante`): Erasmus y nómadas digitales. Hecha (20 sitios) (publicada)
 - [ ] Palma (`palma`): mucha especialidad. ~30
 - [ ] Murcia (`murcia`): universitaria. ~20
 - [ ] Las Palmas de Gran Canaria (`laspalmas`): nómadas digitales, mucho portátil. ~20
@@ -35,4 +35,29 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [ ] León (`leon`) y Burgos (`burgos`). ~12-15 cada una
 - [ ] Girona (`girona`) y Tarragona (`tarragona`). ~12-15 cada una
 - [ ] Castellón, Almería, Cáceres y Toledo. ~10-15 cada una
-- [ ] Más barrios de Barcelona (Sants, Sant Gervasi, Les Corts…) y otra tanda de Madrid
+- [x] Barcelona tanda 5 (Les Corts, Sants, Sant Gervasi; 16 sitios, 67 en total) (publicada)
+- [x] Estella-Lizarra (`estella`): a petición del usuario. Hecha (4 sitios) (publicada)
+- [ ] Otra tanda de Madrid; más adelante, barrios alejados de Barcelona (Sarrià, Horta, Sant Andreu…)
+
+## Más adelante: repaso de área metropolitana (petición del usuario, 16 dic 2026; después de la lista principal)
+
+Cada ciudad incluye los municipios pegados. Ampliar `bbox` si hace falta y buscar cafeterías allí (`zona` = municipio).
+
+- [ ] Pamplona: Villava, Huarte, Barañáin, Zizur Mayor, Ansoáin, Berriozar, Mutilva (Burlada ya tiene un sitio)
+- [ ] Bilbao: Getxo, Leioa, Barakaldo, Basauri, Erandio
+- [ ] Donostia: Pasaia, Lasarte-Oria, Hernani, Errenteria
+- [ ] Madrid: Pozuelo, Alcobendas, Getafe, Alcalá de Henares…
+- [ ] Barcelona: L'Hospitalet, Badalona, Sant Cugat, Cornellà
+- [ ] Valencia, Sevilla, Málaga, Zaragoza, Granada y el resto: mirar qué municipios quedan pegados
+
+## Más adelante: pueblos y sitios turísticos populares (petición del usuario, 16 dic 2026; después de la lista principal)
+
+Para turistas y escapadas; ~8-15 sitios cada uno.
+
+- [ ] Costa vasca: Zarautz, Getaria, Hondarribia, Lekeitio, Mundaka
+- [ ] Cantabria y Asturias: Comillas, Llanes, Ribadesella, Cangas de Onís, Cudillero
+- [ ] Cataluña: Sitges, Cadaqués
+- [ ] Comunidad Valenciana: Altea, Jávea, Dénia, Peñíscola
+- [ ] Andalucía: Marbella, Nerja, Ronda, Tarifa
+- [ ] Baleares: Ibiza, Sóller
+- [ ] Interior: Segovia, Cuenca, Albarracín, Olite

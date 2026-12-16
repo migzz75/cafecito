@@ -242,6 +242,53 @@ Muchas cafeterías con buena nota son de pinchos y tortilla: fuera por falta de 
 
 Con Santander se acaba la lista de ciudades pendientes: `PROXIMAMENTE` queda vacío y la portada deja de mostrar «Próximamente».
 
+## Barcelona, tanda 5: Les Corts, Sants y Sant Gervasi (diciembre de 2026)
+
+- NEØ Coffee House (Sants): cerrado permanentemente.
+- Cumbé (Sants): restaurante peruano y cócteles.
+- Chandigarh Café (Les Corts): restaurante con terraza, más de cenas.
+- Bendito (Sant Gervasi): bar de tapas.
+- Insignia Café Botiga, Yeh Coffee & Alimentación: tiendas de café.
+- MoreThanCoffee Plaza de España: quiosco sin mesas propias.
+- AptoCafe (19 reseñas), Twenty Two Coffee (24), Jem Bar (29): por debajo del listón de reseñas; mirar más adelante.
+- Santagloria y Syra Coffee: cadenas.
+
+## A Coruña (diciembre de 2026)
+
+- Fika Café y Seu Café: las reseñas hablan sobre todo de tapas y pizza.
+- Faragullas: la ficha de Maps no cargó los datos (nota 4,9 con 99 reseñas en el listado); mirar más adelante.
+- Astro Café (Alcalde Marchesi, La Torre): tiendas de café.
+- Raposo Coffee, Caffé Caffé o Asturiano, Blanco specialty coffee, Aroma & Miga, La Nonna Brunch: pocas reseñas o sin comprobar; mirar más adelante.
+- Pandelino (4,0), Inzo (4,1), Lieu: por debajo del listón o más restaurante.
+- Siboney: cadena gallega.
+
+## Vigo (diciembre de 2026)
+
+- Chiocco Brunch & Coffee: 4,1, por debajo del listón.
+- Hangry y Caracas Bakery: restaurantes (comida saludable; venezolano).
+- Club del Café y Sabor Maestro: tiendas de café.
+- Usual Coffee (34 reseñas), Zamora Brunch (11), Ávila Brunch (1): pocas reseñas; mirar más adelante.
+- Yemaya y Sésamo Bakery: Wanderlog las da por cerradas.
+
+## Valladolid (diciembre de 2026)
+
+Ciudad corta: muchas cafeterías son de tapas o no llegan al listón.
+- Café Lion d'Or (3,4) y Café Continental (3,4): clásicos de la Plaza Mayor, pero por debajo de 3,8.
+- Café est vita y DELOCOS: tapas, bocadillos, cerveza.
+- Eh Voilà!: crepería-restaurante (carta de lasaña, quiche, musaka).
+- Café & Copas Murmullo: la ficha no cargó; según Gastroranking, 7,6 sobre 10; mirar más adelante.
+- Cro-issant (4,1), Café Paquidermo (4,1), Coffee Charger (3,9): por debajo del listón.
+- La Hacienda café: tienda de café. Manolo Bakes: cadena.
+- NataNata sweets (40 reseñas): pastelería; mirar si tiene mesas.
+- Vive Bonito (9), Amara Brunch (11), La Belle Époque (10): pocas reseñas; mirar más adelante.
+
+## Alicante (diciembre de 2026)
+
+- Madness Specialty Coffee y Dulce canela: la ficha de Maps no cargó los datos; mirar más adelante (Madness sale en varias guías).
+- Café Isla Bella: bocatas, montaditos y comida cubana.
+- El Palacete, Keran Street, La Bona, Mareando la Huerta, Donde Nakiss: restaurantes.
+- Sweet Corner (4,4) y Sip and Wonder (4,5): dentro del listón, sin comprobar; mirar en otra tanda.
+- Tu Tentación, Amorena, Lumi, Socium, Nero Brunch: sin comprobar; mirar en otra tanda.
 ## Estella-Lizarra (diciembre de 2026, a petición del usuario)
 
 Pueblo pequeño sin cafeterías de especialidad; entran 4 sitios con café y mesas.
