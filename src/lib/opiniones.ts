@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { Capacitor } from '@capacitor/core';
 import { abrirGoogleEnMovil } from './googleMovil';
+import { hayGoogleNativo, tokenGoogleNativo } from './googleNativo';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config';
 import type { TagId } from '../data/tipos';
 import { TAGS } from '../data/etiquetas';
@@ -63,7 +64,8 @@ export interface Backend {
   /** Avisa cuando se entra o se sale. Devuelve la función para dejar de escuchar. */
   alCambiarCuenta(cb: () => void): () => void;
   /** Lleva a Google. Si eras anónimo, tus valoraciones y fotos pasan a tu cuenta. */
-  entrarGoogle(): Promise<void>;
+  /** true si ya se ha entrado (acceso nativo); false si se ha abierto Google y la vuelta llega después */
+  entrarGoogle(): Promise<boolean>;
   /** Al volver de Google (en el APK, con el enlace de vuelta): cierra la sesión pendiente y resuelve los casos raros. Devuelve un aviso para enseñar, o null. */
   vueltaDeGoogle(enlace?: string): Promise<string | null>;
   salir(): Promise<void>;
@@ -185,9 +187,24 @@ function backendSupabase(url: string, clave: string): Backend {
     },
     async entrarGoogle() {
       const u = (await sb.auth.getSession()).data.session?.user;
+      // APK nuevo: ventana de cuentas de Google de Android, sin navegador ni dirección de Supabase
+      if (hayGoogleNativo()) {
+        const token = await tokenGoogleNativo();
+        if (!token) throw new Error('Has cancelado la entrada con Google.');
+        if (u?.is_anonymous) {
+          const { error } = await sb.auth.linkIdentity({ provider: 'google', token });
+          if (!error) return true;
+          // Esa cuenta de Google ya estaba en Cafecito (p. ej. desde otro móvil): se entra en ella
+          if (error.code !== 'identity_already_exists') throw new Error('No se pudo entrar con Google. Prueba otra vez.');
+        }
+        const { error } = await sb.auth.signInWithIdToken({ provider: 'google', token });
+        if (error) throw new Error('No se pudo entrar con Google. Prueba otra vez.');
+        return true;
+      }
       // Anónimo: se le añade Google a su mismo usuario, así no pierde valoraciones, fotos ni sitios
-      if (u?.is_anonymous && await abrirGoogle(true)) return;
+      if (u?.is_anonymous && await abrirGoogle(true)) return false;
       if (!await abrirGoogle(false)) throw new Error('No se pudo abrir Google. Prueba otra vez.');
+      return false;
     },
     async vueltaDeGoogle(enlace) {
       // Web: Google vuelve a esta misma página. APK: vuelve con el enlace es.cafecito.app://login
@@ -355,7 +372,7 @@ function backendLocal(): Backend {
     remoto: false,
     async cuenta() { return null; },
     alCambiarCuenta() { return () => {}; },
-    async entrarGoogle() { throw new Error('En el modo local de pruebas no hay cuentas.'); },
+    async entrarGoogle(): Promise<boolean> { throw new Error('En el modo local de pruebas no hay cuentas.'); },
     async vueltaDeGoogle() { return null; },
     async salir() { /* en local no hay cuentas */ },
     async resumen(ciudad) {

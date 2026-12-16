@@ -112,7 +112,8 @@ export function useCuenta() {
     avisoVuelta = null;
     ultimaVuelta = null;
     setAviso(null); setOcupado(true);
-    try { await backend.entrarGoogle(); } // en la web el navegador se va a Google; en el APK se abre aparte
+    // Acceso nativo (APK nuevo): ya se ha entrado. Si no, el navegador se va a Google y la vuelta llega después
+    try { if (await backend.entrarGoogle()) setOcupado(false); }
     catch (e) { setAviso(e instanceof Error ? e.message : 'No se pudo entrar con Google.'); setOcupado(false); }
   }, []);
 
