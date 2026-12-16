@@ -3,11 +3,11 @@
  * Para anunciar algo nuevo: cambia el id (la fecha) y los puntos. Quien instala la app por primera vez no las ve.
  */
 export const NOVEDADES = {
-  id: '2026-12-16b',
+  id: '2026-12-16c',
   titulo: 'Novedades en Cafecito',
   puntos: [
-    'Nuevas: A Coruña, Vigo, Valladolid, Alicante y Estella-Lizarra.',
+    'Nuevas: Palma, A Coruña, Vigo, Valladolid, Alicante y Estella-Lizarra.',
     'Barcelona crece: 16 sitios más en Les Corts, Sants y Sant Gervasi.',
-    'Elige ciudad con el buscador, o toca «Detectar mi ciudad» y te llevamos a la tuya.',
+    '¿Un pueblo como Estella? Búscalo en el selector de ciudad.',
   ],
 };
