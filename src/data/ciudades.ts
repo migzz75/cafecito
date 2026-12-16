@@ -15,12 +15,13 @@ import { oviedo } from './oviedo';
 import { gijon } from './gijon';
 import { santander } from './santander';
 import { coruna } from './coruna';
+import { vigo } from './vigo';
 import { sevilla } from './sevilla';
 import { malaga } from './malaga';
 import { pasaListon } from './liston';
 
 /** Ciudades activas. Para abrir una nueva: crear su archivo de datos y añadirla aquí. */
-export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia, bilbao, vitoria, logrono, zaragoza, valencia, madrid, barcelona, granada, salamanca, sevilla, malaga, santiago, oviedo, gijon, santander, coruna };
+export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia, bilbao, vitoria, logrono, zaragoza, valencia, madrid, barcelona, granada, salamanca, sevilla, malaga, santiago, oviedo, gijon, santander, coruna, vigo };
 
 /* En desarrollo: avisa si algún sitio de los datos no pasa el listón de calidad */
 if (import.meta.env.DEV) {
@@ -31,7 +32,7 @@ if (import.meta.env.DEV) {
 }
 
 export const PROXIMAMENTE: string[] = [
-  'Vigo', 'Valladolid', 'Alicante', 'Palma', 'Murcia',
+  'Valladolid', 'Alicante', 'Palma', 'Murcia',
   'Las Palmas', 'Córdoba', 'Cádiz', 'Tenerife', 'León', 'Burgos', 'Girona', 'Tarragona',
 ];
 

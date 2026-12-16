@@ -261,3 +261,11 @@ Con Santander se acaba la lista de ciudades pendientes: `PROXIMAMENTE` queda vac
 - Raposo Coffee, Caffé Caffé o Asturiano, Blanco specialty coffee, Aroma & Miga, La Nonna Brunch: pocas reseñas o sin comprobar; mirar más adelante.
 - Pandelino (4,0), Inzo (4,1), Lieu: por debajo del listón o más restaurante.
 - Siboney: cadena gallega.
+
+## Vigo (diciembre de 2026)
+
+- Chiocco Brunch & Coffee: 4,1, por debajo del listón.
+- Hangry y Caracas Bakery: restaurantes (comida saludable; venezolano).
+- Club del Café y Sabor Maestro: tiendas de café.
+- Usual Coffee (34 reseñas), Zamora Brunch (11), Ávila Brunch (1): pocas reseñas; mirar más adelante.
+- Yemaya y Sésamo Bakery: Wanderlog las da por cerradas.
