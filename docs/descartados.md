@@ -169,3 +169,16 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 - **Toma Te Pan** · sale en Love Granada pero Maps no lo encuentra · dic 2026
 - **El Huerto San Antón** (San Antón 48) · 4,8 (1.012) · brunch; no se pudieron leer los temas de las reseñas, revisar · dic 2026
 - **Sin comprobar aún:** Barrio Specialty Coffee, Le Katar, Wabiyu, Café Origen, 90grados, Baki's, Stories, Epicureum, Cafetería d'Sano, La Platea, Sur Coffee Corner, Cafetería Castilla (mollete) · dic 2026
+
+## Salamanca
+
+- **Café el Alcaraván** (Compañía 12) · 4,4 (737) · café-bar con música, tostas y copas hasta la 1-2; encaje de bar, revisar · dic 2026
+- **Cafetín Scherzo** (Gran Vía 83) · 4,4 (1.110) · batidos y copas hasta las 2-4: bar · dic 2026
+- **Café Aladino** (Ovalle 10) · 4,5 (142) · abre por la tarde-noche, copas y cócteles · dic 2026
+- **Cafetería Espresso** (P.º de San Vicente) · 4,8 (444) · cafetería de barrio (bollería, tostadas de jamón), encaje joven flojo · dic 2026
+- **Patomar Specialty Coffee** (Compañía 18) · 4,6 (127) · Maps solo le da horario lunes y martes; revisar si sigue abierto · dic 2026
+- **Mandala** (Serranos 9) · 4,4 (2.871) · restaurante de cocina castellana · dic 2026
+- **Carreto Café y Té** (Pl. del Oeste 2) · tienda de café y té · dic 2026
+- **La Drupa** (Pl. San Juan Bautista 18) · cerrado permanentemente (en su local está Zeri's) · dic 2026
+- **Caramelo & Sal** (José Jáuregui 7) · 4,6 (1.136) · no se pudieron leer los temas de las reseñas; revisar · dic 2026
+- **Valor** · cadena nacional de chocolaterías · dic 2026
