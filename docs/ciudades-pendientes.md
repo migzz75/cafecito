@@ -14,5 +14,5 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [~] Granada (`granada`): ciudad estudiante. ~20. Hecha (21 sitios) en la rama `ciudad/granada`
 - [~] Salamanca (`salamanca`): universitaria y compacta. ~15. Hecha (14 sitios) en la rama `ciudad/salamanca`
 - [~] Sevilla (`sevilla`). ~35. Hecha (28 sitios) en la rama `ciudad/sevilla`
-- [ ] Málaga (`malaga`): nómadas digitales, mucho portátil. ~30
+- [~] Málaga (`malaga`): nómadas digitales, mucho portátil. ~30. Hecha (20 sitios) en la rama `ciudad/malaga`
 - [ ] Santiago, Oviedo/Gijón, Santander. ~15-20 cada una

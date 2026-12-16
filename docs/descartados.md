@@ -192,3 +192,8 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 - **Plácido y Grata, Only YOU, Bambú, Gallery, Vicenta** · salen en Sevilla Secreta pero Maps no da su ficha buscando por nombre (o no se buscó); revisar · dic 2026
 - **Syra Coffee, Santagloria** · cadenas barcelonesas · dic 2026
 - **Billy Brunch, Brunchit** · cadenas de brunch con miles de reseñas; sin comprobar · dic 2026
+
+## Málaga
+
+- **Julia Bakery, Santa Roaster, Mi Cafecito, Café Central** · Maps no da su ficha buscando por nombre; revisar · dic 2026
+- **Sin comprobar aún:** Santa Victoria, MILTO, Mr you Coffee, Expresso Café&Pan, La Hacienda, Next Level 2, Brunchit, The Club, Begobé, Blend Café 1983, Bartola, La Galga, Taybo, Ana La Fantástica, Café & Té Larios · dic 2026
