@@ -1,11 +1,11 @@
-/* Cafecito · tokens: matcha + mantequilla sobre verde salvia; tipografía Bricolage (display) + Figtree (texto) */
+/* Cafecito · tokens: espresso + mantequilla sobre crema; tipografía Bricolage (display) + Figtree (texto). Los nombres --matcha y --cherry se mantienen por historia: ahora son espresso y teja. */
 /* Marca «Cafecito»: Damion (OFL, sin atribución; licencia junto al archivo). Solo latín. */
 @font-face { font-family: "Damion"; src: url("./assets/fuentes/damion.woff") format("woff"); font-display: swap; }
 :root {
   --f-marca: "Damion", "Brush Script MT", cursive;
-  --bg: #EEF3EA; --surface: #FFFFFF; --ink: #17201A; --muted: #58675B; --line: #D3DDD0;
-  --matcha: #2C7A4C; --accion: #22623E; --on-matcha: #FFFFFF; --butter: #FFD449; --on-butter: #2A2100;
-  --cherry: #C9365F; --on-cherry: #FFFFFF; --chip: #E1E9DD; --shadow: 0 2px 0 rgba(23, 32, 26, .9);
+  --bg: #F4EEDC; --surface: #FFFDF8; --ink: #2A1A0E; --muted: #6B5B4D; --line: #DFD2BC;
+  --matcha: #6E3B1C; --accion: #5A2F15; --on-matcha: #FFF7E6; --butter: #F2C14E; --on-butter: #2A1A0E;
+  --cherry: #B5452E; --on-cherry: #FFFFFF; --chip: #EBDFC9; --shadow: 0 2px 0 rgba(42, 26, 14, .9);
   --f-display: "Bricolage Grotesque Variable", "Segoe UI", system-ui, sans-serif;
   --f-body: "Figtree", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
@@ -65,10 +65,10 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .ciudad-flecha { font-size: .8em; margin-left: 2px; }
 
 /* ---------- Selector de ciudad (buscador) ---------- */
-.selector-fondo { position: fixed; inset: 0; z-index: 60; background: rgba(23, 32, 26, .45); display: flex; justify-content: center; align-items: flex-start;
+.selector-fondo { position: fixed; inset: 0; z-index: 60; background: rgba(42, 26, 14, .45); display: flex; justify-content: center; align-items: flex-start;
   padding: max(16px, env(safe-area-inset-top)) 12px 16px; overflow-y: auto; }
 .selector-ciudad { width: min(440px, 100%); margin-top: 6vh; background: var(--surface); color: var(--ink); border: 2px solid var(--ink); border-radius: 22px;
-  box-shadow: 0 4px 0 rgba(23, 32, 26, .9); padding: 16px; display: grid; gap: 12px; }
+  box-shadow: 0 4px 0 rgba(42, 26, 14, .9); padding: 16px; display: grid; gap: 12px; }
 .selector-ciudad { grid-template-columns: minmax(0, 1fr); }
 .selector-ciudad > * { grid-column: 1 / -1; }
 .selector-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -88,6 +88,7 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .selector-pronto { color: var(--muted); }
 .selector-vacio { margin: 0; color: var(--muted); }
 .inicio h1 { font-size: clamp(3rem, 8.5vw, 6.5rem); font-weight: 800; letter-spacing: -.045em; line-height: .9; }
+.inicio h1 { color: #6E3B1C; }
 .inicio h1 .marca { font-family: var(--f-marca); font-weight: 400; letter-spacing: 0; color: #6E3B1C; font-size: 1.12em; padding-inline: .04em .08em; }
 .lema { margin: 0; font-size: 1.15rem; color: var(--muted); max-width: 40ch; }
 .inicio-botones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 520px; }
