@@ -37,6 +37,18 @@ export interface Cafe {
   tagsGente?: TagId[];
   /** Sitio añadido por la gente */
   gente?: { sitioId: string; mio: boolean };
+  /** Promoción del local, con caducidad: deja de verse sola al pasar «hasta» */
+  promo?: Promo;
+}
+
+/** Promoción de un local. Fechas en ISO con zona horaria, p. ej. "2026-12-17T17:00:00+01:00". */
+export interface Promo {
+  /** Lo que se lleva la gente, corto: «2x1 en matcha» */
+  texto: string;
+  /** Letra pequeña: «Enseñando la app en barra. Solo por la tarde.» */
+  condiciones?: string;
+  desde?: string;
+  hasta: string;
 }
 
 export interface Ciudad {

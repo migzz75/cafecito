@@ -4,6 +4,7 @@ import { DIMENSIONES } from '../lib/opiniones';
 import { Icono } from './Icono';
 import { Nota } from './Estrellas';
 import { andando, comoLlegarUrl, distanciaTxt, precioTxt } from '../lib/geo';
+import { hastaTxt, promoActiva } from '../lib/promos';
 
 interface Props {
   cafe: Cafe;
@@ -27,6 +28,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
   const m = andando(yo, c);
   const estrellas = c.tags.filter(t => DESTACADAS[t]);
   const resto = c.tags.filter(t => !DESTACADAS[t]);
+  const promo = promoActiva(c);
   const op = c.opinion;
   const general = op?.notas.general;
   const otras = DIMENSIONES.filter(d => d.id !== 'general' && op?.notas[d.id] !== undefined);
@@ -61,6 +63,12 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
               <Icono id={DESTACADAS[t]!} size={16} /> {ETIQUETAS_CORTAS[t] ?? TAGS[t]}
             </span>
           ))}
+        </div>
+      )}
+      {promo && (
+        <div className="ficha-promo">
+          <p><span className="promo-etiqueta">Promo</span> <b>{promo.texto}</b> <small>· {hastaTxt(promo)}</small></p>
+          {!resumen && <small>{promo.condiciones ?? 'Enseña esta pantalla en barra.'}</small>}
         </div>
       )}
       {resumen && c.descripcion && <p className="ficha-gancho">{c.descripcion}</p>}

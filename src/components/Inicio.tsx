@@ -7,6 +7,7 @@ import { Mascota } from './Mascota';
 import { PrecioSlider } from './Filtros';
 import { Icono } from './Icono';
 import type { Cuenta } from '../lib/opiniones';
+import { hastaTxt, promoActiva } from '../lib/promos';
 
 interface Props {
   ciudad: Ciudad;
@@ -26,6 +27,8 @@ interface Props {
   buscando: boolean;
   cuenta: Cuenta | null;
   onCuenta: () => void;
+  /** Abre la ficha de un sitio (desde la sección de promos) */
+  onAbrir: (id: string) => void;
 }
 
 export function Inicio(p: Props) {
@@ -33,6 +36,7 @@ export function Inicio(p: Props) {
   const conPrecio = ciudad.cafes.filter(c => c.precio).map(c => c.precio![0]);
   const desde = conPrecio.length ? Math.min(...conPrecio) : null;
   const cuenta = (tag: TagId) => ciudad.cafes.filter(c => c.tags.includes(tag)).length;
+  const promos = ciudad.cafes.flatMap(c => { const pr = promoActiva(c); return pr ? [{ c, pr }] : []; });
 
   return (
     <main className="inicio">
@@ -59,6 +63,23 @@ export function Inicio(p: Props) {
           <button className="boton boton-blanco" onClick={p.onExplorar}><Icono id="mapa" /> Ver el mapa</button>
           <button className="boton sos-mini" onClick={p.onSos} disabled={p.buscando}><Icono id="rayo" /> Cafeína YA</button>
         </div>
+
+        {promos.length > 0 && (
+          <section className="inicio-promos" aria-labelledby="inicio-promos-titulo">
+            <h2 id="inicio-promos-titulo">Promos en {ciudad.nombre}</h2>
+            <ul>
+              {promos.map(({ c, pr }) => (
+                <li key={c.id}>
+                  <button onClick={() => p.onAbrir(c.id)}>
+                    <span className="promo-etiqueta">Promo</span>
+                    <span className="promo-texto"><b>{pr.texto}</b><small>{c.nombre} · {c.zona} · {hastaTxt(pr)}</small></span>
+                    <Icono id="flecha" size={18} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="inicio-perfil" aria-labelledby="inicio-perfil-titulo">
           <h2 id="inicio-perfil-titulo">¿Qué cafetero eres?</h2>

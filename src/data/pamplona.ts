@@ -20,6 +20,7 @@ export const pamplona: Ciudad = {
       id: "durse", nombre: "DURSE", zona: "II Ensanche", direccion: "Av. de la Baja Navarra, 16",
       precio: null, fuente: "web", ll: [42.8131295,-1.6381822], google: [4.9,198],
       instagram: "durse_pamplona",
+      promo: { texto: "Promo de prueba: café con leche 2x1", condiciones: "Solo para probar la app: no es una oferta real del local.", hasta: "2026-12-17T17:00:00+01:00" },
       descripcion: "Lo más top de Pamplona ahora mismo: especialidad y obrador propio. Pide: brunch dulce o salado con su bollería recién horneada. Para quedar con calma o sacar el portátil.",
       tags: ["especialidad","brunch","bolleria","portatil","tranquilo"],
     },

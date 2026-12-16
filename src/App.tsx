@@ -347,7 +347,14 @@ export default function App() {
           precioMax={f.precioMax} onPrecio={v => set({ precioMax: v })}
           onCerca={cercaDeMi} onSos={pedirSos} onExplorar={() => { setVista('mapa'); irA('explorar'); }}
           instalar={instalar} onAyudaIOS={() => setAyudaIOS(true)} buscando={estado === 'buscando' && !sos}
-          cuenta={cuenta} onCuenta={() => setBienvenida({ modo: 'cuenta' })} />
+          cuenta={cuenta} onCuenta={() => setBienvenida({ modo: 'cuenta' })}
+          onAbrir={id => {
+            /* Desde una promo: se quitan los filtros para que el sitio salga seguro, y se abre en la lista */
+            const c = cafes.find(x => x.id === id);
+            if (!c) return;
+            set({ ...filtrosIniciales(), q: c.nombre, orden: f.orden, notaDe: f.notaDe, prefs: f.prefs });
+            setSel(id); setVista('lista'); irA('explorar');
+          }} />
         {dialogoPerfil && (
           <PerfilDialogo perfil={perfil} ajustes={ajustes} editar={dialogoPerfil === 'editar'}
             onElegir={elegirPerfil} onGuardarAjustes={guardarPerfil} onCerrar={() => setDialogoPerfil(null)} />
