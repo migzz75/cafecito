@@ -389,7 +389,12 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .ficha-promo small { color: var(--muted); }
 .inicio-promos { display: grid; gap: 10px; width: 100%; max-width: 520px; padding-top: 12px; border-top: 1px solid var(--line); }
 .inicio-promos h2 { font-size: clamp(1.35rem, 6.2vw, 1.65rem); letter-spacing: -.025em; margin: 0; }
-.inicio-promos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+/* Carrusel: se desliza con el dedo; con varias, cada tarjeta deja asomar la siguiente */
+.inicio-promos ul { list-style: none; margin: 0; padding: 0 0 4px; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain; scrollbar-width: none; }
+.inicio-promos ul::-webkit-scrollbar { display: none; }
+.inicio-promos li { flex: 0 0 100%; scroll-snap-align: start; display: flex; }
+.inicio-promos li:not(:only-child) { flex-basis: 86%; }
 .inicio-promos button { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; font: inherit; color: inherit;
   padding: 10px 12px; border-radius: 14px; border: 1.5px dashed var(--cherry); background: color-mix(in srgb, var(--cherry) 8%, var(--surface)); }
 .promo-texto { display: grid; flex: 1; min-width: 0; }

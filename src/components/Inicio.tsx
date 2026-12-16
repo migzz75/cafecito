@@ -67,7 +67,7 @@ export function Inicio(p: Props) {
         {promos.length > 0 && (
           <section className="inicio-promos" aria-labelledby="inicio-promos-titulo">
             <h2 id="inicio-promos-titulo">Promos en {ciudad.nombre}</h2>
-            <ul>
+            <ul aria-label={promos.length > 1 ? `${promos.length} promos, desliza para ver más` : undefined}>
               {promos.map(({ c, pr }) => (
                 <li key={c.id}>
                   <button onClick={() => p.onAbrir(c.id)}>
