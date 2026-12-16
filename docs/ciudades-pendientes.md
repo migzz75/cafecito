@@ -22,7 +22,7 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 
 ## Siguiente lista (aprobada el 16 dic 2026)
 
-- [ ] A Coruña (`coruna`): completa Galicia junto a Santiago. ~25
+- [~] A Coruña (`coruna`): completa Galicia junto a Santiago. Hecha (20 sitios), rama `ciudad/coruna`
 - [ ] Vigo (`vigo`). ~20
 - [ ] Valladolid (`valladolid`): universitaria. ~20
 - [ ] Alicante (`alicante`): Erasmus y nómadas digitales. ~25

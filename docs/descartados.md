@@ -252,3 +252,12 @@ Con Santander se acaba la lista de ciudades pendientes: `PROXIMAMENTE` queda vac
 - MoreThanCoffee Plaza de España: quiosco sin mesas propias.
 - AptoCafe (19 reseñas), Twenty Two Coffee (24), Jem Bar (29): por debajo del listón de reseñas; mirar más adelante.
 - Santagloria y Syra Coffee: cadenas.
+
+## A Coruña (diciembre de 2026)
+
+- Fika Café y Seu Café: las reseñas hablan sobre todo de tapas y pizza.
+- Faragullas: la ficha de Maps no cargó los datos (nota 4,9 con 99 reseñas en el listado); mirar más adelante.
+- Astro Café (Alcalde Marchesi, La Torre): tiendas de café.
+- Raposo Coffee, Caffé Caffé o Asturiano, Blanco specialty coffee, Aroma & Miga, La Nonna Brunch: pocas reseñas o sin comprobar; mirar más adelante.
+- Pandelino (4,0), Inzo (4,1), Lieu: por debajo del listón o más restaurante.
+- Siboney: cadena gallega.
