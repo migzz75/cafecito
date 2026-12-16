@@ -24,7 +24,7 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 
 - [~] A Coruña (`coruna`): completa Galicia junto a Santiago. Hecha (20 sitios), rama `ciudad/coruna`
 - [~] Vigo (`vigo`). Hecha (13 sitios), rama `ciudad/vigo`
-- [ ] Valladolid (`valladolid`): universitaria. ~20
+- [~] Valladolid (`valladolid`): universitaria. Hecha (10 sitios), rama `ciudad/valladolid`
 - [ ] Alicante (`alicante`): Erasmus y nómadas digitales. ~25
 - [ ] Palma (`palma`): mucha especialidad. ~30
 - [ ] Murcia (`murcia`): universitaria. ~20

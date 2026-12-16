@@ -269,3 +269,15 @@ Con Santander se acaba la lista de ciudades pendientes: `PROXIMAMENTE` queda vac
 - Club del Café y Sabor Maestro: tiendas de café.
 - Usual Coffee (34 reseñas), Zamora Brunch (11), Ávila Brunch (1): pocas reseñas; mirar más adelante.
 - Yemaya y Sésamo Bakery: Wanderlog las da por cerradas.
+
+## Valladolid (diciembre de 2026)
+
+Ciudad corta: muchas cafeterías son de tapas o no llegan al listón.
+- Café Lion d'Or (3,4) y Café Continental (3,4): clásicos de la Plaza Mayor, pero por debajo de 3,8.
+- Café est vita y DELOCOS: tapas, bocadillos, cerveza.
+- Eh Voilà!: crepería-restaurante (carta de lasaña, quiche, musaka).
+- Café & Copas Murmullo: la ficha no cargó; según Gastroranking, 7,6 sobre 10; mirar más adelante.
+- Cro-issant (4,1), Café Paquidermo (4,1), Coffee Charger (3,9): por debajo del listón.
+- La Hacienda café: tienda de café. Manolo Bakes: cadena.
+- NataNata sweets (40 reseñas): pastelería; mirar si tiene mesas.
+- Vive Bonito (9), Amara Brunch (11), La Belle Époque (10): pocas reseñas; mirar más adelante.
