@@ -2,7 +2,8 @@ import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { Capacitor } from '@capacitor/core';
 import { App as AppNativa } from '@capacitor/app';
 import type { Cafe, LatLng } from './data/tipos';
-import { CIUDADES, PROXIMAMENTE, ciudadDe } from './data/ciudades';
+import { CIUDADES, ciudadDe } from './data/ciudades';
+import { SelectorCiudad } from './components/SelectorCiudad';
 import { filtrar, filtrosIniciales, masCercanos, type Filtros as F } from './lib/filtrar';
 import { useFavs } from './hooks/useFavs';
 import { useUbicacion } from './hooks/useUbicacion';
@@ -218,6 +219,26 @@ export default function App() {
     localStorage.setItem('cafecito:ciudad', id);
     setCiudadIdRaw(id); setSel(null); setFichaMapaAbierta(null); set({ zona: '' });
   };
+  const cambiarCiudadRef = useRef(cambiarCiudad);
+  cambiarCiudadRef.current = cambiarCiudad;
+
+  /* Al abrir: si ya diste permiso de ubicación, detecta tu ciudad sin preguntar y te lleva a ella */
+  const [ciudadDetectada, setCiudadDetectada] = useState<string | null>(null);
+  useEffect(() => {
+    const gps = navigator.geolocation;
+    if (!gps || !navigator.permissions?.query) return;
+    let vivo = true;
+    navigator.permissions.query({ name: 'geolocation' as PermissionName }).then(r => {
+      if (!vivo || r.state !== 'granted') return;
+      gps.getCurrentPosition(pos => {
+        const aqui = ciudadDe([pos.coords.latitude, pos.coords.longitude]);
+        if (!vivo || !aqui) return;
+        setCiudadDetectada(aqui.id);
+        cambiarCiudadRef.current(aqui.id);
+      }, () => {}, { maximumAge: 10 * 60_000, timeout: 10_000 });
+    }).catch(() => {});
+    return () => { vivo = false; };
+  }, []);
 
   /* Ubicación */
   const trasUbicarte = (ll: LatLng) => {
@@ -235,6 +256,15 @@ export default function App() {
       setFoco({ ll, zoom: 15, n: Date.now() });
     }
   };
+
+  /* «Detectar mi ciudad» del selector: pide la ubicación y cambia de ciudad sin salir de donde estás */
+  const detectarCiudad = async () => {
+    const { ll, denegada, cancelada } = await localizar();
+    if (cancelada) return;
+    if (ll) { setCiudadDetectada(ciudadDe(ll)?.id ?? null); trasUbicarte(ll); }
+    else setAviso(denegada ? 'Sin permiso de ubicación: busca tu ciudad en el selector.' : 'No te encontramos: busca tu ciudad en el selector.');
+  };
+  const cercana = (yo ? ciudadDe(yo) : null) ?? (ciudadDetectada ? CIUDADES[ciudadDetectada] : null);
 
   const cercaDeMi = async () => {
     irA('explorar');
@@ -313,7 +343,7 @@ export default function App() {
   if (pantalla === 'inicio') {
     return (
       <>
-        <Inicio ciudad={ciudad} onCiudad={cambiarCiudad} perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
+        <Inicio ciudad={ciudad} onCiudad={cambiarCiudad} onDetectar={detectarCiudad} cercana={cercana} perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
           precioMax={f.precioMax} onPrecio={v => set({ precioMax: v })}
           onCerca={cercaDeMi} onSos={pedirSos} onExplorar={() => { setVista('mapa'); irA('explorar'); }}
           instalar={instalar} onAyudaIOS={() => setAyudaIOS(true)} buscando={estado === 'buscando' && !sos}
@@ -339,16 +369,8 @@ export default function App() {
       <header className="barra">
         <button className="volver" onClick={() => irA('inicio')} aria-label="Volver al inicio">‹ Inicio</button>
         <button className="logo" onClick={() => irA('inicio')} aria-label="Ir al inicio"><img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" />Cafecito</button>
-        <select className="ciudad" aria-label="Ciudad" value={ciudadId}
-          onChange={e => {
-            if (e.target.value.startsWith('pronto:')) { setAviso(`${e.target.value.slice(7)} todavía no, pero está en la lista.`); return; }
-            cambiarCiudad(e.target.value);
-          }}>
-          {Object.values(CIUDADES).map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}
-          <optgroup label="Próximamente">
-            {PROXIMAMENTE.map(n => <option key={n} value={`pronto:${n}`}>{n} · pronto</option>)}
-          </optgroup>
-        </select>
+        <SelectorCiudad estilo="barra" ciudad={ciudad} onCiudad={cambiarCiudad} onDetectar={detectarCiudad}
+          cercana={cercana} buscando={estado === 'buscando'} />
         <div className="buscar-campo">
           <Icono id="buscar" size={20} />
           <input className="buscar" type="search" placeholder="Busca un sitio o una calle" aria-label="Buscar cafetería"

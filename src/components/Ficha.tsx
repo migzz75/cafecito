@@ -63,6 +63,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
           ))}
         </div>
       )}
+      {resumen && c.descripcion && <p className="ficha-gancho">{c.descripcion}</p>}
       {!resumen && (
         <>
           <p>{c.descripcion}</p>

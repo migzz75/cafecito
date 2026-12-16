@@ -1,5 +1,6 @@
 import type { Ciudad, TagId } from '../data/tipos';
-import { CIUDADES, PROXIMAMENTE } from '../data/ciudades';
+import { PROXIMAMENTE } from '../data/ciudades';
+import { SelectorCiudad } from './SelectorCiudad';
 import { PERFILES, type PerfilId } from '../data/perfiles';
 import { eur } from '../lib/geo';
 import { Mascota } from './Mascota';
@@ -10,6 +11,8 @@ import type { Cuenta } from '../lib/opiniones';
 interface Props {
   ciudad: Ciudad;
   onCiudad: (id: string) => void;
+  onDetectar: () => void;
+  cercana: Ciudad | null;
   perfil: PerfilId | null;
   onPerfil: (id: PerfilId) => void;
   onEditarPerfil: () => void;
@@ -35,11 +38,8 @@ export function Inicio(p: Props) {
     <main className="inicio">
       <div className="inicio-texto">
         <div className="inicio-pegatinas">
-          <label className="ciudad-pegatina">
-            <select aria-label="Ciudad" value={ciudad.id} onChange={e => p.onCiudad(e.target.value)}>
-              {Object.values(CIUDADES).map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}
-            </select>
-          </label>
+          <SelectorCiudad estilo="pegatina" ciudad={ciudad} onCiudad={p.onCiudad} onDetectar={p.onDetectar}
+            cercana={p.cercana} buscando={p.buscando} />
           <button className="cuenta-pegatina" onClick={p.onCuenta} aria-label={p.cuenta?.google ? 'Tu cuenta' : 'Entrar con Google'}>
             {p.cuenta?.google && p.cuenta.foto
               ? <img src={p.cuenta.foto} alt="" width={26} height={26} referrerPolicy="no-referrer" />
