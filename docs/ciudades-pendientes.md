@@ -9,10 +9,10 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [x] Logroño (`logrono`): a 1 h de Pamplona, rápida. ~15
 - [x] Zaragoza (`zaragoza`): universitaria grande. ~30
 - [x] Valencia (`valencia`): gran escena de especialidad, Erasmus. ~40
-- [~] Madrid (`madrid`): por barrios, en 2-3 tandas (Malasaña, Lavapiés, Chamberí, La Latina…). 80-100. Tanda 1 (Centro, 27) publicada; tandas 2-5 (Chamberí, resto del Centro, Salamanca, Retiro, Arganzuela; 77 en total) en la rama `ciudad/madrid`
-- [~] Barcelona (`barcelona`): por barrios, en 2-3 tandas (Gràcia, Eixample, Born…). 80-100. Tandas 1-4 (Gràcia, Eixample, Sant Antoni, Born, Gòtic, Raval, Barceloneta, Poble-sec, Poblenou; 51 sitios) en la rama `ciudad/barcelona`; faltan Sants, Sant Gervasi, Les Corts…
-- [~] Granada (`granada`): ciudad estudiante. ~20. Hecha (21 sitios) en la rama `ciudad/granada`
-- [~] Salamanca (`salamanca`): universitaria y compacta. ~15. Hecha (14 sitios) en la rama `ciudad/salamanca`
-- [~] Sevilla (`sevilla`). ~35. Hecha (28 sitios) en la rama `ciudad/sevilla`
-- [~] Málaga (`malaga`): nómadas digitales, mucho portátil. ~30. Hecha (20 sitios) en la rama `ciudad/malaga`
+- [x] Madrid (`madrid`): por barrios, en 2-3 tandas (Malasaña, Lavapiés, Chamberí, La Latina…). 80-100. Publicada en 5 tandas (Chamberí, resto del Centro, Salamanca, Retiro, Arganzuela; 77 en total)
+- [x] Barcelona (`barcelona`): por barrios, en 2-3 tandas (Gràcia, Eixample, Born…). 80-100. Tandas 1-4 (Gràcia, Eixample, Sant Antoni, Born, Gòtic, Raval, Barceloneta, Poble-sec, Poblenou; 51 sitios) (publicada); faltan Sants, Sant Gervasi, Les Corts…
+- [x] Granada (`granada`): ciudad estudiante. ~20. Hecha (21 sitios) (publicada)
+- [x] Salamanca (`salamanca`): universitaria y compacta. ~15. Hecha (14 sitios) (publicada)
+- [x] Sevilla (`sevilla`). ~35. Hecha (28 sitios) (publicada)
+- [x] Málaga (`malaga`): nómadas digitales, mucho portátil. ~30. Hecha (20 sitios) (publicada)
 - [ ] Santiago, Oviedo/Gijón, Santander. ~15-20 cada una
