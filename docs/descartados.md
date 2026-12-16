@@ -208,3 +208,15 @@ Fuera:
 - Liam Brunch (Xeneral Pardiñas, 6): 4,2, por debajo del listón (sí entra Liam Café Boutique).
 
 Pendientes de mirar: Fran Ca Fe (4,9 con 48 reseñas), Meigas 12s, Veggie Sue, Master coffee, Café Venecia, La Flor.
+
+## Oviedo (diciembre de 2026)
+
+Muchas cafeterías con buena nota son de pinchos y tortilla: fuera por falta de ambiente joven.
+- El Café, El Tueste, Café Nolita, Labadee, El Viajero, Noor Coffee & Co., Rincón de Lou, Cayena coffe: pinchos, vino o tapas por encima del café.
+- Per Se Café: copas y cócteles (abre de tarde-noche).
+- Green Republic: más de comidas y cenas que de café.
+- Coffee brunch candilejas: pocas reseñas y solo hablan de pinchos.
+- Cocó tea & coffee store y MITIFANI and Cake: tiendas (té; tartas por encargo), no cafeterías para sentarse.
+- Cafetería Bizcoletas: buena bollería, pero muchas reseñas de pinchos y queda lejos (La Florida).
+- VÉRTICE Coffee & Gastro (27 reseñas) y Albora Brunch (29): por debajo del listón de reseñas; mirar más adelante.
+- Café Rívoli: cerró en enero de 2026.
