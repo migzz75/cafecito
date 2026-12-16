@@ -281,3 +281,11 @@ Ciudad corta: muchas cafeterías son de tapas o no llegan al listón.
 - La Hacienda café: tienda de café. Manolo Bakes: cadena.
 - NataNata sweets (40 reseñas): pastelería; mirar si tiene mesas.
 - Vive Bonito (9), Amara Brunch (11), La Belle Époque (10): pocas reseñas; mirar más adelante.
+
+## Alicante (diciembre de 2026)
+
+- Madness Specialty Coffee y Dulce canela: la ficha de Maps no cargó los datos; mirar más adelante (Madness sale en varias guías).
+- Café Isla Bella: bocatas, montaditos y comida cubana.
+- El Palacete, Keran Street, La Bona, Mareando la Huerta, Donde Nakiss: restaurantes.
+- Sweet Corner (4,4) y Sip and Wonder (4,5): dentro del listón, sin comprobar; mirar en otra tanda.
+- Tu Tentación, Amorena, Lumi, Socium, Nero Brunch: sin comprobar; mirar en otra tanda.

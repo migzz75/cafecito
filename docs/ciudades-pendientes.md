@@ -25,7 +25,7 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [~] A Coruña (`coruna`): completa Galicia junto a Santiago. Hecha (20 sitios), rama `ciudad/coruna`
 - [~] Vigo (`vigo`). Hecha (13 sitios), rama `ciudad/vigo`
 - [~] Valladolid (`valladolid`): universitaria. Hecha (10 sitios), rama `ciudad/valladolid`
-- [ ] Alicante (`alicante`): Erasmus y nómadas digitales. ~25
+- [~] Alicante (`alicante`): Erasmus y nómadas digitales. Hecha (20 sitios), rama `ciudad/alicante`
 - [ ] Palma (`palma`): mucha especialidad. ~30
 - [ ] Murcia (`murcia`): universitaria. ~20
 - [ ] Las Palmas de Gran Canaria (`laspalmas`): nómadas digitales, mucho portátil. ~20
@@ -37,3 +37,26 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [ ] Castellón, Almería, Cáceres y Toledo. ~10-15 cada una
 - [~] Barcelona tanda 5 (Les Corts, Sants, Sant Gervasi; 16 sitios, 67 en total), rama `ciudad/barcelona-barrios`
 - [ ] Otra tanda de Madrid; más adelante, barrios alejados de Barcelona (Sarrià, Horta, Sant Andreu…)
+
+## Más adelante: repaso de área metropolitana (petición del usuario, 16 dic 2026; después de la lista principal)
+
+Cada ciudad incluye los municipios pegados. Ampliar `bbox` si hace falta y buscar cafeterías allí (`zona` = municipio).
+
+- [ ] Pamplona: Villava, Huarte, Barañáin, Zizur Mayor, Ansoáin, Berriozar, Mutilva (Burlada ya tiene un sitio)
+- [ ] Bilbao: Getxo, Leioa, Barakaldo, Basauri, Erandio
+- [ ] Donostia: Pasaia, Lasarte-Oria, Hernani, Errenteria
+- [ ] Madrid: Pozuelo, Alcobendas, Getafe, Alcalá de Henares…
+- [ ] Barcelona: L'Hospitalet, Badalona, Sant Cugat, Cornellà
+- [ ] Valencia, Sevilla, Málaga, Zaragoza, Granada y el resto: mirar qué municipios quedan pegados
+
+## Más adelante: pueblos y sitios turísticos populares (petición del usuario, 16 dic 2026; después de la lista principal)
+
+Para turistas y escapadas; ~8-15 sitios cada uno.
+
+- [ ] Costa vasca: Zarautz, Getaria, Hondarribia, Lekeitio, Mundaka
+- [ ] Cantabria y Asturias: Comillas, Llanes, Ribadesella, Cangas de Onís, Cudillero
+- [ ] Cataluña: Sitges, Cadaqués
+- [ ] Comunidad Valenciana: Altea, Jávea, Dénia, Peñíscola
+- [ ] Andalucía: Marbella, Nerja, Ronda, Tarifa
+- [ ] Baleares: Ibiza, Sóller
+- [ ] Interior: Segovia, Cuenca, Albarracín, Olite
