@@ -229,3 +229,15 @@ Muchas cafeterías con buena nota son de pinchos y tortilla: fuera por falta de 
 - Primero Café: las reseñas son de tortilla y pinchos.
 - Pasiones, OKAERI, Flow Food, Le Menhir: restaurantes, no cafeterías.
 - La Manoleta coffee & brunch (21 reseñas): por debajo del listón de reseñas.
+
+## Santander (diciembre de 2026)
+
+- Atypique (Castelar, 11): 3,8, por debajo del listón, aunque las guías la recomiendan mucho.
+- Santa Café Bar (4,2) y Café de Pombo (3,3): por debajo del listón; Pombo es un clásico, pero no llega a 3,8.
+- 124 Este: tapas, pinchos y vino.
+- Salvaje y Natu Healthy Café: restaurantes con menú del día.
+- Cafetería Alesia: no se encontró la ficha en Maps; mirar más adelante.
+- Panadería Gallofa & Co: panadería; mirar si tiene sitio para sentarse.
+- La Mirindina (29 reseñas): por debajo del listón de reseñas.
+
+Con Santander se acaba la lista de ciudades pendientes: `PROXIMAMENTE` queda vacío y la portada deja de mostrar «Próximamente».

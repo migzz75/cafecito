@@ -13,12 +13,13 @@ import { salamanca } from './salamanca';
 import { santiago } from './santiago';
 import { oviedo } from './oviedo';
 import { gijon } from './gijon';
+import { santander } from './santander';
 import { sevilla } from './sevilla';
 import { malaga } from './malaga';
 import { pasaListon } from './liston';
 
 /** Ciudades activas. Para abrir una nueva: crear su archivo de datos y añadirla aquí. */
-export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia, bilbao, vitoria, logrono, zaragoza, valencia, madrid, barcelona, granada, salamanca, sevilla, malaga, santiago, oviedo, gijon };
+export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia, bilbao, vitoria, logrono, zaragoza, valencia, madrid, barcelona, granada, salamanca, sevilla, malaga, santiago, oviedo, gijon, santander };
 
 /* En desarrollo: avisa si algún sitio de los datos no pasa el listón de calidad */
 if (import.meta.env.DEV) {
@@ -28,9 +29,7 @@ if (import.meta.env.DEV) {
   }
 }
 
-export const PROXIMAMENTE = [
-  'Santander',
-];
+export const PROXIMAMENTE: string[] = [];
 
 /** «Pamplona, Donostia y Bilbao» */
 export const NOMBRES_CIUDADES = Object.values(CIUDADES).map(c => c.nombre).join(', ').replace(/, ([^,]*)$/, ' y $1');

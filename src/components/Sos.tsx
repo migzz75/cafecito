@@ -29,7 +29,7 @@ export function Sos({ estado, ciudad, onCerrar, onOtro, onVerMapa, onMarcarMapa 
     cuerpo = (
       <>
         <p className="sos-titulo">Aún no estamos en tu ciudad</p>
-        <p>De momento cubrimos {NOMBRES_CIUDADES}. Lo siguiente: {PROXIMAMENTE.slice(0, 5).join(', ')}…</p>
+        <p>De momento cubrimos {NOMBRES_CIUDADES}.{PROXIMAMENTE.length > 0 && <> Lo siguiente: {PROXIMAMENTE.slice(0, 5).join(', ')}…</>}</p>
         <div className="sos-botones"><button className="boton" onClick={onCerrar}>Ver {ciudad} igualmente</button></div>
       </>
     );

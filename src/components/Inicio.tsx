@@ -87,7 +87,7 @@ export function Inicio(p: Props) {
           <strong>{ciudad.cafes.length} sitios en {ciudad.nombre}</strong>
           <span>{cuenta('especialidad')} de especialidad · {cuenta('canela')} con cinnamon rolls{desde !== null && <> · precios desde {eur(desde)}</>}</span>
         </p>
-        <p className="pronto">Próximamente: {PROXIMAMENTE.slice(0, 6).join(', ')} y más.</p>
+        {PROXIMAMENTE.length > 0 && <p className="pronto">Próximamente: {PROXIMAMENTE.slice(0, 6).join(', ')} y más.</p>}
         {!p.instalar.instalada && (p.instalar.puede || p.instalar.esIOS) && (
           <button className="boton fantasma" onClick={() => (p.instalar.puede ? p.instalar.instalar() : p.onAyudaIOS())}>
             Instalar app

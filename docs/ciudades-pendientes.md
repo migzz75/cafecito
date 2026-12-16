@@ -18,4 +18,4 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [~] Santiago (`santiago`). ~15-20. Hecha (25 sitios), rama `ciudad/santiago`
 - [~] Oviedo (`oviedo`). Hecha (13 sitios), rama `ciudad/oviedo`
 - [~] Gijón (`gijon`). Hecha (12 sitios), rama `ciudad/gijon`
-- [ ] Santander. ~15-20
+- [~] Santander (`santander`). Hecha (13 sitios), rama `ciudad/santander`
