@@ -51,7 +51,7 @@ export function Inicio(p: Props) {
             <span>{p.cuenta?.google ? (p.cuenta.nombre?.split(' ')[0] ?? 'Tú') : 'Entrar'}</span>
           </button>
         </div>
-        <h1>¿Cafe&shy;cito?</h1>
+        <h1>¿<span className="marca">Cafecito</span>?</h1>
         <p className="lema">Encuentra café cerca de ti sin dejarte el sueldo. Con portátil, con foto, de especialidad o con cinnamon roll.</p>
 
         <div className="inicio-botones">

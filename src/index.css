@@ -1,5 +1,8 @@
 /* Cafecito · tokens: matcha + mantequilla sobre verde salvia; tipografía Bricolage (display) + Figtree (texto) */
+/* Marca «Cafecito»: Yellowtail (Apache 2.0, sin atribución; licencia junto al archivo). Solo latín. */
+@font-face { font-family: "Yellowtail"; src: url("./assets/fuentes/yellowtail.woff") format("woff"); font-display: swap; }
 :root {
+  --f-marca: "Yellowtail", "Brush Script MT", cursive;
   --bg: #EEF3EA; --surface: #FFFFFF; --ink: #17201A; --muted: #58675B; --line: #D3DDD0;
   --matcha: #2C7A4C; --accion: #22623E; --on-matcha: #FFFFFF; --butter: #FFD449; --on-butter: #2A2100;
   --cherry: #C9365F; --on-cherry: #FFFFFF; --chip: #E1E9DD; --shadow: 0 2px 0 rgba(23, 32, 26, .9);
@@ -85,6 +88,7 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .selector-pronto { color: var(--muted); }
 .selector-vacio { margin: 0; color: var(--muted); }
 .inicio h1 { font-size: clamp(3rem, 8.5vw, 6.5rem); font-weight: 800; letter-spacing: -.045em; line-height: .9; }
+.inicio h1 .marca { font-family: var(--f-marca); font-weight: 400; letter-spacing: 0; color: #6E3B1C; font-size: 1.12em; padding-inline: .04em .08em; }
 .lema { margin: 0; font-size: 1.15rem; color: var(--muted); max-width: 40ch; }
 .inicio-botones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 520px; }
 .inicio-botones .boton { min-height: 44px; padding: 8px 10px; box-shadow: none; white-space: normal; }
@@ -116,7 +120,7 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .barra { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
   padding: max(12px, env(safe-area-inset-top)) 0 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .volver { cursor: pointer; background: var(--chip); border: 0; border-radius: 999px; padding: 8px 12px; font-weight: 800; color: var(--ink); }
-.logo { background: none; border: 0; cursor: pointer; padding: 0; font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; letter-spacing: -.03em; }
+.logo { background: none; border: 0; cursor: pointer; padding: 0; font-family: var(--f-marca); font-weight: 400; font-size: 2rem; letter-spacing: 0; color: #6E3B1C; }
 .ciudad { font-family: var(--f-display); font-weight: 700; background: var(--butter); color: var(--on-butter); border: 2px solid var(--ink); border-radius: 999px;
   cursor: pointer; min-height: 46px; padding: 6px 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .buscar-campo { display: flex; align-items: center; flex: 1 1 200px; min-width: 0; position: relative; }
@@ -192,7 +196,7 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
   .app { gap: 12px; }
   .barra { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(26px, 17%) 46px; gap: 8px; padding-bottom: 4px; border-bottom: 0; }
   .barra .volver { padding: 8px 9px; min-height: 42px; font-size: .83rem; }
-  .barra .logo { justify-self: start; font-size: clamp(1.2rem, 6.7vw, 1.75rem); }
+  .barra .logo { justify-self: start; font-size: clamp(1.5rem, 8.4vw, 2.1rem); }
   .barra .ciudad { grid-column: 3 / 5; min-width: 0; min-height: 42px; padding-inline: 8px; font-size: .87rem; }
   .buscar-campo { grid-column: 1 / 4; }
   .localizar { width: 46px; height: 46px; padding: 0; box-shadow: none; }

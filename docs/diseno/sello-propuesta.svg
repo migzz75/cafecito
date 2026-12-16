@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1240" width="1800" height="1240" font-family="'Segoe UI', Inter, Arial, sans-serif">
+  <defs>
+    <style>@font-face { font-family: 'Yellowtail'; src: url('../../src/assets/fuentes/Yellowtail-Regular.ttf'); }</style>
+    <radialGradient id="crema" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#C98E5A"/>
+      <stop offset="0.55" stop-color="#A86C3D"/>
+      <stop offset="0.88" stop-color="#7A4A27"/>
+      <stop offset="1" stop-color="#5A3419"/>
+    </radialGradient>
+    <!-- Bronce: cobrizo y rojizo. Oro: amarillo vivo. Plata: gris frío -->
+    <linearGradient id="bronce" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9967A"/><stop offset="0.35" stop-color="#A4492A"/>
+      <stop offset="0.65" stop-color="#5E2412"/><stop offset="1" stop-color="#C46A4A"/>
+    </linearGradient>
+    <linearGradient id="plata" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.35" stop-color="#C9D0D6"/>
+      <stop offset="0.65" stop-color="#7F8A94"/><stop offset="1" stop-color="#E6EAEE"/>
+    </linearGradient>
+    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF6B8"/><stop offset="0.35" stop-color="#FFD02E"/>
+      <stop offset="0.65" stop-color="#C99400"/><stop offset="1" stop-color="#FFE45C"/>
+    </linearGradient>
+    <filter id="espuma" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="espumaSuave" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#2A160A" flood-opacity="0.5"/>
+    </filter>
+
+    <path id="corazon" d="M0 66c-40-26-70-52-70-86a34 34 0 0 1 70-14 34 34 0 0 1 70 14c0 34-30 60-70 86z"/>
+
+    <symbol id="onBronce" viewBox="-60 -50 120 100">
+      <path d="M44 -12h6a12 12 0 0 1 0 24h-6" fill="none" stroke="url(#bronce)" stroke-width="8" stroke-linecap="round"/>
+      <circle r="46" fill="url(#bronce)"/><circle r="36" fill="url(#crema)"/>
+      <use href="#corazon" transform="translate(0 2) scale(0.3)" fill="#F7EBD6" filter="url(#espuma)"/>
+    </symbol>
+    <symbol id="onPlata" viewBox="-60 -50 120 100">
+      <path d="M44 -12h6a12 12 0 0 1 0 24h-6" fill="none" stroke="url(#plata)" stroke-width="8" stroke-linecap="round"/>
+      <circle r="46" fill="url(#plata)"/><circle r="36" fill="url(#crema)"/>
+      <use href="#corazon" transform="translate(0 2) scale(0.3)" fill="#F7EBD6" filter="url(#espuma)"/>
+    </symbol>
+    <symbol id="onOro" viewBox="-60 -50 120 100">
+      <path d="M44 -12h6a12 12 0 0 1 0 24h-6" fill="none" stroke="url(#oro)" stroke-width="8" stroke-linecap="round"/>
+      <circle r="46" fill="url(#oro)"/><circle r="36" fill="url(#crema)"/>
+      <use href="#corazon" transform="translate(0 2) scale(0.3)" fill="#F7EBD6" filter="url(#espuma)"/>
+    </symbol>
+    <symbol id="off" viewBox="-60 -50 120 100">
+      <path d="M44 -12h6a12 12 0 0 1 0 24h-6" fill="none" stroke="#FFF7E6" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/>
+      <circle r="46" fill="#FFF7E6" fill-opacity="0.22"/>
+      <circle r="36" fill="#3F2310" fill-opacity="0.35"/>
+    </symbol>
+
+    <g id="qr">
+      <rect x="-58" y="-58" width="116" height="116" rx="12" fill="#FFFFFF"/>
+      <g fill="#2A1A0E">
+        <rect x="-48" y="-48" width="30" height="30" rx="4"/><rect x="-42" y="-42" width="18" height="18" rx="2" fill="#FFF"/><rect x="-38" y="-38" width="10" height="10"/>
+        <rect x="18" y="-48" width="30" height="30" rx="4"/><rect x="24" y="-42" width="18" height="18" rx="2" fill="#FFF"/><rect x="28" y="-38" width="10" height="10"/>
+        <rect x="-48" y="18" width="30" height="30" rx="4"/><rect x="-42" y="24" width="18" height="18" rx="2" fill="#FFF"/><rect x="-38" y="28" width="10" height="10"/>
+      </g>
+      <text y="6" font-size="16" font-weight="700" fill="#A59A8E" text-anchor="middle">QR</text>
+    </g>
+
+    <g id="cafe">
+      <circle r="214" fill="url(#crema)"/>
+      <circle r="214" fill="none" stroke="#3F2310" stroke-opacity="0.5" stroke-width="8"/>
+      <use href="#corazon" transform="translate(0 6) scale(2.55)" fill="#F7EBD6" opacity="0.34" filter="url(#espumaSuave)"/>
+    </g>
+  </defs>
+
+  <rect width="1800" height="1240" fill="#F4EEDC"/>
+
+  <text x="90" y="88" font-size="42" font-weight="800" fill="#2A1A0E">Sello Cafecito 2027 · versión 8</text>
+  <text x="90" y="132" font-size="24" fill="#5C4A3B">Bronce cobrizo, plata fría y oro amarillo. «Cafecito» en Yellowtail: libre para uso comercial, sin atribución.</text>
+
+  <g transform="translate(320,470)">
+    <circle r="240" fill="url(#bronce)"/>
+    <circle r="236" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2"/>
+    <use href="#cafe"/>
+    <text y="-96" font-family="Yellowtail, cursive" font-size="108" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+    <use href="#onBronce" x="-150" y="-50" width="96" height="80"/>
+    <use href="#off" x="-48" y="-50" width="96" height="80"/>
+    <use href="#off" x="54" y="-50" width="96" height="80"/>
+    <text y="64" font-size="25" font-weight="800" letter-spacing="3" fill="#F2A88A" text-anchor="middle" filter="url(#sombra)">RECOMENDADO 2027</text>
+    <use href="#qr" transform="translate(0,140) scale(0.8)"/>
+  </g>
+
+  <g transform="translate(900,470)">
+    <circle r="240" fill="url(#plata)"/>
+    <circle r="236" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="2"/>
+    <use href="#cafe"/>
+    <text y="-96" font-family="Yellowtail, cursive" font-size="108" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+    <use href="#onPlata" x="-150" y="-50" width="96" height="80"/>
+    <use href="#onPlata" x="-48" y="-50" width="96" height="80"/>
+    <use href="#off" x="54" y="-50" width="96" height="80"/>
+    <text y="64" font-size="25" font-weight="800" letter-spacing="3" fill="#EEF1F3" text-anchor="middle" filter="url(#sombra)">MUY BUENO 2027</text>
+    <use href="#qr" transform="translate(0,140) scale(0.8)"/>
+  </g>
+
+  <g transform="translate(1480,470)">
+    <circle r="240" fill="url(#oro)"/>
+    <circle r="236" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="2"/>
+    <use href="#cafe"/>
+    <text y="-96" font-family="Yellowtail, cursive" font-size="108" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+    <use href="#onOro" x="-150" y="-50" width="96" height="80"/>
+    <use href="#onOro" x="-48" y="-50" width="96" height="80"/>
+    <use href="#onOro" x="54" y="-50" width="96" height="80"/>
+    <text y="64" font-size="25" font-weight="800" letter-spacing="3" fill="#FFDD55" text-anchor="middle" filter="url(#sombra)">IMPRESCINDIBLE 2027</text>
+    <use href="#qr" transform="translate(0,140) scale(0.8)"/>
+  </g>
+
+  <g font-size="22" text-anchor="middle" fill="#2A1A0E">
+    <text x="320" y="752" font-weight="700">Bronce · 1 de 3</text>
+    <text x="320" y="782" fill="#5C4A3B">Todos los sitios de la app</text>
+    <text x="900" y="752" font-weight="700">Plata · 2 de 3</text>
+    <text x="900" y="782" fill="#5C4A3B">Destacan en algo: especialidad, local…</text>
+    <text x="1480" y="752" font-weight="700">Oro · 3 de 3</text>
+    <text x="1480" y="782" fill="#5C4A3B">Lista anual: 5–8 por ciudad</text>
+  </g>
+
+  <g transform="translate(90,830)">
+    <rect width="1160" height="370" rx="24" fill="#FFFDF8" stroke="#DDD3C2" stroke-width="2"/>
+    <text x="32" y="52" font-size="26" font-weight="800" fill="#2A1A0E">Lettering a pluma: prueba sobre el café</text>
+    <g transform="translate(160,205)">
+      <circle r="118" fill="url(#bronce)"/><circle r="106" fill="url(#crema)"/>
+      <text y="16" font-family="'Freestyle Script', cursive" font-size="70" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+      <text y="152" font-size="18" fill="#5C4A3B" text-anchor="middle">1 · Freestyle Script</text>
+    </g>
+    <g transform="translate(440,205)">
+      <circle r="118" fill="url(#bronce)"/><circle r="106" fill="url(#crema)"/>
+      <text y="18" font-family="Yellowtail, cursive" font-size="62" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+      <text y="152" font-size="18" fill="#5C4A3B" text-anchor="middle">2 · Yellowtail (libre)</text>
+    </g>
+    <g transform="translate(720,205)">
+      <circle r="118" fill="url(#bronce)"/><circle r="106" fill="url(#crema)"/>
+      <text y="16" font-family="Mistral, cursive" font-size="62" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+      <text y="152" font-size="18" fill="#5C4A3B" text-anchor="middle">3 · Mistral</text>
+    </g>
+    <g transform="translate(1000,205)">
+      <circle r="118" fill="url(#bronce)"/><circle r="106" fill="url(#crema)"/>
+      <text y="14" font-family="'Segoe Script', cursive" font-size="40" font-weight="700" fill="#FFF7E6" text-anchor="middle" filter="url(#sombra)">Cafecito</text>
+      <text y="152" font-size="18" fill="#5C4A3B" text-anchor="middle">4 · Segoe Script</text>
+    </g>
+  </g>
+
+  <g transform="translate(1290,830)">
+    <rect width="420" height="370" rx="24" fill="#FFFDF8" stroke="#DDD3C2" stroke-width="2"/>
+    <text x="32" y="52" font-size="26" font-weight="800" fill="#2A1A0E">Icono de la app</text>
+    <g transform="translate(210,200)">
+      <rect x="-110" y="-110" width="220" height="220" rx="50" fill="#F4EEDC"/>
+      <path d="M68 -18h12a22 22 0 0 1 0 44h-12" fill="none" stroke="url(#bronce)" stroke-width="13" stroke-linecap="round"/>
+      <circle cx="-8" r="84" fill="url(#bronce)"/>
+      <circle cx="-8" r="72" fill="url(#crema)"/>
+      <circle cx="-8" r="72" fill="none" stroke="#3F2310" stroke-opacity="0.5" stroke-width="3"/>
+      <use href="#corazon" transform="translate(-8 3) scale(0.58)" fill="#F7EBD6" filter="url(#espuma)"/>
+    </g>
+    <text x="210" y="345" font-size="18" fill="#5C4A3B" text-anchor="middle">Como la pegatina, con asa</text>
+  </g>
+</svg>
