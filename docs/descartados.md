@@ -217,6 +217,15 @@ Muchas cafeterías con buena nota son de pinchos y tortilla: fuera por falta de 
 - Green Republic: más de comidas y cenas que de café.
 - Coffee brunch candilejas: pocas reseñas y solo hablan de pinchos.
 - Cocó tea & coffee store y MITIFANI and Cake: tiendas (té; tartas por encargo), no cafeterías para sentarse.
-- Cafetería Bizcoletas: buena bollería, pero muchas reseñas de pinchos y queda lejos (La Florida).
+- Cafetería Bizcoletas: buena bollería, pero muchas reseñas de pinchos y queda lejos del centro.
 - VÉRTICE Coffee & Gastro (27 reseñas) y Albora Brunch (29): por debajo del listón de reseñas; mirar más adelante.
 - Café Rívoli: cerró en enero de 2026.
+
+## Gijón (diciembre de 2026)
+
+- Catlove Coffee: 4,2 con 1.549 reseñas, por debajo del listón (4,3), aunque las guías la ponen entre las mejores de España. Decisión pendiente del usuario: ¿excepción?
+- Totó Brunch & Coffee: 3,9, por debajo del listón (abrió en 2026; mirar más adelante).
+- Rawcoco Green Bar: cerrado temporalmente. Aliter Dulcia: cerrado permanentemente.
+- Primero Café: las reseñas son de tortilla y pinchos.
+- Pasiones, OKAERI, Flow Food, Le Menhir: restaurantes, no cafeterías.
+- La Manoleta coffee & brunch (21 reseñas): por debajo del listón de reseñas.
