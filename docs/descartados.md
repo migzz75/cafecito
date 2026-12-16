@@ -241,3 +241,11 @@ Muchas cafeterías con buena nota son de pinchos y tortilla: fuera por falta de 
 - La Mirindina (29 reseñas): por debajo del listón de reseñas.
 
 Con Santander se acaba la lista de ciudades pendientes: `PROXIMAMENTE` queda vacío y la portada deja de mostrar «Próximamente».
+
+## Estella-Lizarra (diciembre de 2026, a petición del usuario)
+
+Pueblo pequeño sin cafeterías de especialidad; entran 4 sitios con café y mesas.
+- Orreaga Cafetería, La Era (4,2), Bar/Cafetería El Rincón, Café Bar XANTI: pinchos, bocatas y cenas.
+- NamasTé: cerrado permanentemente.
+- Pastelería Ángela y La Mayorquina: pastelerías; las reseñas no confirman sitio para tomar café.
+- Cafetería Panadería Los Llanos (43 reseñas): la ficha no trae temas de reseñas; mirar más adelante.
