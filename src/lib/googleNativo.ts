@@ -4,7 +4,7 @@ import { GOOGLE_WEB_CLIENT_ID } from './supabase-config';
 /* Solo lo que usamos del plugin @capgo/capacitor-social-login (va dentro del APK) */
 interface SocialLoginPlugin {
   initialize(o: { google: { webClientId: string } }): Promise<void>;
-  login(o: { provider: 'google'; options: { scopes?: string[] } }): Promise<{ result: { idToken?: string | null } }>;
+  login(o: { provider: 'google'; options: Record<string, never> }): Promise<{ result: { idToken?: string | null } }>;
 }
 const SocialLogin = registerPlugin<SocialLoginPlugin>('SocialLogin');
 
@@ -21,7 +21,8 @@ let iniciado = false;
 export async function tokenGoogleNativo(): Promise<string | null> {
   if (!iniciado) { await SocialLogin.initialize({ google: { webClientId: GOOGLE_WEB_CLIENT_ID } }); iniciado = true; }
   try {
-    const r = await SocialLogin.login({ provider: 'google', options: { scopes: ['email', 'profile'] } });
+    // Sin «scopes»: el plugin ya pide correo y perfil, y con scopes propios exige cambiar la MainActivity
+    const r = await SocialLogin.login({ provider: 'google', options: {} });
     return r.result.idToken ?? null;
   } catch (e) {
     const texto = String((e as Error)?.message ?? e).toLowerCase();
