@@ -303,3 +303,14 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 - Ca'n Joan de s'Aigo (clásico de ensaimadas y chocolate) y El Perrito: la ficha de Maps no cargó; mirar más adelante.
 - Focaccería Da Vinci, El Términus: restaurantes.
 - Natibo (15 reseñas): pocas reseñas; mirar más adelante.
+
+## Murcia (diciembre de 2026)
+
+- Café de Ficciones, Mariantonietta Cafe: abren por la tarde y las reseñas hablan sobre todo de copas y cerveza.
+- Cafetería Coiba (4,1), Godis Dulce Poder (4,0): por debajo del listón; Coiba además es bar de tapas.
+- Pastelería Bonache (clásico de 1828, pasteles de carne): la ficha no indica que se pueda tomar allí; sin mesas.
+- Patagonia Pastelería (argentina, cierra el finde) y The Little Swan (desayunos): buena nota pero encaje joven flojo.
+- Jayza Specialty Coffee Shop: más tienda que cafetería; las reseñas no hablan de estar allí.
+- MAISHA MATCHA (20 reseñas), Harmony Lounge Coffee (28), Vintage to Caffeto (13): pocas reseñas; mirar más adelante.
+- El Cafelico, Choc O Latte: no aparecen en Maps con ese nombre.
+- Molina de Segura (Mas Que Café, Gourmet Coffee, ViveCafé): no comprobados; quedan para el repaso de área metropolitana.
