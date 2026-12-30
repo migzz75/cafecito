@@ -35,7 +35,7 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [~] León (`leon`). ~12-15. Hecha (14 sitios), en la rama `ciudad/leon-burgos-girona-tarragona`
 - [~] Burgos (`burgos`). ~12-15. Hecha (9 sitios), en la rama `ciudad/leon-burgos-girona-tarragona`
 - [~] Girona (`girona`). ~12-15. Hecha (15 sitios), en la rama `ciudad/leon-burgos-girona-tarragona`
-- [ ] Tarragona (`tarragona`). ~12-15
+- [~] Tarragona (`tarragona`). ~12-15. Hecha (11 sitios), en la rama `ciudad/leon-burgos-girona-tarragona`
 - [ ] Castellón, Almería, Cáceres y Toledo. ~10-15 cada una
 - [x] Barcelona tanda 5 (Les Corts, Sants, Sant Gervasi; 16 sitios, 67 en total) (publicada)
 - [x] Estella-Lizarra (`estella`): a petición del usuario. Hecha (4 sitios) (publicada)

@@ -381,3 +381,9 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 - Obaga Açaí & Coffee (4,9) y La Moderneta (4,8, donuts veganos): locales pequeños; no está claro si hay mesas. Mirar más adelante.
 - Classic Coffee Bar (4,7 con 47 reseñas): la web de su ficha es de otra marca y hay pocos datos; mirar más adelante.
 - Bali Maui (17 reseñas): pocas reseñas.
+
+## Tarragona (diciembre de 2026)
+
+- The Haykus (4,7): torreznos, tapas y raciones; restaurante.
+- Bon Dia i Bona Nit (5,0): tapas y menú. El Raconet de Sílvia (4,8): bar de bocadillos de barrio.
+- La Trobada (16 reseñas): pocas reseñas; mirar más adelante.
