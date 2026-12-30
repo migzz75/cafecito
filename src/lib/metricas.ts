@@ -5,7 +5,7 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config';
  * Contadores para las cafeterías (supabase/metricas.sql). Solo suman totales: no se envía quién eres, ni un
  * identificador, ni dónde estás; de la distancia, solo una franja. Cada cosa cuenta una vez por visita y sitio.
  */
-export type Evento = 'vista' | 'ficha' | 'llegar' | 'promo';
+export type Evento = 'vista' | 'ficha' | 'llegar' | 'promo' | 'carrusel';
 interface Dato { c: string; s: string; t: Evento; d: number }
 
 const activo = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY) && import.meta.env.PROD;

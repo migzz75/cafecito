@@ -29,6 +29,7 @@ create table if not exists public.ofertas (
   ambito text not null check (ambito in ('barrio', 'ciudad')),
   primera boolean not null default false,
   precio numeric(8,2) not null,
+  logo text,  -- el que tenía el local al enviarla: se revisa junto con la oferta
   estado text not null default 'revision' check (estado in ('revision', 'aprobada', 'rechazada')),
   motivo text not null default '' check (char_length(motivo) <= 200),
   creado timestamptz not null default now()
@@ -95,6 +96,8 @@ begin
   if not found then raise exception 'Todavía no podemos publicar ofertas de este local.'; end if;
   if p_desde < hoy() or p_desde > hoy() + 90 then raise exception 'Elige una fecha entre hoy y los próximos 90 días.'; end if;
   if (select count(*) from ofertas where local_id = p_local and estado = 'revision') >= 5 then raise exception 'Tienes 5 ofertas en revisión. Espera a que las veamos.'; end if;
+  if exists (select 1 from ofertas o where o.local_id = p_local and o.estado <> 'rechazada' and o.desde < p_desde + p_dias and p_desde < o.desde + o.dias) then
+    raise exception 'Ya tienes otra oferta en esas fechas.'; end if;
   p := precio_oferta(l.ciudad, p_dias, p_ambito, p_primera);
   if p > l.saldo then raise exception 'No tienes saldo suficiente.'; end if;
   if p_primera then
@@ -103,8 +106,8 @@ begin
       and o.desde < p_desde + p_dias and p_desde < o.desde + o.dias) then raise exception 'La primera posición ya está ocupada en esas fechas.'; end if;
   end if;
   update locales set saldo = saldo - p where id = p_local;
-  insert into ofertas (local_id, texto, condiciones, imagen, desde, dias, ambito, primera, precio)
-    values (p_local, btrim(p_texto), btrim(p_condiciones), p_imagen, p_desde, p_dias, p_ambito, p_primera, p) returning id into r;
+  insert into ofertas (local_id, texto, condiciones, imagen, desde, dias, ambito, primera, precio, logo)
+    values (p_local, btrim(p_texto), btrim(p_condiciones), p_imagen, p_desde, p_dias, p_ambito, p_primera, p, l.logo) returning id into r;
   return r;
 end $$;
 
@@ -124,23 +127,31 @@ end $$;
 
 create or replace function public.revisar_oferta(p_oferta uuid, p_si boolean, p_motivo text) returns void
 language plpgsql security definer set search_path = public as $$
-declare o ofertas;
+declare o ofertas; d date;
 begin
   if not es_admin() then raise exception 'Solo para la revisión.'; end if;
   select * into o from ofertas where id = p_oferta and estado = 'revision' for update;
   if not found then raise exception 'Esa oferta ya estaba revisada.'; end if;
-  -- Si se aprueba tarde, empieza hoy: no pierde días pagados
+  -- Si se aprueba tarde, empieza hoy: no pierde días pagados. Al moverse no puede pisar a otra
+  d := case when p_si then greatest(o.desde, hoy()) else o.desde end;
+  if d <> o.desde and exists (select 1 from ofertas x join locales lx on lx.id = x.local_id join locales lo on lo.id = o.local_id
+    where x.id <> o.id and x.estado <> 'rechazada' and x.desde < d + o.dias and d < x.desde + x.dias
+      and (x.local_id = o.local_id or (x.primera and o.primera and lx.ciudad = lo.ciudad))) then
+    raise exception 'Al empezar hoy se cruza con otra oferta. Recházala para devolver el importe.'; end if;
   update ofertas set estado = case when p_si then 'aprobada' else 'rechazada' end, motivo = coalesce(p_motivo, ''),
-    desde = case when p_si then greatest(desde, hoy()) else desde end where id = p_oferta;
+    desde = d where id = p_oferta;
   if not p_si then update locales set saldo = saldo + o.precio where id = o.local_id; end if;
 end $$;
 
--- Lo único público: las ofertas en marcha de una ciudad
+-- Lo único público: qué cafeterías tienen oferta en marcha. En qué consiste solo se ve con cuenta (no anónima):
+-- lo decide el servidor, así que no basta con mirar el código de la app.
 create or replace function public.ofertas_activas(p_ciudad text)
 returns table (id uuid, sitio text, texto text, condiciones text, imagen smallint, hasta date, ambito text, primera boolean, logo text)
 language sql stable security definer set search_path = public as $$
-  select o.id, l.sitio, o.texto, o.condiciones, o.imagen, o.desde + o.dias - 1, o.ambito, o.primera, l.logo
-  from ofertas o join locales l on l.id = o.local_id
+  with yo as (select exists (select 1 from auth.users u where u.id = auth.uid() and not coalesce(u.is_anonymous, false)) as ve)
+  select o.id, l.sitio, case when ve then o.texto end, case when ve then o.condiciones end, case when ve then o.imagen end,
+    o.desde + o.dias - 1, o.ambito, o.primera, o.logo
+  from yo, ofertas o join locales l on l.id = o.local_id
   where l.ciudad = p_ciudad and l.estado = 'aprobado' and o.estado = 'aprobada' and hoy() between o.desde and o.desde + o.dias - 1
   order by o.primera desc, md5(o.id::text || hoy()::text) limit 30 $$;
 
@@ -162,12 +173,16 @@ begin
   on conflict (ciudad, sitio, dia, hora, tipo, distancia) do update set n = metricas.n + excluded.n;
 end $$;
 
-create or replace function public.metricas_local(p_local uuid, p_desde date, p_hasta date)
-returns table (dia date, hora smallint, tipo text, distancia smallint, n integer)
+-- Ya sumado, para no topar con el máximo de filas de la API
+create or replace function public.metricas_local(p_local uuid, p_desde date, p_hasta date) returns jsonb
 language sql stable security definer set search_path = public as $$
-  select m.dia, m.hora, m.tipo, m.distancia, m.n from metricas m join locales l on l.ciudad = m.ciudad and l.sitio = m.sitio
-  where l.id = p_local and l.estado = 'aprobado' and (l.user_id = auth.uid() or es_admin()) and m.dia between p_desde and p_hasta
-    and p_hasta - p_desde <= 92 $$;
+  with m as (select m.* from metricas m join locales l on l.ciudad = m.ciudad and l.sitio = m.sitio
+    where l.id = p_local and l.estado = 'aprobado' and (l.user_id = auth.uid() or es_admin())
+      and m.dia between p_desde and p_hasta and p_hasta - p_desde <= 92)
+  select jsonb_build_object(
+    'dias',  (select coalesce(jsonb_agg(x), '[]') from (select dia, tipo, sum(n)::int n from m group by 1, 2) x),
+    'horas', (select coalesce(jsonb_agg(x), '[]') from (select hora, tipo, sum(n)::int n from m group by 1, 2) x),
+    'dist',  (select coalesce(jsonb_agg(x), '[]') from (select distancia, tipo, sum(n)::int n from m group by 1, 2) x)) $$;
 
 revoke all on function public.pedir_local(text,text,text,text), public.poner_logo(uuid,text), public.revisar_local(uuid,boolean),
   public.crear_oferta(uuid,text,text,int,date,int,text,boolean), public.revisar_oferta(uuid,boolean,text),
@@ -180,9 +195,13 @@ grant execute on function public.ofertas_activas(text) to anon, authenticated;
 -- Logos: PNG de hasta 300 KB, cada cuenta en su carpeta
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
   values ('logos', 'logos', true, 307200, array['image/png']) on conflict (id) do nothing;
+-- Sin borrar ni sobrescribir: así no se puede cambiar un logo ya revisado. Máximo 30 por cuenta
+create or replace function public.puede_subir_logo(p_ruta text) returns boolean language sql stable security definer set search_path = public as $$
+  select p_ruta ~ ('^' || auth.uid()::text || '/[a-z0-9-]{1,60}\.png$')
+    and exists (select 1 from locales where user_id = auth.uid())
+    and (select count(*) from storage.objects where bucket_id = 'logos' and name like auth.uid()::text || '/%') < 30 $$;
+revoke all on function public.puede_subir_logo(text) from public, anon;
+grant execute on function public.puede_subir_logo(text) to authenticated;
 drop policy if exists "logos: subir a tu carpeta" on storage.objects;
 create policy "logos: subir a tu carpeta" on storage.objects for insert to authenticated
-  with check (bucket_id = 'logos' and (storage.foldername(name))[1] = auth.uid()::text);
-drop policy if exists "logos: borrar de tu carpeta" on storage.objects;
-create policy "logos: borrar de tu carpeta" on storage.objects for delete to authenticated
-  using (bucket_id = 'logos' and (storage.foldername(name))[1] = auth.uid()::text);
+  with check (bucket_id = 'logos' and puede_subir_logo(name));

@@ -83,6 +83,13 @@ export interface Backend {
   denunciarSitio(id: string): Promise<void>;
   /** Guarda el token de notificaciones de este móvil (FCM) para poder avisarle */
   guardarDispositivo(token: string, plataforma: 'android' | 'web'): Promise<void>;
+  /** Ofertas en marcha (supabase/portal.sql). Sin cuenta, el servidor no manda el texto */
+  ofertas(ciudad: string): Promise<OfertaPublica[]>;
+}
+
+export interface OfertaPublica {
+  id: string; sitio: string; texto: string | null; condiciones: string | null; imagen: number | null;
+  hasta: string; ambito: 'barrio' | 'ciudad'; primera: boolean; logo: string | null;
 }
 
 /** Enlace con el que Google vuelve al APK (declarado en AndroidManifest.xml y permitido en Supabase) */
@@ -344,6 +351,11 @@ function backendSupabase(url: string, clave: string): Backend {
       const { error } = await sb.from('denuncias_sitios').insert({ sitio_id: id });
       if (error && error.code !== '23505') throw new Error('No se pudo enviar la denuncia.');
     },
+    async ofertas(ciudad) {
+      const { data, error } = await sb.rpc('ofertas_activas', { p_ciudad: ciudad });
+      if (error) return [];
+      return (data as OfertaPublica[]).map(o => ({ ...o, logo: o.logo && sb.storage.from('logos').getPublicUrl(o.logo).data.publicUrl }));
+    },
     async guardarDispositivo(token, plataforma) {
       await yo();
       const { error } = await sb.from('dispositivos').upsert(
@@ -415,6 +427,7 @@ function backendLocal(): Backend {
     async proponerSitio(ciudad, s) { const d = leer(); (d.sitios ??= []).push({ ...s, id: crypto.randomUUID(), mio: true, ciudad }); escribir(d); },
     async borrarSitio(id) { const d = leer(); d.sitios = (d.sitios ?? []).filter(s => s.id !== id); escribir(d); },
     async denunciarSitio() { /* en local no hay a quién avisar */ },
+    async ofertas() { return []; },
     async guardarDispositivo() { /* en local no hay avisos */ },
   };
 }

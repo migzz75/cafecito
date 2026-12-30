@@ -1,3 +1,4 @@
+import { useOfertas } from './hooks/useOfertas';
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { App as AppNativa } from '@capacitor/app';
@@ -25,7 +26,7 @@ import { Bienvenida, bienvenidaPendiente, type ModoBienvenida } from './componen
 import { useCuenta } from './hooks/useCuenta';
 import { backend, PEDIR_CUENTA } from './lib/opiniones';
 import type { TagId } from './data/tipos';
-import { andando } from './lib/geo';
+import { andando, metros } from './lib/geo';
 import { contar, fijarCiudad } from './lib/metricas';
 
 /* El mapa (MapLibre) pesa: se carga solo al entrar a explorar */
@@ -88,6 +89,9 @@ export default function App() {
   /* SOS pedido desde otra ciudad: se resuelve cuando ya se han cargado los sitios de la ciudad nueva */
   const [sosPendiente, setSosPendiente] = useState<LatLng | null>(null);
 
+  const { cuenta } = useCuenta();
+  const ofertas = useOfertas(ciudad.id, Boolean(cuenta?.google));
+
   /* Junta los datos fijos con lo que valora la gente: notas, foto de portada y, si no hay precio, el que pagó la gente */
   const cafes = useMemo(() => {
     /* Sitios que ha añadido la gente */
@@ -100,7 +104,9 @@ export default function App() {
     const porMarca: Record<string, number> = {};
     for (const c of ciudad.cafes) if (c.marca) porMarca[c.marca] = (porMarca[c.marca] ?? 0) + 1;
     return [...ciudad.cafes, ...deGente].map(c0 => {
-    const c = c0.marca && porMarca[c0.marca] > 1 ? { ...c0, locales: porMarca[c0.marca] } : c0;
+    let c = c0.marca && porMarca[c0.marca] > 1 ? { ...c0, locales: porMarca[c0.marca] } : c0;
+    const of = ofertas.find(o => o.sitio === c0.id && o.texto !== null);
+    if (of) c = { ...c, promo: { texto: of.texto!, condiciones: of.condiciones || undefined, hasta: `${of.hasta}T23:59:59` } };
     const r = resumen[c.id];
     if (!r) return c;
     /* Lo que ha marcado la gente en «¿Qué tienen?» se suma a las etiquetas */
@@ -110,11 +116,15 @@ export default function App() {
     return { ...c, opinion: r, tags: [...c.tags, ...tagsGente], tagsGente,
       precio: deGente ? [r.precioMediano!] : c.precio, precioGente: deGente ? r.precios : undefined };
     });
-  }, [ciudad, resumen, sitiosGente]);
+  }, [ciudad, resumen, sitiosGente, ofertas]);
+  /* En la portada, las de «tu barrio» solo si sabemos que estás a menos de 1 km */
+  const enPortada = useMemo(() => ofertas.flatMap(o => {
+    const c = ciudad.cafes.find(x => x.id === o.sitio);
+    return c && (o.ambito === 'ciudad' || (yo && c.ll && metros(yo, c.ll) < 1000)) ? [{ o, c }] : [];
+  }), [ofertas, ciudad, yo]);
 
   /* Añadir sitio: el punto se pone con el GPS o tocando el mapa */
   /* Cuenta: la bienvenida sale la primera vez; aportar sin cuenta abre el login */
-  const { cuenta } = useCuenta();
   const [bienvenida, setBienvenida] = useState<{ modo: ModoBienvenida; paso?: 'cuenta' | 'permisos' } | null>(() => {
     const paso = bienvenidaPendiente();
     return paso ? { modo: 'inicio', paso } : null;
@@ -354,6 +364,7 @@ export default function App() {
           onCerca={cercaDeMi} onSos={pedirSos} onExplorar={() => { setVista('mapa'); irA('explorar'); }}
           instalar={instalar} onAyudaIOS={() => setAyudaIOS(true)} buscando={estado === 'buscando' && !sos}
           cuenta={cuenta} onCuenta={() => setBienvenida({ modo: 'cuenta' })}
+          ofertas={enPortada} onOfertaVista={c => contar('carrusel', c, andando(yo, c))}
           onAbrir={id => {
             /* Desde una promo: se quitan los filtros para que el sitio salga seguro, y se abre en la lista */
             const c = cafes.find(x => x.id === id);

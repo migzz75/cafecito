@@ -404,3 +404,15 @@ button.promo-tarjeta { cursor: pointer; }
 .promo-pronto .promo-etiqueta { background: var(--line); color: inherit; }
 .promo-texto { display: grid; flex: 1; min-width: 0; }
 .promo-texto small { color: var(--muted); }
+
+/* Oferta de una cafetería: el nombre del local es lo más grande */
+.oferta { display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 8px 11px; }
+.oferta-local { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.oferta-local strong { font: 800 1.5rem/1.08 var(--f-display); letter-spacing: -.025em; overflow-wrap: anywhere; min-width: 0; }
+.oferta-logo { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
+  background: #F2C14E; color: #2A1A0E; font: 800 1.3rem/1 var(--f-display); text-transform: uppercase; }
+.oferta-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.oferta .promo-texto b { overflow-wrap: anywhere; }
+.oferta-dibujo svg { width: 72px; height: 72px; border-radius: 12px; display: block; }
+.oferta-cerrada { height: 72px; border-radius: 12px; display: grid; place-items: center; background: var(--line); }
+.oferta-cerrada svg { width: 30px; height: 30px; border-radius: 0; }

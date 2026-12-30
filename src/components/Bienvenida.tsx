@@ -85,7 +85,7 @@ export function Bienvenida({ modo, paso: pasoInicial = 'cuenta', onCerrar }: Pro
           <p>
             {modo === 'aportar'
               ? 'Para valorar, subir fotos o proponer sitios hace falta entrar con Google. Así cada persona cuenta una vez y las notas son de fiar.'
-              : 'Entra con Google para valorar, subir fotos y proponer sitios. Ver el mapa y buscar café no necesita cuenta.'}
+              : 'Entra con Google para ver las ofertas, valorar, subir fotos y proponer sitios. Ver el mapa y buscar café no necesita cuenta.'}
           </p>
           {cuentaGoogle ? (
             <div className="sos-botones">

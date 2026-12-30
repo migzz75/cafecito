@@ -1,4 +1,4 @@
-import type { Ciudad, TagId } from '../data/tipos';
+import type { Cafe, Ciudad, TagId } from '../data/tipos';
 import { PROXIMAMENTE } from '../data/ciudades';
 import { SelectorCiudad } from './SelectorCiudad';
 import { PERFILES, type PerfilId } from '../data/perfiles';
@@ -6,8 +6,12 @@ import { eur } from '../lib/geo';
 import { Mascota } from './Mascota';
 import { PrecioSlider } from './Filtros';
 import { Icono } from './Icono';
-import type { Cuenta } from '../lib/opiniones';
+import type { Cuenta, OfertaPublica } from '../lib/opiniones';
+import { TarjetaOferta } from './TarjetaOferta';
 import { hastaTxt, promoActiva } from '../lib/promos';
+
+/** En la APK el portal no va dentro: se abre la web */
+const PORTAL = import.meta.env.MODE === 'nativo' ? 'https://migzz75.github.io/cafecito/cafeterias.html' : 'cafeterias.html';
 
 interface Props {
   ciudad: Ciudad;
@@ -29,6 +33,8 @@ interface Props {
   onCuenta: () => void;
   /** Abre la ficha de un sitio (desde la sección de promos) */
   onAbrir: (id: string) => void;
+  ofertas: { o: OfertaPublica; c: Cafe }[];
+  onOfertaVista: (c: Cafe) => void;
 }
 
 export function Inicio(p: Props) {
@@ -37,6 +43,8 @@ export function Inicio(p: Props) {
   const desde = conPrecio.length ? Math.min(...conPrecio) : null;
   const cuenta = (tag: TagId) => ciudad.cafes.filter(c => c.tags.includes(tag)).length;
   const promos = ciudad.cafes.flatMap(c => { const pr = promoActiva(c); return pr ? [{ c, pr }] : []; });
+
+  const total = promos.length + p.ofertas.length;
 
   return (
     <main className="inicio">
@@ -66,7 +74,10 @@ export function Inicio(p: Props) {
 
         <section className="inicio-promos" aria-labelledby="inicio-promos-titulo">
           <h2 id="inicio-promos-titulo">Promos en {ciudad.nombre}</h2>
-          <ul aria-label={promos.length > 1 ? `${promos.length} promos, desliza para ver más` : undefined}>
+          <ul aria-label={total > 1 ? `${total} promos, desliza para ver más` : undefined}>
+            {p.ofertas.map(({ o, c }) => (
+              <li key={o.id}><TarjetaOferta o={o} cafe={c} onAbrir={() => p.onAbrir(c.id)} onEntrar={p.onCuenta} onVista={() => p.onOfertaVista(c)} /></li>
+            ))}
             {promos.map(({ c, pr }) => (
               <li key={c.id}>
                 <button className="promo-tarjeta" onClick={() => p.onAbrir(c.id)}>
@@ -76,7 +87,7 @@ export function Inicio(p: Props) {
                 </button>
               </li>
             ))}
-            {promos.length === 0 && (
+            {total === 0 && (
               <li>
                 <div className="promo-tarjeta promo-pronto">
                   <span className="promo-etiqueta">Pronto</span>
@@ -120,6 +131,7 @@ export function Inicio(p: Props) {
             Instalar app
           </button>
         )}
+        <a className="enlace privacidad" href={PORTAL}>¿Tienes una cafetería?</a>
         <a className="enlace privacidad" href="privacidad.html">Privacidad</a>
       </div>
 

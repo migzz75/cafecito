@@ -7,6 +7,8 @@ export default defineConfig(({ mode }) => ({
   // En GitHub Pages la web vive en /cafecito/; en local y en la APK, en la raíz
   base: process.env.BASE_PATH || '/',
   worker: { format: 'es' },
+  // El portal de cafeterías es una página aparte y no va dentro de la APK
+  build: { rollupOptions: { input: mode === 'nativo' ? ['index.html'] : ['index.html', 'cafeterias.html'] } },
   plugins: [
     react(),
     VitePWA({
@@ -33,9 +35,10 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        globIgnores: ['cafeterias.html', 'assets/cafeterias*'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         // La política de privacidad es una página aparte: que no la sustituya la app
-        navigateFallbackDenylist: [/privacidad\.html$/],
+        navigateFallbackDenylist: [/privacidad\.html/, /cafeterias\.html/],
         runtimeCaching: [
           {
             // Teselas y estilos del mapa: se guardan para que vaya rápido y aguante sin cobertura
