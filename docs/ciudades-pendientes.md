@@ -32,7 +32,8 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [x] Córdoba (`cordoba`). ~15. Hecha (22 sitios) (publicada)
 - [x] Cádiz (`cadiz`). ~15. Hecha (16 sitios) (publicada)
 - [~] Santa Cruz de Tenerife y La Laguna (`tenerife`): La Laguna es universitaria. ~15. Hecha (31 sitios), en la rama `ciudad/tenerife`
-- [ ] León (`leon`) y Burgos (`burgos`). ~12-15 cada una
+- [~] León (`leon`). ~12-15. Hecha (14 sitios), en la rama `ciudad/leon-burgos-girona-tarragona`
+- [ ] Burgos (`burgos`). ~12-15
 - [ ] Girona (`girona`) y Tarragona (`tarragona`). ~12-15 cada una
 - [ ] Castellón, Almería, Cáceres y Toledo. ~10-15 cada una
 - [x] Barcelona tanda 5 (Les Corts, Sants, Sant Gervasi; 16 sitios, 67 en total) (publicada)

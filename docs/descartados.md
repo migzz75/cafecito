@@ -359,3 +359,10 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 - Origen Café: tienda de café en el mercado. D'Panas, Palmelita La Laguna (4,2): restaurantes.
 - Grano de Mostaza (28 reseñas), Café Hayama (19): pocas reseñas; mirar más adelante.
 - La ficha de Maps no cargó: Canelita en Rama, Café Nivaria. Mirar más adelante.
+
+## León (diciembre de 2026)
+
+- El Cafetín de Areces (4,8): bizcocho y café de barrio, encaje joven flojo.
+- Buen Rollito Chimney Cake (4,9): tienda de postres; las reseñas hablan de comprar y llevar.
+- Zielo: cerrado permanentemente. Horno San Guillermo (4,2): panadería.
+- Magüi Basque Cheesecake (36 reseñas, 4,4): por debajo del listón.
