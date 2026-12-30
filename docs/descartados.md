@@ -327,3 +327,14 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 - La Dulce Roll: no aparece en Maps como sitio propio.
 - Sin comprobar a fondo, para otra pasada: Pura Vida, Momento Café, Los Reyes del Café, Donde Álvaro, El Rincón de Pepa, Café Regina Mesa y López, Quiosco San Telmo (posible clásico) y Las Casitas (campus de Tafira).
 - Telde: solo se miró la lista de Maps, sin especialidad clara; queda para el repaso de área metropolitana.
+
+## Córdoba (diciembre de 2026)
+
+- The Coffee Club: puesto de café para llevar, según Maps y una guía.
+- Hygge (3,8), Veca Café (4,2), La Tarterie (4,0), Sana Locura (4,1): por debajo del listón normal; Hygge y Veca pasan solo por la vía de clásico, y no lo son.
+- Mandrágora, SpecialtyCoffeeMarket: tiendas de café y té, no cafeterías.
+- La Perla Azul, El Horno de Mel: restaurantes. Avenate: coctelería.
+- Tree Café, Cafeteando, Hakuna Matata, Aromas: tapas y cerveza o bar de desayunos tradicional; encaje joven flojo.
+- Obrador Victoria, La Sultana: buena nota, pero cafetería y pastelería de barrio.
+- Carlotta Tartas (5,0): tartas por encargo; según Gemini, no es para quedarse. No comprobada en Maps.
+- Sin comprobar a fondo: Suite Café, Toffee, LLENKA, Savoy, Fixius, Don Pepe, La Confianza, Atrio Café.
