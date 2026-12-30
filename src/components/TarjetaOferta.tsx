@@ -28,8 +28,8 @@ export function TarjetaOferta({ o, cafe, onAbrir, onEntrar, onVista }: { o: Ofer
       </span>
       <span className="promo-texto">
         <span><span className="promo-etiqueta">Promo</span></span>
-        <b>{abierta ? o.texto : 'Tiene una oferta'}</b>
-        <small>{abierta ? `${cafe.zona} · ${hastaTxt({ texto: '', hasta: `${o.hasta}T23:59:59` })}` : 'Entra con Google para verla'}</small>
+        <b>{abierta ? o.texto : 'Suscríbete para ver la oferta'}</b>
+        <small>{abierta ? `${cafe.zona} · ${hastaTxt({ texto: '', hasta: `${o.hasta}T23:59:59` })}` : 'Gratis, con tu cuenta de Google'}</small>
       </span>
       {abierta
         ? <span className="oferta-dibujo" aria-hidden="true" dangerouslySetInnerHTML={{ __html: (IMG[o.imagen ?? 0] ?? IMG[0]).s }} />

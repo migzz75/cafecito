@@ -253,7 +253,7 @@ function Crear({ local, copia, recargar }: { local: Local; copia?: Oferta; recar
       </div>
       <aside className="resumen">
         <div className="movil"><h3>Promos en {ciudadDe(local.ciudad)}</h3><Tarjeta nombre={local.nombre} logo={local.logo} texto={texto.trim()} condiciones={cond.trim()} imagen={img} />
-          <p className="pie">Así la ve quien ha entrado con Google. El resto ve tu nombre y que tienes una oferta.</p></div>
+          <p className="pie">Así la ve quien ha entrado con Google. El resto ve tu nombre y «Suscríbete para ver la oferta».</p></div>
         <div className="precio" aria-live="polite">
           <div><span>{dias(n)}, {nAmbito(a)}</span><span>{eur(k.base)}</span></div>
           {k.dto > 0 && <div className="menos"><span>Descuento por duración ({descuento(n)} %)</span><span>−{eur(k.dto)}</span></div>}

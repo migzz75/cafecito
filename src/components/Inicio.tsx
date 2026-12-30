@@ -10,9 +10,6 @@ import type { Cuenta, OfertaPublica } from '../lib/opiniones';
 import { TarjetaOferta } from './TarjetaOferta';
 import { hastaTxt, promoActiva } from '../lib/promos';
 
-/** En la APK el portal no va dentro: se abre la web */
-const PORTAL = import.meta.env.MODE === 'nativo' ? 'https://migzz75.github.io/cafecito/cafeterias.html' : 'cafeterias.html';
-
 interface Props {
   ciudad: Ciudad;
   onCiudad: (id: string) => void;
@@ -87,11 +84,20 @@ export function Inicio(p: Props) {
                 </button>
               </li>
             ))}
-            {total === 0 && (
+            {total === 0 && !p.cuenta?.google && (
+              <li>
+                <button className="promo-tarjeta" onClick={p.onCuenta}>
+                  <span className="promo-etiqueta">Promos</span>
+                  <span className="promo-texto"><b>Suscríbete para ver ofertas</b><small>Descuentos y 2x1 de cafeterías de {ciudad.nombre}. Gratis, con tu cuenta de Google</small></span>
+                  <Icono id="flecha" size={18} />
+                </button>
+              </li>
+            )}
+            {total === 0 && p.cuenta?.google && (
               <li>
                 <div className="promo-tarjeta promo-pronto">
                   <span className="promo-etiqueta">Pronto</span>
-                  <span className="promo-texto"><b>Próximamente, ofertas aquí</b><small>Descuentos y 2x1 de cafeterías de {ciudad.nombre}</small></span>
+                  <span className="promo-texto"><b>Ahora mismo no hay ofertas</b><small>¡Te avisamos cuando salgan!</small></span>
                 </div>
               </li>
             )}
@@ -131,7 +137,6 @@ export function Inicio(p: Props) {
             Instalar app
           </button>
         )}
-        <a className="enlace privacidad" href={PORTAL}>¿Tienes una cafetería?</a>
         <a className="enlace privacidad" href="privacidad.html">Privacidad</a>
       </div>
 
