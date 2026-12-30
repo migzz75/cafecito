@@ -35,7 +35,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
   const fuente = c.precioGente
     ? `Café con leche, según ${c.precioGente} ${c.precioGente === 1 ? 'persona' : 'personas'}`
     : c.fuente === 'gente' ? (c.precio ? 'Café con leche, según quien lo añadió' : 'Añadido por la gente · precio por confirmar')
-    : c.fuente === 'lista' ? 'Precio del listado inicial · tipo de café sin confirmar' : 'Visto en reseñas · precio por confirmar';
+    : c.fuente === 'lista' ? 'Precio del listado inicial · tipo de café sin confirmar' : 'Precio por confirmar';
 
   return (
     <article className={`ficha${sel ? ' sel' : ''}${resumen ? ' ficha-resumen' : ''}`} id={`${onVerFicha ? 'mapa-' : ''}c-${c.id}`}>
