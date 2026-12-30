@@ -402,3 +402,10 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 - Collage, Café Thyra, La Nube, Caffeine: tostadas de barrio; encaje joven flojo.
 - Tonka (4,8): bollería francesa excelente, pero no está claro si hay mesas. O'Dreams (4,8): donuts, igual duda.
 - Barista38 (4,1), Craft Brunch & Drunch (4,2 con 265): por debajo del listón. XAXO y Cafés Ortega: tiendas de café.
+
+## Cáceres (diciembre de 2026)
+
+- Zeri's de la Plaza Mayor (4,2 con 920), Goloso (4,2), Harry (3,2), Chef Alia (4,2): por debajo del listón.
+- Santagloria (4,7, dos locales): cadena.
+- Charlotte (4,3), Dallas Brunch (4,5), Zalacaín (4,5), Esencia (4,6): tapas, raciones o jamón; más bar que cafetería.
+- Mestizas (5,0 con 25 reseñas): tres leches y cinnamon roll; pocas reseñas, mirar pronto.
