@@ -416,3 +416,9 @@ button.promo-tarjeta { cursor: pointer; }
 .oferta-dibujo svg { width: 72px; height: 72px; border-radius: 12px; display: block; }
 .oferta-cerrada { height: 72px; border-radius: 12px; display: grid; place-items: center; background: var(--line); }
 .oferta-cerrada svg { width: 30px; height: 30px; border-radius: 0; }
+
+/* Avisos de ofertas */
+.avisos-ofertas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; }
+.avisos-ofertas .boton { width: 100%; }
+.avisos-ofertas p { margin: 0; }
+.ficha-promo .enlace { justify-self: start; background: none; border: 0; padding: 6px 0; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; cursor: pointer; }

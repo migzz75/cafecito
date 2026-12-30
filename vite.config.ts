@@ -34,6 +34,8 @@ export default defineConfig(({ mode }) => ({
         ],
       },
       workbox: {
+        // Recibir avisos con la app cerrada
+        importScripts: ['avisos-sw.js'],
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         globIgnores: ['cafeterias.html', 'assets/cafeterias*'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,

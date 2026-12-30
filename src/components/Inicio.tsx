@@ -7,6 +7,7 @@ import { Mascota } from './Mascota';
 import { PrecioSlider } from './Filtros';
 import { Icono } from './Icono';
 import type { Cuenta, OfertaPublica } from '../lib/opiniones';
+import { AvisosOfertas } from './AvisosOfertas';
 import { TarjetaOferta } from './TarjetaOferta';
 import { hastaTxt, promoActiva } from '../lib/promos';
 
@@ -102,6 +103,7 @@ export function Inicio(p: Props) {
               </li>
             )}
           </ul>
+          {p.cuenta?.google && <AvisosOfertas ciudad={ciudad} />}
         </section>
 
         <section className="inicio-perfil" aria-labelledby="inicio-perfil-titulo">

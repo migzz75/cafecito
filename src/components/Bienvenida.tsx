@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useCuenta, puedeEntrarConGoogle } from '../hooks/useCuenta';
-import { activarAvisos, avisosActivados, puedeAvisar } from '../lib/avisos';
+import { activarAvisos, avisosActivados, hayEnvio, puedeAvisar } from '../lib/avisos';
 
 /**
  * Bienvenida (la primera vez), «tu cuenta» y aviso de «entra para aportar», todo en el mismo diálogo.
@@ -47,13 +47,13 @@ export function Bienvenida({ modo, paso: pasoInicial = 'cuenta', onCerrar }: Pro
   const google = !!cuenta?.google;
   const [paso, setPaso] = useState(pasoInicial);
   const [ubicacion, setUbicacion] = useState<Permiso>('no');
-  const [avisos, setAvisos] = useState<Permiso>(puedeAvisar() ? 'no' : 'nohay');
+  const [avisos, setAvisos] = useState<Permiso>('nohay');
   const dialogo = useRef<HTMLDialogElement>(null);
 
   useEffect(() => { dialogo.current?.showModal(); }, []);
   useEffect(() => {
     void estadoUbicacion().then(setUbicacion);
-    if (puedeAvisar()) void avisosActivados().then(ok => setAvisos(ok ? 'si' : 'no'));
+    if (puedeAvisar()) void Promise.all([hayEnvio(), avisosActivados()]).then(([hay, ok]) => { if (hay) setAvisos(ok ? 'si' : 'no'); });
   }, []);
   // Al entrar con Google: en la bienvenida se pasa a los permisos; si venía de «aportar», se cierra
   useEffect(() => {
@@ -130,7 +130,7 @@ export function Bienvenida({ modo, paso: pasoInicial = 'cuenta', onCerrar }: Pro
             )}
             {avisos !== 'nohay' && (
               <li>
-                <div><b>Avisos</b><span>Promos cerca, sitios nuevos y novedades de tus favoritos. Pocos, prometido.</span></div>
+                <div><b>Avisos</b><span>Ofertas nuevas en tu ciudad y recordatorios. Pocos, prometido.</span></div>
                 {avisos === 'si' ? <span className="permiso-ok">Activados ✓</span>
                   : avisos === 'denegado' ? <span className="nota-gris">Bloqueados en los ajustes</span>
                   : <button className="boton fantasma" onClick={() => void activarAvisos().catch(() => false).then(ok => setAvisos(ok ? 'si' : 'denegado'))}>Permitir</button>}

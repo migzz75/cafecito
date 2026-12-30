@@ -5,6 +5,7 @@ import { DIMENSIONES } from '../lib/opiniones';
 import { Icono } from './Icono';
 import { Nota } from './Estrellas';
 import { andando, comoLlegarUrl, distanciaTxt, precioTxt } from '../lib/geo';
+import { Recordar } from './AvisosOfertas';
 import { hastaTxt, promoActiva } from '../lib/promos';
 import { contar } from '../lib/metricas';
 
@@ -85,6 +86,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
         <div className="ficha-promo">
           <p><span className="promo-etiqueta">Promo</span> <b>{promo.texto}</b> <small>· {hastaTxt(promo)}</small></p>
           {!resumen && <small>{promo.condiciones ?? 'Enseña esta pantalla en barra.'}</small>}
+          {!resumen && promo.oferta && <Recordar oferta={promo.oferta} hasta={promo.hasta} />}
         </div>
       )}
       {resumen && c.descripcion && <p className="ficha-gancho">{c.descripcion}</p>}

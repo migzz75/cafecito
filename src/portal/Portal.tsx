@@ -46,11 +46,12 @@ export function Portal() {
   if (nueva) cuerpo = <Clave alAcabar={() => setNueva(false)} />;
   else if (fallo) cuerpo = <div className="estrecho"><p className="error" role="alert">{fallo}</p><div><button className="boton" onClick={() => void recargar()}>Reintentar</button></div></div>;
   else if (!datos) cuerpo = <p className="pie" role="status">Cargando…</p>;
-  else if (datos.admin && (ruta === 'revision' || !local)) cuerpo = <Revision datos={datos} recargar={recargar} />;
-  else if (!local || ruta === 'local') cuerpo = <PedirLocal volver={!!local} recargar={async () => { await recargar(); ir('panel'); }} />;
+  else if (datos.admin && ruta !== 'local' && (ruta === 'revision' || !local)) cuerpo = <Revision datos={datos} recargar={recargar} />;
+  else if (!local && !datos.admin) cuerpo = <div className="estrecho"><h1>Todavía no está abierto</h1><p>Estamos preparando el portal. De momento no se pueden dar de alta cafeterías.</p></div>;
+  else if (!local || (ruta === 'local' && datos.admin)) cuerpo = <PedirLocal volver={!!local} recargar={async () => { await recargar(); ir('panel'); }} />;
   else if (ruta === 'crear' && local.estado === 'aprobado') cuerpo = <Crear key={local.id + (arg ?? '')} local={local} copia={oferta} recargar={recargar} />;
   else if (ruta === 'resultados' && oferta) cuerpo = <DeOferta local={local} o={oferta} />;
-  else cuerpo = <Panel local={local} locales={mios} ofertas={ofertas} elegir={setLocalId} enviada={ruta === 'enviada'} />;
+  else cuerpo = <Panel local={local} locales={mios} ofertas={ofertas} elegir={setLocalId} admin={datos.admin} enviada={ruta === 'enviada'} />;
 
   return (
     <>
@@ -71,7 +72,7 @@ const Pie = () => <footer className="pieweb"><a href="./">Ir a Cafecito</a> · <
 
 /* ---------- Cuenta ---------- */
 function Entrar() {
-  const [modo, setModo] = useState<'entrar' | 'alta' | 'olvido'>('entrar');
+  const [modo, setModo] = useState<'entrar' | 'olvido'>('entrar');
   const [correo, setCorreo] = useState(''), [clave, setClave] = useState('');
   const [error, setError] = useState(enlaceCaducado ? 'Ese enlace ha caducado o ya se usó. Pide otro.' : ''), [aviso, setAviso] = useState(''), [va, setVa] = useState(false);
   const cambiar = (m: typeof modo) => { setModo(m); setError(''); setAviso(''); setClave(''); };
@@ -79,14 +80,12 @@ function Entrar() {
     ev.preventDefault(); setError(''); setAviso(''); setVa(true);
     const email = correo.trim();
     const r = modo === 'entrar' ? await sb.auth.signInWithPassword({ email, password: clave })
-      : modo === 'alta' ? await sb.auth.signUp({ email, password: clave, options: { emailRedirectTo: volver() } })
-        : await sb.auth.resetPasswordForEmail(email, { redirectTo: volver() });
+      : await sb.auth.resetPasswordForEmail(email, { redirectTo: volver() });
     setVa(false);
     if (r.error) return setError(errorCuenta(r.error));
-    if (modo === 'alta') setAviso('Te hemos enviado un correo. Abre el enlace para confirmar la cuenta. Si ya tenías una, entra con tu contraseña.');
     if (modo === 'olvido') setAviso('Si hay una cuenta con ese correo, te llegará un enlace para cambiar la contraseña.');
   }
-  const T = { entrar: ['Entra en tu cuenta', 'Entrar'], alta: ['Crea tu cuenta', 'Crear cuenta'], olvido: ['Recupera tu contraseña', 'Enviar enlace'] }[modo];
+  const T = { entrar: ['Entra en tu cuenta', 'Entrar'], olvido: ['Recupera tu contraseña', 'Enviar enlace'] }[modo];
   return (
     <section className="entrar">
       <div className="texto">
@@ -99,13 +98,14 @@ function Entrar() {
       <form className="caja" onSubmit={enviar}>
         <h2>{T[0]}</h2>
         <label className="campo">Correo<input type="email" required autoComplete="email" value={correo} onChange={e => setCorreo(e.target.value)} /></label>
-        {modo !== 'olvido' && <label className="campo">Contraseña<input type="password" required minLength={modo === 'alta' ? 10 : undefined} autoComplete={modo === 'alta' ? 'new-password' : 'current-password'} value={clave} onChange={e => setClave(e.target.value)} />
-          {modo === 'alta' && <span className="pie">Al menos 10 caracteres.</span>}</label>}
+        {modo !== 'olvido' && <label className="campo">Contraseña<input type="password" required autoComplete="current-password" value={clave} onChange={e => setClave(e.target.value)} /></label>}
         {error && <p className="error" role="alert">{error}</p>}{aviso && <p className="bien" role="status">{aviso}</p>}
         <button className="boton" disabled={va}>{va ? 'Un momento…' : T[1]}</button>
         <div className="enlaces">{modo === 'entrar'
-          ? <><button type="button" className="enlace" onClick={() => cambiar('alta')}>Crear cuenta</button><button type="button" className="enlace" onClick={() => cambiar('olvido')}>He olvidado la contraseña</button></>
-          : <button type="button" className="enlace" onClick={() => cambiar('entrar')}>Ya tengo cuenta</button>}</div>
+          ? <><button type="button" className="enlace" onClick={() => cambiar('olvido')}>He olvidado la contraseña</button></>
+          : <button type="button" className="enlace" onClick={() => cambiar('entrar')}>Volver</button>}</div>
+        {modo === 'entrar' && <button type="button" className="boton claro" onClick={() => void sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: volver() } })}>Entrar con Google</button>}
+        <p className="pie">Estamos empezando: de momento no se pueden crear cuentas nuevas.</p>
       </form>
     </section>
   );
@@ -156,7 +156,7 @@ function useCifras(local: Local, desde: string, hasta: string) {
 const Cifrado = ({ c, ...p }: { c: Cifras | null | 'mal'; desde: string; hasta: string; medidas: typeof DE_FICHA }) =>
   c === 'mal' ? <p className="error" role="alert">No se han podido cargar las cifras. Recarga la página.</p> : !c ? <p className="pie" role="status">Cargando…</p> : <Resultados c={c} {...p} />;
 
-function Panel({ local, locales, ofertas, elegir, enviada }: { local: Local; locales: Local[]; ofertas: Oferta[]; elegir: (id: string) => void; enviada: boolean }) {
+function Panel({ local, locales, ofertas, elegir, admin, enviada }: { local: Local; locales: Local[]; ofertas: Oferta[]; elegir: (id: string) => void; admin: boolean; enviada: boolean }) {
   const hoy = iso(new Date()), desde = mas(hoy, -29);
   const c = useCifras(local, desde, hoy);
   const cafe = CIUDADES[local.ciudad]?.cafes.find(x => x.id === local.sitio);
@@ -167,7 +167,7 @@ function Panel({ local, locales, ofertas, elegir, enviada }: { local: Local; loc
         {local.estado === 'aprobado' && <button className="boton" onClick={() => ir('crear')}>Crear oferta</button>}</div>
       <div className="botones">
         {locales.length > 1 && <label className="campo">Local<select value={local.id} onChange={e => elegir(e.target.value)}>{locales.map(l => <option key={l.id} value={l.id}>{l.nombre} · {ciudadDe(l.ciudad)}</option>)}</select></label>}
-        <button className="enlace" onClick={() => ir('local')}>Añadir otra cafetería</button>
+        {admin && <button className="enlace" onClick={() => ir('local')}>Añadir otra cafetería</button>}
       </div>
       {local.estado === 'pendiente' && <p className="vacio">Estamos comprobando que la cafetería es tuya. Cuando esté, aquí verás tus cifras y podrás crear ofertas.</p>}
       {local.estado === 'rechazado' && <p className="vacio">No hemos podido comprobar que esta cafetería es tuya.</p>}
@@ -274,7 +274,7 @@ function Revision({ datos, recargar }: { datos: Datos; recargar: () => Promise<v
   const locales = datos.locales.filter(l => l.estado === 'pendiente'), ofertas = datos.ofertas.filter(o => o.estado === 'revision');
   return (
     <>
-      <div className="cabeza"><h1>Revisión</h1></div>{error && <p className="error" role="alert">{error}</p>}
+      <div className="cabeza"><h1>Revisión</h1><button className="enlace" onClick={() => ir('local')}>Añadir una cafetería</button></div>{error && <p className="error" role="alert">{error}</p>}
       <div className="tit"><h2>Cafeterías por comprobar ({locales.length})</h2></div>
       {locales.length === 0 && <p className="vacio">No hay ninguna.</p>}
       {locales.map(l => { const c = CIUDADES[l.ciudad]?.cafes.find(x => x.id === l.sitio); return (

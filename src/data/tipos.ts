@@ -49,6 +49,8 @@ export interface Promo {
   condiciones?: string;
   desde?: string;
   hasta: string;
+  /** Id de la oferta del portal: se puede pedir un recordatorio */
+  oferta?: string;
 }
 
 export interface Ciudad {

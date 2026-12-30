@@ -106,7 +106,7 @@ export default function App() {
     return [...ciudad.cafes, ...deGente].map(c0 => {
     let c = c0.marca && porMarca[c0.marca] > 1 ? { ...c0, locales: porMarca[c0.marca] } : c0;
     const of = ofertas.find(o => o.sitio === c0.id && o.texto !== null);
-    if (of) c = { ...c, promo: { texto: of.texto!, condiciones: of.condiciones || undefined, hasta: `${of.hasta}T23:59:59` } };
+    if (of) c = { ...c, promo: { texto: of.texto!, condiciones: of.condiciones || undefined, hasta: `${of.hasta}T23:59:59`, oferta: of.id } };
     const r = resumen[c.id];
     if (!r) return c;
     /* Lo que ha marcado la gente en «¿Qué tienen?» se suma a las etiquetas */

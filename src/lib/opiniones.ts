@@ -82,7 +82,12 @@ export interface Backend {
   borrarSitio(id: string): Promise<void>;
   denunciarSitio(id: string): Promise<void>;
   /** Guarda el token de notificaciones de este móvil (FCM) para poder avisarle */
-  guardarDispositivo(token: string, plataforma: 'android' | 'web'): Promise<void>;
+  /** «ciudad»: de cuál quiere ofertas; null deja la que hubiera */
+  guardarDispositivo(token: string, plataforma: 'android' | 'web', ciudad: string | null, claves?: { p256dh: string; auth: string }): Promise<void>;
+  quitarAviso(token: string): Promise<void>;
+  avisosDisponibles(): Promise<{ web: string | null; android: boolean } | null>;
+  recordatorios(): Promise<string[]>;
+  recordar(oferta: string, si: boolean): Promise<void>;
   /** Ofertas en marcha (supabase/portal.sql). Sin cuenta, el servidor no manda el texto */
   ofertas(ciudad: string): Promise<OfertaPublica[]>;
 }
@@ -356,13 +361,20 @@ function backendSupabase(url: string, clave: string): Backend {
       if (error) return [];
       return (data as OfertaPublica[]).map(o => ({ ...o, logo: o.logo && sb.storage.from('logos').getPublicUrl(o.logo).data.publicUrl }));
     },
-    async guardarDispositivo(token, plataforma) {
+    async guardarDispositivo(token, plataforma, ciudad, claves) {
       await yo();
-      const { error } = await sb.from('dispositivos').upsert(
-        { token, plataforma, actualizado: new Date().toISOString() },
-        { onConflict: 'token' },
-      );
+      const { error } = await sb.rpc('guardar_aviso', { p_token: token, p_plataforma: plataforma, p_ciudad: ciudad, p_p256dh: claves?.p256dh ?? null, p_auth: claves?.auth ?? null });
       if (error) throw new Error('No se pudieron activar los avisos. Prueba otra vez.');
+    },
+    async quitarAviso(token) {
+      const { error } = await sb.rpc('quitar_aviso', { p_token: token });
+      if (error) throw new Error('No se pudieron quitar los avisos. Prueba otra vez.');
+    },
+    async avisosDisponibles() { return (await sb.rpc('avisos_disponibles')).data; },
+    async recordatorios() { return ((await sb.from('recordatorios').select('oferta_id')).data ?? []).map(x => x.oferta_id as string); },
+    async recordar(oferta, si) {
+      const { error } = await sb.rpc('recordar_oferta', { p_oferta: oferta, p_si: si });
+      if (error) throw new Error('No se pudo guardar el recordatorio. Prueba otra vez.');
     },
   };
 }
@@ -429,6 +441,10 @@ function backendLocal(): Backend {
     async denunciarSitio() { /* en local no hay a quién avisar */ },
     async ofertas() { return []; },
     async guardarDispositivo() { /* en local no hay avisos */ },
+    async quitarAviso() {},
+    async avisosDisponibles() { return null; },
+    async recordatorios() { return []; },
+    async recordar() {},
   };
 }
 
