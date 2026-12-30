@@ -409,3 +409,10 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 - Santagloria (4,7, dos locales): cadena.
 - Charlotte (4,3), Dallas Brunch (4,5), Zalacaín (4,5), Esencia (4,6): tapas, raciones o jamón; más bar que cafetería.
 - Mestizas (5,0 con 25 reseñas): tres leches y cinnamon roll; pocas reseñas, mirar pronto.
+
+## Toledo (diciembre de 2026)
+
+- Bonheur (4,9, rolls de canela y croissants): obrador; no se ha podido confirmar si hay mesas. Mirar pronto.
+- El Café de las Monjas (3,9), Central Perks (4,2), Santo Café (3,5), Mutelot (4,2), Borinquen (4,1): por debajo del listón normal.
+- Mauna: pokes. Cafetería Zocodover: platos combinados. Neri's, La Villa, Cafetería París, Aroma: barrio, encaje joven flojo.
+- Maydan (15 reseñas), Edén (11), Coffee Uni (2): nuevos y con pocas reseñas; mirar más adelante.
