@@ -21,6 +21,7 @@ PONER = r"""(i, q) => { i.focus(); Object.getOwnPropertyDescriptor(HTMLInputElem
 PRECIO = re.compile(r".{0,80}(?:\d\s?(?:€|eur)|€\s?\d|\b[1-4][,.'´]\d{1,2}\b).{0,50}", re.I)
 CAFE = re.compile(r"caf[eé]|latte|cortado|leche|capu|flat|matcha", re.I)
 BUSCAR = ["café con leche", "€", "euros", "precio"]
+CRIBA = False  # con --criba: sin horario, y solo mira opiniones de las que pasan el listón (para listas grandes de candidatas)
 OPINIONES = 0  # letras de cada opinión que se guardan con --opiniones, para describir un sitio nuevo
 
 
@@ -43,8 +44,12 @@ async def leer(p, ident, texto):
     try: await p.wait_for_url(re.compile("!3d"), timeout=6000)
     except Exception: pass
     r = {"id": ident, **await p.evaluate(FICHA)}
-    r["horas"] = await p.evaluate(HORAS)
-    if not r["horas"]:
+    if CRIBA:
+        g = re.search(r"([\d,]+) \(([\d.]+)\)", r.get("g") or ""); n, v = (float(g[1].replace(",", ".")), int(g[2].replace(".", ""))) if g else (0, 0)
+        r["pasa"] = not r["cerrado"] and (n >= 4.3 and v >= 50 or n >= 4.6 and v >= 30 or n >= 3.8 and v >= 1000)  # como src/data/liston.ts
+        if r["cerrado"] or not (n >= 4 and v >= 20 or v >= 1000): return r  # las que se quedan cerca también se leen, por si cambia el listón
+    r["horas"] = None if CRIBA else await p.evaluate(HORAS)
+    if not r["horas"] and not CRIBA:
         b = p.locator('[data-item-id="oh"]').first
         if not await b.count(): b = p.locator('.OMl5r').first
         if await b.count():
@@ -80,8 +85,9 @@ async def leer(p, ident, texto):
 
 
 async def main():
-    a = argparse.ArgumentParser(); a.add_argument("lista"); a.add_argument("salida"); a.add_argument("--pestanas", type=int, default=3); a.add_argument("--cdp"); a.add_argument("--opiniones", type=int, default=0); o = a.parse_args()
-    global OPINIONES, BUSCAR; OPINIONES = o.opiniones
+    a = argparse.ArgumentParser(); a.add_argument("lista"); a.add_argument("salida"); a.add_argument("--pestanas", type=int, default=3); a.add_argument("--cdp"); a.add_argument("--criba", action="store_true"); a.add_argument("--opiniones", type=int, default=0); o = a.parse_args()
+    global OPINIONES, BUSCAR, CRIBA; OPINIONES, CRIBA = o.opiniones, o.criba
+    if CRIBA: BUSCAR = ["café con leche", "€"]
     if OPINIONES: BUSCAR = ["portátil", "ambiente", "café"]
     hechos = {json.loads(l)["id"] for l in open(o.salida, encoding="utf-8")} if os.path.exists(o.salida) else set()
     cola = [x for x in json.load(open(o.lista, encoding="utf-8")) if x[0] not in hechos]
