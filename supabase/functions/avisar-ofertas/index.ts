@@ -51,6 +51,19 @@ async function accesoGoogle(c: Cuenta): Promise<string> {
   return (await r.json()).access_token;
 }
 
+const PROYECTO = { client_email: 'firebase-adminsdk-fbsvc@named-aspect-517410-v6.iam.gserviceaccount.com', project_id: 'named-aspect-517410-v6' };
+/** Una clave mal pegada no puede dejar sin avisos a la web: se sigue sin Android y se dice qué falla, nunca el contenido */
+export function leerCuenta(t: string | undefined): [Cuenta | null, string] {
+  if (!t?.trim()) return [null, 'sin clave'];
+  // También vale solo el campo «private_key», tal cual sale en el archivo: lo demás no es secreto
+  const pem = t.trim().startsWith('{') ? null : t.replace(/\\n/g, '\n').match(/-----BEGIN PRIVATE KEY-----[A-Za-z0-9+/=\s]+-----END PRIVATE KEY-----/);
+  if (pem) return [{ ...PROYECTO, private_key: pem[0] }, 'bien'];
+  let c: Cuenta;
+  try { c = JSON.parse(t.trim()); } catch { return [null, `la clave no es un JSON completo (${t.trim().length} letras, ${t.trim().startsWith('{') ? 'empieza bien' : 'no empieza por {'}, ${t.trim().endsWith('}') ? 'acaba bien' : 'no acaba en }'})`]; }
+  const faltan = (['client_email', 'private_key', 'project_id'] as const).filter(k => typeof c?.[k] !== 'string');
+  return faltan.length ? [null, `a la clave le falta ${faltan.join(', ')}`] : [c, 'bien'];
+}
+
 export async function atender(req: Request): Promise<Response> {
   const base = Deno.env.get('SUPABASE_URL')!, sr = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? Object.values(JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}') as Record<string, string>)[0];
   const api = async (ruta: string, method = 'GET', body?: unknown) => {
@@ -60,12 +73,12 @@ export async function atender(req: Request): Promise<Response> {
   };
   let [c] = await api('avisos_config?select=clave,vapid,publica,android');
   if (!c || req.headers.get('x-clave') !== c.clave) return new Response('No autorizado', { status: 401 });
-  const fcm: Cuenta | null = JSON.parse(Deno.env.get('FCM_CUENTA_SERVICIO') || 'null');
+  let [fcm, android] = leerCuenta(Deno.env.get('FCM_CUENTA_SERVICIO')), acceso = '';
+  if (fcm) try { acceso = await accesoGoogle(fcm); } catch { fcm = null; android = 'Google no acepta la clave'; }
   if (!c.vapid || c.android !== !!fcm) {
     const cambio = { ...(c.vapid ? {} : await crearVapid()), android: !!fcm };
     await api('avisos_config?id=eq.true', 'PATCH', cambio); c = { ...c, ...cambio };
   }
-  const acceso = fcm ? await accesoGoogle(fcm) : '';
   const avisos: Aviso[] = await api('rpc/tomar_avisos', 'POST', { p_android: !!fcm });
   let enviados = 0; const fuera: string[] = [];
   const uno = async (a: Aviso) => {
@@ -76,6 +89,6 @@ export async function atender(req: Request): Promise<Response> {
   };
   for (let i = 0; i < avisos.length; i += 20) await Promise.allSettled(avisos.slice(i, i + 20).map(uno));
   for (const t of new Set(fuera)) await api(`dispositivos?token=eq.${encodeURIComponent(t)}`, 'DELETE');
-  return Response.json({ pendientes: avisos.length, enviados, borrados: fuera.length });
+  return Response.json({ pendientes: avisos.length, enviados, borrados: fuera.length, android });
 }
 if (typeof Deno !== 'undefined') Deno.serve(atender);

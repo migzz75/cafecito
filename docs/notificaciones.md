@@ -7,13 +7,10 @@
 - **Novedades:** `src/data/novedades.ts`. Se enseñan una vez a quien ya usaba la app. Para anunciar algo, cambia el `id` y los puntos.
 - **APK nuevo:** `public/version.json`. Si su `code` es mayor que el `versionCode` del APK instalado, la app ofrece descargar el nuevo desde GitHub Releases. Al sacar un APK: subir `versionCode`/`versionName` en `android/app/build.gradle`, publicar la release con `Cafecito.apk` y actualizar `version.json`.
 
-## Qué falta para ENVIAR notificaciones
+## Avisos de ofertas (activos desde el 30 dic 2026)
 
-La función `supabase/functions/avisar` está escrita pero sin desplegar. Hace falta, una vez:
-
-1. **Cuenta de servicio de Firebase** (lo hace el usuario: es una credencial). Firebase → Configuración del proyecto → Cuentas de servicio → «Generar nueva clave privada». Descarga un JSON: no subirlo nunca al repositorio.
-2. **Guardarla en Supabase** (lo hace el usuario). Edge Functions → Secrets → `FCM_CUENTA_SERVICIO` = el contenido de ese JSON.
-3. **Desplegar la función** (`supabase functions deploy avisar`, con la CLI de Supabase).
-4. Enviar: `POST https://dxckjpdjbdjkaklvbnad.supabase.co/functions/v1/avisar` con la clave service_role y `{ "titulo", "texto", "url"?, "usuario"? }`.
-
-Después: avisos automáticos (sitio aprobado, foto portada, favoritos) con disparadores en la base de datos. Los favoritos hoy solo están en el móvil, así que primero habría que guardarlos en Supabase.
+- **Base:** `supabase/avisos-ofertas.sql` decide a quién y qué (máximo un aviso de ofertas nuevas cada 3 días por móvil, y recordatorio el último día). `supabase/avisos-hora.sql` es el reloj: todos los días a las 10:00 UTC.
+- **Envío:** función `avisar-ofertas` (sin «Verify JWT»; la protege la clave de `avisos_config`). Web con Web Push; Android con el secreto `FCM_CUENTA_SERVICIO`, que admite el JSON entero o solo el campo `private_key`. La respuesta dice en `android` si la clave está bien.
+- **Mandar un aviso a una persona:** insertar en `avisos_sueltos` (user_id, titulo, texto); sale en el siguiente envío si tiene los avisos activados.
+- **Brave:** hay que activar «Usar los servicios de Google para la mensajería push» y reiniciarlo. **iPhone:** solo con Cafecito en la pantalla de inicio.
+- `supabase/functions/avisar` es la versión anterior, sin desplegar.
