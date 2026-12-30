@@ -25,6 +25,8 @@ import { Bienvenida, bienvenidaPendiente, type ModoBienvenida } from './componen
 import { useCuenta } from './hooks/useCuenta';
 import { backend, PEDIR_CUENTA } from './lib/opiniones';
 import type { TagId } from './data/tipos';
+import { andando } from './lib/geo';
+import { contar, fijarCiudad } from './lib/metricas';
 
 /* El mapa (MapLibre) pesa: se carga solo al entrar a explorar */
 const Mapa = lazy(() => import('./components/Mapa').then(m => ({ default: m.Mapa })));
@@ -159,6 +161,7 @@ export default function App() {
     window.addEventListener('hashchange', h);
     return () => window.removeEventListener('hashchange', h);
   }, []);
+  useEffect(() => { fijarCiudad(ciudad.id); }, [ciudad.id]);
   const irA = useCallback((p: Pantalla) => {
     const cambiaPantalla = leerPantalla() !== p;
     if (p === 'explorar' && location.hash !== '#explorar') location.hash = 'explorar';
@@ -203,6 +206,9 @@ export default function App() {
   }, [lista]);
   const selValido = lista.some(c => c.id === sel) ? sel : (lista.find(c => c.ll) ?? lista[0])?.id ?? null;
   const cafeSel = lista.find(c => c.id === selValido) ?? null;
+  /* Abrir la ficha: tocar un pin, «Ver en mapa» o entrar desde una promo (no la que sale elegida por defecto) */
+  const abierta = sel !== null && cafeSel?.id === sel ? cafeSel : null;
+  useEffect(() => { if (pantalla === 'explorar' && abierta) contar('ficha', abierta, andando(yo, abierta)); }, [pantalla, abierta, yo]);
 
   const verEnMapa = (c: Cafe) => {
     if (!c.ll) return;
@@ -352,6 +358,7 @@ export default function App() {
             /* Desde una promo: se quitan los filtros para que el sitio salga seguro, y se abre en la lista */
             const c = cafes.find(x => x.id === id);
             if (!c) return;
+            contar('promo', c, andando(yo, c));
             set({ ...filtrosIniciales(), q: c.nombre, orden: f.orden, notaDe: f.notaDe, prefs: f.prefs });
             setSel(id); setVista('lista'); irA('explorar');
           }} />
@@ -452,8 +459,8 @@ export default function App() {
       </div>
 
       <footer className="pie">
-        Precios orientativos ({ciudad.actualizado}). Lo que pone «precio por confirmar» sale de reseñas: mira horario y carta antes de ir.
-        Distancias andando aproximadas. Tu ubicación no sale de tu móvil y tus favs se guardan solo en este dispositivo. Las valoraciones son anónimas.
+        Precios orientativos ({ciudad.actualizado}). Mira horario y carta antes de ir.
+        Distancias andando aproximadas. Tu posición no sale de tu móvil y tus favs se guardan solo en este dispositivo. Las valoraciones son anónimas.
         Mapa: OpenFreeMap con datos de OpenStreetMap.
       </footer>
 

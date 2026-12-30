@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { Cafe, LatLng, TagId } from '../data/tipos';
 import { DESTACADAS, TAGS } from '../data/etiquetas';
 import { DIMENSIONES } from '../lib/opiniones';
@@ -5,6 +6,7 @@ import { Icono } from './Icono';
 import { Nota } from './Estrellas';
 import { andando, comoLlegarUrl, distanciaTxt, precioTxt } from '../lib/geo';
 import { hastaTxt, promoActiva } from '../lib/promos';
+import { contar } from '../lib/metricas';
 
 interface Props {
   cafe: Cafe;
@@ -26,6 +28,20 @@ const ETIQUETAS_CORTAS: Partial<Record<TagId, string>> = { portatil: 'Portátil'
 
 export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVerMapa, resumen, onVerFicha, onValorar, onBorrar, onDenunciar }: Props) {
   const m = andando(yo, c);
+  /* Cuenta una vista cuando media tarjeta lleva un segundo en pantalla */
+  const caja = useRef<HTMLElement>(null);
+  const dato = useRef({ c, m });
+  useEffect(() => { dato.current = { c, m }; });
+  useEffect(() => {
+    if (!caja.current || !('IntersectionObserver' in window)) return;
+    let reloj = 0;
+    const ojo = new IntersectionObserver(([e]) => {
+      clearTimeout(reloj);
+      if (e.isIntersecting) reloj = window.setTimeout(() => { contar('vista', dato.current.c, dato.current.m); ojo.disconnect(); }, 1000);
+    }, { threshold: .5 });
+    ojo.observe(caja.current);
+    return () => { clearTimeout(reloj); ojo.disconnect(); };
+  }, [c.id]);
   const estrellas = c.tags.filter(t => DESTACADAS[t]);
   const resto = c.tags.filter(t => !DESTACADAS[t]);
   const promo = promoActiva(c);
@@ -38,7 +54,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
     : c.fuente === 'lista' ? 'Precio del listado inicial · tipo de café sin confirmar' : 'Precio por confirmar';
 
   return (
-    <article className={`ficha${sel ? ' sel' : ''}${resumen ? ' ficha-resumen' : ''}`} id={`${onVerFicha ? 'mapa-' : ''}c-${c.id}`}>
+    <article ref={caja} className={`ficha${sel ? ' sel' : ''}${resumen ? ' ficha-resumen' : ''}`} id={`${onVerFicha ? 'mapa-' : ''}c-${c.id}`}>
       {!resumen && op?.portada && (
         <button className="portada" onClick={() => onValorar(true)} aria-label={`Ver fotos de ${c.nombre}`}>
           <img src={op.portada} alt="" loading="lazy" />
@@ -99,7 +115,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
         <div className="ficha-acciones">
           {onVerMapa && c.ll && <button className="boton boton-verde" onClick={onVerMapa}><Icono id="mapa" size={18} /> Ver en mapa</button>}
           <a className={`boton ${onVerMapa && c.ll ? 'fantasma' : 'boton-verde'}`}
-            href={comoLlegarUrl(c, ciudad)} target="_blank" rel="noopener">Cómo llegar ↗</a>
+            href={comoLlegarUrl(c, ciudad)} target="_blank" rel="noopener" onClick={() => contar('llegar', c, m)}>Cómo llegar ↗</a>
           {onVerFicha && <button className="boton fantasma" aria-expanded={!resumen} onClick={onVerFicha}>
             {resumen ? 'Ver ficha' : 'Cerrar ficha'}
           </button>}
