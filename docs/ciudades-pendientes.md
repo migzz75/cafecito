@@ -36,10 +36,10 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [x] Burgos (`burgos`). ~12-15. Hecha (9 sitios) (publicada)
 - [x] Girona (`girona`). ~12-15. Hecha (15 sitios) (publicada)
 - [x] Tarragona (`tarragona`). ~12-15. Hecha (11 sitios) (publicada)
-- [~] Castellón (`castellon`). ~10-15. Hecha (10 sitios), en la rama `ciudad/castellon-almeria-caceres-toledo`
-- [~] Almería (`almeria`). ~10-15. Hecha (8 sitios), en la rama `ciudad/castellon-almeria-caceres-toledo`
-- [~] Cáceres (`caceres`). ~10-15. Hecha (5 sitios), en la rama `ciudad/castellon-almeria-caceres-toledo`
-- [~] Toledo (`toledo`). ~10-15. Hecha (7 sitios), en la rama `ciudad/castellon-almeria-caceres-toledo`
+- [x] Castellón (`castellon`). ~10-15. Hecha (10 sitios) (publicada)
+- [x] Almería (`almeria`). ~10-15. Hecha (8 sitios) (publicada)
+- [x] Cáceres (`caceres`). ~10-15. Hecha (5 sitios) (publicada)
+- [x] Toledo (`toledo`). ~10-15. Hecha (7 sitios) (publicada)
 - [x] Barcelona tanda 5 (Les Corts, Sants, Sant Gervasi; 16 sitios, 67 en total) (publicada)
 - [x] Estella-Lizarra (`estella`): a petición del usuario. Hecha (4 sitios) (publicada)
 - [ ] Otra tanda de Madrid; más adelante, barrios alejados de Barcelona (Sarrià, Horta, Sant Andreu…)
