@@ -387,3 +387,10 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 - The Haykus (4,7): torreznos, tapas y raciones; restaurante.
 - Bon Dia i Bona Nit (5,0): tapas y menú. El Raconet de Sílvia (4,8): bar de bocadillos de barrio.
 - La Trobada (16 reseñas): pocas reseñas; mirar más adelante.
+
+## Castellón (diciembre de 2026)
+
+- Bombon Boss (3,8, centro comercial) y Artespa (4,2): por debajo del listón normal; no son clásicos.
+- MaFe Café & Bar (4,8): empanadas, milanesas y menú; más de comer.
+- Cafetería Artesano (4,9): la ficha de Maps no cargó; mirar más adelante. Pereira Café (11 reseñas): pocas reseñas.
+- Madre Superiora está en Benicàssim: pendiente para el repaso de alrededores.
