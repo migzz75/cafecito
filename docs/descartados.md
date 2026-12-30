@@ -314,3 +314,16 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 - MAISHA MATCHA (20 reseñas), Harmony Lounge Coffee (28), Vintage to Caffeto (13): pocas reseñas; mirar más adelante.
 - El Cafelico, Choc O Latte: no aparecen en Maps con ese nombre.
 - Molina de Segura (Mas Que Café, Gourmet Coffee, ViveCafé): no comprobados; quedan para el repaso de área metropolitana.
+
+## Las Palmas (diciembre de 2026)
+
+- Bien de Amores (4,2), The Couple (4,1), Nankurunaisa (4,0): por debajo del listón.
+- Coffeebook: cerrado permanentemente. La Minilla Coffee Roaster: cerrado temporalmente y con 47 reseñas; es más tostador que cafetería.
+- Cantamañanas (matcha, 4,7): una guía dice que es para llevar y Maps no indica asientos.
+- Vesper, La Panthère Noire: las reseñas hablan sobre todo de cócteles. Café Chic: tapas y menú.
+- Salty & Sweet (pokes y burritos) y Son 8 (menú del día): más restaurante que cafetería.
+- Café Orígenes (bocadillos), Panaria (panadería), Makai (desayunos): encaje joven flojo.
+- Tine Coffee Bar (28 reseñas): pocas reseñas; mirar más adelante.
+- La Dulce Roll: no aparece en Maps como sitio propio.
+- Sin comprobar a fondo, para otra pasada: Pura Vida, Momento Café, Los Reyes del Café, Donde Álvaro, El Rincón de Pepa, Café Regina Mesa y López, Quiosco San Telmo (posible clásico) y Las Casitas (campus de Tafira).
+- Telde: solo se miró la lista de Maps, sin especialidad clara; queda para el repaso de área metropolitana.
