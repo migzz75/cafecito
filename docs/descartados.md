@@ -394,3 +394,11 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 - MaFe Café & Bar (4,8): empanadas, milanesas y menú; más de comer.
 - Cafetería Artesano (4,9): la ficha de Maps no cargó; mirar más adelante. Pereira Café (11 reseñas): pocas reseñas.
 - Madre Superiora está en Benicàssim: pendiente para el repaso de alrededores.
+
+## Almería (diciembre de 2026)
+
+- Cream (4,7): las reseñas hablan sobre todo de cócteles, aunque sus galletas gustan mucho; abre solo por la tarde.
+- Tal Como Suena, La Calle Rock: pubs. Epicentro: cerveza y copas hasta la madrugada.
+- Collage, Café Thyra, La Nube, Caffeine: tostadas de barrio; encaje joven flojo.
+- Tonka (4,8): bollería francesa excelente, pero no está claro si hay mesas. O'Dreams (4,8): donuts, igual duda.
+- Barista38 (4,1), Craft Brunch & Drunch (4,2 con 265): por debajo del listón. XAXO y Cafés Ortega: tiendas de café.
