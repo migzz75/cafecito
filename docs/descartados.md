@@ -366,3 +366,11 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 - Buen Rollito Chimney Cake (4,9): tienda de postres; las reseñas hablan de comprar y llevar.
 - Zielo: cerrado permanentemente. Horno San Guillermo (4,2): panadería.
 - Magüi Basque Cheesecake (36 reseñas, 4,4): por debajo del listón.
+
+## Burgos (diciembre de 2026)
+
+- BoCA.LaTTe (4,6): se anuncia como take away. La Molienda: tienda de café. Cafés Santa Rosa: tostadero.
+- Oh là là! Petit Caprice (4,8, gofres y crepes): no está claro si hay mesas; mirar más adelante.
+- Brownie Burgos (4,9): pastelería de encargos. SILMA (4,7): pastelería artesana, encaje joven flojo.
+- Signos: empanadas argentinas y pinchos. Nature Café (32 reseñas): bar de barrio.
+- Panadería Bertiz (4,0), Aldaba (4,0): por debajo del listón normal. Dlirio: bar.
