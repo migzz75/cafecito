@@ -45,7 +45,7 @@ if (import.meta.env.DEV) {
 }
 
 export const PROXIMAMENTE: string[] = [
-  
+  'Castellón', 'Almería', 'Cáceres', 'Toledo',
 ];
 
 /** «Pamplona, Donostia y Bilbao» */
