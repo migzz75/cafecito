@@ -338,3 +338,13 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 - Obrador Victoria, La Sultana: buena nota, pero cafetería y pastelería de barrio.
 - Carlotta Tartas (5,0): tartas por encargo; según Gemini, no es para quedarse. No comprobada en Maps.
 - Sin comprobar a fondo: Suite Café, Toffee, LLENKA, Savoy, Fixius, Don Pepe, La Confianza, Atrio Café.
+
+## Cádiz (diciembre de 2026)
+
+- Dulcena (5,0) y Obrador Rosario 37 (4,9): dulces y pan muy buenos, pero sin mesas; las reseñas hablan de llevárselo o de un banco fuera.
+- El Café de Ana del P.º Príncipe de Asturias (4,2 con 825), Capricho Café (4,1), La Coqqetta (4,2), A Modo Mio (4,1), La Lectora (3,8), La Belle de Cadix (3,7): por debajo del listón.
+- Monkey Bakery: cerrado permanentemente. La Vaca Atada y Top Coffee Shop: cerrados temporalmente; mirar más adelante.
+- Delité: tienda de té y chocolate. Los Lunares: tapas.
+- Kambembo, La Miga de Oro, El Tentenpié, Café San Felipe: desayunos de barrio; encaje joven flojo.
+- La Regadera Take Away (16 reseñas): pocas reseñas y para llevar.
+- San Fernando y Puerto Real: no comprobados; quedan para el repaso de área metropolitana.
