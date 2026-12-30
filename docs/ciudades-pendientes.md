@@ -31,7 +31,7 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [x] Las Palmas de Gran Canaria (`laspalmas`): nómadas digitales, mucho portátil. ~20. Hecha (34 sitios) (publicada)
 - [x] Córdoba (`cordoba`). ~15. Hecha (22 sitios) (publicada)
 - [x] Cádiz (`cadiz`). ~15. Hecha (16 sitios) (publicada)
-- [~] Santa Cruz de Tenerife y La Laguna (`tenerife`): La Laguna es universitaria. ~15. Hecha (30 sitios), en la rama `ciudad/tenerife`
+- [~] Santa Cruz de Tenerife y La Laguna (`tenerife`): La Laguna es universitaria. ~15. Hecha (31 sitios), en la rama `ciudad/tenerife`
 - [ ] León (`leon`) y Burgos (`burgos`). ~12-15 cada una
 - [ ] Girona (`girona`) y Tarragona (`tarragona`). ~12-15 cada una
 - [ ] Castellón, Almería, Cáceres y Toledo. ~10-15 cada una

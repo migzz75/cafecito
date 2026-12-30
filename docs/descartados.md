@@ -358,4 +358,4 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 - D'Locos Café, Sube pa'rriba, Café Café: bocadillos y menú; más de comer que de café.
 - Origen Café: tienda de café en el mercado. D'Panas, Palmelita La Laguna (4,2): restaurantes.
 - Grano de Mostaza (28 reseñas), Café Hayama (19): pocas reseñas; mirar más adelante.
-- La ficha de Maps no cargó: Palmelita Castillo (posible clásico, desde 1968), Canelita en Rama, Café Nivaria. Mirar más adelante.
+- La ficha de Maps no cargó: Canelita en Rama, Café Nivaria. Mirar más adelante.

@@ -212,5 +212,11 @@ export const tenerife: Ciudad = {
       descripcion: "Tartas de queso con quesos canarios, y punto. Pide: la original, la de pistacho, la de dulce de leche o la de queso ahumado si te atreves. Local pequeño; lunes cierra.",
       tags: ["tartaqueso"],
     },
+    {
+      id: "palmelita", nombre: "Palmelita", zona: "Santa Cruz", direccion: "C. del Castillo, 9",
+      precio: null, fuente: "web", ll: [28.4668846,-16.2498964], google: [4.5,3309],
+      descripcion: "Cafetería de toda la vida, desde 1968, con fachada de azulejos y terraza en la calle del Castillo. Pide: un barraquito, por supuesto, con un trozo de tarta o un crep. Abre todos los días hasta las 21:30.",
+      tags: ["clasico","terraza","bolleria"],
+    },
   ],
 };
