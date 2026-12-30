@@ -31,11 +31,11 @@ Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de r
 - [x] Las Palmas de Gran Canaria (`laspalmas`): nómadas digitales, mucho portátil. ~20. Hecha (34 sitios) (publicada)
 - [x] Córdoba (`cordoba`). ~15. Hecha (22 sitios) (publicada)
 - [x] Cádiz (`cadiz`). ~15. Hecha (16 sitios) (publicada)
-- [~] Santa Cruz de Tenerife y La Laguna (`tenerife`): La Laguna es universitaria. ~15. Hecha (31 sitios), en la rama `ciudad/tenerife`
-- [~] León (`leon`). ~12-15. Hecha (14 sitios), en la rama `ciudad/leon-burgos-girona-tarragona`
-- [~] Burgos (`burgos`). ~12-15. Hecha (9 sitios), en la rama `ciudad/leon-burgos-girona-tarragona`
-- [~] Girona (`girona`). ~12-15. Hecha (15 sitios), en la rama `ciudad/leon-burgos-girona-tarragona`
-- [~] Tarragona (`tarragona`). ~12-15. Hecha (11 sitios), en la rama `ciudad/leon-burgos-girona-tarragona`
+- [x] Santa Cruz de Tenerife y La Laguna (`tenerife`): La Laguna es universitaria. ~15. Hecha (31 sitios) (publicada)
+- [x] León (`leon`). ~12-15. Hecha (14 sitios) (publicada)
+- [x] Burgos (`burgos`). ~12-15. Hecha (9 sitios) (publicada)
+- [x] Girona (`girona`). ~12-15. Hecha (15 sitios) (publicada)
+- [x] Tarragona (`tarragona`). ~12-15. Hecha (11 sitios) (publicada)
 - [ ] Castellón, Almería, Cáceres y Toledo. ~10-15 cada una
 - [x] Barcelona tanda 5 (Les Corts, Sants, Sant Gervasi; 16 sitios, 67 en total) (publicada)
 - [x] Estella-Lizarra (`estella`): a petición del usuario. Hecha (4 sitios) (publicada)
