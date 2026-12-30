@@ -15,6 +15,8 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 - **Los Cafeteros** (San Juan), **La Económica** (Burlada), **Otro** (Abejeras) · cocina latina o bar, más que cafetería · dic 2026
 - **Cafetería Toskana** (Burlada), **La Marquesa** (Sarriguren) · bares de pintxos · dic 2026
 - **Horno Aránzazu** (Berriozar), **Zabalza Okindegia** (Noáin) · panaderías · dic 2026
+- **Frida Brunch Iturrama** · 4,1 (828) y **Frida Café Roncesvalles** · 4,0 (236; café con leche 2,40 €) · muy buen encaje joven, pero bajo el listón; pendiente de que decida el usuario · dic 2026
+- **Cafés El Tostadero** · 4,6 (29) · café muy alabado, pero bar de barrio con opiniones antiguas · dic 2026
 - **Villava, Huarte y Noáin** · revisados enteros: nada llega al listón con encaje joven · dic 2026
 
 ## Donostia
