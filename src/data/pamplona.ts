@@ -334,5 +334,21 @@ export const pamplona: Ciudad = {
       descripcion: "Rollo rockabilly con Elvis y Marilyn en las paredes. Pide: un batido con crepe o tarta. Para una merienda diferente; también es bar, así que hay vermut y ambiente por la noche.",
       tags: ["insta", "terraza"],
     },
+    {
+      id: "frida-iturrama", nombre: "Frida Brunch", zona: "Iturrama", direccion: "C. de Iturrama, 45",
+      precio: null, fuente: "web", ll: [42.8076665,-1.6588676], google: [4.1,828],
+      marca: "Frida",
+      descripcion: "Colorido, con mucha personalidad y de los brunch más conocidos de Pamplona. Pide: huevos benedict, pancakes o un bowl de açaí. Para el plan de finde con foto; no es barato y conviene reservar.",
+      tags: ["especialidad","brunch","insta","matcha","singluten"],
+    },
+    {
+      id: "frida-roncesvalles", nombre: "Frida Café", zona: "II Ensanche", direccion: "Av. Roncesvalles, 8",
+      precio: [2.4], precioVisto: "mayo de 2026", fuente: "web", ll: [42.8143453,-1.6423303], google: [4.0,236],
+      instagram: "fridacafebistro",
+      marca: "Frida",
+      horario: ["9:00-20:00", "9:00-20:00", "9:00-20:00", "9:00-20:00", null, "10:00-20:00", ""],
+      descripcion: "El Frida del centro, con cookies, focaccias y terraza junto al Ensanche. Pide: su café, que muchos ponen entre los mejores de Pamplona, y una focaccia. Para una pausa rica; el café sale algo caro y los domingos cierra.",
+      tags: ["especialidad","cookies","terraza","bolleria"],
+    },
   ],
 };

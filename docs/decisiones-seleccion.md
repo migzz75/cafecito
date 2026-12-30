@@ -10,3 +10,4 @@ Formato: fecha · ciudad · sitio · dentro/fuera · motivo.
 - 12 dic 2026 · Logroño · Melt Cakes (y bascake en Vitoria, Bassk en Donostia) · fuera · tienda de tartas sin mesas: fuera de momento, aunque tenga muy buena nota → regla. (Primero dijo «dentro con aviso para llevar» y lo retiró.)
 - 12 dic 2026 · Logroño · Café Bombón · fuera · cafetería de barrio con buena nota pero sin ambiente joven: prima el encaje → regla.
 - 12 dic 2026 · método · el usuario no conoce Logroño ni las demás ciudades nuevas: no se le pide revisarlas sitio a sitio. Revisa Pamplona, que sí conoce; de sus cambios salen las reglas, que se extrapolan a todas las ciudades.
+- 31 dic 2026 · Pamplona · Frida Brunch (4,1) y Frida Café (4,0) · dentro · el encaje con gente joven pesa más que la nota, aunque no lleguen al 4,3; la descripción avisa de que son caros.
