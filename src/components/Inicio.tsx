@@ -64,22 +64,28 @@ export function Inicio(p: Props) {
           <button className="boton sos-mini" onClick={p.onSos} disabled={p.buscando}><Icono id="rayo" /> Cafeína YA</button>
         </div>
 
-        {promos.length > 0 && (
-          <section className="inicio-promos" aria-labelledby="inicio-promos-titulo">
-            <h2 id="inicio-promos-titulo">Promos en {ciudad.nombre}</h2>
-            <ul aria-label={promos.length > 1 ? `${promos.length} promos, desliza para ver más` : undefined}>
-              {promos.map(({ c, pr }) => (
-                <li key={c.id}>
-                  <button onClick={() => p.onAbrir(c.id)}>
-                    <span className="promo-etiqueta">Promo</span>
-                    <span className="promo-texto"><b>{pr.texto}</b><small>{c.nombre} · {c.zona} · {hastaTxt(pr)}</small></span>
-                    <Icono id="flecha" size={18} />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        <section className="inicio-promos" aria-labelledby="inicio-promos-titulo">
+          <h2 id="inicio-promos-titulo">Promos en {ciudad.nombre}</h2>
+          <ul aria-label={promos.length > 1 ? `${promos.length} promos, desliza para ver más` : undefined}>
+            {promos.map(({ c, pr }) => (
+              <li key={c.id}>
+                <button className="promo-tarjeta" onClick={() => p.onAbrir(c.id)}>
+                  <span className="promo-etiqueta">Promo</span>
+                  <span className="promo-texto"><b>{pr.texto}</b><small>{c.nombre} · {c.zona} · {hastaTxt(pr)}</small></span>
+                  <Icono id="flecha" size={18} />
+                </button>
+              </li>
+            ))}
+            {promos.length === 0 && (
+              <li>
+                <div className="promo-tarjeta promo-pronto">
+                  <span className="promo-etiqueta">Pronto</span>
+                  <span className="promo-texto"><b>Próximamente, ofertas aquí</b><small>Descuentos y 2x1 de cafeterías de {ciudad.nombre}</small></span>
+                </div>
+              </li>
+            )}
+          </ul>
+        </section>
 
         <section className="inicio-perfil" aria-labelledby="inicio-perfil-titulo">
           <h2 id="inicio-perfil-titulo">¿Qué cafetero eres?</h2>

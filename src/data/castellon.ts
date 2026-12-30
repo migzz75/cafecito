@@ -17,7 +17,7 @@ export const castellon: Ciudad = {
     {
       id: "sin-filtro", nombre: "Sin Filtro", zona: "Centro", direccion: "Av. de Pérez Galdós, 3",
       precio: null, fuente: "web", ll: [39.9857915,-0.0435645], google: [4.9,292],
-      descripcion: "Especialidad con mucha pasión y opciones veganas; admiten mascotas. Pide: una cookie, un alfajor o el rollo de canela con tu café. Mejor en fin de semana: entre semana no abre todos los días.",
+      descripcion: "Especialidad con mucha pasión y opciones veganas; admiten mascotas. Pide: una cookie, un alfajor o el rollo de canela con tu café. Abre sábados y domingos; entre semana, mira el horario antes.",
       tags: ["especialidad","cookies","canela","vegano"],
     },
     {

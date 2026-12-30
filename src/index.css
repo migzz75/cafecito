@@ -397,7 +397,10 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .inicio-promos ul::-webkit-scrollbar { display: none; }
 .inicio-promos li { flex: 0 0 100%; scroll-snap-align: start; display: flex; }
 .inicio-promos li:not(:only-child) { flex-basis: 86%; }
-.inicio-promos button { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; font: inherit; color: inherit;
+.promo-tarjeta { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; color: inherit;
   padding: 10px 12px; border-radius: 14px; border: 1.5px dashed var(--cherry); background: color-mix(in srgb, var(--cherry) 8%, var(--surface)); }
+button.promo-tarjeta { cursor: pointer; }
+.promo-pronto { border-color: var(--line); background: var(--surface); }
+.promo-pronto .promo-etiqueta { background: var(--line); color: inherit; }
 .promo-texto { display: grid; flex: 1; min-width: 0; }
 .promo-texto small { color: var(--muted); }
