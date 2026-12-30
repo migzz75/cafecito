@@ -33,7 +33,8 @@ Siguiente ciudad: la primera sin marcar de `docs/ciudades-pendientes.md`. Antes 
    - `scripts/maps/resenas.js`: **temas de las reseñas** («cinnamon roll 77; chai 36…»). Es la fuente del «Pide:» y de los avisos.
    - En el primer acceso, rechazar las cookies no esenciales («Rechazar todo»).
 4. **Instagram:** solo la cuenta enlazada en la web oficial del local (pie de página) o en su ficha de Maps. Si no aparece, se deja sin Instagram.
-5. **Precios:** no se ponen (`precio: null`, `fuente: "web"`); los pone la gente desde la app.
+5. **Precios** (desde el 31 dic 2026, idea del usuario): café con leche visto en opiniones o cartas de Google de menos de dos años, con `precioVisto` («octubre de 2026»). En blanco si no está claro o va mezclado con comida.
+6. **Lectura automática:** `scripts/maps/leer.py` (notas, horario, precios y opiniones, unos 6 s por sitio, sin sesión) y `scripts/maps/aplicar.py` (los pasa al archivo de la ciudad). No leer horarios en semanas con festivos.
 
 ## Descripción (máximo 220 caracteres, sin inventar nada)
 

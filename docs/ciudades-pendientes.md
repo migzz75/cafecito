@@ -1,5 +1,7 @@
 # Ciudades pendientes, por orden
 
+> **EN PAUSA desde el 30 dic 2026 (decisión del usuario):** no abrir ciudades nuevas. Primero, dejar Pamplona y su entorno completos: precios, horarios y barrios nuevos.
+
 Marca `[x]` al publicar. `[~]` = hecha en una rama `ciudad/{id}`, pendiente de revisar y publicar.
 
 - [x] Pamplona

@@ -5,6 +5,7 @@ import { DIMENSIONES } from '../lib/opiniones';
 import { Icono } from './Icono';
 import { Nota } from './Estrellas';
 import { andando, comoLlegarUrl, distanciaTxt, precioTxt } from '../lib/geo';
+import { DIAS, diaTxt, esFestivo, estadoAhora } from '../lib/horario';
 import { Recordar } from './AvisosOfertas';
 import { hastaTxt, promoActiva } from '../lib/promos';
 import { contar } from '../lib/metricas';
@@ -46,13 +47,15 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
   const estrellas = c.tags.filter(t => DESTACADAS[t]);
   const resto = c.tags.filter(t => !DESTACADAS[t]);
   const promo = promoActiva(c);
+  const ahora = estadoAhora(c);
   const op = c.opinion;
   const general = op?.notas.general;
   const otras = DIMENSIONES.filter(d => d.id !== 'general' && op?.notas[d.id] !== undefined);
   const fuente = c.precioGente
     ? `Café con leche, según ${c.precioGente} ${c.precioGente === 1 ? 'persona' : 'personas'}`
     : c.fuente === 'gente' ? (c.precio ? 'Café con leche, según quien lo añadió' : 'Añadido por la gente · precio por confirmar')
-    : c.fuente === 'lista' ? 'Precio del listado inicial · tipo de café sin confirmar' : 'Precio por confirmar';
+    : c.fuente === 'lista' ? 'Precio del listado inicial · tipo de café sin confirmar'
+    : c.precio && c.precioVisto ? `Café con leche, visto en una opinión o carta en ${c.precioVisto}` : 'Precio por confirmar';
 
   return (
     <article ref={caja} className={`ficha${sel ? ' sel' : ''}${resumen ? ' ficha-resumen' : ''}`} id={`${onVerFicha ? 'mapa-' : ''}c-${c.id}`}>
@@ -66,11 +69,13 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
           {c.zona && <p className="ficha-zona"><Icono id="pin" size={16} /> {c.zona}</p>}
           <h3>{c.nombre}</h3>
           {c.direccion && <div className="donde">{c.direccion}</div>}
+          {ahora && <div className={ahora.abierto ? 'hora si' : 'hora'}>{ahora.txt}</div>}
+          {c.horario && !ahora && esFestivo(new Date()) && <div className="hora">Hoy es festivo o víspera: confirma el horario</div>}
           {c.locales && <span className="exito-local">Éxito local · {c.locales} locales en {ciudad}</span>}
           {c.gente && <span className="de-gente">{c.gente.mio ? 'Lo añadiste tú' : 'Añadido por la gente'}</span>}
           {yo && <div className="dist">{m === null ? 'Sin pin, no sabemos a cuánto está' : `A ~${distanciaTxt(m)}`}</div>}
         </div>
-        <span className={`precio${c.precio ? '' : ' nose'}`}>{c.precioGente ? '~' : ''}{precioTxt(c.precio)}</span>
+        <span className={`precio${c.precio ? '' : ' nose'}`}>{c.precioGente || c.precioVisto ? '~' : ''}{precioTxt(c.precio)}</span>
       </div>
 
       {estrellas.length > 0 && (
@@ -94,6 +99,12 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
         <>
           <p>{c.descripcion}</p>
           {c.nota && <p className="nota">{c.nota}</p>}
+          {c.horario && (
+            <details className="horario"><summary>Horario</summary>
+              <dl>{DIAS.map((d, i) => <div key={d}><dt>{d}</dt><dd>{diaTxt(c.horario![i])}</dd></div>)}</dl>
+              <small>En festivos y vacaciones puede cambiar.</small>
+            </details>
+          )}
           {resto.length > 0 && (
             <div className="tags">
               {resto.map(t => <span key={t} className={tagsActivos.has(t) ? 'hit' : ''}>{TAGS[t]}</span>)}

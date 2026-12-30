@@ -1,3 +1,4 @@
+import { estadoAhora } from './lib/horario';
 import { useOfertas } from './hooks/useOfertas';
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Capacitor } from '@capacitor/core';
@@ -300,7 +301,10 @@ export default function App() {
     /* Respeta tu perfil y tu tope de precio; si nada encaja, el más cercano a secas */
     const encajan = filtrar(cafes, { ...f, minutosMax: 0, zona: '', q: '' }, favs, null).lista;
     const conPin = masCercanos(encajan, ll, f.prefs);
-    const cercanos = conPin.length ? conPin : masCercanos(cafes, ll, f.prefs);
+    const todos = conPin.length ? conPin : masCercanos(cafes, ll, f.prefs);
+    /* Con prisa, nada de sitios que sabemos cerrados; los de horario sin confirmar se quedan, avisando */
+    const abiertos = todos.filter(c => estadoAhora(c)?.abierto !== false);
+    const cercanos = abiertos.length ? abiertos : todos;
     setSos(cercanos.length ? { tipo: 'ok', lista: cercanos, i: 0, yo: ll } : { tipo: 'fuera' });
   };
 
@@ -471,7 +475,7 @@ export default function App() {
 
       <footer className="pie">
         Precios orientativos ({ciudad.actualizado}). Mira horario y carta antes de ir.
-        Distancias andando aproximadas. Tu posición no sale de tu móvil y tus favs se guardan solo en este dispositivo. Las valoraciones son anónimas.
+        Distancias andando aproximadas. Tu posición exacta no sale de tu móvil y tus favs se guardan solo en este dispositivo. Las valoraciones son anónimas.
         Mapa: OpenFreeMap con datos de OpenStreetMap.
       </footer>
 

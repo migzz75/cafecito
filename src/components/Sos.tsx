@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { Cafe, LatLng } from '../data/tipos';
 import { NOMBRES_CIUDADES, PROXIMAMENTE } from '../data/ciudades';
+import { estadoAhora } from '../lib/horario';
 import { andando, comoLlegarUrl, distanciaTxt, precioTxt } from '../lib/geo';
 
 export type EstadoSos =
@@ -51,6 +52,7 @@ export function Sos({ estado, ciudad, onCerrar, onOtro, onVerMapa, onMarcarMapa 
         <p className="sos-eyebrow">{estado.i === 0 ? 'El más cercano' : `Opción ${estado.i + 1}`}</p>
         <p className="sos-titulo">{c.nombre}</p>
         <p className="sos-dist">A ~{distanciaTxt(m)}</p>
+        <p>{estadoAhora(c)?.txt ?? 'Horario sin confirmar: míralo antes de ir'}</p>
         <p>{c.zona}{c.direccion ? ` · ${c.direccion}` : ''} · café {precioTxt(c.precio)}</p>
         <div className="sos-botones">
           <a className="boton grande" href={comoLlegarUrl(c, ciudad)} target="_blank" rel="noopener">Llévame ↗</a>

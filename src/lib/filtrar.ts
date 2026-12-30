@@ -1,6 +1,7 @@
 import type { Cafe, LatLng, TagId } from '../data/tipos';
 import { andando, minutos } from './geo';
 import type { Dimension } from './opiniones';
+import { estadoAhora } from './horario';
 
 export const SIN_LIMITE = 3;
 
@@ -25,13 +26,15 @@ export interface Filtros {
   /** Con orden «nota»: qué nota manda */
   notaDe: Dimension;
   soloFavs: boolean;
+  /** Solo los que sabemos que están abiertos ahora */
+  abierto: boolean;
   minutosMax: number;     // 0 = a cualquier distancia
   /** Preferencias del perfil (para el orden «Para ti») */
   prefs: Preferencias | null;
 }
 
 export const filtrosIniciales = (): Filtros => ({
-  q: '', tags: new Set(), precioMax: SIN_LIMITE, zona: '', orden: 'precio', notaDe: 'general', soloFavs: false, minutosMax: 0, prefs: null,
+  q: '', tags: new Set(), precioMax: SIN_LIMITE, zona: '', orden: 'precio', notaDe: 'general', soloFavs: false, abierto: false, minutosMax: 0, prefs: null,
 });
 
 /**
@@ -72,6 +75,7 @@ export function filtrar(cafes: Cafe[], f: Filtros, favs: Set<string>, yo: LatLng
     if (q && !`${c.nombre} ${c.direccion} ${c.zona}`.toLowerCase().includes(q)) return false;
     if (f.zona && c.zona !== f.zona) return false;
     if (f.soloFavs && !favs.has(c.id)) return false;
+    if (f.abierto && !estadoAhora(c)?.abierto) return false;
     for (const t of f.tags) if (!c.tags.includes(t)) return false;
     if (yo && f.minutosMax) {
       const m = andando(yo, c);

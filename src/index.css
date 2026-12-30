@@ -422,3 +422,12 @@ button.promo-tarjeta { cursor: pointer; }
 .avisos-ofertas .boton { width: 100%; }
 .avisos-ofertas p { margin: 0; }
 .ficha-promo .enlace { justify-self: start; background: none; border: 0; padding: 6px 0; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; cursor: pointer; }
+
+/* Horario */
+.hora { font-size: .88rem; font-weight: 700; color: var(--muted); margin-top: 3px; }
+.hora.si { color: var(--matcha); }
+.horario summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+.horario dl { margin: 4px 0; display: grid; gap: 3px; }
+.horario dl div { display: grid; grid-template-columns: 6.5rem 1fr; }
+.horario dt { color: var(--muted); } .horario dd { margin: 0; font-variant-numeric: tabular-nums; }
+.horario small { color: var(--muted); }

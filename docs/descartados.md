@@ -10,6 +10,12 @@ Formato: nombre (dirección) · nota Google · motivo · fecha.
 - **OGIPAN Barañáin** (Av. Central 12) · 4,6 (114) · panadería de barrio, sin encaje joven · dic 2026
 - **Taberna Panadería, La Juli, Tahona** (Barañáin) · 4,1-4,2 · no llegan al 4,3 · dic 2026
 - **Loops, TwentyOne, Taberna** · decisión del usuario, motivo sin anotar · dic 2026
+- **Zenifaker** (Lezkairu) · 4,8 (321) · café de especialidad, pero casi todo son hamburguesas · dic 2026
+- **MyCafé** (Sancho el Fuerte 67), **Panadería Iruña Café** (Pintor Asarta) · buena nota, cafetería de barrio sin ambiente joven · dic 2026
+- **Los Cafeteros** (San Juan), **La Económica** (Burlada), **Otro** (Abejeras) · cocina latina o bar, más que cafetería · dic 2026
+- **Cafetería Toskana** (Burlada), **La Marquesa** (Sarriguren) · bares de pintxos · dic 2026
+- **Horno Aránzazu** (Berriozar), **Zabalza Okindegia** (Noáin) · panaderías · dic 2026
+- **Villava, Huarte y Noáin** · revisados enteros: nada llega al listón con encaje joven · dic 2026
 
 ## Donostia
 

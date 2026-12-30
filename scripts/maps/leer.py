@@ -1,0 +1,105 @@
+"""Lee fichas de Google Maps sin supervisión: nota, horario, carta y opiniones que hablan de precios.
+
+  python scripts/maps/leer.py lista.json salida.jsonl [--pestanas 3] [--cdp http://127.0.0.1:9333]
+
+lista.json: [["id", "nombre dirección ciudad"], ...]. Salida: una línea JSON por sitio; si se corta, al repetir sigue por donde iba.
+Sin --cdp abre Edge sin sesión (Google enseña unas 5 opiniones por búsqueda). Con --cdp usa un Edge ya abierto en el que el usuario
+haya entrado con su cuenta: nunca maneja contraseñas. Si Google pide comprobar que no es un robot, se para: no intenta saltárselo.
+Solo se guarda el trozo de opinión que habla del precio, para revisarlo; a la app van la cifra y la fecha.
+"""
+import argparse, asyncio, json, os, re, sys, urllib.parse
+from playwright.async_api import async_playwright
+
+FICHA = r"""() => { const q = s => document.querySelector(s), m = location.href.match(/!3d([-\d.]+)!4d([-\d.]+)/), t = q('div[role=main]')?.innerText || '';
+  return { n: q('h1.DUwDvf')?.innerText, g: q('div.F7nice')?.innerText.replace(/\s+/g, ' '), ll: m && m[1] + ',' + m[2], dir: q('[data-item-id=address]')?.innerText.replace(/[^\x20-\u024f]/g, '').trim(),
+    web: q('a[data-item-id=authority]')?.href, ig: q('a[href*="instagram.com"]')?.href, cat: q('button.DkEaL')?.innerText, cerrado: (t.match(/Cerrado (permanente|temporal)mente/) || [])[0],
+    porPersona: (t.match(/\d+[-–]\d+ ?€/) || [])[0] }; }"""
+HORAS = r"""() => { const t = [...document.querySelectorAll('table')].find(x => /lunes/i.test(x.innerText)); return t ? [...t.querySelectorAll('tr')].map(r => [...r.cells].map(c => c.innerText.replace(/\s+/g, ' ').trim()).join(' | ')) : null; }"""
+RESENAS = r"""() => { document.querySelectorAll('button.w8nwRe').forEach(b => b.click()); return [...document.querySelectorAll('.jftiEf')].map(r => [(r.querySelector('.rsqaWe')?.innerText || '').replace(/Fecha de edición: /, ''), (r.querySelector('.wiI7pd')?.innerText || '').replace(/\s+/g, ' ')]); }"""
+PONER = r"""(i, q) => { i.focus(); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, q); i.dispatchEvent(new Event('input', { bubbles: true }));
+  for (const t of ['keydown', 'keypress', 'keyup']) i.dispatchEvent(new KeyboardEvent(t, { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true })); }"""
+PRECIO = re.compile(r".{0,80}(?:\d\s?(?:€|eur)|€\s?\d|\b[1-4][,.'´]\d{1,2}\b).{0,50}", re.I)
+CAFE = re.compile(r"caf[eé]|latte|cortado|leche|capu|flat|matcha", re.I)
+BUSCAR = ["café con leche", "€", "euros", "precio"]
+OPINIONES = 0  # letras de cada opinión que se guardan con --opiniones, para describir un sitio nuevo
+
+
+async def pulsa(p, patron):
+    t = p.get_by_role("tab", name=re.compile(patron))
+    if not await t.count(): return False
+    await t.first.click(); await p.wait_for_timeout(1500); return True
+
+
+async def leer(p, ident, texto):
+    await p.goto("https://www.google.com/maps/search/" + urllib.parse.quote(texto) + "?hl=es", wait_until="domcontentloaded")
+    if "consent." in p.url or await p.get_by_role("button", name="Rechazar todo").count():
+        await p.get_by_role("button", name="Rechazar todo").first.click(); await p.wait_for_timeout(1500)
+    if "/sorry/" in p.url: raise SystemExit("Google pide comprobar que no es un robot: paro aquí.")
+    try: await p.wait_for_selector("h1.DUwDvf, a.hfpxzc", timeout=15000)
+    except Exception: return {"id": ident, "error": "no aparece"}
+    if not await p.locator("h1.DUwDvf").count():
+        await p.locator("a.hfpxzc").first.click(); await p.wait_for_selector("h1.DUwDvf", timeout=12000)
+    await p.wait_for_timeout(1500)
+    try: await p.wait_for_url(re.compile("!3d"), timeout=6000)
+    except Exception: pass
+    r = {"id": ident, **await p.evaluate(FICHA)}
+    r["horas"] = await p.evaluate(HORAS)
+    if not r["horas"]:
+        b = p.locator('[data-item-id="oh"]').first
+        if not await b.count(): b = p.locator('.OMl5r').first
+        if await b.count():
+            await b.evaluate("e => e.click()")  # un clic normal no abre la pantalla de horas
+            for _ in range(8):
+                await p.wait_for_timeout(400); r["horas"] = await p.evaluate(HORAS)
+                if r["horas"]: break
+            if not await p.get_by_role("tab").count():
+                await p.get_by_role("button", name="Atrás").first.click(); await p.wait_for_timeout(1000)
+    if await pulsa(p, "Carta|Menú"):
+        r["carta"] = [x.strip() for x in PRECIO.findall((await p.locator("div[role=main]").last.inner_text()).replace("\n", " "))][:20]
+    vistas = {}
+    if await pulsa(p, "Reseñas"):
+        r["temas"] = await p.evaluate("""() => [...document.querySelectorAll('button[aria-label*="mencionado en"]')].map(b => b.getAttribute('aria-label').replace(/,\\s*mencionado en\\s*([\\d.]+)\\s*reseñas?/, ' $1')).join('; ')""")
+        if OPINIONES:
+            await p.evaluate(RESENAS); await p.wait_for_timeout(400)
+            r["opiniones"] = [f"{f}: {t[:OPINIONES]}" for f, t in await p.evaluate(RESENAS) if t][:6]
+        lupa = p.get_by_role("button", name="Buscar reseñas")
+        if await lupa.count():
+            await lupa.first.click(); await p.wait_for_timeout(1300)
+            for q in BUSCAR:
+                caja = p.locator("input.yBHhWb").first
+                if not await caja.count(): r["aviso"] = "sin buscador de reseñas"; break
+                await caja.evaluate(PONER, q); await p.wait_for_timeout(1900)
+                for _ in range(3):
+                    await p.evaluate("() => [...document.querySelectorAll('.m6QErb')].filter(x => x.scrollHeight > x.clientHeight + 50).pop()?.scrollBy(0, 6000)"); await p.wait_for_timeout(450)
+                await p.evaluate(RESENAS); await p.wait_for_timeout(300)
+                for f, t in await p.evaluate(RESENAS): vistas[t] = f
+    r["leidas"] = len(vistas)
+    if OPINIONES: r["opiniones"] = (r.get("opiniones", []) + [f"{f}: {t[:OPINIONES]}" for t, f in vistas.items() if t])[:12]
+    r["precios"] = [f"{f} » " + " // ".join(x.strip() for x in PRECIO.findall(t)) for t, f in vistas.items() if CAFE.search(t) and PRECIO.search(t)]
+    return r
+
+
+async def main():
+    a = argparse.ArgumentParser(); a.add_argument("lista"); a.add_argument("salida"); a.add_argument("--pestanas", type=int, default=3); a.add_argument("--cdp"); a.add_argument("--opiniones", type=int, default=0); o = a.parse_args()
+    global OPINIONES, BUSCAR; OPINIONES = o.opiniones
+    if OPINIONES: BUSCAR = ["portátil", "ambiente", "café"]
+    hechos = {json.loads(l)["id"] for l in open(o.salida, encoding="utf-8")} if os.path.exists(o.salida) else set()
+    cola = [x for x in json.load(open(o.lista, encoding="utf-8")) if x[0] not in hechos]
+    print(len(cola), "por leer", flush=True)
+    async with async_playwright() as pw:
+        nav = await (pw.chromium.connect_over_cdp(o.cdp) if o.cdp else pw.chromium.launch(channel="msedge", headless=True))
+        ctx = nav.contexts[0] if o.cdp else await nav.new_context(locale="es-ES", viewport={"width": 1100, "height": 900})
+        async def tarea():
+            p = await ctx.new_page(); p.set_default_timeout(9000)
+            while cola:
+                ident, texto = cola.pop(0)
+                try: r = await leer(p, ident, texto)
+                except SystemExit as e: print(e, flush=True); cola.clear(); break
+                except Exception as e: r = {"id": ident, "error": str(e).split("\n")[0][:120]}
+                open(o.salida, "a", encoding="utf-8").write(json.dumps(r, ensure_ascii=False) + "\n")
+                print(ident, r.get("g"), "precios", len(r.get("precios", [])), r.get("error", ""), flush=True)
+            await p.close()
+        await asyncio.gather(*(tarea() for _ in range(o.pestanas)))
+        if not o.cdp: await nav.close()
+
+sys.stdout.reconfigure(encoding="utf-8"); asyncio.run(main())

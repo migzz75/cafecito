@@ -14,6 +14,10 @@ export interface Cafe {
   direccion: string;
   /** Precio del café con leche: [precio] o [mínimo, máximo]. null si no lo sabemos. */
   precio: number[] | null;
+  /** Cuándo se vio ese precio en una opinión o carta: «oct 2026». Solo con fuente 'web' */
+  precioVisto?: string;
+  /** De lunes a domingo: "8:00-14:00,17:00-20:00", "" cierra, null sin confirmar. Ver lib/horario.ts */
+  horario?: (string | null)[];
   /** 'lista': precio comprobado en el listado inicial. 'web': sacado de reseñas. */
   fuente: 'lista' | 'web' | 'gente';
   /** Coordenadas del pin de Google Maps. null si aún no lo tenemos. */

@@ -24,7 +24,8 @@ interface Props {
 export function Filtros({ ciudad, f, set, hayUbicacion, perfil, onPerfil, onEditarPerfil, onReset, onSos, buscando }: Props) {
   const [abierto, setAbierto] = useState(false);
   const zonas = [...new Set(ciudad.cafes.map(c => c.zona))].sort((a, b) => a.localeCompare(b, 'es'));
-  const activos = f.tags.size + (f.precioMax < SIN_LIMITE ? 1 : 0) + (f.zona ? 1 : 0) + (f.soloFavs ? 1 : 0) + (f.minutosMax ? 1 : 0);
+  const activos = f.tags.size + (f.precioMax < SIN_LIMITE ? 1 : 0) + (f.zona ? 1 : 0) + (f.soloFavs ? 1 : 0) + (f.abierto ? 1 : 0) + (f.minutosMax ? 1 : 0);
+  const hayHorarios = ciudad.cafes.some(c => c.horario);
   const tieso = f.precioMax === PRECIO_TIESO;
 
   const toggleTag = (t: TagId) => {
@@ -43,6 +44,7 @@ export function Filtros({ ciudad, f, set, hayUbicacion, perfil, onPerfil, onEdit
           onClick={() => set({ precioMax: tieso ? SIN_LIMITE : PRECIO_TIESO })}>
           <Icono id="tieso" size={16} /> Modo tieso
         </button>
+        {hayHorarios && <button className="chip" aria-pressed={f.abierto} onClick={() => set({ abierto: !f.abierto })}>Abierto ahora</button>}
         <button className="boton fantasma" aria-expanded={abierto} onClick={() => setAbierto(v => !v)}>
           <Icono id="ajustes" size={16} />
           {abierto ? 'Cerrar filtros' : 'Más filtros'}{activos > 0 && <span className="contador">{activos}</span>}

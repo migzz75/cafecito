@@ -122,7 +122,7 @@ export function Bienvenida({ modo, paso: pasoInicial = 'cuenta', onCerrar }: Pro
           <ul className="permisos">
             {ubicacion !== 'nohay' && (
               <li>
-                <div><b>Ubicación</b><span>Para ordenarte las cafeterías por cercanía. No sale de tu móvil.</span></div>
+                <div><b>Ubicación</b><span>Para ordenarte las cafeterías por cercanía. Tu posición exacta no sale de tu móvil.</span></div>
                 {ubicacion === 'si' ? <span className="permiso-ok">Activada ✓</span>
                   : ubicacion === 'denegado' ? <span className="nota-gris">Bloqueada en los ajustes</span>
                   : <button className="boton fantasma" onClick={() => void pedirUbicacion().then(setUbicacion)}>Permitir</button>}
