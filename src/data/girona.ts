@@ -1,0 +1,117 @@
+import type { Ciudad } from './tipos';
+
+/*
+ * Cafeterías de Girona, elegidas por encaje con la app (gente joven), no solo por nota.
+ * Candidatas de guías (Arrival Guides, Time Out, Wanderlog), de Gemini con Google Maps y de búsquedas en Google Maps; todo contrastado
+ * con la ficha de Google Maps (nota, dirección, pin, horario y temas de las reseñas) en diciembre de 2026.
+ * google: [nota, número de reseñas] · instagram: cuenta enlazada en su web oficial o en su ficha de Maps
+ */
+export const girona: Ciudad = {
+  id: "girona",
+  nombre: "Girona",
+  actualizado: "diciembre de 2026",
+  centro: [41.983, 2.8225],
+  zoom: 14.4,
+  bbox: { n: 42.02, s: 41.95, w: 2.77, e: 2.86 },
+  cafes: [
+    {
+      id: "oniria", nombre: "Oniria Cafè", zona: "Centro", direccion: "C. del Nord, 11",
+      precio: null, fuente: "web", ll: [41.9849544,2.8225204], google: [4.9,299],
+      instagram: "oniriacafe",
+      descripcion: "Para muchos, el café número uno de Girona: aquí se viene a aprender. Pide: un flat white o el grano que te recomienden, con algo de hojaldre. Solo mañanas; domingos y lunes cierra.",
+      tags: ["especialidad"],
+    },
+    {
+      id: "verd", nombre: "Verd", zona: "Barri Vell", direccion: "C. de la Força, 14",
+      precio: null, fuente: "web", ll: [41.98635,2.82524], google: [4.8,758],
+      instagram: "verd_girona",
+      descripcion: "Brunch generoso camino de la catedral, con trato de diez. Pide: la tarta de queso, la torrija o el bowl de açaí con un chai. Abre todos los días hasta las 17:00.",
+      tags: ["brunch","tartaqueso"],
+    },
+    {
+      id: "originem", nombre: "Originem", zona: "Barri Vell", direccion: "C. de la Força, 1",
+      precio: null, fuente: "web", ll: [41.9854413,2.8252165], google: [4.7,1596],
+      instagram: "originem.cat",
+      descripcion: "Especialidad con producto local y casi sin residuos, y un balconcito muy disputado. Pide: un xuixo, el dulce típico de Girona, con tu café. Abre todos los días hasta las 20:00.",
+      tags: ["especialidad","insta","bolleria"],
+    },
+    {
+      id: "tramuntana", nombre: "Tramuntana", zona: "Centro", direccion: "C. de les Hortes, 2",
+      precio: null, fuente: "web", ll: [41.9846883,2.8237016], google: [4.9,137],
+      instagram: "tramuntana_girona",
+      descripcion: "Café de especialidad, vinos y cerámica en un local pequeño junto al puente. Pide: un flat white o un matcha servido en taza de alfarería. Para a mediodía entre semana; domingos cierra.",
+      tags: ["especialidad","matcha","insta"],
+    },
+    {
+      id: "mes-brots", nombre: "+Brots", zona: "Barri Vell", direccion: "C. de la Força, 1",
+      precio: null, fuente: "web", ll: [41.9854764,2.8252006], google: [4.8,737],
+      descripcion: "Crepes, bagels y bowls sanos en pleno casco antiguo. Pide: un crep, la tarta de queso o la carrot cake; muchas opciones sin gluten. Suele abrir hasta las 20:00; miércoles cierra.",
+      tags: ["singluten","tartaqueso","brunch"],
+    },
+    {
+      id: "la-fabrica", nombre: "La Fábrica", zona: "Barri Vell", direccion: "C. de la Llebre, 3",
+      precio: null, fuente: "web", ll: [41.983936,2.825969], google: [4.5,4403],
+      instagram: "lafabricagirona",
+      descripcion: "El café de los ciclistas que puso a Girona en el mapa del café. Pide: la avocado toast, el gofre o un bagel. Abre todos los días hasta las 17:00; se llena.",
+      tags: ["especialidad","brunch","insta"],
+    },
+    {
+      id: "espresso-mafia", nombre: "Espresso Mafia", zona: "Barri Vell", direccion: "C. de la Cort Reial, 5",
+      precio: null, fuente: "web", ll: [41.9846498,2.8250666], google: [4.4,2143],
+      instagram: "espressomafia",
+      descripcion: "Local bajo arcos de piedra y café muy serio. Pide: un cortado o un cold brew con el rollo de canela o el xuixo; en verano, un affogato. Abre todos los días.",
+      tags: ["especialidad","canela","iced"],
+    },
+    {
+      id: "federal", nombre: "Federal Café", zona: "Barri Vell", direccion: "C. de la Força, 9",
+      precio: null, fuente: "web", ll: [41.9856762,2.8251119], google: [4.3,1544],
+      instagram: "thefederalcafe",
+      descripcion: "Brunch de estilo australiano en dos plantas y con terraza. Pide: los huevos benedictinos, la shakshuka o el halloumi. Abre todos los días; domingos, hasta las 16:00.",
+      tags: ["brunch","terraza","insta"],
+    },
+    {
+      id: "la-comuna", nombre: "La Comuna", zona: "Sant Pere", direccion: "C. del Bellaire, 7",
+      precio: null, fuente: "web", ll: [41.9889947,2.8249733], google: [4.5,635],
+      descripcion: "Buen rollo, bicis y mucha opción vegana al norte del casco. Pide: el burrito de desayuno, la avocado toast o una galleta. Abre todos los días hasta las 16:00.",
+      tags: ["vegano","brunch","cookies"],
+    },
+    {
+      id: "la-maglia", nombre: "La Maglia", zona: "Barri Vell", direccion: "Pujada de Sant Domènec, 6",
+      precio: null, fuente: "web", ll: [41.9849078,2.8263024], google: [4.6,159],
+      descripcion: "Café y boutique ciclista en una de las cuestas más bonitas de Girona. Pide: un capuchino con leche de avena o un matcha y un trozo de bizcocho. Abre todos los días.",
+      tags: ["especialidad","avena","matcha","insta"],
+    },
+    {
+      id: "selva", nombre: "Selva", zona: "Eixample", direccion: "C. Migdia, 15",
+      precio: null, fuente: "web", ll: [41.976512,2.820895], google: [4.6,268],
+      descripcion: "Cocina tropical y café de especialidad, con carta apta para celíacos. Pide: una arepa, una empanada o un bowl. Puede haber espera; cierra a las 16:00 y domingos no abre.",
+      tags: ["singluten","especialidad","brunch"],
+    },
+    {
+      id: "bali-rambla", nombre: "Bali Rambla", zona: "Centro", direccion: "Rambla de la Llibertat, 14",
+      precio: null, fuente: "web", ll: [41.9831235,2.8240813], google: [4.6,146], marca: "Bali Coffee & Brunch",
+      instagram: "balicoffeeandbrunch",
+      descripcion: "Terraza en plena Rambla para ver pasar la vida. Pide: un smoothie, un crep, un bagel o un poke. Abre todos los días, casi siempre hasta las 20:00.",
+      tags: ["terraza","brunch"],
+    },
+    {
+      id: "bali-shantee", nombre: "Bali Shantee", zona: "Eixample", direccion: "C. de Joan Maragall, 22",
+      precio: null, fuente: "web", ll: [41.9792564,2.8207813], google: [4.3,803], marca: "Bali Coffee & Brunch",
+      instagram: "balicoffeeandbrunch",
+      descripcion: "El Bali más tranquilo, con decoración preciosa lejos de los turistas. Pide: los pancakes, la tosta de aguacate o un matcha; opciones veganas. Domingos cierra.",
+      tags: ["brunch","matcha","vegano","insta"],
+    },
+    {
+      id: "celeiro", nombre: "Celeiro", zona: "Santa Eugènia", direccion: "C. de Tomàs Carreras Artau, 1",
+      precio: null, fuente: "web", ll: [41.973393,2.8032756], google: [4.9,56],
+      descripcion: "Cafetería brasileña acogedora, de barrio y con muy buen ambiente. Pide: el pão de queijo o un pastel frito con tu café. Abre todos los días; domingos, solo por la mañana.",
+      tags: ["bolleria"],
+    },
+    {
+      id: "lantiga", nombre: "L'Antiga", zona: "Centro", direccion: "Pl. del Vi, 8",
+      precio: null, fuente: "web", ll: [41.9830254,2.824464], google: [4.3,1055],
+      descripcion: "La chocolatería tradicional de Girona, con terraza en la plaza del Ayuntamiento. Pide: un chocolate a la taza con melindros o la ensaimada. Entre semana hasta las 20:00; domingos cierra.",
+      tags: ["clasico","terraza"],
+    },
+  ],
+};

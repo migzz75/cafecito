@@ -374,3 +374,10 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 - Brownie Burgos (4,9): pastelería de encargos. SILMA (4,7): pastelería artesana, encaje joven flojo.
 - Signos: empanadas argentinas y pinchos. Nature Café (32 reseñas): bar de barrio.
 - Panadería Bertiz (4,0), Aldaba (4,0): por debajo del listón normal. Dlirio: bar.
+
+## Girona (diciembre de 2026)
+
+- Cafè Royal (3,5): por debajo del listón y servicio irregular.
+- Obaga Açaí & Coffee (4,9) y La Moderneta (4,8, donuts veganos): locales pequeños; no está claro si hay mesas. Mirar más adelante.
+- Classic Coffee Bar (4,7 con 47 reseñas): la web de su ficha es de otra marca y hay pocos datos; mirar más adelante.
+- Bali Maui (17 reseñas): pocas reseñas.
