@@ -4,6 +4,9 @@ import { activarAvisos, avisosActivados, avisosBloqueados, ciudadAvisos, desacti
 import { backend } from '../lib/opiniones';
 
 const FALLO = 'No se ha podido. Comprueba la conexión y prueba otra vez.';
+/** Brave trae apagado el servicio que entrega los avisos: con el permiso dado, la suscripción falla igual */
+const EN_BRAVE = 'Brave trae los avisos apagados. En Ajustes, Privacidad y seguridad, activa «Usar los servicios de Google para la mensajería push», reinicia Brave y prueba otra vez.';
+const fallo = () => ('brave' in navigator && 'Notification' in window && Notification.permission === 'granted' && navigator.onLine ? EN_BRAVE : FALLO);
 const iphoneSinInstalar = () => /iphone|ipad|ipod/i.test(navigator.userAgent) && !('PushManager' in window);
 
 /** Debajo del carrusel: activar o quitar los avisos de ofertas de esta ciudad */
@@ -16,7 +19,7 @@ export function AvisosOfertas({ ciudad }: { ciudad: Ciudad }) {
   }, []);
   if (!hay) return null;
   if (iphoneSinInstalar()) return <p className="nota-gris">Para recibir avisos de ofertas en tu iPhone, instala Cafecito: en Safari, Compartir y «Añadir a pantalla de inicio».</p>;
-  const hacer = async (f: () => Promise<void>) => { setVa(true); setNota(''); try { await f(); } catch { setNota(FALLO); } setVa(false); };
+  const hacer = async (f: () => Promise<void>) => { setVa(true); setNota(''); try { await f(); } catch { setNota(fallo()); } setVa(false); };
   return (
     <div className="avisos-ofertas">
       {en === ciudad.id ? (
@@ -50,7 +53,7 @@ export function Recordar({ oferta, hasta }: { oferta: string; hasta: string }) {
         try {
           if (!si && !await avisosActivados() && !await activarAvisos()) { setNota('Para recordártela hace falta permitir los avisos.'); return; }
           await backend.recordar(oferta, !si); guardados = undefined; setSi(!si);
-        } catch { setNota(FALLO); }
+        } catch { setNota(fallo()); }
       }}>{si ? 'Te avisaremos el último día · Quitar' : 'Recuérdamela el último día'}</button>
       {nota && <small role="status">{nota}</small>}
     </>

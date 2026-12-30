@@ -18,6 +18,10 @@ create table if not exists public.recordatorios (
   oferta_id uuid not null references public.ofertas (id) on delete cascade,
   primary key (user_id, oferta_id)
 );
+-- Avisos sueltos (pruebas, mensajes a una persona): salen en el siguiente envío y se borran
+create table if not exists public.avisos_sueltos (
+  user_id uuid not null references auth.users (id) on delete cascade, titulo text not null, texto text not null
+);
 -- Una fila. «clave» la usa el reloj de la base de datos para llamar a la función; «vapid» la crea la propia función
 create table if not exists public.avisos_config (
   id boolean primary key default true check (id), clave text not null default replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', ''),
@@ -28,7 +32,8 @@ insert into public.avisos_config default values on conflict do nothing;
 alter table public.avisos_dados enable row level security;
 alter table public.recordatorios enable row level security;
 alter table public.avisos_config enable row level security;
-revoke all on public.avisos_dados, public.recordatorios, public.avisos_config from anon, authenticated;
+alter table public.avisos_sueltos enable row level security;
+revoke all on public.avisos_dados, public.recordatorios, public.avisos_config, public.avisos_sueltos from anon, authenticated;
 grant select on public.recordatorios to authenticated;
 grant select, update on public.avisos_config to service_role;
 grant select, delete on public.dispositivos to service_role;
@@ -87,12 +92,14 @@ begin
   ultimas as (
     select d.token, 'Último día: ' || o.texto titulo, l.nombre || '. Termina hoy.' texto
     from recordatorios q join ofertas o on o.id = q.oferta_id and o.estado = 'aprobada' and o.desde + o.dias - 1 = hoy()
-      join locales l on l.id = o.local_id join dispositivos d on d.user_id = q.user_id where p_android or d.plataforma = 'web')
+      join locales l on l.id = o.local_id join dispositivos d on d.user_id = q.user_id where p_android or d.plataforma = 'web'),
+  sueltos as (select d.token, s.titulo, s.texto from avisos_sueltos s join dispositivos d on d.user_id = s.user_id and d.ciudad is not null where p_android or d.plataforma = 'web')
   select coalesce(jsonb_agg(jsonb_build_object('token', d.token, 'plataforma', d.plataforma, 'p256dh', d.p256dh, 'auth', d.auth, 'titulo', x.titulo, 'texto', x.texto)), '[]')
-    into r from (select * from nuevas union all select * from ultimas) x join dispositivos d using (token);
+    into r from (select * from nuevas union all select * from ultimas union all select * from sueltos) x join dispositivos d using (token);
   insert into avisos_dados select token, oferta_id from t_nuevas on conflict do nothing;
   update dispositivos set ultimo = now() where token in (select token from t_nuevas);
   delete from recordatorios q using ofertas o where o.id = q.oferta_id and o.desde + o.dias - 1 <= hoy();
+  delete from avisos_sueltos where true;
   return r;
 end $$;
 
