@@ -348,3 +348,14 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 - Kambembo, La Miga de Oro, El Tentenpié, Café San Felipe: desayunos de barrio; encaje joven flojo.
 - La Regadera Take Away (16 reseñas): pocas reseñas y para llevar.
 - San Fernando y Puerto Real: no comprobados; quedan para el repaso de área metropolitana.
+
+## Tenerife (diciembre de 2026)
+
+- Aromas Canela: cerrado permanentemente (y 3,7).
+- Casa Sorbo (matcha, 4,5): las reseñas dicen que está enfocado al take away.
+- Zora: brunch, pero las reseñas hablan sobre todo de cenas, sushi y cócteles. El Libre Bar (5,0): bar de tostas y cerveza artesanal.
+- Pianeta Espresso: crepes, tapas y bocadillos; clásica del centro, encaje joven flojo.
+- D'Locos Café, Sube pa'rriba, Café Café: bocadillos y menú; más de comer que de café.
+- Origen Café: tienda de café en el mercado. D'Panas, Palmelita La Laguna (4,2): restaurantes.
+- Grano de Mostaza (28 reseñas), Café Hayama (19): pocas reseñas; mirar más adelante.
+- La ficha de Maps no cargó: Palmelita Castillo (posible clásico, desde 1968), Canelita en Rama, Café Nivaria. Mirar más adelante.
