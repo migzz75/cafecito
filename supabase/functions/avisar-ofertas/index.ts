@@ -52,7 +52,7 @@ async function accesoGoogle(c: Cuenta): Promise<string> {
 }
 
 export async function atender(req: Request): Promise<Response> {
-  const base = Deno.env.get('SUPABASE_URL')!, sr = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+  const base = Deno.env.get('SUPABASE_URL')!, sr = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? Object.values(JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}') as Record<string, string>)[0];
   const api = async (ruta: string, method = 'GET', body?: unknown) => {
     const r = await fetch(`${base}/rest/v1/${ruta}`, { method, body: body === undefined ? undefined : JSON.stringify(body), headers: { apikey: sr, Authorization: `Bearer ${sr}`, 'Content-Type': 'application/json' } });
     if (!r.ok) throw new Error(`${ruta.split('?')[0]}: ${r.status}`);
