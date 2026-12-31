@@ -423,5 +423,13 @@ export const palma: Ciudad = {
       descripcion: "Junto al puerto, con arte en la taza. Pide: un matcha, un flat white de avena o la bollería. Para el paseo marítimo.",
       tags: ["especialidad", "matcha", "avena", "bolleria"],
     },
+    {
+      id: "mise-en-place", nombre: "Mise en Place", zona: "Centro", direccion: "Plaça Major, 10",
+      precio: null, fuente: "web", ll: [39.5710243,2.6521077], google: [4.3,872],
+      instagram: "mise_en_place_palma",
+      horario: ["10:00-15:00", "10:00-15:00", null, "10:00-15:00", null, "10:00-19:00", "10:00-19:00"],
+      descripcion: "Original y acogedor en plena Plaza Mayor. Pide: el bagel, el açaí o la bollería; hay vegano. Para el brunch del casco antiguo.",
+      tags: ["especialidad", "brunch", "vegano", "bolleria", "insta"],
+    },
   ],
 };

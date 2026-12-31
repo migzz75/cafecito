@@ -815,5 +815,13 @@ export const valencia: Ciudad = {
       descripcion: "Café de especialidad para llevar o quedarse un rato. Pide: la cookie, el cinnamon roll o un iced latte. Para la ruta de tiendas.",
       tags: ["especialidad", "canela", "cookies", "iced"],
     },
+    {
+      id: "la-terre", nombre: "La Terre", zona: "Ciutat Vella", direccion: "Carrer dels Drets, 3",
+      precio: null, fuente: "web", ll: [39.4732365,-0.3764574], google: [4.8,137],
+      instagram: "laterrevlc",
+      horario: ["8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00"],
+      descripcion: "Pequeñita y con encanto en el centro. Pide: la cookie, el chocolate caliente o un matcha helado. Para una parada estética.",
+      tags: ["especialidad", "matcha", "cookies", "iced", "insta"],
+    },
   ],
 };

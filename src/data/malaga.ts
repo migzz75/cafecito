@@ -459,5 +459,28 @@ export const malaga: Ciudad = {
       descripcion: "Desayuno maravilloso con café colombiano. Pide: el cruasán de pistacho, un smoothie o un matcha. Para empezar el día de cinco estrellas.",
       tags: ["especialidad", "matcha", "bolleria"],
     },
+    {
+      id: "ruhm", nombre: "Ruhm", zona: "Bailén-Miraflores", direccion: "C. Magistrado Salvador Barbera",
+      precio: null, fuente: "web", ll: [36.7244636,-4.4440539], google: [5.0,175],
+      horario: ["9:00-13:00,17:00-19:30", "9:00-13:00,17:00-19:30", null, "9:00-13:00,17:00-19:30", null, "9:30-13:30,17:00-19:30", ""],
+      descripcion: "Pequeñito y con fama de café serio. Pide: la tarta de queso, el bizcocho de limón o el pan de bono con un matcha. Para salir del centro con motivo.",
+      tags: ["especialidad", "matcha", "tartaqueso", "bolleria"],
+    },
+    {
+      id: "hacienda-este", nombre: "La Hacienda Málaga Este", zona: "La Malagueta", direccion: "C. Fernando Camino, 6",
+      precio: null, fuente: "web", ll: [36.7200033,-4.4091979], google: [4.8,126],
+      marca: "La Hacienda",
+      horario: ["8:00-14:00,16:30-19:00", "8:00-14:00,16:30-19:00", null, "8:00-14:00,16:30-19:00", null, "10:00-14:00", "10:00-14:00"],
+      descripcion: "Café delicioso, ambiente agradable y servicio fantástico. Pide: un flat white con medialunas. Para antes o después de la playa.",
+      tags: ["especialidad", "bolleria"],
+    },
+    {
+      id: "11n", nombre: "11N", zona: "Málaga", direccion: "Avenida Av. del Dr. Manuel Domínguez, 12",
+      precio: null, fuente: "web", ll: [36.7156013,-4.466675], google: [4.4,140],
+      instagram: "11nbrasserie",
+      horario: ["", "10:00-13:30,17:00-21:00", "10:00-13:30,17:00-21:00", "10:00-13:30,17:00-21:00", "10:00-13:30,17:00-21:00", "10:00-13:30,17:00-21:00", "10:00-13:30,17:00-21:00"],
+      descripcion: "Decoración muy cuidada, matchas y aire acondicionado en verano. Pide: la crep o un matcha. Para la merienda estética.",
+      tags: ["matcha", "brunch", "insta"],
+    },
   ],
 };

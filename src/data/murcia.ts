@@ -180,5 +180,13 @@ export const murcia: Ciudad = {
       descripcion: "Merienda larga con carta golosa. Pide: el gofre de Kinder, la crep o una tosta. Para el plan de Ronda Sur.",
       tags: ["brunch", "bolleria"],
     },
+    {
+      id: "abolengo", nombre: "Abolengo", zona: "Murcia", direccion: "C. Jose Manuel Sanchez Pedreño, 1",
+      precio: null, fuente: "web", ll: [38.0005377,-1.1491579], google: [4.6,130],
+      marca: "Abolengo",
+      horario: ["8:00-14:00,16:30-20:30", "8:00-14:00,16:30-20:30", "8:00-14:00,16:30-20:30", "8:00-14:00,16:30-20:30", "8:00-20:30", "9:00-15:00", ""],
+      descripcion: "Desayunos espectaculares y terraza en la plaza. Pide: una tosta o el açaí. Para el sábado largo en Murcia.",
+      tags: ["brunch", "terraza"],
+    },
   ],
 };

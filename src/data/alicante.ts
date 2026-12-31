@@ -396,5 +396,13 @@ export const alicante: Ciudad = {
       descripcion: "Frente a la playa del Postiguet. Pide: un matcha, la galleta de pistacho o el café con hielo. Para tomártelo mirando el mar.",
       tags: ["especialidad", "matcha", "iced", "cookies"],
     },
+    {
+      id: "dalt-vila-alc", nombre: "Dalt Vila", zona: "Alicante", direccion: "C. García Andreu, 49",
+      precio: null, fuente: "web", ll: [38.3400286,-0.4963624], google: [4.8,118],
+      marca: "Dalt Vila",
+      horario: ["8:00-19:00", "8:00-19:00", "8:00-19:00", "8:00-19:00", "8:00-19:00", "9:30-13:00", ""],
+      descripcion: "Terraza acogedora y buen ambiente de barrio. Pide: el latte de lavanda, un matcha o algo de pistacho. Para desayunar al sol.",
+      tags: ["matcha", "terraza", "bolleria"],
+    },
   ],
 };
