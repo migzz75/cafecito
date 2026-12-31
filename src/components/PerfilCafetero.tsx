@@ -4,7 +4,7 @@ import { Pasaporte } from './Pasaporte';
 import { TazaRango } from './TazaRango';
 import { TAGS } from '../data/etiquetas';
 import type { TagId } from '../data/tipos';
-import { categoria, CATEGORIAS, mote } from '../lib/cafetero';
+import { categoria, CATEGORIAS, mote, pts } from '../lib/cafetero';
 import { puntosCambiados, usePuntos } from '../hooks/usePuntos';
 import { backend, type MiValoracion } from '../lib/opiniones';
 import { olvidarVisitas, useVisitas } from '../lib/visitas';
@@ -52,9 +52,9 @@ export function PerfilCafetero({ id }: { id: string }) {
       {cat && puntos && (
         <div className="cafetero-tarjeta">
           <p className="cafetero-mote">{mote(id)}</p>
-          <p><b>{cat.nombre}</b> · {puntos.puntos} puntos</p>
+          <p><b>{cat.nombre}</b> · {pts(puntos.puntos)} puntos</p>
           <progress value={cat.avance} max={1} aria-label="Avance hacia la siguiente categoría" />
-          <small>{cat.sig ? `${cat.sig.desde - puntos.puntos} puntos para ${cat.sig.nombre}` : 'La categoría más alta. Enhorabuena.'}</small>
+          <small>{cat.sig ? `${pts(cat.sig.desde - puntos.puntos)} puntos para ${cat.sig.nombre}` : 'La categoría más alta. Enhorabuena.'}</small>
           <small>Valorar suma 10; decir el precio, 5; apuntar una cata, 15; visitar, 20; completar una lista, 150; tus tres primeras valoraciones, 50 más; y el reto del mes, 300. Si eres quien estrena la valoración, el precio, la visita o un café nuevo en el molino, 10 más cada vez.</small>
         </div>
       )}
@@ -63,7 +63,7 @@ export function PerfilCafetero({ id }: { id: string }) {
         <p className="nota-gris">{cat.sig ? 'Gana un adorno con cada categoría.' : 'La tienes completa.'}</p>
         <ul className="rangos">{CATEGORIAS.map((c, i) => (
           <li key={c.nombre} data-mia={i === cat.rango || undefined} data-falta={i > cat.rango || undefined}>
-            <TazaRango rango={i} /><b>{c.nombre}</b><small>{i === cat.rango ? 'La tuya' : i < cat.rango ? 'Conseguida' : `${c.desde} puntos`}</small>
+            <TazaRango rango={i} /><b>{c.nombre}</b><small>{i === cat.rango ? 'La tuya' : i < cat.rango ? 'Conseguida' : `${pts(c.desde)} puntos`}</small>
           </li>))}</ul>
       </>}
       <Pasaporte />
