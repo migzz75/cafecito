@@ -44,6 +44,8 @@ export interface Cafe {
   gente?: { sitioId: string; mio: boolean };
   /** Lo que han apuntado los cafeteros en los últimos 60 días */
   molino?: Molino;
+  /** De tostadores-locales.ts: el nombre, o «propio» si lo tuestan ellos */
+  tostador?: string;
   /** Promoción del local, con caducidad: deja de verse sola al pasar «hasta» */
   promo?: Promo;
 }

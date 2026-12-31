@@ -46,7 +46,7 @@ export function Cata({ cafe, ciudad, onGuardado }: { cafe: Cafe; ciudad: string;
         <span className="etiqueta">¿De dónde era el café?</span>
         <div className="chips">{claves(ORIGENES).map(o => <button key={o} type="button" className="chip" aria-pressed={origen === o} onClick={() => setOrigen(origen === o ? null : o)}>{ORIGENES[o]}</button>)}</div>
       </div>
-      <BuscaTostador valor={tostador} onCambio={setTostador} vistos={cafe.molino?.tostadores.map(t => t.id) ?? []} />
+      <BuscaTostador valor={tostador} onCambio={setTostador} vistos={cafe.molino?.tostadores.map(t => t.id) ?? []} local={cafe.tostador} />
       <div className="dim" role="group" aria-label="Preparación">
         <span className="etiqueta">¿Cómo lo tomaste?</span>
         <div className="chips">{claves(METODOS).map(m => <button key={m} type="button" className="chip" aria-pressed={metodo === m} onClick={() => setMetodo(metodo === m ? null : m)}>{METODOS[m]}</button>)}</div>

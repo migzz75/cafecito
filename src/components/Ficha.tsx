@@ -101,6 +101,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
           {!resumen && promo.oferta && <Recordar oferta={promo.oferta} hasta={promo.hasta} />}
         </div>
       )}
+      {c.tostador && !c.molino?.tostadores.length && (barista || !resumen) && <p className="nota-gris">{c.tostador === 'propio' ? 'Tuestan su propio café' : `Café de ${c.tostador}`}, según su web.</p>}
       {c.molino && (barista || !resumen) && <EnElMolino m={c.molino} abierto={!!barista} />}
       {resumen && c.descripcion && <p className="ficha-gancho">{c.descripcion}</p>}
       {!resumen && (

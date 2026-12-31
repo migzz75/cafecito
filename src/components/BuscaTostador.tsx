@@ -10,8 +10,8 @@ const llano = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerC
 /** Sin las palabras de relleno, como clave_tostador() en supabase/tostadores.sql: «nomad» y «Nomad Coffee» son el mismo */
 const clave = (t: string) => llano(t.split(/\s+/).filter(p => !/^(coffee|roasters?|roastery|roasting|specialty|cafes?|tostador(es)?|company|co|de|especialidad)$/.test(llano(p))).join(''));
 
-/** Un buscador y no una lista: son más de cien. `vistos`: los que ya han apuntado en esta cafetería */
-export function BuscaTostador({ valor, onCambio, vistos }: { valor: EligeTostador; onCambio: (v: EligeTostador) => void; vistos: string[] }) {
+/** Un buscador y no una lista: son más de cien. `vistos`: los que ya han apuntado en esta cafetería. `local`: el que dice su web */
+export function BuscaTostador({ valor, onCambio, vistos, local }: { valor: EligeTostador; onCambio: (v: EligeTostador) => void; vistos: string[]; local?: string }) {
   const [lista, setLista] = useState<Tostador[]>([]);
   const [texto, setTexto] = useState('');
   useEffect(() => { let vivo = true; void backend.tostadores().then(t => { if (vivo) setLista(t); }); return () => { vivo = false; }; }, []);
@@ -22,7 +22,7 @@ export function BuscaTostador({ valor, onCambio, vistos }: { valor: EligeTostado
   const hallados = q.length < 2 ? [] : lista.filter(t => t.id !== PROPIO && llano(t.nombre).includes(q))
     .sort((a, b) => Number(llano(b.nombre).startsWith(q)) - Number(llano(a.nombre).startsWith(q)) || a.nombre.localeCompare(b.nombre)).slice(0, 6);
   const nombre = valor && ('id' in valor ? lista.find(t => t.id === valor.id)?.nombre ?? valor.id : valor.propuesta);
-  const rapidos = lista.filter(t => t.id === PROPIO || vistos.includes(t.id));
+  const rapidos = lista.filter(t => t.id === PROPIO || vistos.includes(t.id) || (local && clave(t.nombre) === clave(local)));
 
   return (
     <div className="dim" role="group" aria-label="Tostador">

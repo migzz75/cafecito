@@ -21,3 +21,7 @@ Para los muy cafeteros, sin estorbar a los demás: pestaña «Cata» al valorar 
 ## Retos (31 dic 2026)
 
 Sustituyen al reto del mes. **Camino** de 19 retos predefinidos, de fácil a difícil; el carrusel del inicio enseña los 3 siguientes (nunca dos del mismo tipo) y adelanta uno del gusto de tu perfil. **Especiales** con fechas, en amarillo y los primeros: 9 programados para 2027; solo cuentan lo hecho esos días y sus puntos se quedan. Se definen en la tabla `retos_defs` (`supabase/retos.sql`): añadir uno es insertar una fila, sin publicar la app. A finales de 2027 hay que programar los de 2028. Los de visitar necesitan GPS y la app abierta; los de valorar, no. Las listas «Para ir tachando» siguen abajo, con GPS y 150 puntos.
+
+## Tostador de cada local (31 dic 2026)
+
+`src/data/tostadores-locales.ts`: 98 locales de 34 zonas, leídos en la web de cada uno (de 777 webs) y revisados a mano; sale en la ficha como «según su web». Si alguien apunta uno en una cata, manda la cata. No se ponen los que rotan marcas ni los que solo aparecen en otras guías. No copiar datos de donde.cafe ni de otras guías.

@@ -5,6 +5,7 @@ import { Capacitor } from '@capacitor/core';
 import { App as AppNativa } from '@capacitor/app';
 import type { Cafe, LatLng } from './data/tipos';
 import { CIUDADES, ciudadDe, ciudadesCerca } from './data/ciudades';
+import { TOSTADOR_LOCAL } from './data/tostadores-locales';
 import { SelectorCiudad } from './components/SelectorCiudad';
 import { ENLACE } from './lib/enlace';
 import { claveVisita, sincronizarVisitas, useVisitas, visitar } from './lib/visitas';
@@ -117,6 +118,8 @@ export default function App() {
     let c = c0.marca && porMarca[c0.marca] > 1 ? { ...c0, locales: porMarca[c0.marca] } : c0;
     const of = ofertas.find(o => o.sitio === c0.id && o.texto !== null);
     if (of) c = { ...c, promo: { texto: of.texto!, condiciones: of.condiciones || undefined, hasta: `${of.hasta}T23:59:59`, oferta: of.id } };
+    const tostador = TOSTADOR_LOCAL[ciudad.id]?.[c.id];
+    if (tostador) c = { ...c, tostador };
     if (molinos[c.id]) c = { ...c, molino: molinos[c.id] };
     const r = resumen[c.id];
     if (!r) return c;

@@ -66,7 +66,11 @@ insert into public.tostadores (id, nombre, lugar) values
   ('sip', 'Sip', 'Barcelona'), ('slowmov', 'SlowMov', 'Barcelona'), ('sufi-kafe', 'Sufí Kafé', 'Tarragona'), ('syra', 'Syra Coffee', 'Barcelona'), ('tallat', 'TALLAT Coffee Roasters', 'Valencia'),
   ('the-home-jr', 'The Home Jr. Roasters', 'Tenerife'), ('the-monk', 'The Monk', 'Ibiza'), ('the-palm', 'The Palm Roastery', 'Sitges'), ('three-marks', 'Three Marks Coffee', 'Barcelona'),
   ('toma-cafe', 'Toma Café', 'Madrid'), ('trike', 'Trike Koffee Roasters', 'Vitoria'), ('tueste', 'Tueste Specialty Coffee', 'Córdoba'), ('veintiuno', 'Veintiuno Coffee', 'Zaragoza'),
-  ('victoria', 'Victoria Coffee Lab', 'Costa Brava'), ('virgen', 'Virgen', 'Sevilla'), ('we-the-north', 'We The North', 'Tenerife'), ('wolfox', 'Wolføx', 'Madrid')
+  ('victoria', 'Victoria Coffee Lab', 'Costa Brava'), ('virgen', 'Virgen', 'Sevilla'), ('we-the-north', 'We The North', 'Tenerife'), ('wolfox', 'Wolføx', 'Madrid'),
+  ('cafes-moreno', 'Cafés Moreno', 'Pamplona'), ('tornado', 'Tornado Coffee Roasters', 'Barcelona'), ('culto', 'Culto Coffee Roasters', null), ('kaffetto', 'Kaffetto', null), ('dimello', 'Dimello', 'Grecia'),
+  ('utopico', 'Utópico', 'Madrid'), ('hey-my', 'Hey My', 'Madrid'), ('dopico', 'Dopico', 'Madrid'), ('black-ristretto', 'Black Ristretto', 'Madrid'), ('hotto', 'Hotto', 'Palma'), ('la-molienda', 'La Molienda', 'Palma'), ('surry-hills', 'Surry Hills', 'Palma'),
+  ('san-diego', 'San Diego Coffee', 'Alcalá'), ('madre-superiora', 'Madre Superiora', 'Castellón'), ('quiero', 'Quiero Coffee', 'Ciudad Real'), ('delicotte', 'Delicotte', 'Málaga'), ('ganbaru', 'Ganbaru', 'Málaga'), ('bertani', 'Bertani', 'Málaga'),
+  ('delsams', 'Delsams', 'Lleida'), ('puto-cafe', 'Puto Café', 'Valencia'), ('mundo-novo', 'Mundo Novo Coffee', 'Cartagena'), ('one-cup', 'One Cup', 'Ibiza')
 on conflict (id) do nothing;
 
 -- Las dos cambian de forma: se quitan y se vuelven a crear en la misma operación. La app antigua sigue funcionando.
