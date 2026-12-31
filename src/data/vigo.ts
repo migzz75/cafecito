@@ -98,5 +98,19 @@ export const vigo: Ciudad = {
       descripcion: "Brunch en Coia. Pide: tortitas, tostas o un bowl para merendar. Abre todos los días hasta las 16:00.",
       tags: ["brunch"],
     },
+    {
+      id: "around-vigo", nombre: "Around", zona: "Centro", direccion: "Rúa do Marqués de Valladares, 19",
+      precio: [3.15], precioVisto: "abril de 2026", fuente: "web", ll: [42.238413,-8.7234186], google: [4.5,439],
+      horario: [null, "10:00-18:00", null, null, null, "10:00-19:00", null],
+      descripcion: "Minimalista y con donuts que se comen con los ojos. Pide: el donut de crème brûlée o el de pistacho con un matcha. Para la merienda más de foto de Vigo.",
+      tags: ["especialidad", "matcha", "insta", "bolleria", "avena"],
+    },
+    {
+      id: "slow-vigo", nombre: "Slow Coffee & Tea", zona: "Centro", direccion: "R. Pablo Morillo, 6",
+      precio: [2.4], precioVisto: "julio de 2026", fuente: "web", ll: [42.2398596,-8.7218974], google: [4.5,117],
+      horario: ["9:30-13:00,16:00-20:00", null, "9:30-13:00,16:00-20:00", "9:30-13:00,16:00-20:00", null, "10:00-13:00,16:00-20:00", "10:00-13:00,16:00-20:00"],
+      descripcion: "Café de especialidad, tés e infusiones con brunch. Pide: un matcha con galleta. Para parar un rato en el centro.",
+      tags: ["especialidad", "matcha", "cookies", "brunch"],
+    },
   ],
 };

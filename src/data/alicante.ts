@@ -13,7 +13,7 @@ export const alicante: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [38.3455,-0.4870],
   zoom: 14.6,
-  bbox: { n: 38.38, s: 38.32, w: -0.52, e: -0.41 },
+  bbox: { n: 38.412, s: 38.32, w: -0.52, e: -0.41 },
   cafes: [
     {
       id: "mo-cafe", nombre: "MO Café de Especialidad", zona: "Centro", direccion: "C. Gral. Primo de Rivera, 3",
@@ -136,6 +136,48 @@ export const alicante: Ciudad = {
       precio: null, fuente: "web", ll: [38.363466,-0.4292752], google: [4.8,2636],
       descripcion: "Un referente del brunch en Alicante, con decoración cuidada y mucho vegano y sin gluten. Pide: tortitas, huevos benedict, un açaí o un matcha.",
       tags: ["brunch","vegano","singluten","matcha","insta"],
+    },
+    {
+      id: "aloha-biche", nombre: "Aloha Biche", zona: "Alicante", direccion: "C. de Sant Mateu, 3",
+      precio: null, fuente: "web", ll: [38.3560164,-0.4798968], google: [4.8,123],
+      horario: ["9:00-14:30,17:00-19:00", "", "9:00-14:30,17:00-19:00", "9:00-14:30,17:00-19:00", "9:00-14:30,17:00-19:00", "9:00-14:30,17:00-19:00", "9:00-14:30,17:00-19:00"],
+      descripcion: "Un sitio precioso, cuidado y lleno de encanto. Pide: un capuchino, un matcha o el sándwich de pastrami. Para desayunar con ambiente acogedor.",
+      tags: ["especialidad", "matcha", "brunch", "insta"],
+    },
+    {
+      id: "iato-coffee", nombre: "iato coffee", zona: "Playa de San Juan", direccion: "Carrer del Pintor Manuel Baeza Gómez, 8",
+      precio: null, fuente: "web", ll: [38.4003948,-0.4348795], google: [4.8,115],
+      horario: ["9:00-14:00", "9:00-14:00", null, "9:00-14:00", null, "", ""],
+      descripcion: "Café de especialidad con un montón de leches vegetales. Pide: un matcha o un latte de avena con cookie. Para la pausa después de la playa.",
+      tags: ["especialidad", "matcha", "avena", "cookies"],
+    },
+    {
+      id: "socium", nombre: "Socium", zona: "Centro", direccion: "C/ Pintor Lorenzo Casanova, 19",
+      precio: null, fuente: "web", ll: [38.3417645,-0.4899853], google: [4.8,266],
+      horario: ["8:00-20:00", "8:00-20:00", null, null, null, "9:00-17:00", "9:00-17:00"],
+      descripcion: "Muy pequeño, con buena música y barista que controla. Pide: un flat white con cruasán. Para cafeteros; no es de los baratos.",
+      tags: ["especialidad", "matcha", "bolleria"],
+    },
+    {
+      id: "charo-coffee", nombre: "Charo Coffee House", zona: "Centro", direccion: "Av. Alfonso El Sabio, 2",
+      precio: null, fuente: "web", ll: [38.3482749,-0.485096], google: [4.7,842],
+      horario: ["8:30-15:30", "8:30-15:30", "8:30-15:30", "8:30-15:30", "8:30-15:30", "9:00-14:00", "9:00-14:00"],
+      descripcion: "Brunch con diseño en plena Alfonso el Sabio. Pide: el french toast, los benedictinos o la tostada de aguacate. Para quedar en el centro.",
+      tags: ["especialidad", "brunch", "insta"],
+    },
+    {
+      id: "swallow", nombre: "Swallow", zona: "Centro", direccion: "Pl. del Carmen, 13",
+      precio: null, fuente: "web", ll: [38.3467833,-0.4824074], google: [4.8,1556],
+      horario: ["8:30-16:30", "8:30-16:30", "8:30-16:30", "8:30-16:30", null, "8:30-16:30", "8:30-16:30"],
+      descripcion: "De los que repites cada día si estás de visita en Alicante. Pide: el bizcocho de zanahoria con un flat white. Para el café bonito de la plaza del Carmen; se paga.",
+      tags: ["especialidad", "insta", "bolleria"],
+    },
+    {
+      id: "hnas-martinez", nombre: "Hnas. Martínez", zona: "Centro", direccion: "Carrer del Cid, 20",
+      precio: null, fuente: "web", ll: [38.3432519,-0.4869106], google: [4.7,602],
+      horario: ["9:00-16:00", "9:00-16:00", null, null, null, null, null],
+      descripcion: "Desayunos sanos, con opciones keto y pan sin gluten. Pide: el cinnamon roll o el sándwich de pastrami. Para un brunch con muy buen ambiente.",
+      tags: ["especialidad", "canela", "brunch", "singluten"],
     },
   ],
 };

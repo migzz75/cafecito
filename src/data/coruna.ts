@@ -138,5 +138,19 @@ export const coruna: Ciudad = {
       descripcion: "Cafetería y pastelería. Pide: tarta tres leches, bizcocho o un batido; también hay empanadas. Cierra a mediodía y los domingos.",
       tags: ["bolleria"],
     },
+    {
+      id: "the-coffee-juan-florez", nombre: "The Coffee", zona: "Juan Flórez", direccion: "Rúa Juan Flórez, 9",
+      precio: null, fuente: "web", ll: [43.3658891,-8.4083128], google: [4.6,150],
+      horario: ["8:30-13:00,16:00-19:00", "8:30-13:00,16:00-19:00", "8:30-13:00,16:00-19:00", "8:30-13:00,16:00-19:00", null, "9:30-13:00,16:00-19:00", ""],
+      descripcion: "Local mínimo donde pides en una tablet. Pide: el ichigo matcha, con fresa y vainilla. Para un matcha distinto entre tienda y tienda.",
+      tags: ["matcha", "iced", "especialidad"],
+    },
+    {
+      id: "mos-moris", nombre: "Mos Moris", zona: "A Gaiteira", direccion: "Rúa Gaiteira, 47",
+      precio: null, fuente: "web", ll: [43.3544921,-8.3987944], google: [4.9,124],
+      horario: ["9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00", ""],
+      descripcion: "Acogedor, bonito y de lo mejor de su zona. Pide: un café de especialidad con galleta o una tosta. Para desayunar cerca de la estación.",
+      tags: ["especialidad", "matcha", "cookies", "brunch"],
+    },
   ],
 };

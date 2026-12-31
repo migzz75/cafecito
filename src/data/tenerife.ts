@@ -218,5 +218,13 @@ export const tenerife: Ciudad = {
       descripcion: "Cafetería de toda la vida, desde 1968, con fachada de azulejos y terraza en la calle del Castillo. Pide: un barraquito, por supuesto, con un trozo de tarta o un crep. Abre todos los días hasta las 21:30.",
       tags: ["clasico","terraza","bolleria"],
     },
+    {
+      id: "blam-tenerife", nombre: "Blam", zona: "Santa Cruz", direccion: "C. Ramón y Cajal, 4D",
+      precio: null, fuente: "web", ll: [28.4660539,-16.2557305], google: [5.0,91],
+      instagram: "blamespacio",
+      horario: [null, "9:30-13:00", null, "9:30-13:00", null, null, null],
+      descripcion: "Café y taller creativo donde se viene a parar, no a correr. Pide: un café con galleta en su taza de cerámica. Para una tarde sin prisa.",
+      tags: ["especialidad", "cookies", "matcha", "tranquilo", "insta"],
+    },
   ],
 };

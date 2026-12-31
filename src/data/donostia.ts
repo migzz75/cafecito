@@ -199,5 +199,13 @@ export const donostia: Ciudad = {
       descripcion: "Acogedora, atenta y con café del bueno. Pide: una tosta con bollería recién hecha. Para desayunar de especialidad en Lasarte.",
       tags: ["especialidad", "bolleria", "tranquilo"],
     },
+    {
+      id: "kuia-kafea", nombre: "Kuia Kafea", zona: "Hernani", direccion: "Andre Kalea, 29",
+      precio: [3.3], precioVisto: "2025", fuente: "web", ll: [43.2659703,-1.9745953], google: [4.9,220],
+      instagram: "kuia.kafea",
+      horario: [null, "7:30-13:00,16:00-19:30", null, "7:30-13:00,16:00-19:30", null, "7:30-14:00", null],
+      descripcion: "Pequeña y con alma en lo viejo de Hernani. Pide: el cinnamon roll, una tosta o algo vegano. Para la escapada cafetera desde Donostia.",
+      tags: ["especialidad", "canela", "vegano", "brunch"],
+    },
   ],
 };

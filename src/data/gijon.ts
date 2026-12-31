@@ -90,5 +90,12 @@ export const gijon: Ciudad = {
       descripcion: "Café histórico de principios del siglo XX, con aire art déco y tertulia. Pide: chocolate con churros para merendar. Abre todos los días desde las 9:00 hasta la noche.",
       tags: ["clasico"],
     },
+    {
+      id: "whatever-coffee", nombre: "Whatever", zona: "Centro", direccion: "C. Trinidad, 8",
+      precio: null, fuente: "web", ll: [43.5443949,-5.6638431], google: [4.6,505],
+      horario: ["9:00-17:00", null, "9:00-17:00", "9:00-17:00", null, "9:00-17:00", "9:00-17:00"],
+      descripcion: "Pequeñito, con terraza, buena música y perros bienvenidos. Pide: el sándwich de pastrami o la tostada de aguacate. Para la mañana larga junto al puerto.",
+      tags: ["especialidad", "brunch", "terraza", "insta"],
+    },
   ],
 };

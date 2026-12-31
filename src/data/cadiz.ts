@@ -12,7 +12,7 @@ export const cadiz: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [36.5265,-6.2900],
   zoom: 14,
-  bbox: { n: 36.55, s: 36.47, w: -6.32, e: -6.24 },
+  bbox: { n: 36.626, s: 36.47, w: -6.32, e: -6.223 },
   cafes: [
     {
       id: "duo-placer", nombre: "Dúo Placer", zona: "San Severiano", direccion: "Pl. San Severiano, 1",
@@ -120,6 +120,20 @@ export const cadiz: Ciudad = {
       precio: null, fuente: "web", ll: [36.5306931,-6.2965812], google: [4.7,368],
       descripcion: "Bar de café de toda la vida: solo café, refrescos y algún dulce, y para muchos el mejor café de Cádiz. Pide: un cortado. Para a mediodía; sábados, solo mañana, y domingos cierra.",
       tags: ["clasico","tranquilo"],
+    },
+    {
+      id: "momentum-haus", nombre: "Momentum Haus", zona: "El Puerto de Santa María", direccion: "Ctra. de Fuentebravía, 47",
+      precio: null, fuente: "web", ll: [36.6143659,-6.2866666], google: [4.7,245],
+      horario: ["9:00-13:00,16:00-20:00", "9:00-13:00,16:00-20:00", null, "9:00-13:00,16:00-20:00", null, "9:00-13:00,16:00-20:00", "9:00-13:00,16:00-20:00"],
+      descripcion: "Espacio increíble donde tuestan su propio café. Pide: una tarta o un matcha. Para ver bobas, tostadora y ambiente en El Puerto.",
+      tags: ["especialidad", "matcha", "bolleria", "insta"],
+    },
+    {
+      id: "factoria-77", nombre: "Factoría 77", zona: "El Puerto de Santa María", direccion: "Av. Pintor Antonio Fernández Sevilla, 13",
+      precio: null, fuente: "web", ll: [36.5948339,-6.2381826], google: [4.8,268],
+      horario: ["10:00-13:30,18:00-20:00", null, null, null, null, "10:00-13:30", null],
+      descripcion: "Tostador con todo cuidado, hasta la música. Pide: un flat white o un espresso de la casa. Para tomar café muy bueno a buen precio.",
+      tags: ["especialidad"],
     },
   ],
 };

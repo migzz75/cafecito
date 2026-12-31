@@ -113,5 +113,20 @@ export const girona: Ciudad = {
       descripcion: "La chocolatería tradicional de Girona, con terraza en la plaza del Ayuntamiento. Pide: un chocolate a la taza con melindros o la ensaimada. Entre semana hasta las 20:00; domingos cierra.",
       tags: ["clasico","terraza"],
     },
+    {
+      id: "shots-girona", nombre: "Shots", zona: "Eixample", direccion: "Carrer Bisbe Lorenzana, 47",
+      precio: null, fuente: "web", ll: [41.9787176,2.8188447], google: [4.6,618],
+      horario: [null, "8:00-17:00", null, "8:00-17:00", null, "8:00-14:00", null],
+      descripcion: "Bonito, limpio y cerca de la estación. Pide: una crep, un açaí o una tostada con matcha. Para un brunch antes del tren.",
+      tags: ["brunch", "matcha", "vegano", "insta"],
+    },
+    {
+      id: "nonita-girona", nombre: "Nonita", zona: "Eixample", direccion: "Carrer de la Sèquia, 25",
+      precio: null, fuente: "web", ll: [41.9829677,2.8189987], google: [4.5,136],
+      instagram: "nonita_coffee_bar",
+      horario: ["7:30-16:00", "7:30-16:00", "7:30-16:00", "7:30-16:00", "7:30-16:00", "", ""],
+      descripcion: "Chiquito y de desayuno tranquilo. Pide: una tostada con un chai latte de avena. Para empezar el día sin turistas alrededor.",
+      tags: ["brunch", "matcha", "avena", "tranquilo"],
+    },
   ],
 };

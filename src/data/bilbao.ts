@@ -218,5 +218,12 @@ export const bilbao: Ciudad = {
       descripcion: "Rincón de matcha y cheesecake en Recalde. Pide: un matcha con cookie o el café vienés. Para la merienda bonita del centro.",
       tags: ["especialidad", "matcha", "tartaqueso", "cookies", "insta"],
     },
+    {
+      id: "mafe-coffee", nombre: "Mafé Coffee", zona: "Deusto", direccion: "Agirre Lehendakariaren Etorb Deusto",
+      precio: null, fuente: "web", ll: [43.2717377,-2.9461906], google: [4.9,171],
+      horario: ["8:30-16:00", "8:30-16:00", "8:30-16:00", null, null, "8:30-14:00", "9:00-14:00"],
+      descripcion: "Café con acento argentino en Deusto. Pide: las medialunas, un alfajor o una tostada, que también hay sin gluten. Para desayunar antes de la uni.",
+      tags: ["especialidad", "bolleria", "singluten"],
+    },
   ],
 };

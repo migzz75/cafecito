@@ -217,5 +217,12 @@ export const zaragoza: Ciudad = {
       descripcion: "Bakery moderna con una vitrina que no se acaba. Pide: una porción de tarta o los benedictinos. Para merendar tranquilo.",
       tags: ["brunch", "bolleria", "tranquilo"],
     },
+    {
+      id: "matisse-aljaferia", nombre: "Matisse Aljafería", zona: "Almozara", direccion: "Av. de Pablo Gargallo, 1",
+      precio: [2.5], precioVisto: "agosto de 2026", fuente: "web", ll: [41.6591296,-0.8934592], google: [4.6,299],
+      horario: ["7:30-21:00", "7:30-21:00", "7:30-21:00", "7:30-21:00", "7:30-21:00", "9:00-21:00", "9:00-21:00"],
+      descripcion: "Diseño y estética muy cuidados al lado de la Aljafería. Pide: un flat white con una galleta o algo de repostería. Para una merienda bonita y tranquila.",
+      tags: ["especialidad", "cookies", "insta", "tranquilo"],
+    },
   ],
 };

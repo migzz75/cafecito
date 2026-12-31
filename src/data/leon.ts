@@ -104,5 +104,12 @@ export const leon: Ciudad = {
       descripcion: "El café con tapa generosa que todo el mundo te va a recomendar. Pide: un café y acepta la tapa de cecina, tortilla o yogur; también hay tostas y dulces. Domingos cierra.",
       tags: ["bolleria"],
     },
+    {
+      id: "culture-coffee", nombre: "Culture Coffee", zona: "Centro", direccion: "C. de la Guardia Civil, 4",
+      precio: null, fuente: "web", ll: [42.5965387,-5.5755139], google: [4.7,636],
+      horario: ["9:30-13:30,17:00-20:00", "9:30-13:30,17:00-20:00", "9:30-13:30,17:00-20:00", "9:30-13:30,17:00-20:00", "9:30-13:30,17:00-20:00", "10:00-14:00,17:00-20:00", ""],
+      descripcion: "Rincón pequeño y acogedor con el café más alabado de León. Pide: un flat white con bizcocho o una infusión. Para la pausa cafetera del centro.",
+      tags: ["especialidad", "tranquilo"],
+    },
   ],
 };
