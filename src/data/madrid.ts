@@ -1801,5 +1801,20 @@ export const madrid: Ciudad = {
       descripcion: "Sitio de café y portátil en Galileo. Pide: la galleta de pistacho, el cinnamon roll o un matcha. Para una mañana productiva.",
       tags: ["especialidad", "matcha", "canela", "cookies", "portatil"],
     },
+    {
+      id: "pum-pum-madrid", nombre: "Pum Pum Bakery", zona: "Lavapiés", direccion: "C. de la Esgrima, 1",
+      precio: null, fuente: "web", ll: [40.4113846,-3.7039369], google: [4.4,1528],
+      horario: ["8:30-17:00", "8:30-17:00", "8:30-19:30", "8:30-19:30", "8:30-19:30", "9:00-19:30", "9:00-19:30"],
+      descripcion: "Ambiente fenomenal y espacios abiertos. Pide: el cruasán de pistacho, la granola o la focaccia. Para el clásico moderno de Lavapiés.",
+      tags: ["especialidad", "brunch", "bolleria"],
+    },
+    {
+      id: "oss-kaffe-madrid", nombre: "Öss Kaffe", zona: "Chamberí", direccion: "Calle de Manuel Cortina, 1",
+      precio: null, fuente: "web", ll: [40.4307388,-3.6990571], google: [4.3,586],
+      instagram: "osskaffe.es",
+      horario: ["8:00-19:00", "8:00-19:00", null, null, null, "10:00-19:00", "10:00-19:00"],
+      descripcion: "Alma propia, ajedrez y sitio para el portátil. Pide: la carrot cake, el banana bread o un chai. Para jugar una partida.",
+      tags: ["especialidad", "portatil", "tranquilo"],
+    },
   ],
 };
