@@ -11,7 +11,7 @@ export const grancanariasur: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [27.8000,-15.5716],
   zoom: 10.3,
-  bbox: { n: 27.857, s: 27.74, w: -15.713, e: -15.43 },
+  bbox: { n: 27.868, s: 27.74, w: -15.713, e: -15.375 },
   cafes: [
     {
       id: "anfitrion-coffee", nombre: "Anfitrión Coffee Corner", zona: "Arguineguín", direccion: "Al lado de Recepción Club Monte",
@@ -47,6 +47,13 @@ export const grancanariasur: Ciudad = {
       precio: null, fuente: "web", ll: [27.7595333,-15.5774792], google: [4.7,1154],
       horario: ["9:00-14:00", "9:00-14:00", "9:00-14:00", null, null, "", ""],
       descripcion: "Jardín y desayunos completos en Playa del Inglés. Pide: un bagel o la tarta de zanahoria. Para el desayuno sin prisas.",
+      tags: ["brunch", "terraza"],
+    },
+    {
+      id: "kiosko-arinaga", nombre: "Kiosko Café", zona: "Arinaga", direccion: "C. López de Orduña, 8",
+      precio: null, fuente: "web", ll: [27.8559432,-15.3896215], google: [4.9,248],
+      horario: [null, "12:00-20:00", null, "12:00-20:00", null, "12:00-20:00", "12:00-20:00"],
+      descripcion: "Jardín junto al mar y una dueña con mucha energía. Pide: el té negro pakistaní con leche, la arepa o un gofre. Para un plan distinto en Arinaga.",
       tags: ["brunch", "terraza"],
     },
   ],

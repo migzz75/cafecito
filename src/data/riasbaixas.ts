@@ -99,5 +99,12 @@ export const riasbaixas: Ciudad = {
       descripcion: "Terraza, cargadores en la mesa y tarde con amigos. Pide: un gofre, una crep o un batido. Para quedar sin quedarte sin batería.",
       tags: ["terraza", "portatil", "bolleria"],
     },
+    {
+      id: "mask-niky", nombre: "Mask by Niky", zona: "Marín", direccion: "Rúa Da Roda, 4",
+      precio: null, fuente: "web", ll: [42.3923125,-8.7013926], google: [4.3,52],
+      horario: ["8:30-15:30,17:00-24:00", "17:00-24:00", "17:00-24:00", "8:30-15:30,17:00-24:00", "8:30-15:30,17:00-2:00", "10:00-2:00", "10:00-24:00"],
+      descripcion: "Local renovado, con futbolín y muy de Instagram. Pide: las tortitas, un bagel o un frappé. Para la merienda con amigos en Marín.",
+      tags: ["brunch", "iced", "insta"],
+    },
   ],
 };

@@ -1326,5 +1326,12 @@ export const madrid: Ciudad = {
       descripcion: "Concepto nuevo con sandos de shokupan. Pide: el de fresas, el crème brûlée o un matcha. Para el descubrimiento más mono de Chamberí.",
       tags: ["matcha", "bolleria", "insta"],
     },
+    {
+      id: "coco-social-mad", nombre: "Coco Social House", zona: "Chueca", direccion: "C. de Campoamor, 5",
+      precio: null, fuente: "web", ll: [40.4257963,-3.6961122], google: [4.8,4054],
+      horario: ["9:30-17:00", "9:30-17:00", "9:30-17:00", "9:30-17:00", null, "9:30-17:00", "9:30-17:00"],
+      descripcion: "Todo gira alrededor del coco, y el local es una monada. Pide: la cocada, los huevos turcos o un açaí; hay vegano y sin gluten. Para el brunch tropical.",
+      tags: ["brunch", "vegano", "singluten", "insta"],
+    },
   ],
 };

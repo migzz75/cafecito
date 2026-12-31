@@ -33,5 +33,13 @@ export const segovia: Ciudad = {
       descripcion: "Muy bonito y con vistas al Acueducto. Pide: la focaccia, un bagel o los tequeños; hay sin gluten. Para comer algo rico con postal.",
       tags: ["brunch", "singluten", "insta", "cookies"],
     },
+    {
+      id: "palomas-sg", nombre: "Paloma's", zona: "Segovia", direccion: "Travesía Dr. Sancho, 5",
+      precio: null, fuente: "web", ll: [40.947054,-4.1184956], google: [4.9,239],
+      instagram: "palomas.segovia",
+      horario: [null, null, null, "10:00-15:30", null, "10:00-15:30", null],
+      descripcion: "Con terraza y mucha cosa casera. Pide: la carrot cake, la shakshuka o la focaccia de feta. Para el brunch de Segovia.",
+      tags: ["especialidad", "brunch", "terraza", "cookies"],
+    },
   ],
 };
