@@ -215,8 +215,7 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .pin { z-index: 1; cursor: pointer; display: grid; place-items: center; width: 34px; height: 34px; background: none; border: 0; padding: 0; border-radius: 50%; }
 .pin[hidden] { display: none; }
 .pin-punto { width: 11px; height: 11px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--butter); }
-.pin.otra { z-index: 0; }
-.pin.otra .pin-punto { width: 8px; height: 8px; opacity: .55; }
+.maplibregl-ctrl-group.ver-espana button { width: auto; height: 34px; padding: 0 10px; font: 700 .8rem var(--f-body, inherit); color: #333; }
 .pin-precio { display: none; position: absolute; bottom: calc(50% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap;
   font-family: var(--f-display); font-weight: 800; font-size: .78rem; font-variant-numeric: tabular-nums;
   background: var(--surface); color: var(--ink); border: 1px solid var(--accion); border-radius: 10px; padding: 2px 6px; }

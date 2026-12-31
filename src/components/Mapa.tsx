@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Map as MapLibre, Marker, NavigationControl, AttributionControl, setWorkerUrl } from 'maplibre-gl';
+import { Map as MapLibre, Marker, NavigationControl, AttributionControl, setWorkerUrl, type GeoJSONSource, type IControl, type PointLike } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 /* Vite empaqueta el worker de MapLibre aparte y nos da su URL (si no, falla tanto en desarrollo como en producción) */
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
@@ -7,7 +7,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 // URL absoluta: con una relativa MapLibre envuelve el worker en un blob y sus imports dejan de resolverse
 setWorkerUrl(new URL(workerUrl, location.href).href);
 import type { Cafe, Ciudad, LatLng } from '../data/tipos';
-import { CIUDADES, ciudadDe, ciudadesCerca } from '../data/ciudades';
+import { CIUDADES, ciudadDe } from '../data/ciudades';
 import { eur } from '../lib/geo';
 
 /* Mapas gratis: OpenFreeMap (sin clave ni límite de uso), datos de OpenStreetMap. */
@@ -40,6 +40,44 @@ function encuadrar(m: MapLibre, ciudad: Ciudad, animate: boolean) {
 
 /** Por debajo de este zoom se ve medio país: no cambiamos de ciudad al mover el mapa */
 const ZOOM_CAMBIO_CIUDAD = 10;
+
+type Caja = [[number, number], [number, number]];
+/** Con Canarias en el mismo encuadre, medio mapa sería Marruecos: el botón alterna entre las dos vistas */
+const PENINSULA: Caja = [[-9.4, 35.8], [4.4, 43.9]];
+const CANARIAS: Caja = [[-18.2, 27.6], [-13.4, 29.3]];
+const sinAnimar = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Las cafeterías de las demás ciudades, para que las dibuje el motor del mapa: caben miles sin que el móvil se ahogue */
+const deOtras = (id: string) => ({
+  type: 'FeatureCollection' as const,
+  features: Object.values(CIUDADES).filter(o => o.id !== id).flatMap(o => o.cafes.filter(c => c.ll).map(c => ({
+    type: 'Feature' as const,
+    properties: { ciudad: o.id, cafe: c.id },
+    geometry: { type: 'Point' as const, coordinates: [c.ll![1], c.ll![0]] },
+  }))),
+});
+
+/** Botón para alejarse hasta ver todo el país; al volver a tocarlo, Canarias */
+class VerEspana implements IControl {
+  private caja?: HTMLElement;
+  onAdd(m: MapLibre) {
+    this.caja = document.createElement('div');
+    this.caja.className = 'maplibregl-ctrl maplibregl-ctrl-group ver-espana';
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = 'Ver España';
+    let enPeninsula = false;
+    b.addEventListener('click', () => {
+      m.fitBounds(enPeninsula ? CANARIAS : PENINSULA, { padding: 14, animate: !sinAnimar() });
+      enPeninsula = !enPeninsula;
+      b.textContent = enPeninsula ? 'Ver Canarias' : 'Ver España';
+    });
+    /* En cuanto te acercas a una ciudad, el botón vuelve a ofrecer España */
+    m.on('moveend', () => { if (m.getZoom() > 7) { enPeninsula = false; b.textContent = 'Ver España'; } });
+    this.caja.append(b);
+    return this.caja;
+  }
+  onRemove() { this.caja?.remove(); }
+}
 
 type Pin = { m: Marker; el: HTMLButtonElement };
 type PinProyectado = { pin: Pin; x: number; y: number; precio: string | null };
@@ -102,10 +140,36 @@ export function Mapa({ ciudad, cafes, sel, onSel, yo, marcando, onMarcar, foco, 
     }
     m.touchZoomRotate.disableRotation();
     m.addControl(new NavigationControl({ showCompass: false }), 'top-right');
+    m.addControl(new VerEspana(), 'top-left');
     m.addControl(new AttributionControl({ compact: true }), 'bottom-right');
     encuadrar(m, ciudad, false);
     m.on('click', e => {
-      if (cb.current.marcando) cb.current.onMarcar([e.lngLat.lat, e.lngLat.lng]);
+      if (cb.current.marcando) { cb.current.onMarcar([e.lngLat.lat, e.lngLat.lng]); return; }
+      if (!m.getLayer('otras-puntos')) return;
+      /* Margen alrededor del dedo: los puntos son pequeños */
+      const cerca: [PointLike, PointLike] = [[e.point.x - 13, e.point.y - 13], [e.point.x + 13, e.point.y + 13]];
+      const f = m.queryRenderedFeatures(cerca, { layers: ['otras-grupos', 'otras-puntos'] })[0];
+      if (!f || f.geometry.type !== 'Point') return;
+      const center = f.geometry.coordinates as [number, number];
+      if (f.properties.cluster) {
+        void (m.getSource('otras') as GeoJSONSource).getClusterExpansionZoom(f.properties.cluster_id)
+          .then(zoom => m.easeTo({ center, zoom: Math.max(zoom, m.getZoom() + 1.2), duration: sinAnimar() ? 0 : 420 }));
+      } else {
+        desdeMapa.current = f.properties.ciudad;
+        cb.current.onCiudad(f.properties.ciudad, f.properties.cafe);
+      }
+    });
+    /* Las demás ciudades: puntos discretos que de lejos se juntan en un número */
+    m.on('load', () => {
+      const css = getComputedStyle(document.documentElement);
+      const tinta = css.getPropertyValue('--ink').trim(), crema = css.getPropertyValue('--butter').trim(), sobre = css.getPropertyValue('--on-butter').trim();
+      m.addSource('otras', { type: 'geojson', data: deOtras(ciudadActual.current), cluster: true, clusterRadius: 38, clusterMaxZoom: 13 });
+      m.addLayer({ id: 'otras-grupos', type: 'circle', source: 'otras', filter: ['has', 'point_count'],
+        paint: { 'circle-color': crema, 'circle-stroke-color': tinta, 'circle-stroke-width': 1.5, 'circle-radius': ['step', ['get', 'point_count'], 11, 10, 13, 50, 16, 150, 20] } });
+      m.addLayer({ id: 'otras-numeros', type: 'symbol', source: 'otras', filter: ['has', 'point_count'],
+        layout: { 'text-field': ['get', 'point_count'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-allow-overlap': true }, paint: { 'text-color': sobre } });
+      m.addLayer({ id: 'otras-puntos', type: 'circle', source: 'otras', filter: ['!', ['has', 'point_count']],
+        paint: { 'circle-color': crema, 'circle-stroke-color': tinta, 'circle-stroke-width': 1.5, 'circle-radius': 4.5, 'circle-opacity': .75, 'circle-stroke-opacity': .75 } });
     });
     /* Mapa libre: si te mueves hasta otra ciudad, la app pasa a esa ciudad */
     m.on('moveend', () => {
@@ -139,31 +203,17 @@ export function Mapa({ ciudad, cafes, sel, onSel, yo, marcando, onMarcar, foco, 
     encuadrar(m, ciudad, !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }, [ciudad]);
 
-  /* Pines: los de la ciudad (filtrados) y, más discretos, los de las demás ciudades */
+  /* La ciudad elegida tiene sus propios pines: se quita de la capa de las demás */
+  useEffect(() => {
+    (mapa.current?.getSource('otras') as GeoJSONSource | undefined)?.setData(deOtras(ciudad.id));
+  }, [ciudad.id]);
+
+  /* Pines: los de la ciudad (filtrados); los de las demás los dibuja el mapa en la capa «otras» */
   useEffect(() => {
     const m = mapa.current; if (!m) return;
     const clave = (c: Cafe) => `${ciudad.id}:${c.id}`;
-    /* Solo las vecinas: con toda España a la vez el móvil se ahoga */
-    const otras = ciudadesCerca(ciudad.centro, 7).filter(o => o.id !== ciudad.id)
-      .flatMap(o => o.cafes.filter(c => c.ll).map(c => ({ clave: `otra:${o.id}:${c.id}`, ciudad: o.id, c })));
-    const visibles = new Set([...cafes.filter(c => c.ll).map(clave), ...otras.map(o => o.clave)]);
+    const visibles = new Set(cafes.filter(c => c.ll).map(clave));
     for (const [id, p] of pines.current) if (!visibles.has(id)) { p.m.remove(); pines.current.delete(id); }
-    for (const o of otras) {
-      if (pines.current.has(o.clave)) continue;
-      const el = document.createElement('button');
-      el.type = 'button';
-      el.className = 'pin otra';
-      el.setAttribute('aria-label', `${o.c.nombre} (${CIUDADES[o.ciudad].nombre})`);
-      el.innerHTML = '<span class="pin-punto"></span>';
-      el.addEventListener('click', ev => {
-        ev.stopPropagation();
-        if (cb.current.marcando) { cb.current.onMarcar(o.c.ll!); return; }
-        desdeMapa.current = o.ciudad;
-        cb.current.onCiudad(o.ciudad, o.c.id);
-      });
-      const marker = new Marker({ element: el }).setLngLat([o.c.ll![1], o.c.ll![0]]).addTo(m);
-      pines.current.set(o.clave, { m: marker, el });
-    }
     for (const c of cafes) {
       const ll = c.ll;
       if (!ll) continue;
