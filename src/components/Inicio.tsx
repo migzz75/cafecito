@@ -10,6 +10,7 @@ import type { Cuenta, OfertaPublica } from '../lib/opiniones';
 import { AvisosOfertas } from './AvisosOfertas';
 import { Articulos } from './Articulos';
 import { Nivel } from './Nivel';
+import { PrimerReto } from './PrimerReto';
 import { Promos } from './Promos';
 
 interface Props {
@@ -25,6 +26,8 @@ interface Props {
   onCerca: () => void;
   onSos: () => void;
   onExplorar: () => void;
+  /** Abre la lista de cafeterías */
+  onLista: () => void;
   instalar: { puede: boolean; esIOS: boolean; instalada: boolean; instalar: () => Promise<boolean> };
   onAyudaIOS: () => void;
   buscando: boolean;
@@ -72,6 +75,7 @@ export function Inicio(p: Props) {
 
         <div className="inicio-cafetero">
           <Nivel cuenta={p.cuenta} onCuenta={p.onCuenta} />
+          <PrimerReto cuentaId={p.cuenta?.google ? p.cuenta.id : null} onEntrar={p.onCuenta} onValorar={p.onLista} />
           <Articulos key={ciudad.id} parte="reto" ciudad={ciudad} conCuenta={!!p.cuenta?.google} onAbrir={p.onAbrirSitio} />
         </div>
 

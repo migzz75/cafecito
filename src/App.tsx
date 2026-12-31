@@ -400,7 +400,7 @@ export default function App() {
       <>
         <Inicio ciudad={ciudad} onCiudad={cambiarCiudad} onDetectar={detectarCiudad} cercana={cercana} perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
           precioMax={f.precioMax} onPrecio={v => set({ precioMax: v })}
-          onCerca={cercaDeMi} onSos={pedirSos} onExplorar={() => { setVista('mapa'); irA('explorar'); }}
+          onCerca={cercaDeMi} onSos={pedirSos} onExplorar={() => { setVista('mapa'); irA('explorar'); }} onLista={() => { setVista('lista'); irA('explorar'); }}
           instalar={instalar} onAyudaIOS={() => setAyudaIOS(true)} buscando={estado === 'buscando' && !sos}
           cuenta={cuenta} onCuenta={() => setBienvenida({ modo: 'cuenta' })}
           ofertas={enPortada} onOfertaVista={c => contar('carrusel', c, andando(yo, c))}
