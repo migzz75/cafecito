@@ -229,5 +229,12 @@ export const valles: Ciudad = {
       descripcion: "Súper acogedor y todo hecho con cariño. Pide: el bagel de salmón o un matcha; hay sin gluten. Para el brunch del Vallès.",
       tags: ["especialidad", "matcha", "brunch", "singluten"],
     },
+    {
+      id: "pessic", nombre: "Pessic", zona: "La Garriga", direccion: "Carrer dels Banys, 30",
+      precio: null, fuente: "web", ll: [41.6834153,2.2858532], google: [4.3,381],
+      horario: ["8:00-14:00,16:00-20:00", null, null, "8:00-14:00,16:00-20:00", null, "8:00-14:00,17:00-20:00", "8:00-14:00"],
+      descripcion: "Pastelería de las que da gusto encontrar. Pide: el roll de canela o el cruasán. Para el paseo modernista por La Garriga.",
+      tags: ["canela", "bolleria", "especialidad"],
+    },
   ],
 };

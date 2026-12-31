@@ -57,5 +57,12 @@ export const lleida: Ciudad = {
       descripcion: "Café buenísimo y pequeños detalles cuidados. Pide: las medialunas o el alfajor con tu café. Para la parada en Tàrrega.",
       tags: ["especialidad", "bolleria"],
     },
+    {
+      id: "abbiocco", nombre: "Abbiocco", zona: "Lleida", direccion: "Av. de Sant Ruf, 47",
+      precio: null, fuente: "web", ll: [41.6239244,0.6274894], google: [4.5,404],
+      horario: ["9:00-14:00,16:00-19:00", "9:00-14:00,16:00-19:00", null, null, null, null, null],
+      descripcion: "Pequeño, agradable y pet friendly. Pide: los benedictinos, el açaí o un poke. Para el brunch sano de Lleida.",
+      tags: ["brunch"],
+    },
   ],
 };

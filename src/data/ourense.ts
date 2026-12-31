@@ -71,5 +71,12 @@ export const ourense: Ciudad = {
       descripcion: "Desayunos de día y cocina creativa después. Pide: el cinnamon roll o las tortitas. Para un brunch con nivel.",
       tags: ["canela", "brunch", "bolleria"],
     },
+    {
+      id: "inesita", nombre: "Inesita", zona: "Ourense", direccion: "Av. da Habana, 54",
+      precio: null, fuente: "web", ll: [42.3412961,-7.860744], google: [4.8,73],
+      horario: ["8:30-19:00", "8:30-19:00", "8:30-19:00", "8:30-19:00", "8:30-19:00", "9:00-14:00", ""],
+      descripcion: "Súper agradable y con mucha estética. Pide: una cookie, una tosta o un matcha. Para tu nuevo descubrimiento en Ourense.",
+      tags: ["especialidad", "matcha", "cookies", "insta"],
+    },
   ],
 };

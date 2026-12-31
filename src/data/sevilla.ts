@@ -13,7 +13,7 @@ export const sevilla: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [37.3915,-5.993],
   zoom: 14,
-  bbox: { n: 37.44, s: 37.308, w: -6.1, e: -5.907 },
+  bbox: { n: 37.44, s: 37.274, w: -6.1, e: -5.9 },
   cafes: [
     {
       id: "muy-coffee", nombre: "MUY Coffee", zona: "Alameda", direccion: "C. Correduría, 14",
@@ -435,6 +435,28 @@ export const sevilla: Ciudad = {
       marca: "Billy Brunch",
       horario: ["9:30-17:00", "9:30-17:00", "9:30-17:00", "9:30-17:00", null, "9:30-17:00", "9:30-17:00"],
       descripcion: "Personal increíble y pegatinas de regalo. Pide: los benedictinos, la shakshuka o el açaí; hay vegano. Para una mañana maravillosa.",
+      tags: ["brunch", "vegano", "insta"],
+    },
+    {
+      id: "gelato-roma", nombre: "Gelato Roma", zona: "Mairena del Aljarafe", direccion: "C. Campo Alegre, 72",
+      precio: null, fuente: "web", ll: [37.3477259,-6.0584182], google: [4.3,416],
+      horario: [null, "10:00-14:00,17:00-20:00", null, "10:00-14:00,17:00-20:00", null, "9:00-13:00,16:00-20:30", "9:00-13:00,16:00-20:30"],
+      descripcion: "Heladería italiana con brunch en Mairena. Pide: la crep de Kinder Bueno, un gofre o un bowl. Para ir en familia o en pandilla.",
+      tags: ["brunch", "bolleria"],
+    },
+    {
+      id: "rosas-coffee", nombre: "The Rosa's Coffee", zona: "Dos Hermanas", direccion: "Av. de España, 133",
+      precio: null, fuente: "web", ll: [37.2864707,-5.9153245], google: [4.4,392],
+      horario: ["", "7:00-13:30", "7:00-13:30", "7:00-13:30", "7:00-13:30", "7:00-13:30", "7:00-13:30"],
+      descripcion: "Helados, gofres y Rosa, que te trata de lujo. Pide: la palmera, el gofre o un batido. Para la merienda de Dos Hermanas.",
+      tags: ["bolleria"],
+    },
+    {
+      id: "brunchit-reyes", nombre: "Brunchit Reyes Católicos", zona: "Centro", direccion: "C. Santas Patronas, 1",
+      precio: null, fuente: "web", ll: [37.3890776,-5.9993609], google: [4.9,6582],
+      marca: "Brunchit",
+      horario: ["8:30-15:30", "8:30-15:30", null, "8:30-15:30", null, "8:30-15:30", "8:30-15:30"],
+      descripcion: "El Brunchit con más reseñas de Sevilla. Pide: el çılbır o el açaí; hay vegano. Para empezar el paseo hacia Triana.",
       tags: ["brunch", "vegano", "insta"],
     },
   ],

@@ -626,5 +626,12 @@ export const valencia: Ciudad = {
       descripcion: "Desayuno mediterráneo delante del mar. Pide: lo que te apetezca del brunch con un zumo. Para mirar las olas desde la mesa.",
       tags: ["brunch", "terraza"],
     },
+    {
+      id: "adicto", nombre: "Adicto y Adicta", zona: "Aragón", direccion: "Carrer de Misser Mascó, 36",
+      precio: null, fuente: "web", ll: [39.4751847,-0.3622764], google: [4.6,420],
+      horario: ["9:00-18:00", "9:00-18:00", null, null, null, "9:00-18:00", "9:00-18:00"],
+      descripcion: "Preciosa y con mucha personalidad. Pide: la tarta de queso, la focaccia trufada o el pincho de tortilla. Para engancharse, como avisa el nombre.",
+      tags: ["especialidad", "tartaqueso", "brunch", "insta"],
+    },
   ],
 };

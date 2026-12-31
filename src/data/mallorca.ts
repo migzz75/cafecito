@@ -146,5 +146,12 @@ export const mallorca: Ciudad = {
       descripcion: "Cómodo, acogedor y tranquilo. Pide: los rolls, un gofre o los benedictinos. Para el brunch de la costa de Calvià.",
       tags: ["brunch", "bolleria", "tranquilo"],
     },
+    {
+      id: "25-marzo", nombre: "25 de Marzo", zona: "Porto Cristo", direccion: "Carrer del Port, 17",
+      precio: null, fuente: "web", ll: [39.5414946,3.3337957], google: [4.9,290],
+      horario: ["9:00-15:00", null, "9:00-15:00", "9:00-15:00", null, "9:00-15:00", "9:00-15:00"],
+      descripcion: "Diseño bonito y arte en cada taza, cerca del puerto. Pide: un matcha, el sándwich o el açaí. Para antes o después de las cuevas.",
+      tags: ["especialidad", "matcha", "brunch", "cookies", "insta"],
+    },
   ],
 };
