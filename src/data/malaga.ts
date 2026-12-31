@@ -13,7 +13,7 @@ export const malaga: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [36.7205,-4.421],
   zoom: 14.2,
-  bbox: { n: 36.76, s: 36.581, w: -4.537, e: -4.275 },
+  bbox: { n: 36.76, s: 36.581, w: -4.55, e: -4.266 },
   cafes: [
     {
       id: "bertani", nombre: "Bertani Café", zona: "Centro", direccion: "C. San Juan, 40",
@@ -268,6 +268,21 @@ export const malaga: Ciudad = {
       horario: ["9:00-16:00", "9:00-16:00", null, "9:00-16:00", null, "9:00-16:00", "9:00-16:00"],
       descripcion: "Vistas al mar entre palmeras y pan sin gluten del bueno. Pide: los huevos poché con holandesa. Para un brunch de postal en Benalmádena.",
       tags: ["brunch", "terraza", "singluten", "insta"],
+    },
+    {
+      id: "brisa-rincon", nombre: "Brisa", zona: "Rincón de la Victoria", direccion: "Paseo Maritimo",
+      precio: null, fuente: "web", ll: [36.7144818,-4.2809803], google: [4.9,380],
+      horario: ["", "", "9:00-14:00", "", "", "", ""],
+      descripcion: "Terraza en el paseo marítimo con vistas al mar. Pide: un bagel, el banana bread o un matcha. Para desayunar con música y olas.",
+      tags: ["especialidad", "matcha", "terraza", "brunch"],
+    },
+    {
+      id: "art-bakery-benalmadena", nombre: "Art Bakery Honey Gardens", zona: "Benalmádena", direccion: "C. Félix Solesio, 3",
+      precio: null, fuente: "web", ll: [36.5980866,-4.534756], google: [4.9,473],
+      marca: "Art Bakery",
+      horario: ["9:00-14:00", "9:00-14:00", "9:00-14:00", "9:00-16:00", "9:00-15:00", "9:00-15:00", "9:00-15:00"],
+      descripcion: "Pequeño y con vitrina de pastelería fina en Arroyo de la Miel. Pide: el macaron de mango o la tartaleta con un café de avena. Para darte un capricho.",
+      tags: ["especialidad", "bolleria", "matcha", "avena"],
     },
   ],
 };

@@ -12,7 +12,7 @@ export const caceres: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [39.472, -6.377],
   zoom: 14.4,
-  bbox: { n: 39.51, s: 39.43, w: -6.42, e: -6.33 },
+  bbox: { n: 39.572, s: 39.43, w: -6.43, e: -6.33 },
   cafes: [
     {
       id: "zeris", nombre: "Zeri's Specialty Coffee", zona: "Centro", direccion: "C. Gil Cordero, 7",
@@ -45,6 +45,13 @@ export const caceres: Ciudad = {
       precio: null, fuente: "web", ll: [39.4733509,-6.3740983], google: [4.5,356],
       descripcion: "Pastelería y heladería con mesas para una merienda de las de antes. Pide: un pastel, la napolitana o una palmera. Entre semana abre sin parón hasta las 20:30; el finde cierra.",
       tags: ["bolleria"],
+    },
+    {
+      id: "cupcakes-casar", nombre: "Cupcake's Café", zona: "Casar de Cáceres", direccion: "Av. Ejido de Abajo, 19",
+      precio: null, fuente: "web", ll: [39.5595711,-6.4153253], google: [4.9,117],
+      horario: ["9:00-12:30", "", "9:00-12:30", "9:00-12:30,17:30-20:00", "9:00-12:30,17:30-20:00", "9:00-12:30,17:30-20:00", "9:00-12:30,17:30-20:00"],
+      descripcion: "Obrador propio y una vitrina que no se acaba. Pide: el brownie, una galleta o una tostada. Para la merienda dulce a un paso de Cáceres.",
+      tags: ["bolleria", "cookies"],
     },
   ],
 };

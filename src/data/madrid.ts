@@ -15,7 +15,7 @@ export const madrid: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [40.418,-3.703],
   zoom: 13.8,
-  bbox: { n: 40.63, s: 40.26, w: -3.92, e: -3.42 },
+  bbox: { n: 40.63, s: 40.187, w: -3.92, e: -3.42 },
   cafes: [
     {
       id: "toma-cafe", nombre: "Toma Café", zona: "Malasaña", direccion: "C. de la Palma, 49",
@@ -1208,6 +1208,13 @@ export const madrid: Ciudad = {
       horario: ["8:00-19:00", "8:00-19:00", "8:00-19:00", "8:00-19:00", "", "9:00-19:00", "9:00-19:00"],
       descripcion: "Sabores que no esperas: tahini de arce, baklava y pistacho. Pide: el latte de tahini o un matcha helado. Para probar algo nuevo; hay más mesas bajando la escalera.",
       tags: ["especialidad", "matcha", "iced", "insta", "bolleria"],
+    },
+    {
+      id: "magistrale-valdemoro", nombre: "Magistrale", zona: "Valdemoro", direccion: "C. Agustina de Aragón, 44",
+      precio: null, fuente: "web", ll: [40.1988884,-3.6916668], google: [4.5,260],
+      horario: ["9:00-15:00", "9:00-15:00", null, "9:00-15:00", null, "9:00-20:30", "9:00-15:00"],
+      descripcion: "Decoración y música italianas para desconectar. Pide: la focaccia o las tortitas con dulce de leche. Para un brunch tranquilo en Valdemoro.",
+      tags: ["especialidad", "brunch", "tranquilo", "insta"],
     },
   ],
 };

@@ -13,7 +13,7 @@ export const valencia: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [39.469,-0.372],
   zoom: 13.4,
-  bbox: { n: 39.51, s: 39.413, w: -0.485, e: -0.31 },
+  bbox: { n: 39.673, s: 39.413, w: -0.485, e: -0.21 },
   cafes: [
     {
       id: "mestizo", nombre: "MESTIZO", zona: "El Carmen", direccion: "C/ del Portal de Valldigna, 9",
@@ -547,6 +547,13 @@ export const valencia: Ciudad = {
       horario: ["9:00-21:00", "9:00-21:00", null, null, null, "9:00-21:00", "9:00-21:00"],
       descripcion: "Un país de las maravillas con un rincón de foto en cada esquina. Pide: los huevos benedictinos o un batido. Para la cita más fotografiada de Valencia.",
       tags: ["insta", "brunch", "bolleria"],
+    },
+    {
+      id: "canela-sagunt", nombre: "Canela Coffee House", zona: "Port de Sagunt", direccion: "Avinguda 9 d'Octubre, 92",
+      precio: null, fuente: "web", ll: [39.6612066,-0.2253838], google: [4.9,529],
+      horario: ["8:30-13:00,16:30-19:30", "8:30-13:00,16:30-19:30", null, "8:30-13:00,16:30-19:30", null, "8:30-13:00", ""],
+      descripcion: "Cafetería diferente con repostería que engancha. Pide: los rollitos de canela, claro. Para la merienda del Puerto.",
+      tags: ["especialidad", "canela", "bolleria"],
     },
   ],
 };

@@ -12,7 +12,7 @@ export const tenerife: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [28.4775, -16.283],
   zoom: 12.6,
-  bbox: { n: 28.53, s: 28.42, w: -16.36, e: -16.22 },
+  bbox: { n: 28.53, s: 28.404, w: -16.564, e: -16.22 },
   cafes: [
     {
       id: "truco", nombre: "Truco!", zona: "Santa Cruz", direccion: "C. Imeldo Serís, 53",
@@ -225,6 +225,13 @@ export const tenerife: Ciudad = {
       horario: [null, "9:30-13:00", null, "9:30-13:00", null, null, null],
       descripcion: "Café y taller creativo donde se viene a parar, no a correr. Pide: un café con galleta en su taza de cerámica. Para una tarde sin prisa.",
       tags: ["especialidad", "cookies", "matcha", "tranquilo", "insta"],
+    },
+    {
+      id: "slow-tenerife", nombre: "Slow Coffee", zona: "Santa Cruz", direccion: "C. Agustín de Betancourt, 19",
+      precio: [3], precioVisto: "junio de 2026", fuente: "web", ll: [28.4159795,-16.5489638], google: [4.9,1323],
+      horario: ["10:00-15:00", "10:00-15:00", null, null, null, "10:00-15:00", "10:00-15:00"],
+      descripcion: "Pequeñito, acogedor y ambientado con gusto. Pide: un flat white con avena o un cold brew. Para el café serio de Santa Cruz.",
+      tags: ["especialidad", "avena", "iced"],
     },
   ],
 };
