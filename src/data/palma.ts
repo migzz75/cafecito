@@ -13,7 +13,7 @@ export const palma: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [39.5725,2.6480],
   zoom: 14.6,
-  bbox: { n: 39.61, s: 39.538, w: 2.582, e: 2.702 },
+  bbox: { n: 39.61, s: 39.517, w: 2.582, e: 2.746 },
   cafes: [
     {
       id: "mistral", nombre: "Mistral Coffee House", marca: "Mistral", zona: "Centro", direccion: "Plaça de Weyler, A2",
@@ -346,6 +346,14 @@ export const palma: Ciudad = {
       horario: ["9:00-14:00", "9:00-14:00", null, "9:00-14:00", null, "9:00-14:00", "9:00-14:00"],
       descripcion: "Siempre un acierto, y con comida sana. Pide: el bagel, la tosta de aguacate o un smoothie; hay sin gluten. Para el brunch de avenida Argentina.",
       tags: ["especialidad", "brunch", "singluten"],
+    },
+    {
+      id: "little-brunch", nombre: "Little Brunch", zona: "Platja de Palma", direccion: "Platja de Palma i Pla de Sant Jordi",
+      precio: null, fuente: "web", ll: [39.5289648,2.730766], google: [4.7,1123],
+      instagram: "little_brunch_playadepalma",
+      horario: ["9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:00"],
+      descripcion: "Gente amabilísima y desayunos frente al mar. Pide: los huevos revueltos, el club sándwich o el desayuno americano. Para un brunch de playa.",
+      tags: ["brunch"],
     },
   ],
 };
