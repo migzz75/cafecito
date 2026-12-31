@@ -59,7 +59,7 @@ export function PerfilCafetero({ id }: { id: string }) {
           <p><b>{cat.nombre}</b> · {pts(puntos.puntos)} puntos</p>
           <progress value={cat.avance} max={1} aria-label="Avance hacia la siguiente categoría" />
           <small>{cat.sig ? `${pts(cat.sig.desde - puntos.puntos)} puntos para ${cat.sig.nombre}` : 'La categoría más alta. Enhorabuena.'}</small>
-          <small>Valorar suma 10; decir el precio, 5; apuntar una cata, 15; visitar, 20; completar una lista, 150; tus 3 primeras valoraciones, 50 más; llegar a 10, otros 150; probar 3 orígenes, 100; y el reto del mes, 300. Si eres quien estrena la valoración, el precio, la visita o un café nuevo en el molino, 10 más cada vez.</small>
+          <small>Valorar suma 10; decir el precio, 5; apuntar una cata, 15; visitar, 20; completar una lista, 150; y cada reto, lo que ponga. Si eres quien estrena la valoración, el precio, la visita o un café nuevo en el molino, 10 más cada vez.</small>
         </div>
       )}
       {cat && <>

@@ -451,33 +451,33 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .nivel-puntos { font-weight: 700; }
 .nivel progress, .nivel small { grid-column: 1 / -1; }
 .nivel small { color: var(--muted); }
-.nivel progress, .reto-mes progress { width: 100%; height: 8px; accent-color: var(--accion); }
+.nivel progress { width: 100%; height: 8px; accent-color: var(--accion); }
 
-/* Retos en carrusel: con varios, cada uno deja asomar el siguiente */
+/* Retos en carrusel: los especiales, en amarillo; cada uno deja asomar el siguiente */
+.retos-bloque { display: grid; gap: 7px; min-width: 0; }
+.retos-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 4px 0 0; }
+.retos-cab b { font: 800 1.15rem/1.2 var(--f-display); letter-spacing: -.01em; }
+.retos-cab small { color: var(--muted); }
 .retos { display: flex; align-items: stretch; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 2px; }
 .retos::-webkit-scrollbar { display: none; }
-.retos > button, .retos > div { flex: 0 0 86%; scroll-snap-align: start; }
-.retos > :only-child { flex-basis: 100%; }
-
-/* Retos de valorar: tarjeta de sellos */
-.reto-valorar { position: relative; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font: inherit; color: inherit;
-  padding: 12px 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
-button.reto-valorar { cursor: pointer; }
-.reto-valorar[data-muchos] { display: grid; }
-.reto-texto { display: grid; gap: 3px; min-width: 0; }
-.reto-texto b { font: 800 1.02rem/1.2 var(--f-display); letter-spacing: -.01em; }
-.reto-texto small { color: var(--muted); }
-.reto-texto .reto-hecho { color: var(--matcha); font-weight: 700; }
+.reto { position: relative; flex: 0 0 80%; scroll-snap-align: start; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0; padding: 12px 14px;
+  text-align: left; font: inherit; color: inherit; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
+.reto:only-child { flex-basis: 100%; }
+button.reto { cursor: pointer; }
+.reto b { font: 800 1.02rem/1.2 var(--f-display); letter-spacing: -.01em; text-wrap: balance; }
+.reto small { color: var(--muted); }
+.reto-fecha { font-size: .75rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: var(--ink); color: var(--surface); }
+.reto[data-especial] { background: var(--butter); color: var(--on-butter); border: 2px solid var(--ink); }
+.reto[data-especial] small, .reto[data-especial] .sellos-reto i:not([data-hecho]) { color: inherit; border-color: currentColor; }
+.reto[data-completo] { border: 2px solid var(--matcha); padding-right: 44px; justify-content: center; }
+.reto .reto-hecho { color: var(--matcha); font-weight: 700; }
+.reto-pie { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 5px; }
+.reto-pie progress { flex: 1; min-width: 0; height: 8px; accent-color: var(--accion); }
+.reto-premio { font-weight: 700; font-size: .9rem; white-space: nowrap; margin-left: auto; }
 .sellos-reto { flex: none; display: flex; gap: 5px; }
-.sellos-reto[data-muchos] { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
-.sellos-reto i { width: 28px; height: 28px; display: grid; place-items: center; border: 1.5px dashed var(--muted); border-radius: 50%; font: 700 .85rem/1 var(--f-body); color: var(--muted); }
-.sellos-reto[data-muchos] i { width: 100%; max-width: 30px; height: auto; aspect-ratio: 1; font-size: .78rem; }
+.sellos-reto i { width: 26px; height: 26px; display: grid; place-items: center; border: 1.5px dashed var(--muted); border-radius: 50%; font: 700 .82rem/1 var(--f-body); color: var(--muted); }
 .sellos-reto i[data-hecho] { border: 1.5px solid var(--matcha); background: var(--matcha); color: var(--on-matcha); }
-.reto-valorar[data-completo] { border: 2px solid var(--matcha); }
-.reto-valorar[data-completo] .reto-texto { padding-right: 28px; }
-.reto-valorar[data-corto] { padding-right: 44px; }
-.reto-valorar[data-corto] .reto-texto { padding-right: 0; }
-.reto-cerrar { position: absolute; top: 0; right: 0; width: 40px; height: 40px; background: none; border: 0; padding: 0; font-size: 1.2rem; line-height: 1; color: var(--muted); cursor: pointer; }
+.reto-cerrar { position: absolute; top: 0; right: 0; width: 44px; height: 44px; background: none; border: 0; padding: 0; font-size: 1.2rem; line-height: 1; color: var(--muted); cursor: pointer; }
 
 /* Listas para ir tachando */
 .articulos { display: grid; gap: 10px; width: 100%; max-width: 520px; }
@@ -489,9 +489,6 @@ button.reto-valorar { cursor: pointer; }
   padding: 13px 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
 .articulo b { font: 800 1.02rem/1.2 var(--f-display); letter-spacing: -.01em; text-wrap: balance; }
 .articulo small { color: var(--muted); font-weight: 700; margin-top: auto; }
-.articulo[data-reto] { background: var(--butter); color: var(--on-butter); border: 2px solid var(--ink); }
-.articulo[data-reto] small { color: inherit; }
-.articulo-reto { font-size: .75rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: var(--ink); color: var(--surface); }
 .articulo-dialogo { max-height: min(86svh, 720px); overflow-y: auto; }
 .articulo-dialogo h2 { font-size: 1.45rem; line-height: 1.12; padding-right: 34px; }
 .articulo-dialogo .selector-cerrar { position: absolute; top: 14px; right: 14px; }

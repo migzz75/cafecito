@@ -30,10 +30,3 @@ export function articulos(ciudad: Ciudad, en = ciudad.nombre): Articulo[] {
     return v.length < MINIMO ? [] : [{ tema: l.tema, ruta: l.ruta, cafes: v, titulo: `${v.length} cafés ${l.que} en ${en} que no te puedes perder` }];
   });
 }
-
-/** Reto del mes: una lista distinta cada mes, la misma para todo el mundo de esa ciudad. Va la primera. */
-export function conReto(lista: Articulo[], hoy = new Date()): { reto: Articulo | null; lista: Articulo[] } {
-  if (!lista.length) return { reto: null, lista };
-  const reto = lista[(hoy.getFullYear() * 12 + hoy.getMonth()) % lista.length];
-  return { reto, lista: [reto, ...lista.filter(a => a !== reto)] };
-}

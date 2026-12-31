@@ -55,8 +55,14 @@ export type NuevoSitio = Omit<SitioGente, 'id' | 'mio'>;
 export interface MiVisita { ciudad: string; cafe: string; dia: string }
 export interface MiValoracion { ciudad: string; cafe: string; dia: string; general: number }
 export interface MisPuntos { puntos: number; valoraciones: number; visitas: number; retos: number;
-  /** Países distintos en tus catas */
-  paises?: number }
+  /** Cuánto llevas de cada reto, por su id */
+  avances?: Record<string, number> }
+
+/** Un reto (tabla retos_defs). Con «hasta» es especial: solo dura unos días */
+export interface Reto {
+  id: string; orden: number; titulo: string; pista: string; meta: number; premio: number; desde: string | null; hasta: string | null;
+  medida: 'valorar' | 'precio' | 'visitar' | 'temprano' | 'catas' | 'espresso' | 'origenes' | 'metodos' | 'ciudades' | 'fotos' | 'estrenar' | 'rolls' | 'matchas';
+}
 
 export interface Cuenta {
   id: string;
@@ -105,6 +111,8 @@ export interface Backend {
   /** true si se acaba de completar */
   completarReto(ciudad: string, tema: string, cafes: string[], delMes: boolean): Promise<boolean>;
   misPuntos(): Promise<MisPuntos | null>;
+  /** Los del camino y los especiales que estén en marcha hoy */
+  retos(): Promise<Reto[]>;
   misValoraciones(): Promise<MiValoracion[]>;
   borrarVisitas(): Promise<void>;
   /* Catas (supabase/catas.sql) */
@@ -396,6 +404,10 @@ function backendSupabase(url: string, clave: string): Backend {
       const { data, error } = await sb.rpc('completar_reto', { p_ciudad: ciudad, p_tema: tema, p_cafes: cafes, p_del_mes: delMes });
       return !error && data === true;
     },
+    async retos() {
+      const { data, error } = await sb.from('retos_defs').select('*').order('orden');
+      return error ? [] : data as Reto[];
+    },
     async misPuntos() {
       const { data, error } = await sb.rpc('mis_puntos');
       return error ? null : data as MisPuntos;
@@ -515,6 +527,7 @@ function backendLocal(): Backend {
     async misVisitas() { return null; },
     async apuntarVisitas() { return 0; },
     async completarReto() { return false; },
+    async retos() { return []; },
     async misPuntos() { return null; },
     async misValoraciones() { return []; },
     async borrarVisitas() { /* en local solo están en el móvil */ },

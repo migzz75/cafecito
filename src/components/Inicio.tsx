@@ -10,8 +10,7 @@ import type { Cuenta, OfertaPublica } from '../lib/opiniones';
 import { AvisosOfertas } from './AvisosOfertas';
 import { Articulos } from './Articulos';
 import { Nivel } from './Nivel';
-import { RetoPaises } from './RetoPaises';
-import { RetoValorar } from './RetoValorar';
+import { Retos } from './Retos';
 import { Promos } from './Promos';
 import { CintaRango, TazaRango } from './TazaRango';
 import { usePuntos } from '../hooks/usePuntos';
@@ -83,12 +82,7 @@ export function Inicio(p: Props) {
 
         <div className="inicio-cafetero">
           <Nivel cuentaId={cuentaId} puntos={puntos} onCuenta={p.onCuenta} />
-          {/* Se deslizan con el dedo, como las ofertas; el del mes, el primero */}
-          <div className="retos" role="group" aria-label="Retos">
-            <Articulos key={ciudad.id} parte="reto" ciudad={ciudad} conCuenta={!!p.cuenta?.google} onAbrir={p.onAbrirSitio} />
-            <RetoValorar cuentaId={cuentaId} puntos={puntos} onEntrar={p.onCuenta} onValorar={p.onLista} />
-            <RetoPaises puntos={puntos} barista={p.perfil === 'barista'} onValorar={p.onLista} />
-          </div>
+          <Retos cuentaId={cuentaId} puntos={puntos} perfil={p.perfil} onEntrar={p.onCuenta} onIr={p.onLista} />
         </div>
 
         <section className="inicio-promos" aria-labelledby="inicio-promos-titulo">
@@ -120,7 +114,7 @@ export function Inicio(p: Props) {
           <PrecioSlider id="precio-inicio" valor={p.precioMax} onCambio={p.onPrecio} titulo="Precio del café con leche" />
         </div>
 
-        <Articulos key={ciudad.id} parte="resto" ciudad={ciudad} conCuenta={!!p.cuenta?.google} onAbrir={p.onAbrirSitio} />
+        <Articulos key={ciudad.id} ciudad={ciudad} conCuenta={!!p.cuenta?.google} onAbrir={p.onAbrirSitio} />
 
         <p className="datos">
           <strong>{ciudad.cafes.length} sitios en {ciudad.nombre}</strong>
