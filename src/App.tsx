@@ -4,7 +4,7 @@ import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { Capacitor } from '@capacitor/core';
 import { App as AppNativa } from '@capacitor/app';
 import type { Cafe, LatLng } from './data/tipos';
-import { CIUDADES, ciudadDe } from './data/ciudades';
+import { CIUDADES, ciudadDe, ciudadesCerca } from './data/ciudades';
 import { SelectorCiudad } from './components/SelectorCiudad';
 import { filtrar, filtrosIniciales, masCercanos, type Filtros as F } from './lib/filtrar';
 import { useFavs } from './hooks/useFavs';
@@ -296,7 +296,7 @@ export default function App() {
 
   const abrirSos = (ll: LatLng) => {
     const aqui = ciudadDe(ll);
-    if (!aqui) { setSos({ tipo: 'fuera' }); return; }
+    if (!aqui) { setSos({ tipo: 'fuera', cerca: ciudadesCerca(ll, 3).map(c => c.nombre) }); return; }
     if (aqui.id !== ciudad.id) { cambiarCiudad(aqui.id); setSosPendiente(ll); return; }
     /* Respeta tu perfil y tu tope de precio; si nada encaja, el más cercano a secas */
     const encajan = filtrar(cafes, { ...f, minutosMax: 0, zona: '', q: '' }, favs, null).lista;
@@ -305,7 +305,7 @@ export default function App() {
     /* Con prisa, nada de sitios que sabemos cerrados; los de horario sin confirmar se quedan, avisando */
     const abiertos = todos.filter(c => estadoAhora(c)?.abierto !== false);
     const cercanos = abiertos.length ? abiertos : todos;
-    setSos(cercanos.length ? { tipo: 'ok', lista: cercanos, i: 0, yo: ll } : { tipo: 'fuera' });
+    setSos(cercanos.length ? { tipo: 'ok', lista: cercanos, i: 0, yo: ll } : { tipo: 'fuera', cerca: ciudadesCerca(ll, 3).map(c => c.nombre) });
   };
 
   useEffect(() => {

@@ -1,13 +1,12 @@
 import { useEffect, useRef } from 'react';
 import type { Cafe, LatLng } from '../data/tipos';
-import { NOMBRES_CIUDADES, PROXIMAMENTE } from '../data/ciudades';
 import { estadoAhora } from '../lib/horario';
 import { andando, comoLlegarUrl, distanciaTxt, precioTxt } from '../lib/geo';
 
 export type EstadoSos =
   | { tipo: 'buscando' }
   | { tipo: 'ok'; lista: Cafe[]; i: number; yo: LatLng }
-  | { tipo: 'fuera' }
+  | { tipo: 'fuera'; cerca: string[] }
   | { tipo: 'sin-ubicacion'; denegada: boolean };
 
 interface Props {
@@ -30,7 +29,7 @@ export function Sos({ estado, ciudad, onCerrar, onOtro, onVerMapa, onMarcarMapa 
     cuerpo = (
       <>
         <p className="sos-titulo">Aún no estamos en tu ciudad</p>
-        <p>De momento cubrimos {NOMBRES_CIUDADES}.{PROXIMAMENTE.length > 0 && <> Lo siguiente: {PROXIMAMENTE.slice(0, 5).join(', ')}…</>}</p>
+        <p>Lo que te pilla más cerca: {estado.cerca.join(', ').replace(/, ([^,]*)$/, ' y $1')}. Búscalas arriba, en el selector de ciudad.</p>
         <div className="sos-botones"><button className="boton" onClick={onCerrar}>Ver {ciudad} igualmente</button></div>
       </>
     );

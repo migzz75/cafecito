@@ -94,6 +94,7 @@ async def leer(p, ident, texto):
     return r
 
 
+
 async def main():
     a = argparse.ArgumentParser(); a.add_argument("lista"); a.add_argument("salida"); a.add_argument("--pestanas", type=int, default=3); a.add_argument("--cdp"); a.add_argument("--todo", type=int, default=0); a.add_argument("--criba", action="store_true"); a.add_argument("--opiniones", type=int, default=0); o = a.parse_args()
     global OPINIONES, BUSCAR, CRIBA, TODO; OPINIONES, CRIBA, TODO = o.opiniones, o.criba or bool(o.todo), o.todo
@@ -104,11 +105,13 @@ async def main():
     cola = [x for x in json.load(open(o.lista, encoding="utf-8")) if x[0] not in hechos]
     print(len(cola), "por leer", flush=True)
     async with async_playwright() as pw:
-        nav = await (pw.chromium.connect_over_cdp(o.cdp) if o.cdp else pw.chromium.launch(channel="msedge", headless=True))
+        nav = await (pw.chromium.connect_over_cdp(o.cdp) if o.cdp else pw.chromium.launch(channel="msedge", headless=True, args=["--blink-settings=imagesEnabled=false"]))
         ctx = nav.contexts[0] if o.cdp else await nav.new_context(locale="es-ES", viewport={"width": 1100, "height": 900})
         async def tarea():
-            p = await ctx.new_page(); p.set_default_timeout(9000)
+            p = await ctx.new_page(); p.set_default_timeout(9000); n = 0
             while cola:
+                n += 1
+                if n % 12 == 0: await p.close(); p = await ctx.new_page(); p.set_default_timeout(9000)  # pestaña nueva: Maps acumula memoria
                 ident, texto = cola.pop(0)
                 try: r = await leer(p, ident, texto)
                 except SystemExit as e: print(e, flush=True); cola.clear(); break

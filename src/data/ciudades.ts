@@ -52,11 +52,20 @@ export const PROXIMAMENTE: string[] = [
   
 ];
 
-/** «Pamplona, Donostia y Bilbao» */
-export const NOMBRES_CIUDADES = Object.values(CIUDADES).map(c => c.nombre).join(', ').replace(/, ([^,]*)$/, ' y $1');
+/** Distancia aproximada en grados de latitud, para comparar */
+const lejos = ([a, b]: LatLng, [c, d]: LatLng) => Math.hypot(a - c, (b - d) * Math.cos(a * Math.PI / 180));
+
+/** Distancia al sitio más cercano de esa ciudad */
+const alMasCercano = (ll: LatLng, c: Ciudad) => Math.min(...c.cafes.map(x => x.ll ? lejos(ll, x.ll) : Infinity));
+
+/** Las ciudades más próximas a un punto, de cerca a lejos */
+export const ciudadesCerca = (ll: LatLng, n: number) =>
+  Object.values(CIUDADES).map(c => ({ c, d: alMasCercano(ll, c) })).sort((a, b) => a.d - b.d).slice(0, n).map(x => x.c);
 
 export function ciudadDe(ll: LatLng): Ciudad | null {
   const [lat, lng] = ll;
-  return Object.values(CIUDADES).find(c =>
-    lat < c.bbox.n && lat > c.bbox.s && lng > c.bbox.w && lng < c.bbox.e) ?? null;
+  const dentro = Object.values(CIUDADES).filter(c =>
+    lat < c.bbox.n && lat > c.bbox.s && lng > c.bbox.w && lng < c.bbox.e);
+  /* Las zonas de costa pueden pisarse con una ciudad vecina: gana la que tiene un sitio más cerca */
+  return dentro.length > 1 ? dentro.sort((a, b) => alMasCercano(ll, a) - alMasCercano(ll, b))[0] : dentro[0] ?? null;
 }

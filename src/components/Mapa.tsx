@@ -7,7 +7,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 // URL absoluta: con una relativa MapLibre envuelve el worker en un blob y sus imports dejan de resolverse
 setWorkerUrl(new URL(workerUrl, location.href).href);
 import type { Cafe, Ciudad, LatLng } from '../data/tipos';
-import { CIUDADES, ciudadDe } from '../data/ciudades';
+import { CIUDADES, ciudadDe, ciudadesCerca } from '../data/ciudades';
 import { eur } from '../lib/geo';
 
 /* Mapas gratis: OpenFreeMap (sin clave ni límite de uso), datos de OpenStreetMap. */
@@ -143,7 +143,8 @@ export function Mapa({ ciudad, cafes, sel, onSel, yo, marcando, onMarcar, foco, 
   useEffect(() => {
     const m = mapa.current; if (!m) return;
     const clave = (c: Cafe) => `${ciudad.id}:${c.id}`;
-    const otras = Object.values(CIUDADES).filter(o => o.id !== ciudad.id)
+    /* Solo las vecinas: con toda España a la vez el móvil se ahoga */
+    const otras = ciudadesCerca(ciudad.centro, 7).filter(o => o.id !== ciudad.id)
       .flatMap(o => o.cafes.filter(c => c.ll).map(c => ({ clave: `otra:${o.id}:${c.id}`, ciudad: o.id, c })));
     const visibles = new Set([...cafes.filter(c => c.ll).map(clave), ...otras.map(o => o.clave)]);
     for (const [id, p] of pines.current) if (!visibles.has(id)) { p.m.remove(); pines.current.delete(id); }

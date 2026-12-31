@@ -7,14 +7,17 @@ QUE = ["café de especialidad", "brunch cafetería"]
 LISTA = r"""() => [...document.querySelectorAll('a.hfpxzc')].map(a => { const t = a.closest('.Nv2PK')?.innerText || '', m = a.href.match(/!3d([-\d.]+)!4d([-\d.]+)/), g = t.match(/(\d,\d)[\s\S]{0,6}\(([\d.]+)\)/);
   return { n: a.getAttribute('aria-label'), g: g ? g[1] + ' (' + g[2] + ')' : null, ll: m && m[1] + ',' + m[2], cat: (t.split('\n').find(x => / · /.test(x)) || '').split(' · ')[0].trim() || null, cerrado: /Cerrado (permanente|temporal)mente/.test(t) }; })"""
 
+
 async def main(zonas, salida):
     hechas = {json.loads(l)["zona"] for l in open(salida, encoding="utf-8")} if os.path.exists(salida) else set()
     cola = [z for z in json.load(open(zonas, encoding="utf-8")) if z[1] not in hechas]; print(len(cola), "zonas", flush=True)
     async with async_playwright() as pw:
-        nav = await pw.chromium.launch(channel="msedge", headless=True); ctx = await nav.new_context(locale="es-ES", viewport={"width": 1100, "height": 900})
+        nav = await pw.chromium.launch(channel="msedge", headless=True, args=["--blink-settings=imagesEnabled=false"]); ctx = await nav.new_context(locale="es-ES", viewport={"width": 1100, "height": 900})
         async def tarea():
-            p = await ctx.new_page(); p.set_default_timeout(12000)
+            p = await ctx.new_page(); p.set_default_timeout(12000); n = 0
             while cola:
+                n += 1
+                if n % 8 == 0: await p.close(); p = await ctx.new_page(); p.set_default_timeout(12000)
                 ciudad, zona = cola.pop(0); v = {}
                 for q in QUE:
                     try:
@@ -28,6 +31,6 @@ async def main(zonas, salida):
                         for x in await p.evaluate(LISTA): v[x["n"], x["ll"]] = x
                     except Exception as e: print(zona, q, str(e).split("\n")[0][:60], flush=True)
                 open(salida, "a", encoding="utf-8").write(json.dumps({"ciudad": ciudad, "zona": zona, "sitios": list(v.values())}, ensure_ascii=False) + "\n"); print(zona, len(v), flush=True)
-        await asyncio.gather(*(tarea() for _ in range(4))); await nav.close()
+        await asyncio.gather(*(tarea() for _ in range(3))); await nav.close()
 
 sys.stdout.reconfigure(encoding="utf-8"); asyncio.run(main(*sys.argv[1:3]))

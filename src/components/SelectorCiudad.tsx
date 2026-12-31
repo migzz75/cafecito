@@ -9,6 +9,9 @@ const unPueblo = Object.values(CIUDADES).find(c => c.pueblo);
 /** Quita tildes y mayúsculas para buscar «malaga» o «GRACIA» igual que «Málaga». */
 const normal = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
 
+/** Pueblos y barrios de cada ciudad, para encontrar «Getxo» o «Altea» aunque no sean ciudad propia */
+const ZONAS = Object.fromEntries(Object.values(CIUDADES).map(c => [c.id, [...new Set(c.cafes.map(x => x.zona))]]));
+
 interface Props {
   ciudad: Ciudad;
   onCiudad: (id: string) => void;
@@ -46,7 +49,10 @@ export function SelectorCiudad(p: Props) {
     const todas = Object.values(CIUDADES).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
     return {
       /* Sin escribir nada: solo las ciudades grandes (las pequeñas salen al buscarlas o si es la elegida) */
-      activas: todas.filter(c => t ? normal(c.nombre).includes(t) : !c.pueblo || c.id === p.ciudad.id),
+      activas: todas
+        .map(c => ({ c, zona: t && !normal(c.nombre).includes(t) ? ZONAS[c.id].find(z => normal(z).startsWith(t)) : undefined }))
+        .filter(({ c, zona }) => t ? zona || normal(c.nombre).includes(t) : !c.pueblo || c.id === p.ciudad.id)
+        .sort((a, b) => Number(!!a.zona) - Number(!!b.zona)),
       pronto: t ? PROXIMAMENTE.filter(n => normal(n).includes(t)) : [],
     };
   }, [q, p.ciudad.id]);
@@ -79,16 +85,16 @@ export function SelectorCiudad(p: Props) {
 
             <div className="buscar-campo">
               <Icono id="buscar" size={20} />
-              <input ref={campo} className="buscar" type="search" placeholder="Busca tu ciudad" aria-label="Buscar ciudad"
+              <input ref={campo} className="buscar" type="search" placeholder="Busca tu ciudad o pueblo" aria-label="Buscar ciudad"
                 value={q} onChange={e => setQ(e.target.value)}
-                onKeyDown={e => { if (e.key === 'Enter' && activas.length === 1) elegir(activas[0].id); }} />
+                onKeyDown={e => { if (e.key === 'Enter' && activas.length === 1) elegir(activas[0].c.id); }} />
             </div>
 
             <ul className="selector-lista">
-              {activas.map(c => (
+              {activas.map(({ c, zona }) => (
                 <li key={c.id}>
                   <button type="button" onClick={() => elegir(c.id)} aria-current={c.id === p.ciudad.id ? 'true' : undefined}>
-                    <span>{c.nombre}</span>
+                    <span>{zona ? `${zona} · ${c.nombre}` : c.nombre}</span>
                     <small>{c.cafes.length} sitios</small>
                   </button>
                 </li>
