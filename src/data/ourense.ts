@@ -35,5 +35,12 @@ export const ourense: Ciudad = {
       descripcion: "Tranquilo, acogedor y con raciones generosas. Pide: un bagel, una tosta o las tortitas; hay sin gluten. Para desayunar con tu mascota.",
       tags: ["brunch", "singluten", "tranquilo"],
     },
+    {
+      id: "la-cuca-ourense", nombre: "La Cuca", zona: "Ourense", direccion: "Rúa Parque de San Lázaro, 11",
+      precio: null, fuente: "web", ll: [42.3409619,-7.8630587], google: [4.7,1407],
+      horario: ["", "9:00-21:30", "9:00-21:30", "9:00-21:30", null, "9:00-21:30", "9:00-15:00"],
+      descripcion: "Decoración de granja con animales por todas partes. Pide: un gofre de Nutella o una tosta. Para la merienda más divertida de Ourense.",
+      tags: ["brunch", "bolleria", "insta"],
+    },
   ],
 };

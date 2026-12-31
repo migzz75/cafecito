@@ -11,7 +11,7 @@ export const asturias: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [43.5180,-5.6792],
   zoom: 9.3,
-  bbox: { n: 43.568, s: 43.468, w: -5.938, e: -5.42 },
+  bbox: { n: 43.57, s: 43.468, w: -5.938, e: -5.42 },
   cafes: [
     {
       id: "oniriko", nombre: "Oníriko", zona: "Avilés", direccion: "Calle Alfonso VII, 3",
@@ -26,6 +26,13 @@ export const asturias: Ciudad = {
       horario: ["9:00-15:00", null, null, "9:00-15:00", null, "9:00-15:00", "9:00-15:00"],
       descripcion: "Repostería espectacular en un sitio acogedor. Pide: el roll de canela o una cookie de Lotus. Para la parada dulce en la costa asturiana.",
       tags: ["especialidad", "canela", "cookies", "matcha"],
+    },
+    {
+      id: "deco-aviles", nombre: "DeCo", zona: "Avilés", direccion: "Plaza de Abastos Hermanos",
+      precio: null, fuente: "web", ll: [43.5577697,-5.9231389], google: [4.8,147],
+      horario: ["8:30-14:00", "8:30-14:00", "8:30-14:00", "8:30-14:00", "8:30-14:00", "8:30-14:00", ""],
+      descripcion: "Dentro de la plaza de Abastos, con mimo y cero postureo. Pide: un flat white o un matcha con avena. Para el café más auténtico de Avilés.",
+      tags: ["especialidad", "matcha", "avena"],
     },
   ],
 };

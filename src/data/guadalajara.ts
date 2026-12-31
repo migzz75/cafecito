@@ -50,5 +50,12 @@ export const guadalajara: Ciudad = {
       descripcion: "Desayunos mexicanos en una cafetería pequeñita. Pide: los chilaquiles o un smoothie. Para cambiar la tostada por algo con chispa.",
       tags: ["brunch"],
     },
+    {
+      id: "zielo-azuqueca", nombre: "Zielo", zona: "Azuqueca de Henares", direccion: "C. Francia, 2A",
+      precio: null, fuente: "web", ll: [40.5660447,-3.2690881], google: [4.9,219],
+      horario: [null, null, null, "8:00-13:00,15:00-17:00", null, null, null],
+      descripcion: "Muy bonito y lleno de luz. Pide: el roll de canela, una cookie o el brioche. Para merendar bien en el Corredor.",
+      tags: ["especialidad", "canela", "cookies", "bolleria", "insta"],
+    },
   ],
 };
