@@ -631,10 +631,10 @@ export const madrid: Ciudad = {
       tags: ["bolleria", "canela", "tartaqueso"],
     },
     {
-      id: "molly-coffee", nombre: "Molly Coffee", zona: "Leganés", direccion: "Av. Comandante José Manuel Ripollés, 4",
+      id: "molly-coffee", nombre: "Molly Coffee", zona: "Getafe", direccion: "Av. Comandante José Manuel Ripollés, 4",
       precio: null, fuente: "web", ll: [40.3292014,-3.7307949], google: [4.8,93],
       horario: ["8:30-15:30", null, null, null, null, "9:00-20:30", "9:00-20:30"],
-      descripcion: "Café de Hola Coffee y un ambiente que engancha. Pide: el rollo de canela o una tostada con un matcha. Para desayunar tranquilo en Leganés como en el centro.",
+      descripcion: "Café de Hola Coffee y un ambiente que engancha. Pide: el rollo de canela o una tostada con un matcha. Para desayunar tranquilo en Getafe como en el centro.",
       tags: ["especialidad", "matcha", "canela", "brunch", "tranquilo"],
     },
     {
