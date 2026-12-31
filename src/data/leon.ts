@@ -125,5 +125,12 @@ export const leon: Ciudad = {
       descripcion: "Bollería salada y dulce de la que se recuerda. Pide: el cruasán de pistacho y mascarpone con café de calidad. Para el nuevo desayuno de León.",
       tags: ["especialidad", "bolleria"],
     },
+    {
+      id: "londra-21", nombre: "Londra 21", zona: "Centro", direccion: "C. Ramiro Valbuena, 6",
+      precio: null, fuente: "web", ll: [42.6007801,-5.5751136], google: [4.4,192],
+      horario: ["", "9:30-16:00", "9:30-16:00", "9:30-16:00", "9:30-16:00", "9:30-16:00", ""],
+      descripcion: "Tremendamente acogedora y cuidada al detalle. Pide: el roll de canela o los benedictinos. Para el brunch británico de León.",
+      tags: ["canela", "brunch", "insta"],
+    },
   ],
 };

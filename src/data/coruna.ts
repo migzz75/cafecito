@@ -13,7 +13,7 @@ export const coruna: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [43.3680,-8.4040],
   zoom: 14.3,
-  bbox: { n: 43.39, s: 43.314, w: -8.45, e: -8.363 },
+  bbox: { n: 43.393, s: 43.314, w: -8.45, e: -8.363 },
   cafes: [
     {
       id: "onda", nombre: "Onda Cafe Foundation", zona: "Centro", direccion: "Plaza Vista, 6",
@@ -172,6 +172,28 @@ export const coruna: Ciudad = {
       horario: ["", "8:00-22:00", "8:00-22:00", "8:00-22:00", null, "9:00-22:00", "9:00-21:00"],
       descripcion: "Trato de diez y detalles para tu perro. Pide: la tosta de burrata o la de jamón. Para el brunch de domingo cerca del aeropuerto.",
       tags: ["brunch", "bolleria"],
+    },
+    {
+      id: "habaziro", nombre: "Habaziro", zona: "A Coruña", direccion: "Rúa Luís Quintas Goyanes, 2",
+      precio: null, fuente: "web", ll: [43.3426738,-8.4034681], google: [4.4,2185],
+      horario: ["7:30-14:30,16:00-20:30", "7:30-14:30,16:00-20:30", null, "7:30-14:30,16:00-20:30", null, "9:00-14:30,16:00-20:30", "9:00-14:30,16:00-20:30"],
+      descripcion: "Tartas y bollería que se repiten seguro. Pide: el roll de canela, la caracola o un cruasán. Para el café con premio de media tarde.",
+      tags: ["canela", "bolleria", "especialidad"],
+    },
+    {
+      id: "migas-coruna", nombre: "Migas", zona: "Monte Alto", direccion: "R. la Torre, 102",
+      precio: null, fuente: "web", ll: [43.3779607,-8.3981813], google: [4.5,249],
+      instagram: "migasdulcesbocados",
+      horario: ["9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", null, "10:00-14:00,17:00-20:00", "10:00-14:00"],
+      descripcion: "Cupcakes, tartas bonitas y opciones veganas y sin gluten. Pide: el cinnamon roll, la carrot cake o las tortitas. Para celebrar en Monte Alto.",
+      tags: ["vegano", "singluten", "canela", "bolleria"],
+    },
+    {
+      id: "chef-urbano", nombre: "El Chef Urbano", zona: "A Coruña", direccion: "Av. Navarra, 37",
+      precio: null, fuente: "web", ll: [43.3808094,-8.399658], google: [4.7,161],
+      horario: [null, "8:30-20:30", null, "8:30-20:30", null, "8:30-20:30", "8:30-20:30"],
+      descripcion: "Producto de calidad y desayunos de los que alimentan. Pide: la torrija de brioche, un bowl o un matcha. Para un buen brunch si andas cerca.",
+      tags: ["brunch", "matcha"],
     },
   ],
 };

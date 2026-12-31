@@ -100,5 +100,26 @@ export const castellon: Ciudad = {
       descripcion: "Muy acogedor y tranquilo, con bisutería para curiosear. Pide: una tarta, un batido o los tequeños; hay opciones veganas. Para una tarde mágica.",
       tags: ["vegano", "matcha", "tranquilo", "avena"],
     },
+    {
+      id: "caprice-niko", nombre: "Caprice by Niko", zona: "Castellón", direccion: "Av. Rei En Jaume, 56",
+      precio: null, fuente: "web", ll: [39.9861423,-0.0400229], google: [4.7,361],
+      horario: ["8:00-21:00", "8:00-21:00", "8:00-21:00", "8:00-21:00", "8:00-21:30", "9:00-21:30", "9:00-21:00"],
+      descripcion: "Chicas encantadoras y vitrina golosa. Pide: algo de pistacho, un batido o una tostada. Para la merienda en el centro.",
+      tags: ["bolleria", "insta"],
+    },
+    {
+      id: "simplee", nombre: "Simplee", zona: "Castellón", direccion: "C. de la Trinitat, 94",
+      precio: null, fuente: "web", ll: [39.9822858,-0.0402305], google: [4.9,167],
+      horario: ["10:00-13:00,16:00-21:00", "10:00-13:00,16:00-21:00", "10:00-13:00,16:00-21:00", null, null, "10:00-13:00,16:00-21:00", "10:00-13:00,16:00-21:00"],
+      descripcion: "Açaí con todos los toppings que quieras. Pide: el bowl con fruta y granola. Para después de entrenar.",
+      tags: ["vegano"],
+    },
+    {
+      id: "amada-castellon", nombre: "Amada", zona: "Castellón", direccion: "C. Joaquín García Girona, 52",
+      precio: null, fuente: "web", ll: [39.9897677,-0.0629788], google: [4.8,130],
+      horario: ["8:30-14:00,16:30-20:30", "8:30-14:00,16:30-20:30", "", "8:30-14:00,16:30-20:30", "8:30-14:00,16:30-20:30", "8:30-14:00", "8:30-14:00"],
+      descripcion: "Un rincón súper acogedor que supera lo que te cuentan. Pide: la tosta de salmón y un café con avena. Para desayunar cerca de la uni.",
+      tags: ["brunch", "avena"],
+    },
   ],
 };

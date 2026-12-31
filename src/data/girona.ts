@@ -142,5 +142,20 @@ export const girona: Ciudad = {
       descripcion: "Ensaimadas enormes en el paseo de Olot. Pide: la grande, o el cruasán de pistacho. Para antes de la Fageda.",
       tags: ["bolleria"],
     },
+    {
+      id: "joncake-girona", nombre: "JonCake", zona: "Barri Vell", direccion: "Rambla de la Llibertat, 44",
+      precio: null, fuente: "web", ll: [41.9841853,2.8244662], google: [4.6,327],
+      horario: [null, "8:30-18:00", null, "8:30-18:00", null, "8:00-20:00", "8:00-20:00"],
+      descripcion: "Todo cheesecake, dulces y de queso con carácter. Pide: la de pistacho, la de Idiazabal o la de queso azul. Para queseros que se atreven.",
+      tags: ["tartaqueso", "especialidad"],
+    },
+    {
+      id: "domestique", nombre: "Domestique", zona: "Barri Vell", direccion: "Rambla de la Llibertat, 25",
+      precio: null, fuente: "web", ll: [41.9841496,2.8239817], google: [4.3,149],
+      instagram: "domestique.cafe",
+      horario: ["8:30-17:00", "8:30-17:00", "8:30-17:00", "8:30-17:00", "8:30-20:00", "8:30-20:00", "10:00-19:00"],
+      descripcion: "Templo ciclista en la Rambla. Pide: el banana bread o un sándwich con café de especialidad. Para la foto con la bici aparcada.",
+      tags: ["especialidad"],
+    },
   ],
 };

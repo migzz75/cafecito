@@ -1187,5 +1187,12 @@ export const barcelona: Ciudad = {
       descripcion: "Amplio, bonito y tranquilo, con comida buenísima. Pide: el cruasán-gofre de salmón, el banana bread o un açaí. Para un brunch sano sin agobios.",
       tags: ["brunch", "insta", "tranquilo"],
     },
+    {
+      id: "the-coffee-girona", nombre: "The Coffee Girona", zona: "Eixample", direccion: "Carrer de Girona, 76",
+      precio: null, fuente: "web", ll: [41.3953661,2.1707563], google: [4.7,810],
+      horario: ["8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-20:00"],
+      descripcion: "Minimalista: pides en un iPad y te lo borda un barista. Pide: el latte de vainilla o un matcha. Para el café bonito de camino.",
+      tags: ["especialidad", "matcha", "insta"],
+    },
   ],
 };

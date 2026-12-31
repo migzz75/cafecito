@@ -168,5 +168,19 @@ export const santiago: Ciudad = {
       descripcion: "Especialidad y heladería que abre hasta tarde. Pide: un helado, un gofre, un batido o un bagel; también hay matcha. Abre todos los días de 8:30 a 23:00.",
       tags: ["especialidad","matcha"],
     },
+    {
+      id: "dpingas", nombre: "Dpingas", zona: "Ensanche", direccion: "C. Antonio Gómez Vilasó, 5",
+      precio: null, fuente: "web", ll: [42.8634376,-8.544486], google: [4.3,383],
+      horario: ["9:30-14:00,17:00-20:00", "9:30-14:00,17:00-20:00", "9:30-14:00,17:00-20:00", "9:30-14:00,17:00-20:00", "9:30-14:00,17:00-20:00", "10:00-14:00", ""],
+      descripcion: "Fábrica de desayunos muy decorada y acogedora. Pide: el bagel o el dulce de pistacho. Para regalar una caja, o quedártela.",
+      tags: ["brunch", "bolleria", "insta"],
+    },
+    {
+      id: "outra-farina", nombre: "Outra Fariña", zona: "Zona Vella", direccion: "Rúa do Vilar, 47",
+      precio: null, fuente: "web", ll: [42.8783072,-8.5447372], google: [4.6,105],
+      horario: ["", "9:30-20:00", "9:30-20:00", "9:30-20:00", null, "9:30-1:00", "10:30-18:30"],
+      descripcion: "Panadería sin gluten en plena rúa do Vilar. Pide: el rollito de canela, la empanada o la tarta de Santiago. Para que los celíacos también celebren el Camino.",
+      tags: ["singluten", "canela", "bolleria"],
+    },
   ],
 };

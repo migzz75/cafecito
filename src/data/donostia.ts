@@ -207,5 +207,12 @@ export const donostia: Ciudad = {
       descripcion: "Pequeña y con alma en lo viejo de Hernani. Pide: el cinnamon roll, una tosta o algo vegano. Para la escapada cafetera desde Donostia.",
       tags: ["especialidad", "canela", "vegano", "brunch"],
     },
+    {
+      id: "donostea", nombre: "Donostea & Coffee", zona: "Amara", direccion: "Antso Jakituna Hiribidea, 1",
+      precio: null, fuente: "web", ll: [43.3112666,-1.979925], google: [4.3,859],
+      horario: ["8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "9:00-14:30"],
+      descripcion: "Acogedor y con terraza amplia. Pide: la tarta de queso, un bizcocho o una tostada. Para desayunar al aire en Amara.",
+      tags: ["terraza", "tartaqueso", "bolleria"],
+    },
   ],
 };

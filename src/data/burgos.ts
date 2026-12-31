@@ -74,5 +74,12 @@ export const burgos: Ciudad = {
       descripcion: "Pastelería pequeñita con mesas dentro y fuera, al lado de la Catedral y del río. Pide: la torrija o una tartaleta de frambuesa. Fines de semana abre sin parón; lunes cierra.",
       tags: ["terraza","bolleria"],
     },
+    {
+      id: "boveda-to-go", nombre: "Bóveda To Go", zona: "Centro", direccion: "C. de Santander, 25",
+      precio: null, fuente: "web", ll: [42.3426465,-3.6995692], google: [4.4,141],
+      horario: ["9:00-13:30,16:30-19:30", "9:00-13:30,16:30-19:30", "9:00-13:30,16:30-19:30", "9:00-13:30,16:30-19:30", "9:00-13:30,16:30-19:30", "", ""],
+      descripcion: "Para llevar, pero con vitrina de escándalo. Pide: el rollo de canela, el brioche de pistacho o un matcha. Para el paseo hasta la Catedral.",
+      tags: ["canela", "matcha", "cookies", "bolleria"],
+    },
   ],
 };

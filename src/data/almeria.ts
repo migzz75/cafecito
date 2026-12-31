@@ -85,5 +85,12 @@ export const almeria: Ciudad = {
       descripcion: "Cuidan los detalles, hasta el volumen de la música. Pide: los pancakes o un batido. Para merendar a gusto en Huércal-Overa.",
       tags: ["brunch", "bolleria", "tranquilo"],
     },
+    {
+      id: "misu", nombre: "Misu", zona: "Centro", direccion: "C. Castelar, 12",
+      precio: null, fuente: "web", ll: [36.8402546,-2.4647223], google: [4.7,138],
+      horario: ["15:00-21:00", "10:00-13:00,15:00-21:00", "10:00-21:00", "10:00-13:00,15:00-21:00", "10:00-13:00,15:00-21:00", "10:00-13:00,15:00-21:00", "15:00-21:00"],
+      descripcion: "Especialistas en tiramisú. Pide: el clásico para empezar y el que te tiente para seguir. Para el antojo italiano de Almería.",
+      tags: ["bolleria"],
+    },
   ],
 };

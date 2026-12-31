@@ -156,5 +156,12 @@ export const cordoba: Ciudad = {
       descripcion: "Desayuno sano, contundente y barato en pleno centro. Pide: una tosta a tu gusto, el yogur con muesli o un zumo natural. Solo por la mañana, hasta las 12:00; domingos cierra.",
       tags: ["brunch"],
     },
+    {
+      id: "la-boheme-cor", nombre: "La Bohême", zona: "Centro", direccion: "C. Diario de Córdoba, 11",
+      precio: null, fuente: "web", ll: [37.8840969,-4.7763879], google: [4.6,360],
+      horario: ["", "20:30-24:00", "10:00-16:00,20:30-24:00", "10:00-16:00,20:30-24:00", "10:00-16:00,20:30-24:00", "10:00-16:00,20:30-24:00", "10:00-16:00"],
+      descripcion: "Precioso, con música y mucha opción vegana. Pide: la tarta de zanahoria, el hummus o la quesadilla. Para comer verde en Córdoba.",
+      tags: ["vegano", "insta"],
+    },
   ],
 };
