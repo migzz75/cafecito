@@ -13,3 +13,4 @@ Formato: fecha · ciudad · sitio · dentro/fuera · motivo.
 - 31 dic 2026 · Pamplona · Frida Brunch (4,1) y Frida Café (4,0) · dentro · el encaje con gente joven pesa más que la nota, aunque no lleguen al 4,3; la descripción avisa de que son caros.
 - 31 dic 2026 · Tudela · Trigo Dulce · fuera · «es feísimo»: el aspecto del local cuenta, aunque la nota sea buena.
 - 31 dic 2026 · ciudades pequeñas y pueblos · la mitad de reseñas (4,3 con 25; 4,6 con 15), misma nota → regla.
+- 31 dic 2026 · marcas de brunch con varios locales (Billy Brunch, Brunchit, EatMyTrip, Brunch & Cake, Miam…) · dentro, todos sus locales, con el campo `marca` → regla.

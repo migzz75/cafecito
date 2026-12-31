@@ -7,6 +7,7 @@ Siguiente ciudad: la primera sin marcar de `docs/ciudades-pendientes.md`. Antes 
 
 - **Encaje con gente joven (18-30) por encima de la nota.** Especialidad, brunch, sitios bonitos para la foto, para currar con portátil, cinnamon rolls, matcha, tartas.
 - **Fuera:** bares de pintxos o de copas, restaurantes, tiendas de café en grano sin sitio para sentarse, cadenas sin gracia, sitios cerrados (permanente o temporalmente).
+- **Las marcas de brunch con varios locales entran, con todas sus sedes** (Billy Brunch, Brunchit, EatMyTrip, Brunch & Cake, Miam…). Decisión del usuario (31 dic 2026).
 - **Una marca local con 2-3 locales es buena señal** («Éxito local»): campo `marca` igual en todos sus locales.
 - **Los clásicos se quedan** (café histórico de la ciudad), aunque Gemini diga que no son para gente joven. Llevan la etiqueta `clasico`. Decisión del usuario.
 - **Cafetería de día y bar o restaurante de noche: dentro si el café es bueno**, es decir, si las reseñas hablan sobre todo de café, brunch o dulces. La descripción avisa de la parte de bar. Decisión del usuario (12 dic 2026).
