@@ -11,7 +11,7 @@ export const mallorca: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [39.7103,2.7990],
   zoom: 8.6,
-  bbox: { n: 39.89, s: 39.533, w: 2.376, e: 3.398 },
+  bbox: { n: 39.89, s: 39.503, w: 2.376, e: 3.398 },
   cafes: [
     {
       id: "alameda-soller", nombre: "Alameda", zona: "Sóller", direccion: "Carrer des Metge A. Maiol, 2",
@@ -138,6 +138,13 @@ export const mallorca: Ciudad = {
       horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00"],
       descripcion: "Muy acogedora y bonita, con gente amable. Pide: los rolls, una tarta o la tosta de salmón. Para el desayuno del este de la isla.",
       tags: ["brunch", "bolleria", "insta"],
+    },
+    {
+      id: "lora-lora", nombre: "Lora Lora", zona: "Santa Ponça", direccion: "Plaça Santa Ponça, 3",
+      precio: null, fuente: "web", ll: [39.514624,2.4832485], google: [4.4,257],
+      horario: ["9:00-17:00", "9:00-17:00", "9:00-17:00", "9:00-17:00", "9:00-17:00", "9:00-17:00", "9:00-17:00"],
+      descripcion: "Cómodo, acogedor y tranquilo. Pide: los rolls, un gofre o los benedictinos. Para el brunch de la costa de Calvià.",
+      tags: ["brunch", "bolleria", "tranquilo"],
     },
   ],
 };

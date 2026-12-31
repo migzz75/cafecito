@@ -1180,5 +1180,12 @@ export const barcelona: Ciudad = {
       descripcion: "Muy bien decorado, dan ganas de sentarse. Pide: una crep de mascarpone, la tarta de queso vasca o el banana bread. Para una merienda afrancesada.",
       tags: ["brunch", "matcha", "tartaqueso", "vegano", "insta"],
     },
+    {
+      id: "revibe", nombre: "Revibe", zona: "Eixample", direccion: "Carrer del Consell de Cent, 391",
+      precio: null, fuente: "web", ll: [41.3946203,2.1698542], google: [4.9,293],
+      horario: ["9:30-18:30", "9:30-18:30", "9:30-18:30", null, null, "10:00-18:30", "10:00-18:30"],
+      descripcion: "Amplio, bonito y tranquilo, con comida buenísima. Pide: el cruasán-gofre de salmón, el banana bread o un açaí. Para un brunch sano sin agobios.",
+      tags: ["brunch", "insta", "tranquilo"],
+    },
   ],
 };

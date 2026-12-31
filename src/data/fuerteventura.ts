@@ -84,5 +84,12 @@ export const fuerteventura: Ciudad = {
       descripcion: "Café y tienda en tonos pastel. Pide: los pancakes o la tosta de huevo poché y salmón. Para un desayuno tranquilo y fotogénico.",
       tags: ["brunch", "insta", "tranquilo"],
     },
+    {
+      id: "giorgina", nombre: "Giorgina", zona: "El Cotillo", direccion: "C. Benito Pérez Galdós, 1C",
+      precio: null, fuente: "web", ll: [28.6858695,-14.0096948], google: [4.9,333],
+      horario: ["8:30-16:00", "", "", "8:30-16:00", "8:30-16:00", "8:30-16:00", "8:30-13:00"],
+      descripcion: "Pastelería italiana que te explican con cariño. Pide: el cornetto de pistacho, la pastiera o la focaccia. Para el desayuno más rico de El Cotillo.",
+      tags: ["bolleria"],
+    },
   ],
 };

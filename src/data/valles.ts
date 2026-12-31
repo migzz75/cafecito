@@ -222,5 +222,12 @@ export const valles: Ciudad = {
       descripcion: "Cruasanes que llenan un montón y salen genial en Instagram. Pide: el de pistacho, el de Kinder o el rollo de canela. Para merendar sin cenar.",
       tags: ["bolleria", "canela", "matcha", "insta"],
     },
+    {
+      id: "iris-ametlla", nombre: "Iris", zona: "L'Ametlla del Vallès", direccion: "Passeig de l'Ametlla, 19",
+      precio: null, fuente: "web", ll: [41.666976,2.2623879], google: [4.8,185],
+      horario: ["8:00-18:30", "8:00-18:30", "", "8:00-18:30", "8:00-18:30", "8:00-13:00", "8:00-13:00"],
+      descripcion: "Súper acogedor y todo hecho con cariño. Pide: el bagel de salmón o un matcha; hay sin gluten. Para el brunch del Vallès.",
+      tags: ["especialidad", "matcha", "brunch", "singluten"],
+    },
   ],
 };

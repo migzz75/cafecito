@@ -11,7 +11,7 @@ export const lanzarote: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [28.9306,-13.6586],
   zoom: 9.8,
-  bbox: { n: 29.014, s: 28.851, w: -13.844, e: -13.471 },
+  bbox: { n: 29.016, s: 28.851, w: -13.844, e: -13.471 },
   cafes: [
     {
       id: "oppa-lanzarote", nombre: "Oppa", zona: "Costa Teguise", direccion: "Av. de las Islas Canarias, 3",
@@ -180,6 +180,23 @@ export const lanzarote: Ciudad = {
       horario: [null, "8:30-15:30", null, null, null, "8:30-15:30", null],
       descripcion: "Pequeño, acogedor y cerca de la playa. Pide: el desayuno completo o un smoothie; hay vegano. Para empezar el día de sol.",
       tags: ["brunch", "vegano"],
+    },
+    {
+      id: "los-santos", nombre: "Los Santos", zona: "San Bartolomé", direccion: "Ctra. Arrecife a Tinajo, 10",
+      precio: null, fuente: "web", ll: [29.003756,-13.6093837], google: [4.8,130],
+      instagram: "los.santos.cafe",
+      marca: "Los Santos",
+      horario: ["", "8:00-15:00", null, "8:00-15:00", null, "8:00-15:00", "8:00-15:00"],
+      descripcion: "Buen ambiente y parada fija de ciclistas. Pide: un latte de avena, una galleta o un matcha. Para el centro de la isla.",
+      tags: ["especialidad", "matcha", "avena", "cookies"],
+    },
+    {
+      id: "los-santos-arrecife", nombre: "Los Santos Arrecife", zona: "Arrecife", direccion: "C. León y Castillo, 156",
+      precio: null, fuente: "web", ll: [28.967694,-13.5468546], google: [4.8,109],
+      marca: "Los Santos",
+      horario: ["9:30-22:00", "9:30-22:00", null, null, null, "9:30-22:00", "9:30-22:00"],
+      descripcion: "El hermano de la capital, con el mismo café de especialidad. Pide: un latte con una galleta. Para la pausa en la calle León y Castillo.",
+      tags: ["especialidad", "cookies"],
     },
   ],
 };

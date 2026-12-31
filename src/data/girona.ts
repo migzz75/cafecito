@@ -12,7 +12,7 @@ export const girona: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [41.983, 2.8225],
   zoom: 14.4,
-  bbox: { n: 42.212, s: 41.95, w: 2.682, e: 2.86 },
+  bbox: { n: 42.212, s: 41.95, w: 2.47, e: 2.86 },
   cafes: [
     {
       id: "oniria", nombre: "Oniria Cafè", zona: "Centro", direccion: "C. del Nord, 11",
@@ -134,6 +134,13 @@ export const girona: Ciudad = {
       horario: ["8:00-13:00,15:00-19:00", null, null, "8:00-13:00,15:00-19:00", null, "9:00-14:00", "9:00-13:00"],
       descripcion: "Pequeña, con mucho encanto y dibujo en cada café. Pide: el cheesecake, una crep o la tostada de hummus. Para después de cruzar el puente.",
       tags: ["especialidad", "tartaqueso", "brunch", "insta"],
+    },
+    {
+      id: "passeig-olot", nombre: "El Passeig", zona: "Olot", direccion: "Passeig Barcelona, 1",
+      precio: null, fuente: "web", ll: [42.1792774,2.485069], google: [4.9,67],
+      horario: ["8:00-13:00", "8:00-13:00", null, "8:00-13:00", null, "8:00-13:00", ""],
+      descripcion: "Ensaimadas enormes en el paseo de Olot. Pide: la grande, o el cruasán de pistacho. Para antes de la Fageda.",
+      tags: ["bolleria"],
     },
   ],
 };
