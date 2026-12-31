@@ -14,10 +14,13 @@ export const LISTON = {
   nueva: { nota: 4.6, resenas: 30 },
 } as const;
 
+/** En ciudades pequeñas y pueblos hay menos gente que opine: misma nota, la mitad de reseñas (idea del usuario, 31 dic 2026) */
+export const LISTON_PEQUENAS = { buena: 25, nueva: 15 } as const;
+
 /** Devuelve por qué entra el sitio, o null si no pasa el listón. */
-export function pasaListon([nota, resenas]: [number, number]): Motivo | null {
-  if (nota >= LISTON.buena.nota && resenas >= LISTON.buena.resenas) return 'buena';
-  if (nota >= LISTON.nueva.nota && resenas >= LISTON.nueva.resenas) return 'nueva';
+export function pasaListon([nota, resenas]: [number, number], pequena = false): Motivo | null {
+  if (nota >= LISTON.buena.nota && resenas >= (pequena ? LISTON_PEQUENAS.buena : LISTON.buena.resenas)) return 'buena';
+  if (nota >= LISTON.nueva.nota && resenas >= (pequena ? LISTON_PEQUENAS.nueva : LISTON.nueva.resenas)) return 'nueva';
   if (nota >= LISTON.clasico.nota && resenas >= LISTON.clasico.resenas) return 'clasico';
   return null;
 }

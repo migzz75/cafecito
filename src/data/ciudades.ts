@@ -84,7 +84,7 @@ export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia, bilbao, vi
 if (import.meta.env.DEV) {
   for (const c of Object.values(CIUDADES)) for (const cafe of c.cafes) {
     if (!cafe.google) console.warn(`[listón] ${cafe.nombre} (${c.nombre}) no tiene nota de Google`);
-    else if (!pasaListon(cafe.google)) console.warn(`[listón] ${cafe.nombre} (${c.nombre}) no pasa: ${cafe.google.join(' · ')}`);
+    else if (!pasaListon(cafe.google, c.cafes.length < 40)) console.warn(`[listón] ${cafe.nombre} (${c.nombre}) no pasa: ${cafe.google.join(' · ')}`);
   }
 }
 

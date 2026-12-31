@@ -13,7 +13,7 @@ Siguiente ciudad: la primera sin marcar de `docs/ciudades-pendientes.md`. Antes 
 - **Tiendas de tartas o dulces sin mesas: fuera, de momento**, aunque tengan muy buena nota (Melt Cakes, bascake, Bassk). Decisión del usuario (12 dic 2026).
 - **Cafetería de barrio con buena nota pero sin ambiente joven: fuera.** Prima el encaje, aunque la ciudad quede corta. Decisión del usuario (12 dic 2026).
 - Cada cambio del usuario al revisar una ciudad se apunta en `docs/decisiones-seleccion.md`; si un motivo se repite, se convierte en regla aquí.
-- **Listón de Google Maps** (`src/data/liston.ts`): 4,3 con 50 reseñas; o nuevo 4,6 con 30; o clásico 3,8 con 1.000.
+- **Listón de Google Maps** (`src/data/liston.ts`): 4,3 con 50 reseñas; o nuevo 4,6 con 30; o clásico 3,8 con 1.000. En **ciudades pequeñas y pueblos**, la mitad de reseñas: 4,3 con 25, o nuevo 4,6 con 15 (idea del usuario, 31 dic 2026). La nota no baja.
 - **La ciudad incluye los municipios pegados** (área metropolitana continua): Pamplona con Burlada, Villava, Huarte, Barañáin, Zizur, Ansoáin…; Bilbao con Getxo, Barakaldo, Leioa… El `bbox` debe cubrirlos y hay que hacer búsquedas de Maps centradas en cada uno; `zona` = nombre del municipio. Petición del usuario (16 dic 2026).
 - **Ciudades pequeñas y pueblos** (Estella, pueblos turísticos) llevan `pueblo: true`; en los textos de la app no se les llama «pueblo»: no salen en la lista del selector, solo al buscarlos o al detectar que estás allí. La lista sin buscar queda para capitales y ciudades grandes. Decisión del usuario (16 dic 2026).
 - Ciudad pequeña o mediana: 20-30 sitios. Ciudad grande (Madrid, Barcelona): por barrios, en varias tandas.

@@ -55,7 +55,7 @@ async def leer(p, ident, texto):
     if CRIBA:
         g = re.search(r"([\d,]+) \(([\d.]+)\)", r.get("g") or ""); n, v = (float(g[1].replace(",", ".")), int(g[2].replace(".", ""))) if g else (0, 0)
         r["pasa"] = not r["cerrado"] and (n >= 4.3 and v >= 50 or n >= 4.6 and v >= 30 or n >= 3.8 and v >= 1000)  # como src/data/liston.ts
-        if r["cerrado"] or not (n >= 4 and v >= 20 or v >= 1000): return r  # las que se quedan cerca también se leen, por si cambia el listón
+        if r["cerrado"] or not (n >= 4 and v >= 15 or v >= 1000): return r  # las que se quedan cerca también se leen, por si cambia el listón
     r["horas"] = None if CRIBA and not TODO else await p.evaluate(HORAS)
     if not r["horas"] and (TODO or not CRIBA):
         b = p.locator('[data-item-id="oh"]').first
