@@ -61,7 +61,7 @@ export const santander: Ciudad = {
       tags: ["especialidad","insta"],
     },
     {
-      id: "flora", nombre: "Flora café", zona: "Centro", direccion: "C. Cádiz, 18",
+      id: "flora-santander", nombre: "Flora café", zona: "Centro", direccion: "C. Cádiz, 18",
       precio: null, fuente: "web", ll: [43.4601769,-3.8070849], google: [5.0,46],
       descripcion: "Cafetería nueva con bowls de açaí. Pide: un açaí, tortitas o una tosta de aguacate. Cierra los lunes; el domingo, a las 17:00.",
       tags: ["brunch"],

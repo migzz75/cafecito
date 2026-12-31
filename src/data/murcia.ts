@@ -59,13 +59,13 @@ export const murcia: Ciudad = {
       tags: ["cookies","canela","especialidad"],
     },
     {
-      id: "casa-12", nombre: "Casa 12", zona: "Centro", direccion: "C. Obispo Frutos, 12",
+      id: "casa-12-murcia", nombre: "Casa 12", zona: "Centro", direccion: "C. Obispo Frutos, 12",
       precio: null, fuente: "web", ll: [37.9873273,-1.1243541], google: [4.9,82],
       descripcion: "Desayunos y brunch caseros con producto gourmet y trato cercano. Pide: una tostada (la de salmón). Cierra los martes y, casi todos los días, a media tarde.",
       tags: ["brunch"],
     },
     {
-      id: "kawaii-cafe", nombre: "Kawaii Café Murcia", zona: "Centro", direccion: "C. Alejandro Seiquer, 2",
+      id: "kawaii-cafe-murcia", nombre: "Kawaii Café Murcia", zona: "Centro", direccion: "C. Alejandro Seiquer, 2",
       precio: null, fuente: "web", ll: [37.9855154,-1.1275359], google: [4.7,409],
       descripcion: "Cafetería temática: decoración kawaii, peluches y camareras que «hechizan» la comida. Pide: tortitas o un batido para merendar. Casi todos los días abre por la tarde.",
       tags: ["insta"],

@@ -1,24 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 import { articulos, conReto, type Articulo } from '../data/articulos';
 import type { Cafe, Ciudad, LatLng, TagId } from '../data/tipos';
-import { faltan, useVisitas } from '../lib/visitas';
+import { backend } from '../lib/opiniones';
+import { claveVisita, useVisitas, visitar } from '../lib/visitas';
 import { Icono, type IconoId } from './Icono';
 
 const ICONO: Partial<Record<TagId, IconoId>> = { canela: 'canela', matcha: 'matcha', brunch: 'brunch', insta: 'insta', portatil: 'portatil', terraza: 'terraza' };
 
 interface Props {
   ciudad: Ciudad;
+  /** Con cuenta de Google, las visitas y las listas completadas dan puntos */
+  conCuenta: boolean;
   /** Pide la ubicación; null si no la da */
   onLocalizar: () => Promise<LatLng | null>;
   onAbrir: (id: string) => void;
 }
 
 /** Carrusel de listas para ir tachando y, al tocar una, sus cafeterías */
-export function Articulos({ ciudad, onLocalizar, onAbrir }: Props) {
+export function Articulos({ ciudad, conCuenta, onLocalizar, onAbrir }: Props) {
   const { reto, lista } = conReto(articulos(ciudad));
   const mes = new Date().toLocaleDateString('es-ES', { month: 'long' });
   const [abierto, setAbierto] = useState<Articulo | null>(null);
-  const { estuve, marcar } = useVisitas(ciudad.id);
+  const visitas = useVisitas();
+  const estuve = (id: string) => claveVisita(ciudad.id, id) in visitas;
   if (!lista.length) return null;
   const hechas = (a: Articulo) => a.cafes.filter(c => estuve(c.id)).length;
   return (
@@ -36,14 +40,14 @@ export function Articulos({ ciudad, onLocalizar, onAbrir }: Props) {
           </li>
         ))}
       </ul>
-      {abierto && <Lista a={abierto} estuve={estuve} marcar={marcar} onLocalizar={onLocalizar} onCerrar={() => setAbierto(null)}
+      {abierto && <Lista a={abierto} ciudad={ciudad} esReto={abierto.tema === reto?.tema} conCuenta={conCuenta} estuve={estuve} onLocalizar={onLocalizar} onCerrar={() => setAbierto(null)}
         onAbrir={id => { setAbierto(null); onAbrir(id); }} />}
     </section>
   );
 }
 
-function Lista({ a, estuve, marcar, onLocalizar, onCerrar, onAbrir }: {
-  a: Articulo; estuve: (id: string) => boolean; marcar: (id: string) => void;
+function Lista({ a, ciudad, esReto, conCuenta, estuve, onLocalizar, onCerrar, onAbrir }: {
+  a: Articulo; ciudad: Ciudad; esReto: boolean; conCuenta: boolean; estuve: (id: string) => boolean;
   onLocalizar: Props['onLocalizar']; onCerrar: () => void; onAbrir: (id: string) => void;
 }) {
   const dialogo = useRef<HTMLDialogElement>(null);
@@ -52,21 +56,27 @@ function Lista({ a, estuve, marcar, onLocalizar, onCerrar, onAbrir }: {
   useEffect(() => { dialogo.current?.showModal(); }, []);
   const hechas = a.cafes.filter(c => estuve(c.id)).length;
 
+  /* Lista completa: se apunta en la cuenta. Si ya estaba, el servidor no la cuenta dos veces */
+  const completa = hechas === a.cafes.length;
+  useEffect(() => {
+    if (!completa || !conCuenta) return;
+    void backend.completarReto(ciudad.id, a.tema, a.cafes.map(c => c.id), esReto).then(nueva => {
+      if (nueva) setAviso(esReto ? '¡Reto del mes completado! +300 puntos.' : '¡Lista completada! +150 puntos.');
+    });
+  }, [completa, conCuenta, ciudad.id, a, esReto]);
+
   const comprobar = async (c: Cafe) => {
     setAviso(''); setBuscando(c.id);
-    const yo = await onLocalizar();
+    const r = await visitar(ciudad, c, onLocalizar, conCuenta);
     setBuscando(null);
-    if (!yo) { setAviso('Sin tu ubicación no podemos comprobar que estás allí.'); return; }
-    const m = faltan(yo, c);
-    if (m) setAviso(`${c.nombre} te queda a ${m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(m < 10000 ? 1 : 0).replace('.', ',')} km`}. Márcala cuando estés allí.`);
-    else { marcar(c.id); setAviso(`¡${c.nombre}, tachada!`); }
+    setAviso(r.txt);
   };
 
   return (
     <dialog ref={dialogo} className="sos-dialogo articulo-dialogo" onClose={onCerrar} aria-labelledby="articulo-titulo">
       <button className="selector-cerrar" onClick={() => dialogo.current?.close()} aria-label="Cerrar">×</button>
       <h2 id="articulo-titulo">{a.titulo}</h2>
-      <p className="nota-gris">{hechas === a.cafes.length ? '¡Lista completa! Te las conoces todas.' : `Llevas ${hechas} de ${a.cafes.length}. Marca cada una cuando estés allí.`}</p>
+      <p className="nota-gris">{completa ? '¡Lista completa! Te las conoces todas.' : `Llevas ${hechas} de ${a.cafes.length}. Marca cada una cuando estés allí.`}</p>
       <progress value={hechas} max={a.cafes.length} aria-label="Cafeterías tachadas" />
       <p className="articulo-aviso" role="status">{aviso}</p>
       <ol>

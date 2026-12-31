@@ -1,3 +1,5 @@
+import { PerfilCafetero } from './PerfilCafetero';
+import { olvidarVisitas } from '../lib/visitas';
 import { useEffect, useRef, useState } from 'react';
 import { useCuenta, puedeEntrarConGoogle } from '../hooks/useCuenta';
 import { activarAvisos, avisosActivados, hayEnvio, puedeAvisar } from '../lib/avisos';
@@ -109,9 +111,10 @@ export function Bienvenida({ modo, paso: pasoInicial = 'cuenta', onCerrar }: Pro
             {cuenta?.foto && <img className="cuenta-foto" src={cuenta.foto} alt="" width={32} height={32} referrerPolicy="no-referrer" />}
             {cuenta?.nombre ?? 'Has entrado con Google'}
           </p>
+          {cuenta && <PerfilCafetero id={cuenta.id} />}
           <div className="sos-botones">
             <button className="boton fantasma" onClick={() => setPaso('permisos')}>Permisos</button>
-            <button className="boton fantasma" onClick={() => void salir().then(onCerrar)} disabled={ocupado}>Salir</button>
+            <button className="boton fantasma" onClick={() => void salir().then(() => { olvidarVisitas(); onCerrar(); })} disabled={ocupado}>Salir</button>
           </div>
         </>
       )}

@@ -99,7 +99,7 @@ export function Inicio(p: Props) {
           <PrecioSlider id="precio-inicio" valor={p.precioMax} onCambio={p.onPrecio} titulo="Precio del café con leche" />
         </div>
 
-        <Articulos key={ciudad.id} ciudad={ciudad} onAbrir={p.onAbrirSitio} onLocalizar={p.onLocalizar} />
+        <Articulos key={ciudad.id} ciudad={ciudad} conCuenta={!!p.cuenta?.google} onAbrir={p.onAbrirSitio} onLocalizar={p.onLocalizar} />
 
         <p className="datos">
           <strong>{ciudad.cafes.length} sitios en {ciudad.nombre}</strong>

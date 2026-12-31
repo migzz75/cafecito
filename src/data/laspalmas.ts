@@ -29,7 +29,7 @@ export const laspalmas: Ciudad = {
       tags: ["especialidad","canela","cookies","matcha"],
     },
     {
-      id: "mood", nombre: "Mood Coffee Roasters", zona: "Las Canteras", direccion: "P.º las Canteras, 21, A",
+      id: "mood-laspalmas", nombre: "Mood Coffee Roasters", zona: "Las Canteras", direccion: "P.º las Canteras, 21, A",
       precio: null, fuente: "web", ll: [28.1428781,-15.4330839], google: [4.7,442],
       descripcion: "Café de especialidad en pleno paseo, con la playa delante. Pide: un matcha, un smoothie o los huevos benedictinos. Abre todos los días hasta las 21:00; algún cliente avisa de que es carillo.",
       tags: ["especialidad","matcha","brunch","insta"],

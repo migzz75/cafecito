@@ -93,7 +93,7 @@ export const vigo: Ciudad = {
       tags: ["brunch"],
     },
     {
-      id: "ddl", nombre: "DDL coffee brunch", zona: "Coia", direccion: "Av. da Florida, 69",
+      id: "ddl-vigo", nombre: "DDL coffee brunch", zona: "Coia", direccion: "Av. da Florida, 69",
       precio: null, fuente: "web", ll: [42.2167811,-8.7381793], google: [4.6,365],
       descripcion: "Brunch en Coia. Pide: tortitas, tostas o un bowl para merendar. Abre todos los días hasta las 16:00.",
       tags: ["brunch"],

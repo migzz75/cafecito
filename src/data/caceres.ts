@@ -15,7 +15,7 @@ export const caceres: Ciudad = {
   bbox: { n: 39.572, s: 39.43, w: -6.43, e: -6.33 },
   cafes: [
     {
-      id: "zeris", nombre: "Zeri's Specialty Coffee", zona: "Centro", direccion: "C. Gil Cordero, 7",
+      id: "zeris-caceres", nombre: "Zeri's Specialty Coffee", zona: "Centro", direccion: "C. Gil Cordero, 7",
       precio: null, fuente: "web", ll: [39.4686206,-6.3813085], google: [4.5,1525],
       instagram: "zeriscoffeeroaster",
       descripcion: "La referencia del café de especialidad en Cáceres, con sitio también para tu perro. Pide: una tostada de masa madre, un bowl o el bizcocho. Abre todos los días sin parón hasta las 20:30.",

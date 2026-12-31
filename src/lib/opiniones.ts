@@ -51,7 +51,12 @@ export interface SitioGente {
 export type NuevoSitio = Omit<SitioGente, 'id' | 'mio'>;
 
 /** Cuenta con la que se ha entrado. Sin cuenta de Google se sigue siendo anónimo. */
+export interface MiVisita { ciudad: string; cafe: string; dia: string }
+export interface MiValoracion { ciudad: string; cafe: string; dia: string; general: number }
+export interface MisPuntos { puntos: number; valoraciones: number; visitas: number; retos: number }
+
 export interface Cuenta {
+  id: string;
   google: boolean;
   nombre: string | null;
   foto: string | null;
@@ -90,6 +95,15 @@ export interface Backend {
   recordar(oferta: string, si: boolean): Promise<void>;
   /** Ofertas en marcha (supabase/portal.sql). Sin cuenta, el servidor no manda el texto */
   ofertas(ciudad: string): Promise<OfertaPublica[]>;
+  /* Puntos de cafetero (supabase/puntos.sql). Si el servidor aún no los tiene, null o 0: la app sigue igual, sin puntos */
+  misVisitas(): Promise<MiVisita[] | null>;
+  /** Cuántas eran nuevas */
+  apuntarVisitas(v: MiVisita[]): Promise<number>;
+  /** true si se acaba de completar */
+  completarReto(ciudad: string, tema: string, cafes: string[], delMes: boolean): Promise<boolean>;
+  misPuntos(): Promise<MisPuntos | null>;
+  misValoraciones(): Promise<MiValoracion[]>;
+  borrarVisitas(): Promise<void>;
 }
 
 export interface OfertaPublica {
@@ -188,6 +202,7 @@ function backendSupabase(url: string, clave: string): Backend {
       if (!u) return null;
       const m = u.user_metadata ?? {};
       return {
+        id: u.id,
         google: (u.identities ?? []).some(i => i.provider === 'google'),
         nombre: m.full_name || m.name || null,
         foto: m.avatar_url || m.picture || null,
@@ -361,6 +376,32 @@ function backendSupabase(url: string, clave: string): Backend {
       if (error) return [];
       return (data as OfertaPublica[]).map(o => ({ ...o, logo: o.logo && sb.storage.from('logos').getPublicUrl(o.logo).data.publicUrl }));
     },
+    async misVisitas() {
+      const { data, error } = await sb.from('visitas').select('ciudad,cafe_id,dia');
+      return error ? null : data.map(v => ({ ciudad: v.ciudad, cafe: v.cafe_id, dia: v.dia }));
+    },
+    async apuntarVisitas(v) {
+      const { data, error } = await sb.rpc('apuntar_visitas', { p_visitas: v.slice(0, 200) });
+      return error ? 0 : Number(data);
+    },
+    async completarReto(ciudad, tema, cafes, delMes) {
+      const { data, error } = await sb.rpc('completar_reto', { p_ciudad: ciudad, p_tema: tema, p_cafes: cafes, p_del_mes: delMes });
+      return !error && data === true;
+    },
+    async misPuntos() {
+      const { data, error } = await sb.rpc('mis_puntos');
+      return error ? null : data as MisPuntos;
+    },
+    async misValoraciones() {
+      const { data, error } = await sb.from('valoraciones').select('ciudad,cafe_id,general,creado');
+      return error ? [] : data.map(v => ({ ciudad: v.ciudad, cafe: v.cafe_id, general: v.general, dia: String(v.creado).slice(0, 10) }));
+    },
+    async borrarVisitas() {
+      const uid = await uidActual();
+      if (!uid) return;
+      const r = await Promise.all([sb.from('visitas').delete().eq('user_id', uid), sb.from('retos').delete().eq('user_id', uid)]);
+      if (r.some(x => x.error)) throw new Error('No se pudieron borrar. Prueba otra vez.');
+    },
     async guardarDispositivo(token, plataforma, ciudad, claves) {
       await yo();
       const { error } = await sb.rpc('guardar_aviso', { p_token: token, p_plataforma: plataforma, p_ciudad: ciudad, p_p256dh: claves?.p256dh ?? null, p_auth: claves?.auth ?? null });
@@ -440,6 +481,12 @@ function backendLocal(): Backend {
     async borrarSitio(id) { const d = leer(); d.sitios = (d.sitios ?? []).filter(s => s.id !== id); escribir(d); },
     async denunciarSitio() { /* en local no hay a quién avisar */ },
     async ofertas() { return []; },
+    async misVisitas() { return null; },
+    async apuntarVisitas() { return 0; },
+    async completarReto() { return false; },
+    async misPuntos() { return null; },
+    async misValoraciones() { return []; },
+    async borrarVisitas() { /* en local solo están en el móvil */ },
     async guardarDispositivo() { /* en local no hay avisos */ },
     async quitarAviso() {},
     async avisosDisponibles() { return null; },

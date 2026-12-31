@@ -22,13 +22,16 @@ interface Props {
   resumen?: boolean;
   onVerFicha?: () => void;
   onValorar: (enFotos: boolean) => void;
+  /** «Estoy aquí»: se comprueba con la ubicación */
+  onVisitar?: () => void;
+  visitada?: boolean;
   onBorrar?: () => void;
   onDenunciar?: () => void;
 }
 
 const ETIQUETAS_CORTAS: Partial<Record<TagId, string>> = { portatil: 'Portátil', especialidad: 'Especialidad' };
 
-export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVerMapa, resumen, onVerFicha, onValorar, onBorrar, onDenunciar }: Props) {
+export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVerMapa, resumen, onVerFicha, onValorar, onVisitar, visitada, onBorrar, onDenunciar }: Props) {
   const m = andando(yo, c);
   /* Cuenta una vista cuando media tarjeta lleva un segundo en pantalla */
   const caja = useRef<HTMLElement>(null);
@@ -123,6 +126,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
             </div>
             <button className="enlace verde" onClick={() => onValorar(false)}>Valorar</button>
             <button className="enlace" onClick={() => onValorar(true)}>Fotos</button>
+            {c.ll && !c.gente && (visitada ? <span className="visitada">Ya has estado ✓</span> : onVisitar && <button className="enlace" onClick={onVisitar}>Estoy aquí</button>)}
           </div>
         )}
         <div className="ficha-acciones">

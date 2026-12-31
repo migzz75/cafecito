@@ -69,7 +69,7 @@ export const cadiz: Ciudad = {
       tags: ["bolleria"],
     },
     {
-      id: "la-tertulia", nombre: "La Tertulia", zona: "Casco antiguo", direccion: "C. Ancha, 17",
+      id: "la-tertulia-cadiz", nombre: "La Tertulia", zona: "Casco antiguo", direccion: "C. Ancha, 17",
       precio: null, fuente: "web", ll: [36.5337464,-6.2979315], google: [4.3,1213],
       descripcion: "Local con encanto en la peatonal calle Ancha, muy de merendar. Pide: la tostada francesa, algo de pistacho o un donut relleno; hay opciones sin gluten. Abre todos los días hasta las 21:00.",
       tags: ["singluten","bolleria"],

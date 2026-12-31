@@ -52,7 +52,7 @@ export const toledo: Ciudad = {
       tags: ["tranquilo","singluten","insta"],
     },
     {
-      id: "martonela", nombre: "Martonela", zona: "Casco histórico", direccion: "C. del Hombre de Palo, 8",
+      id: "martonela-toledo", nombre: "Martonela", zona: "Casco histórico", direccion: "C. del Hombre de Palo, 8",
       precio: null, fuente: "web", ll: [39.858035,-4.0238031], google: [4.3,555],
       descripcion: "Helado artesano, gofres y creps junto a la Catedral. Pide: un gofre con toppings, un crep o un helado de Kinder. Abre todos los días hasta las 23:00, ideal para después de cenar.",
       tags: ["iced"],

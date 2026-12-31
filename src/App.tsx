@@ -7,6 +7,7 @@ import type { Cafe, LatLng } from './data/tipos';
 import { CIUDADES, ciudadDe, ciudadesCerca } from './data/ciudades';
 import { SelectorCiudad } from './components/SelectorCiudad';
 import { ENLACE } from './lib/enlace';
+import { claveVisita, sincronizarVisitas, useVisitas, visitar } from './lib/visitas';
 import { filtrar, filtrosIniciales, SIN_LIMITE, masCercanos, type Filtros as F } from './lib/filtrar';
 import { useFavs } from './hooks/useFavs';
 import { useUbicacion } from './hooks/useUbicacion';
@@ -96,6 +97,9 @@ export default function App() {
   const [sosPendiente, setSosPendiente] = useState<LatLng | null>(null);
 
   const { cuenta } = useCuenta();
+  const visitas = useVisitas();
+  const cuentaId = cuenta?.google ? cuenta.id : null;
+  useEffect(() => { if (cuentaId) void sincronizarVisitas(); }, [cuentaId]);
   const ofertas = useOfertas(ciudad.id, Boolean(cuenta?.google));
 
   /* Junta los datos fijos con lo que valora la gente: notas, foto de portada y, si no hay precio, el que pagó la gente */
@@ -151,6 +155,10 @@ export default function App() {
     <Bienvenida key={bienvenida.modo} modo={bienvenida.modo} paso={bienvenida.paso} onCerrar={cerrarBienvenida} />
   );
 
+  const estoyAqui = async (c: Cafe) => {
+    const r = await visitar(ciudad, c, async () => (await localizar()).ll, !!cuentaId);
+    setAviso(r.hecha && !cuentaId && backend.remoto ? `${r.txt} Entra con Google para que sume puntos.` : r.txt);
+  };
   const abrirNuevoSitio = () => conCuenta(() => setNuevoSitio({ ll: null, oculto: false }));
   const gpsParaSitio = async () => {
     const { ll, cancelada } = await localizar();
@@ -465,7 +473,7 @@ export default function App() {
             <Ficha key={c.id} cafe={c} ciudad={ciudad.nombre} yo={yo} tagsActivos={resaltar}
               fav={favs.has(c.id)} onFav={() => toggle(c.id)} sel={c.id === selValido} onVerMapa={() => verEnMapa(c)}
               onValorar={fotos => (fotos ? setValorando({ cafe: c, fotos }) : conCuenta(() => setValorando({ cafe: c, fotos })))}
-              onBorrar={() => void borrarSitio(c)} onDenunciar={() => void denunciarSitio(c)} />
+              onVisitar={() => void estoyAqui(c)} visitada={claveVisita(ciudad.id, c.id) in visitas} onBorrar={() => void borrarSitio(c)} onDenunciar={() => void denunciarSitio(c)} />
           )) : (
             <div className="vacio"><b>Cero resultados, literal.</b>Afloja algún filtro y vuelve a probar.</div>
           )}
@@ -490,7 +498,7 @@ export default function App() {
                 resumen={fichaMapaAbierta !== cafeSel.id}
                 onVerFicha={() => setFichaMapaAbierta(id => id === cafeSel.id ? null : cafeSel.id)}
                 onValorar={fotos => (fotos ? setValorando({ cafe: cafeSel, fotos }) : conCuenta(() => setValorando({ cafe: cafeSel, fotos })))}
-                onBorrar={() => void borrarSitio(cafeSel)} onDenunciar={() => void denunciarSitio(cafeSel)} />
+                onVisitar={() => void estoyAqui(cafeSel)} visitada={claveVisita(ciudad.id, cafeSel.id) in visitas} onBorrar={() => void borrarSitio(cafeSel)} onDenunciar={() => void denunciarSitio(cafeSel)} />
               : <p className="vacio">Toca un pin y te enseñamos el sitio.</p>}
           </div>
         </div>
