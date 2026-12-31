@@ -10,7 +10,7 @@ export const CATEGORIAS = [
 
 export function categoria(puntos: number) {
   const i = CATEGORIAS.findLastIndex(c => puntos >= c.desde), sig = CATEGORIAS[i + 1] ?? null, c = CATEGORIAS[i];
-  return { nombre: c.nombre, sig, avance: sig ? (puntos - c.desde) / (sig.desde - c.desde) : 1 };
+  return { rango: i, nombre: c.nombre, sig, avance: sig ? (puntos - c.desde) / (sig.desde - c.desde) : 1 };
 }
 
 const COSAS = ['Matcha', 'Espresso', 'Flat White', 'Moka', 'Cappuccino', 'Cortado', 'Canela', 'Espuma', 'Croissant', 'Cookie', 'Cardamomo', 'Crema', 'Cold Brew', 'Macchiato', 'Brunch', 'Pistacho'];

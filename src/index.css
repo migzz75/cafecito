@@ -99,9 +99,10 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .datos span { color: var(--muted); font-size: .9rem; }
 .pronto { margin: 0; color: var(--muted); font-size: .88rem; }
 .inicio-taza svg { width: 100%; max-width: 380px; display: block; margin: 0 auto; }
-.inicio-taza .asa { fill: none; stroke-width: 11; stroke-linecap: round; }
-.inicio-taza .corazon { fill: #F7EBD6; }
-.inicio-taza .vapor { fill: none; stroke: var(--muted); stroke-width: 5; stroke-linecap: round; animation: vapor 2.4s ease-in-out infinite alternate; }
+.cinta-rango { display: block; width: max-content; max-width: 100%; margin: 2px auto 0; padding: 3px 13px; text-align: center; font: 800 1.1rem/1.15 var(--f-display); word-spacing: .12em;
+  background: #6E3B1C; color: #FFF7E6; clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%, 7px 50%); }
+.cinta-rango[data-oro] { background: #F2C14E; color: #2A1A0E; }
+.taza .vapor { fill: none; stroke: var(--muted); stroke-width: 5; stroke-linecap: round; animation: vapor 2.4s ease-in-out infinite alternate; }
 @keyframes vapor { from { transform: translateY(4px); opacity: .45; } to { transform: translateY(-4px); opacity: 1; } }
 @media (max-width: 720px) {
   .inicio { position: relative; display: block; padding-top: max(24px, env(safe-area-inset-top)); }
@@ -109,8 +110,12 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
   .inicio h1 { font-size: clamp(2.45rem, 12vw, 3.75rem); margin-top: 12px; max-width: 80%; }
   .inicio .lema { font-size: 1.03rem; }
   .inicio-pegatinas { padding-right: clamp(80px, 29vw, 118px); }
-  .inicio-taza { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); width: clamp(76px, 27vw, 112px); pointer-events: none; }
+  .inicio-taza { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); width: clamp(92px, 29vw, 118px); pointer-events: none; }
+  .cinta-rango { font-size: .7rem; padding-inline: 10px; max-width: none; margin-inline: 50%; translate: -50% 0; }
 }
+
+/* En ordenador la columna es larga: la taza acompaña arriba en vez de quedar centrada, fuera de la vista */
+@media (min-width: 721px) { .inicio-taza { align-self: start; position: sticky; top: 12vh; } }
 
 /* ---------- Explorar ---------- */
 .app { max-width: 1320px; margin: 0 auto; display: grid; gap: 14px; overflow-anchor: none;
@@ -391,6 +396,16 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .inicio-promos { display: grid; gap: 10px; width: 100%; max-width: 520px; padding-top: 12px; border-top: 1px solid var(--line); }
 /* Solo para lectores de pantalla */
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Las seis tazas, en el perfil */
+.rangos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
+.cafetero .rangos li { justify-items: center; align-content: start; text-align: center; border: 0; padding: 8px 4px; border-radius: 14px; }
+.cafetero .rangos li[data-mia] { background: color-mix(in srgb, var(--butter) 30%, var(--surface)); }
+.cafetero .rangos li[data-falta] .taza { opacity: .38; filter: grayscale(.7); }
+.rangos .taza { width: 100%; max-width: 76px; height: 70px; }
+.rangos .vapor { animation: none; }
+.rangos b { font-size: .84rem; line-height: 1.2; }
+.rangos small { font-size: .78rem; }
 
 /* Catas: lo que hay en el molino, pasaporte y cuaderno */
 .molino { padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); font-size: .92rem; }

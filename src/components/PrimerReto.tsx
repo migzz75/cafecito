@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { usePuntos } from '../hooks/usePuntos';
+import type { MisPuntos } from '../lib/opiniones';
 
 /** Los mismos números que en mis_puntos() (supabase/catas.sql) */
 const META = 3, PREMIO = 50;
@@ -7,8 +7,7 @@ const CLAVE = 'cafecito:primer-reto';
 const oculto = () => { try { return localStorage.getItem(CLAVE) === 'visto'; } catch { return false; } };
 
 /** Reto para empezar: valorar tres cafeterías. Al completarlo se queda hasta que lo cierras */
-export function PrimerReto({ cuentaId, onEntrar, onValorar }: { cuentaId: string | null; onEntrar: () => void; onValorar: () => void }) {
-  const puntos = usePuntos(cuentaId);
+export function PrimerReto({ cuentaId, puntos, onEntrar, onValorar }: { cuentaId: string | null; puntos: MisPuntos | null; onEntrar: () => void; onValorar: () => void }) {
   const [cerrado, setCerrado] = useState(oculto);
   if (cerrado || (cuentaId && !puntos)) return null;
   const n = Math.min(META, puntos?.valoraciones ?? 0), hecho = n >= META;

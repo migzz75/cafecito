@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CIUDADES } from '../data/ciudades';
 import { Pasaporte } from './Pasaporte';
+import { TazaRango } from './TazaRango';
 import { TAGS } from '../data/etiquetas';
 import type { TagId } from '../data/tipos';
-import { categoria, mote } from '../lib/cafetero';
+import { categoria, CATEGORIAS, mote } from '../lib/cafetero';
 import { puntosCambiados, usePuntos } from '../hooks/usePuntos';
 import { backend, type MiValoracion } from '../lib/opiniones';
 import { olvidarVisitas, useVisitas } from '../lib/visitas';
@@ -57,6 +58,14 @@ export function PerfilCafetero({ id }: { id: string }) {
           <small>Valorar suma 10; decir el precio, 5; apuntar una cata, 15; visitar, 20; completar una lista, 150; tus tres primeras valoraciones, 50 más; y el reto del mes, 300. Si eres quien estrena la valoración, el precio, la visita o un café nuevo en el molino, 10 más cada vez.</small>
         </div>
       )}
+      {cat && <>
+        <h3>Tu taza</h3>
+        <p className="nota-gris">{cat.sig ? 'Gana un adorno con cada categoría.' : 'La tienes completa.'}</p>
+        <ul className="rangos">{CATEGORIAS.map((c, i) => (
+          <li key={c.nombre} data-mia={i === cat.rango || undefined} data-falta={i > cat.rango || undefined}>
+            <TazaRango rango={i} /><b>{c.nombre}</b><small>{i === cat.rango ? 'La tuya' : i < cat.rango ? 'Conseguida' : `${c.desde} puntos`}</small>
+          </li>))}</ul>
+      </>}
       <Pasaporte />
       <h3>Tus cafés</h3>
       {todo.length === 0 ? <p className="nota-gris">Aún no hay ninguno. Toca «Estoy aquí» en la ficha de una cafetería cuando estés en ella, o valórala.</p> : (

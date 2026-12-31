@@ -12,6 +12,9 @@ import { Articulos } from './Articulos';
 import { Nivel } from './Nivel';
 import { PrimerReto } from './PrimerReto';
 import { Promos } from './Promos';
+import { CintaRango, TazaRango } from './TazaRango';
+import { usePuntos } from '../hooks/usePuntos';
+import { categoria } from '../lib/cafetero';
 
 interface Props {
   ciudad: Ciudad;
@@ -43,6 +46,10 @@ interface Props {
 
 export function Inicio(p: Props) {
   const { ciudad } = p;
+  const cuentaId = p.cuenta?.google ? p.cuenta.id : null;
+  const puntos = usePuntos(cuentaId);
+  /* null: aún no se saben los puntos de la cuenta */
+  const rango = !cuentaId ? 0 : puntos ? categoria(puntos.puntos).rango : null;
   const conPrecio = ciudad.cafes.filter(c => c.precio).map(c => c.precio![0]);
   const desde = conPrecio.length ? Math.min(...conPrecio) : null;
   const cuenta = (tag: TagId) => ciudad.cafes.filter(c => c.tags.includes(tag)).length;
@@ -74,8 +81,8 @@ export function Inicio(p: Props) {
         </div>
 
         <div className="inicio-cafetero">
-          <Nivel cuenta={p.cuenta} onCuenta={p.onCuenta} />
-          <PrimerReto cuentaId={p.cuenta?.google ? p.cuenta.id : null} onEntrar={p.onCuenta} onValorar={p.onLista} />
+          <Nivel cuentaId={cuentaId} puntos={puntos} onCuenta={p.onCuenta} />
+          <PrimerReto cuentaId={cuentaId} puntos={puntos} onEntrar={p.onCuenta} onValorar={p.onLista} />
           <Articulos key={ciudad.id} parte="reto" ciudad={ciudad} conCuenta={!!p.cuenta?.google} onAbrir={p.onAbrirSitio} />
         </div>
 
@@ -123,26 +130,10 @@ export function Inicio(p: Props) {
         <p className="inicio-enlaces"><a className="enlace privacidad" href="cafes/">Todas las ciudades</a> <a className="enlace privacidad" href="privacidad.html">Privacidad</a></p>
       </div>
 
+      {/* Decorativa: el rango ya se lee en la tarjeta de nivel */}
       <div className="inicio-taza" aria-hidden="true">
-        <svg viewBox="0 0 200 200">
-          <defs>
-            <radialGradient id="inicio-crema" cx="50%" cy="46%" r="55%">
-              <stop offset="0" stopColor="#C98E5A" /><stop offset=".55" stopColor="#A86C3D" />
-              <stop offset=".88" stopColor="#7A4A27" /><stop offset="1" stopColor="#5A3419" />
-            </radialGradient>
-            <linearGradient id="inicio-borde" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#E9967A" /><stop offset=".35" stopColor="#A4492A" />
-              <stop offset=".65" stopColor="#5E2412" /><stop offset="1" stopColor="#C46A4A" />
-            </linearGradient>
-          </defs>
-          <path className="vapor" d="M76 34c-8-12 8-18 0-30M96 30c-8-12 8-18 0-30M116 34c-8-12 8-18 0-30" />
-          <path className="asa" d="M154 100h16a18 18 0 0 1 0 36h-16" stroke="url(#inicio-borde)" />
-          <circle cx="96" cy="118" r="64" fill="url(#inicio-borde)" />
-          <circle cx="96" cy="118" r="54" fill="url(#inicio-crema)" />
-          <circle cx="96" cy="118" r="54" fill="none" stroke="#3F2310" strokeOpacity=".5" strokeWidth="2.5" />
-          <path className="corazon" transform="translate(96 118) scale(.46) translate(-256 -265)"
-            d="M256 330c-40-26-70-52-70-86a34 34 0 0 1 70-14 34 34 0 0 1 70 14c0 34-30 60-70 86z" />
-        </svg>
+        <TazaRango rango={rango ?? 0} />
+        {rango !== null && <CintaRango rango={rango} />}
       </div>
     </main>
   );

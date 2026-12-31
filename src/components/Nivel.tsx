@@ -1,11 +1,8 @@
-import { usePuntos } from '../hooks/usePuntos';
 import { categoria, CATEGORIAS, mote } from '../lib/cafetero';
-import type { Cuenta } from '../lib/opiniones';
+import type { MisPuntos } from '../lib/opiniones';
 
 /** Tu nivel de cafetero en la portada; al tocarlo, tu perfil. Sin cuenta invita a entrar */
-export function Nivel({ cuenta, onCuenta }: { cuenta: Cuenta | null; onCuenta: () => void }) {
-  const id = cuenta?.google ? cuenta.id : null;
-  const puntos = usePuntos(id);
+export function Nivel({ cuentaId: id, puntos, onCuenta }: { cuentaId: string | null; puntos: MisPuntos | null; onCuenta: () => void }) {
   if (!id) return (
     <button className="nivel" onClick={onCuenta}>
       <b>{CATEGORIAS[0].nombre}</b>
