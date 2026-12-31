@@ -17,6 +17,7 @@ def horario(horas):
         tr = re.findall(r"(\d{1,2}:\d\d)\s*[–-]\s*(\d{1,2}:\d\d)", t)
         v[d] = ",".join(f"{a}-{b}" for a, b in tr) if tr else ("" if "Cerrado" in t else "0:00-24:00" if "24 horas" in t else None)
     if len(v) != 7: return None
+    v = {d: None if x and re.search(r"(^|,)[0-4]:\d\d-", x) and x != "0:00-24:00" else x for d, x in v.items()}  # abrir de madrugada: errata de la ficha
     fiesta = bool(raro)
     sem = [v[d] for d in DIAS[:4]]
     base = max((x for x in dict.fromkeys(sem) if x), key=lambda x: (sem.count(x), len(x)), default=None)  # en empate, la jornada más larga: las vísperas recortan
