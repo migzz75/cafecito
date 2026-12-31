@@ -14,3 +14,4 @@ Formato: fecha · ciudad · sitio · dentro/fuera · motivo.
 - 31 dic 2026 · Tudela · Trigo Dulce · fuera · «es feísimo»: el aspecto del local cuenta, aunque la nota sea buena.
 - 31 dic 2026 · ciudades pequeñas y pueblos · la mitad de reseñas (4,3 con 25; 4,6 con 15), misma nota → regla.
 - 31 dic 2026 · marcas de brunch con varios locales (Billy Brunch, Brunchit, EatMyTrip, Brunch & Cake, Miam…) · dentro, todos sus locales, con el campo `marca` → regla.
+- 31 dic 2026 · muy conocidos con 4,0-4,2 y más de 1.000 reseñas (Catlove, Bølge, Floco, Wanderlust…) · dentro si encajan con gente joven → regla.
