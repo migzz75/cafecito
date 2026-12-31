@@ -49,5 +49,12 @@ export const lugo: Ciudad = {
       descripcion: "Desayuno estupendo a precio muy competente. Pide: las tortitas o la tostada de queso crema y pavo. Para arrancar en la Mariña.",
       tags: ["brunch", "bolleria"],
     },
+    {
+      id: "lento-ribadeo", nombre: "Lento", zona: "Ribadeo", direccion: "Rúa Ramón González, 2",
+      precio: null, fuente: "web", ll: [43.5372138,-7.0432415], google: [4.6,16],
+      horario: ["", "9:00-15:00,17:30-19:30", "9:00-15:00,17:30-19:30", "9:00-15:00,17:30-19:30", "9:00-15:00,17:30-19:30", "9:00-15:00,17:30-19:30", "9:00-15:00"],
+      descripcion: "Dulces de familia para tomarse con calma. Pide: el rollo de canela, espectacular, o el brownie. Para antes de As Catedrais.",
+      tags: ["especialidad", "canela", "bolleria"],
+    },
   ],
 };

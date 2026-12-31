@@ -57,5 +57,12 @@ export const ourense: Ciudad = {
       descripcion: "Café buenísimo y bizcochos caseros. Pide: una tosta o un bizcocho con matcha. Para la parada en la capital del Ribeiro.",
       tags: ["especialidad", "matcha", "bolleria"],
     },
+    {
+      id: "zapateria-abuelo", nombre: "La Zapatería del Abuelo", zona: "Ourense", direccion: "Rúa da Paz, 2",
+      precio: null, fuente: "web", ll: [42.3368043,-7.8636484], google: [4.3,1402],
+      horario: ["9:00-22:00", "9:00-22:00", "9:00-22:00", "9:00-22:00", "9:00-2:00", "9:30-2:00", "9:30-22:00"],
+      descripcion: "Súper cool, en pleno casco antiguo. Pide: un bagel, un gofre o la tosta de salmón; hay sin gluten. Para el desayuno con más estilo de Ourense.",
+      tags: ["brunch", "singluten", "insta"],
+    },
   ],
 };

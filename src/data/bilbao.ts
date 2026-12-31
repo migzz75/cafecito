@@ -238,5 +238,12 @@ export const bilbao: Ciudad = {
       descripcion: "Decoración que llama la atención y ambiente tranquilo. Pide: el matcha con jazmín, una cookie o el bollo de mantequilla. Para después del Guggenheim.",
       tags: ["especialidad", "matcha", "cookies", "bolleria", "insta"],
     },
+    {
+      id: "itaki", nombre: "Itaki", zona: "Indautxu", direccion: "Gregorio de la Revilla Zumarkalea, 13",
+      precio: null, fuente: "web", ll: [43.26199,-2.9397678], google: [4.8,206],
+      horario: ["10:00-21:45", "10:00-21:45", null, null, null, "10:00-21:45", "10:00-21:45"],
+      descripcion: "El açaí más querido de Bilbao, hecho con cariño. Pide: el bowl con fruta y granola. Para la merienda sana.",
+      tags: ["vegano"],
+    },
   ],
 };

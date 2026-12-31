@@ -48,5 +48,13 @@ export const penedes: Ciudad = {
       descripcion: "Tostador que da talleres de espresso y latte art. Pide: una degustación. Para aprender a hacer dibujos en la espuma.",
       tags: ["especialidad"],
     },
+    {
+      id: "es-massa", nombre: "És Massa", zona: "Vilafranca del Penedès", direccion: "Carrer del Mestre Josep Recasens, 34",
+      precio: null, fuente: "web", ll: [41.3411361,1.6949679], google: [4.8,96],
+      instagram: "es.massa",
+      horario: ["7:30-14:00,16:00-20:30", "7:30-14:00,16:00-21:00", "7:30-14:00,16:00-21:00", "7:30-14:00,16:00-21:00", "7:30-14:00,16:00-23:00", "8:00-14:30,19:00-23:00", ""],
+      descripcion: "Bollería que hace honor al nombre. Pide: la ensaimada o el rollo de canela. Para el desayuno dulce de Vilafranca.",
+      tags: ["canela", "bolleria"],
+    },
   ],
 };

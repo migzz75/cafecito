@@ -214,5 +214,13 @@ export const valles: Ciudad = {
       descripcion: "Casera, con juegos y muchísimo mimo. Pide: una galleta o lo que haya salido del horno. Para una tarde de partida en el Bages.",
       tags: ["bolleria", "cookies", "insta"],
     },
+    {
+      id: "la-pasti", nombre: "La Pasti", zona: "Sabadell", direccion: "Carrer de la Rosa, 3",
+      precio: null, fuente: "web", ll: [41.5472981,2.108352], google: [4.3,117],
+      instagram: "lapasti_",
+      horario: ["", "9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-20:30"],
+      descripcion: "Cruasanes que llenan un montón y salen genial en Instagram. Pide: el de pistacho, el de Kinder o el rollo de canela. Para merendar sin cenar.",
+      tags: ["bolleria", "canela", "matcha", "insta"],
+    },
   ],
 };

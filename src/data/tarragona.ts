@@ -111,5 +111,12 @@ export const tarragona: Ciudad = {
       descripcion: "Facturas argentinas de verdad. Pide: las medialunas, el alfajor de maicena o la cremona. Para el desayuno porteño.",
       tags: ["bolleria"],
     },
+    {
+      id: "veggiesseria", nombre: "La Veggiesseria", zona: "Tarragona", direccion: "Carrer Rovira i Virgili, 44",
+      precio: null, fuente: "web", ll: [41.1224636,1.2517744], google: [4.9,202],
+      horario: [null, null, null, "9:00-13:30", null, "9:00-13:30", "9:00-13:30"],
+      descripcion: "Pastelería vegana, sin mantequilla, huevo ni leche. Pide: la tarta Sacher o el cruasán. Para ir con tu perrito y sin remordimientos.",
+      tags: ["vegano", "bolleria", "singluten"],
+    },
   ],
 };

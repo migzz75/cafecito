@@ -11,7 +11,7 @@ export const tenerifesur: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [28.2226,-16.6845],
   zoom: 9.4,
-  bbox: { n: 28.43, s: 28.021, w: -16.856, e: -16.513 },
+  bbox: { n: 28.43, s: 28.021, w: -16.856, e: -16.51 },
   cafes: [
     {
       id: "kaldi-playa-sanjuan", nombre: "Kaldi", zona: "Playa San Juan", direccion: "Av. Juan Carlos I",
@@ -200,6 +200,13 @@ export const tenerifesur: Ciudad = {
       horario: ["8:00-18:00", "8:00-18:00", "8:00-18:00", "8:00-18:00", "8:00-18:00", "8:00-18:00", "8:00-18:00"],
       descripcion: "Tostador con cocina italiana. Pide: un café de la casa con focaccia o un pastel. Para la parada junto al puerto pesquero.",
       tags: ["especialidad", "bolleria"],
+    },
+    {
+      id: "capricho-orotava", nombre: "Capricho", zona: "La Orotava", direccion: "C. Nicolás de Ponte, 6",
+      precio: null, fuente: "web", ll: [28.3888361,-16.5250257], google: [4.3,258],
+      horario: ["9:00-18:00", "9:00-18:00", null, "9:00-18:00", null, "9:00-18:00", "9:00-16:00"],
+      descripcion: "Pequeña, acogedora y con mano italiana. Pide: la focaccia de burrata o el cruasán de pistacho. Para el paseo por La Orotava.",
+      tags: ["brunch", "bolleria"],
     },
   ],
 };

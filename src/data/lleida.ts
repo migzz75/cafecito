@@ -49,5 +49,13 @@ export const lleida: Ciudad = {
       descripcion: "Café y bicis, y un buen sitio para sacar el portátil. Pide: un café y enchúfate. Para trabajar de paso por Balaguer.",
       tags: ["portatil"],
     },
+    {
+      id: "aurea-tarrega", nombre: "Àurea", zona: "Tàrrega", direccion: "Plaça Major, 4",
+      precio: null, fuente: "web", ll: [41.6466795,1.1395704], google: [4.8,42],
+      instagram: "aurea_cafedespecialitat",
+      horario: ["", "9:00-13:00,16:30-20:00", "9:00-13:00,16:30-20:00", "9:00-13:00,16:30-20:00", "9:00-13:00,16:30-20:00", "9:30-13:00", "9:30-13:00"],
+      descripcion: "Café buenísimo y pequeños detalles cuidados. Pide: las medialunas o el alfajor con tu café. Para la parada en Tàrrega.",
+      tags: ["especialidad", "bolleria"],
+    },
   ],
 };
