@@ -423,3 +423,6 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 - El Café de las Monjas (3,9), Central Perks (4,2), Santo Café (3,5), Mutelot (4,2), Borinquen (4,1): por debajo del listón normal.
 - Mauna: pokes. Cafetería Zocodover: platos combinados. Neri's, La Villa, Cafetería París, Aroma: barrio, encaje joven flojo.
 - Maydan (15 reseñas), Edén (11), Coffee Uni (2): nuevos y con pocas reseñas; mirar más adelante.
+
+## Tudela (diciembre de 2026)
+- Trigo Dulce (tres locales; Ctra. Corella 4,0 con 1.063): bollería y pinchos, y el usuario lo descarta por el local, feo en las fotos.
