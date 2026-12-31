@@ -11,7 +11,7 @@ export const costablanca: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [38.6764,-0.0241],
   zoom: 9.5,
-  bbox: { n: 38.858, s: 38.495, w: -0.247, e: 0.204 },
+  bbox: { n: 38.858, s: 38.494, w: -0.489, e: 0.204 },
   cafes: [
     {
       id: "sorbos-xabia", nombre: "Sorbos", zona: "Xàbia", direccion: "Carrer Príncep d'Astúries, 21",
@@ -190,6 +190,49 @@ export const costablanca: Ciudad = {
       horario: ["9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", ""],
       descripcion: "Desayuno cien por cien vegetal, también en Calp. Pide: un bowl de açaí o un smoothie. Para comer sano cerca del mar.",
       tags: ["vegano", "matcha", "brunch"],
+    },
+    {
+      id: "vante-benidorm", nombre: "Vante", zona: "Benidorm", direccion: "Av. de Estocolmo, 4",
+      precio: null, fuente: "web", ll: [38.5341928,-0.1063804], google: [4.9,309],
+      horario: ["8:00-16:00", "8:00-16:00", "8:00-16:00", "8:00-16:00", "8:00-16:00", "8:00-16:00", "8:00-16:00"],
+      descripcion: "Muy bonita y con terraza cerca de la playa. Pide: la tostada de burrata, el rösti o el brioche. Para el brunch con estilo de Benidorm.",
+      tags: ["especialidad", "brunch", "terraza", "insta"],
+    },
+    {
+      id: "brunch-box", nombre: "The Brunch Box", zona: "Benidorm", direccion: "Av. del Mediterráneo, 47",
+      precio: null, fuente: "web", ll: [38.5360265,-0.1110013], google: [4.6,1769],
+      horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", null, "9:00-16:00", "9:00-16:00"],
+      descripcion: "Brunch espectacular y servicio muy amable. Pide: los benedictinos o el pollo con gofres. Para ir con mucha hambre.",
+      tags: ["brunch"],
+    },
+    {
+      id: "tescafes", nombre: "Tescafés", zona: "Xàbia", direccion: "Calle virgen de los ángeles, 07",
+      precio: null, fuente: "web", ll: [38.7906067,0.163112], google: [5.0,178],
+      horario: ["9:00-13:30,15:30-19:00", "9:00-13:30,15:30-19:00", "9:00-13:30,15:30-19:00", "9:00-13:30,15:30-19:00", "9:00-13:30,15:30-19:00", "9:00-14:30", ""],
+      descripcion: "Espacio precioso con buena música. Pide: el chocolate caliente, una crep o un matcha con hojaldre. Para la tarde de invierno en Jávea.",
+      tags: ["especialidad", "matcha", "bolleria", "insta"],
+    },
+    {
+      id: "kefi-xabia", nombre: "Kefi", zona: "Xàbia", direccion: "Av. dels Furs, 39",
+      precio: null, fuente: "web", ll: [38.7915945,0.1777583], google: [4.5,527],
+      instagram: "kefi_cafe",
+      horario: ["9:00-17:00", "9:00-17:00", "", "9:00-17:00", "9:00-17:00", "9:00-17:00", "9:00-15:00"],
+      descripcion: "Limpio, organizado y con terraza. Pide: un açaí, un wrap o un matcha; hay vegano. Para el desayuno sano.",
+      tags: ["brunch", "matcha", "vegano", "terraza"],
+    },
+    {
+      id: "monte-vila", nombre: "Monte", zona: "La Vila Joiosa", direccion: "Carrer Major, 15",
+      precio: null, fuente: "web", ll: [38.5056384,-0.2330152], google: [4.8,380],
+      horario: ["9:00-21:30", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-21:30", "9:00-21:30"],
+      descripcion: "Música, ambiente y platos vegetarianos. Pide: el banana bread, una bruschetta o la tortilla. Para el brunch de La Vila; mejor con reserva en festivo.",
+      tags: ["brunch", "vegano"],
+    },
+    {
+      id: "bienquerida-alcoi", nombre: "La Bienquerida", zona: "Alcoi", direccion: "C/ Mossèn Torregrosa, 4",
+      precio: null, fuente: "web", ll: [38.6977751,-0.4742931], google: [4.8,127],
+      horario: ["7:30-13:00", "", "7:30-13:00,17:00-19:30", "7:30-13:00,16:30-19:30", "7:30-13:00,16:30-19:30", "9:00-13:00,16:30-19:30", "9:00-13:00"],
+      descripcion: "La lleva una pareja joven con muchas ganas. Pide: la tostada en pan de aceitunas con café de especialidad. Para estrenar plan en Alcoi.",
+      tags: ["especialidad", "brunch", "insta"],
     },
   ],
 };

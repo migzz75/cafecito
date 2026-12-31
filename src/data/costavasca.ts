@@ -11,7 +11,7 @@ export const costavasca: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [43.3249,-1.9857],
   zoom: 9.7,
-  bbox: { n: 43.377, s: 43.273, w: -2.191, e: -1.78 },
+  bbox: { n: 43.377, s: 43.124, w: -2.191, e: -1.777 },
   cafes: [
     {
       id: "kafe-native", nombre: "Kafe Native", zona: "Zarautz", direccion: "Kale Nagusia, 27",
@@ -40,6 +40,22 @@ export const costavasca: Ciudad = {
       horario: ["", "8:00-14:00", "8:00-14:00", "8:00-14:00", "8:00-14:00", "8:00-14:00", "8:00-14:00"],
       descripcion: "Bollería increíble servida por chicas majísimas. Pide: el monkey bread, el cruasán o el brioche de pistacho. Para el paseo por la parte vieja.",
       tags: ["bolleria", "especialidad"],
+    },
+    {
+      id: "niko-hondarribia", nombre: "Niko", zona: "Hondarribia", direccion: "Arma Plaza, 6 Bajo",
+      precio: null, fuente: "web", ll: [43.3633335,-1.7917042], google: [4.9,54],
+      instagram: "niko.kafe",
+      horario: ["8:00-21:00", "8:00-21:00", "8:00-21:00", "8:00-21:00", "8:00-21:00", "8:00-21:00", "8:00-21:00"],
+      descripcion: "Diseño, terraza y materia prima de la buena. Pide: el brioche con huevos y queso o un matcha. Para el desayuno top de Hondarribia.",
+      tags: ["especialidad", "matcha", "brunch", "terraza", "insta"],
+    },
+    {
+      id: "neder-tolosa", nombre: "Neder", zona: "Tolosa", direccion: "Laskoain Kalea, 3",
+      precio: null, fuente: "web", ll: [43.1357582,-2.074374], google: [4.8,88],
+      instagram: "neder.tolosa",
+      horario: ["7:30-13:30,16:30-20:00", "7:30-13:30,16:30-20:00", null, null, null, "8:30-13:30", "8:30-13:30"],
+      descripcion: "La cafetería que le faltaba al centro de Tolosa, con terraza. Pide: un açaí, un bizcocho o un helado. Para el sábado de mercado.",
+      tags: ["brunch", "bolleria", "terraza"],
     },
   ],
 };

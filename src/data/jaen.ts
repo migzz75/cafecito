@@ -11,7 +11,7 @@ export const jaen: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [37.9337,-3.7117],
   zoom: 9.5,
-  bbox: { n: 38.111, s: 37.757, w: -3.804, e: -3.619 },
+  bbox: { n: 38.111, s: 37.757, w: -3.804, e: -3.354 },
   cafes: [
     {
       id: "concept-jaen", nombre: "Cøncept Lab", zona: "Jaén", direccion: "P.º de España, 12",
@@ -34,6 +34,13 @@ export const jaen: Ciudad = {
       horario: ["8:00-13:00,15:30-21:00", "8:00-13:00,15:30-21:00", "8:00-13:00,15:30-21:00", "8:00-13:00,15:30-21:00", "8:00-13:00,15:30-21:00", "9:00-13:00,15:30-21:00", "9:00-13:00,15:30-21:00"],
       descripcion: "Un sueño para celíacos: pan, galletas y tartas sin gluten. Pide: la red velvet, un cupcake o un gofre. Para merendar todos lo mismo.",
       tags: ["singluten", "bolleria", "cookies"],
+    },
+    {
+      id: "coffee-garden-ubeda", nombre: "Coffee Garden", zona: "Úbeda", direccion: "C. Real, 46",
+      precio: null, fuente: "web", ll: [38.0092948,-3.3689722], google: [4.5,567],
+      horario: ["7:30-13:00,15:30-20:30", "7:30-13:00,15:30-20:30", "7:30-13:00,15:30-20:30", "7:30-13:00,15:30-20:30", "7:30-13:00,15:30-20:30", "8:00-14:00,15:30-20:30", "8:00-14:00,15:30-20:30"],
+      descripcion: "Patio bonito en ciudad renacentista; también es vermutería. Pide: el ochío o un dulce. Para desayunar entre palacios.",
+      tags: ["brunch", "singluten", "bolleria"],
     },
   ],
 };

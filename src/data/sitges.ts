@@ -11,7 +11,7 @@ export const sitges: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [41.2842,1.8396],
   zoom: 10.1,
-  bbox: { n: 41.358, s: 41.21, w: 1.68, e: 2.004 },
+  bbox: { n: 41.358, s: 41.205, w: 1.68, e: 2.004 },
   cafes: [
     {
       id: "anouk-castelldefels", nombre: "Anouk", zona: "Castelldefels", direccion: "Av. dels Banys, 33",
@@ -135,6 +135,34 @@ export const sitges: Ciudad = {
       horario: ["10:00-17:30", "10:00-17:30", null, null, null, "10:00-17:30", ""],
       descripcion: "Tortitas y gofres con muy buena mano. Pide: los pancakes, un açaí o un batido. Para salir rodando y feliz.",
       tags: ["brunch", "matcha"],
+    },
+    {
+      id: "narciso-sitges", nombre: "Narciso", zona: "Sitges", direccion: "Av. Camí de la Fita, 32",
+      precio: null, fuente: "web", ll: [41.2419876,1.8109204], google: [5.0,106],
+      horario: ["8:00-13:00,16:00-20:00", "8:00-13:00,16:00-20:00", "8:00-13:00,16:00-20:00", "8:00-13:00,16:00-20:00", null, "8:30-13:30", "8:30-13:30"],
+      descripcion: "Pequeña, mona y con repostería argentina. Pide: la tarta de ricota, la pastafrola o un alfajor. Para la merienda con encanto.",
+      tags: ["bolleria", "insta"],
+    },
+    {
+      id: "caprice", nombre: "Caprice", zona: "Castelldefels", direccion: "Carrer de Narcís Monturiol, 1",
+      precio: null, fuente: "web", ll: [41.2852781,1.9852709], google: [4.7,212],
+      horario: ["6:00-21:00", "6:00-21:00", "6:00-21:00", "6:00-21:00", "6:00-21:00", "7:00-14:00,16:30-21:00", "7:00-21:00"],
+      descripcion: "Obrador tranquilo y algo apartado del centro. Pide: el éclair o el cruasán de pistacho. Para desayunar sin bullicio.",
+      tags: ["bolleria", "tranquilo"],
+    },
+    {
+      id: "mojo-surf", nombre: "Mojo", zona: "Castelldefels", direccion: "Av. República Argentina, 15",
+      precio: null, fuente: "web", ll: [41.2666622,1.9567517], google: [4.9,390],
+      horario: ["9:00-17:00", "9:00-17:00", null, null, null, "9:00-17:00", "9:00-17:00"],
+      descripcion: "Brunch, bar y tienda de surf con muy buen rollo. Pide: algo para la terraza después de la clase. Para vivir el Castelldefels playero.",
+      tags: ["brunch", "terraza"],
+    },
+    {
+      id: "tarta-turquesa", nombre: "Tarta Turquesa", zona: "Vilanova i la Geltrú", direccion: "Carrer de Pere Jacas, 8B",
+      precio: null, fuente: "web", ll: [41.2169286,1.7252054], google: [4.7,320],
+      instagram: "tartaturquesa",
+      descripcion: "Pastelería pequeña y muy bien decorada, con terraza. Pide: la red velvet, la carrot cake o un cupcake. Para celebrar cualquier martes.",
+      tags: ["bolleria", "terraza", "insta"],
     },
   ],
 };

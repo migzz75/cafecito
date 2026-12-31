@@ -11,7 +11,7 @@ export const costabrava: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [41.9678,2.9602],
   zoom: 8.6,
-  bbox: { n: 42.28, s: 41.656, w: 2.737, e: 3.19 },
+  bbox: { n: 42.285, s: 41.656, w: 2.737, e: 3.19 },
   cafes: [
     {
       id: "la-menuda-banyoles", nombre: "La Menuda", zona: "Banyoles", direccion: "Passeig de la Generalitat, 22",
@@ -112,6 +112,20 @@ export const costabrava: Ciudad = {
       horario: ["9:00-14:00", "9:00-14:00", "9:00-14:00", "9:00-14:00", "9:00-14:00", "8:00-17:00", "8:00-17:00"],
       descripcion: "Estético, con coworking y clases de yoga. Pide: un matcha con avena o un bikini. Para trabajar un rato cerca del mar.",
       tags: ["especialidad", "matcha", "avena", "portatil", "insta"],
+    },
+    {
+      id: "paronella", nombre: "Paronella House", zona: "Figueres", direccion: "carrer Calçada de Tapís, 40",
+      precio: null, fuente: "web", ll: [42.2731774,2.9639806], google: [4.9,56],
+      horario: ["8:30-19:00", "8:30-19:00", null, "8:30-19:00", null, "8:30-14:00,16:00-19:00", ""],
+      descripcion: "Precioso, pequeño y con muchísimo encanto. Pide: una tostada con un matcha. Para el café bonito cerca de Dalí.",
+      tags: ["especialidad", "matcha", "insta"],
+    },
+    {
+      id: "cafe-dlu", nombre: "Café d'Lu", zona: "Figueres", direccion: "Carrer Muntaner, 9",
+      precio: null, fuente: "web", ll: [42.2636563,2.9629982], google: [5.0,82],
+      horario: ["7:00-19:30", "7:00-19:30", null, "7:00-19:30", null, "8:00-13:30", "9:00-13:30"],
+      descripcion: "Tranquilo y con sabor a Colombia. Pide: los pandebonos, una arepa o un matcha latte. Para un desayuno con mimo.",
+      tags: ["matcha", "bolleria", "tranquilo"],
     },
   ],
 };

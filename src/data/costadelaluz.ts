@@ -11,7 +11,7 @@ export const costadelaluz: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [36.0996,-5.8092],
   zoom: 9.6,
-  bbox: { n: 36.198, s: 36.001, w: -6.026, e: -5.592 },
+  bbox: { n: 36.435, s: 36.001, w: -6.194, e: -5.59 },
   cafes: [
     {
       id: "numero-c", nombre: "Número C", zona: "Tarifa", direccion: "Juan Trejo, 7",
@@ -40,6 +40,27 @@ export const costadelaluz: Ciudad = {
       horario: ["9:00-14:00", "9:00-14:00", "9:00-14:00", "9:00-14:00", "9:00-14:00", "9:00-14:00", "9:00-14:00"],
       descripcion: "Platos veganos y presentación bonita. Pide: un açaí, un smoothie o una tosta. Para el desayuno sano de Tarifa.",
       tags: ["brunch", "vegano"],
+    },
+    {
+      id: "cafe-azul", nombre: "Café Azul", zona: "Tarifa", direccion: "C. Batalla del Salado, 8",
+      precio: null, fuente: "web", ll: [36.0146866,-5.6047916], google: [4.7,1634],
+      horario: ["8:30-13:45", "8:30-13:45", "8:30-13:45", "8:30-13:45", "8:30-13:45", "8:30-13:45", "8:30-13:45"],
+      descripcion: "Encantador, con patio y años de fama. Pide: el muesli, una crep o el mollete; hay pan sin gluten. Para el desayuno clásico de Tarifa.",
+      tags: ["brunch", "singluten", "insta"],
+    },
+    {
+      id: "el-sorbito", nombre: "El Sorbito", zona: "Chiclana", direccion: "Ctra. de la Barrosa",
+      precio: null, fuente: "web", ll: [36.369929,-6.1793836], google: [4.7,249],
+      horario: ["9:00-13:00", null, null, null, null, "9:00-13:30,16:30-20:00", "9:00-13:30,16:30-20:00"],
+      descripcion: "Merienda para golosos y para fitness. Pide: la tarta de queso, un açaí o el mollete. Para ir en pareja.",
+      tags: ["tartaqueso", "brunch"],
+    },
+    {
+      id: "bongout", nombre: "Bongout", zona: "Chiclana", direccion: "C. Mendizábal, 15",
+      precio: null, fuente: "web", ll: [36.4230267,-6.1448178], google: [5.0,54],
+      horario: ["8:00-13:30,16:30-20:30", "8:00-13:30,16:30-20:30", "8:00-13:30,16:30-20:30", "8:00-13:30,16:30-20:30", "8:00-13:30,16:30-20:30", "9:00-13:30,17:00-20:30", "9:00-13:30,17:00-20:30"],
+      descripcion: "Café fantástico y tartas de caerse de espaldas. Pide: la de queso payoyo. Para la mejor merienda de Chiclana.",
+      tags: ["especialidad", "tartaqueso", "bolleria"],
     },
   ],
 };

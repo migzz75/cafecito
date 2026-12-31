@@ -56,5 +56,20 @@ export const torrevieja: Ciudad = {
       descripcion: "La versión para llevar de Maíto, bonita y sin ruido. Pide: un matcha o el banana bread. Para el paseo junto al mar.",
       tags: ["especialidad", "matcha", "insta", "tranquilo"],
     },
+    {
+      id: "destino-matcha", nombre: "Destino Matcha", zona: "Torrevieja", direccion: "C. Joaquín Chapaprieta, 6",
+      precio: null, fuente: "web", ll: [37.976593,-0.6808415], google: [5.0,38],
+      horario: ["9:00-13:30,16:00-19:00", "9:00-13:30,16:00-19:00", "9:00-13:30,16:00-19:00", null, null, "", ""],
+      descripcion: "El nombre lo dice todo: matchas de mil maneras. Pide: el que no hayas probado y una cookie de pistacho. Para matcha lovers.",
+      tags: ["matcha", "cookies", "insta", "iced"],
+    },
+    {
+      id: "bendita", nombre: "Bendita", zona: "Torrevieja", direccion: "C. Caballero de Rodas, 35",
+      precio: null, fuente: "web", ll: [37.9779671,-0.6821235], google: [5.0,165],
+      instagram: "benditacafeteria",
+      horario: ["9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-20:00"],
+      descripcion: "Merienda argentina y atención sobresaliente. Pide: el alfajor de maicena o algo con dulce de leche. Para que Soledad te cuide.",
+      tags: ["bolleria"],
+    },
   ],
 };

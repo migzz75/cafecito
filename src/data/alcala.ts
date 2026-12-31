@@ -11,7 +11,7 @@ export const alcala: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [40.4915,-3.3516],
   zoom: 13.1,
-  bbox: { n: 40.514, s: 40.469, w: -3.385, e: -3.319 },
+  bbox: { n: 40.514, s: 40.467, w: -3.386, e: -3.319 },
   cafes: [
     {
       id: "refuge-alcala", nombre: "Refuge", zona: "Alcalá de Henares", direccion: "Pl. Santos Niños, 5",
@@ -56,6 +56,22 @@ export const alcala: Ciudad = {
       horario: ["9:00-22:00", "9:00-22:00", null, null, null, "9:00-22:00", "9:00-22:00"],
       descripcion: "Nuevo y volcado en los rollos de canela. Pide: el clásico, el de pistacho o el de caramelo salado. Para el antojo de la tarde.",
       tags: ["canela", "bolleria"],
+    },
+    {
+      id: "araninfa", nombre: "Araninfa's", zona: "Alcalá de Henares", direccion: "C. Libreros, 38",
+      precio: null, fuente: "web", ll: [40.4842367,-3.3619156], google: [4.6,152],
+      instagram: "araninfas",
+      horario: ["8:00-13:30,15:30-20:30", "8:00-13:30,15:30-20:30", null, "8:00-13:30,15:30-20:30", null, "8:30-14:00,15:30-20:30", "8:30-14:00,15:30-20:30"],
+      descripcion: "Terraza para el paseo temprano por Alcalá. Pide: una porción de tarta con té blanco. Para la merienda de clásico; las tartas se pagan.",
+      tags: ["bolleria", "terraza"],
+    },
+    {
+      id: "bartolo-postigo", nombre: "Bartolo Postigo", zona: "Alcalá de Henares", direccion: "C. Postigo, 1-3",
+      precio: null, fuente: "web", ll: [40.4793243,-3.3709382], google: [4.9,136],
+      marca: "Bartolo",
+      horario: ["8:30-13:30,16:00-20:00", "8:30-13:30,16:00-20:00", null, null, null, "9:00-14:00,16:00-20:00", "9:00-14:00,16:00-20:00"],
+      descripcion: "El tercer Bartolo, sitio de confianza de medio Alcalá. Pide: los benedictinos, el pastrami o el bizcocho de zanahoria. Para el brunch del finde.",
+      tags: ["especialidad", "brunch"],
     },
   ],
 };

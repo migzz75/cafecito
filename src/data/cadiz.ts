@@ -149,5 +149,12 @@ export const cadiz: Ciudad = {
       descripcion: "Desayuno neoyorquino en El Puerto. Pide: el burrito de desayuno o un frappé. Para la mañana de después.",
       tags: ["brunch", "matcha", "iced"],
     },
+    {
+      id: "tintico-puerto", nombre: "Tintico", zona: "El Puerto de Santa María", direccion: "C. Pedro Muñoz Seca, 13",
+      precio: null, fuente: "web", ll: [36.5991295,-6.2265115], google: [4.8,463],
+      horario: ["10:00-14:00,16:00-20:00", "10:30-14:00,16:00-20:00", "16:00-19:45", "10:00-13:30,16:00-20:00", "", "10:00-14:00,15:00-20:30", "10:00-14:00,15:00-20:00"],
+      descripcion: "Vitrina que deja con la boca abierta. Pide: un donut, un cruasán relleno o un gofre. Para después de la playa.",
+      tags: ["bolleria"],
+    },
   ],
 };

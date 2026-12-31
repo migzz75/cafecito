@@ -11,7 +11,7 @@ export const riasbaixas: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [42.2702,-8.7544],
   zoom: 9.1,
-  bbox: { n: 42.506, s: 42.035, w: -8.879, e: -8.63 },
+  bbox: { n: 42.506, s: 42.035, w: -8.879, e: -8.626 },
   cafes: [
     {
       id: "hi-coffee-pontevedra", nombre: "Hi Coffee", zona: "Pontevedra", direccion: "Rúa Michelena, 9",
@@ -63,6 +63,20 @@ export const riasbaixas: Ciudad = {
       horario: ["6:45-14:00", null, "6:45-14:00", "6:45-14:00", null, "8:00-14:30", "8:00-14:30"],
       descripcion: "Tostas deliciosas y café impresionante entre viñedos y playas. Pide: la de salmón marinado o las tortitas con fruta. Para el brunch del Salnés.",
       tags: ["brunch", "especialidad"],
+    },
+    {
+      id: "marianne-pontevedra", nombre: "Marianne", zona: "Pontevedra", direccion: "Rúa San Pedro Alcántara, 3",
+      precio: null, fuente: "web", ll: [42.4266374,-8.6415182], google: [4.7,123],
+      horario: ["8:15-18:00", "8:15-18:00", "8:15-18:00", "8:15-18:00", "8:15-18:00", "9:00-14:30", ""],
+      descripcion: "Acogedor, tranquilo y con trato de familia. Pide: la tosta de aguacate o un gofre. Para desayunar con tu mascota.",
+      tags: ["brunch", "tranquilo"],
+    },
+    {
+      id: "meu-pontevedra", nombre: "MEU", zona: "Pontevedra", direccion: "Rúa Rouco, 10",
+      precio: null, fuente: "web", ll: [42.4310643,-8.641418], google: [4.9,46],
+      horario: ["8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00", "9:00-21:00", "9:30-14:30"],
+      descripcion: "Pequeñito y siempre lleno, por algo será. Pide: la tarta de queso o el bizcocho. Para la merienda casera.",
+      tags: ["tartaqueso", "bolleria"],
     },
   ],
 };

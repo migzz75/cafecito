@@ -11,7 +11,7 @@ export const lanzarote: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [28.9306,-13.6586],
   zoom: 9.8,
-  bbox: { n: 29.011, s: 28.851, w: -13.844, e: -13.474 },
+  bbox: { n: 29.014, s: 28.851, w: -13.844, e: -13.471 },
   cafes: [
     {
       id: "oppa-lanzarote", nombre: "Oppa", zona: "Costa Teguise", direccion: "Av. de las Islas Canarias, 3",
@@ -138,6 +138,41 @@ export const lanzarote: Ciudad = {
       horario: ["9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30"],
       descripcion: "Comida fresca y sana, con mucho vegano. Pide: un poke, un açaí o las tortitas. Para compensar los excesos de las vacaciones.",
       tags: ["vegano", "brunch"],
+    },
+    {
+      id: "maruka", nombre: "Maruka", zona: "Costa Teguise", direccion: "Av. de las Islas Canarias",
+      precio: null, fuente: "web", ll: [28.9977209,-13.4920733], google: [4.5,151],
+      horario: ["8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00"],
+      descripcion: "Encantador y con toque canario. Pide: el açaí con gofio o un matcha. Para dar diez estrellas, dicen.",
+      tags: ["matcha", "brunch"],
+    },
+    {
+      id: "bonbon-teguise", nombre: "Bonbon", zona: "Costa Teguise", direccion: "Av. de las Islas Canarias, 15",
+      precio: null, fuente: "web", ll: [29.0018923,-13.4860316], google: [4.6,1759],
+      horario: ["9:00-17:00", "9:00-17:00", null, null, null, "9:00-17:00", "9:00-17:00"],
+      descripcion: "Platos que salen preciosos y mucho vegano. Pide: la crep de Nutella o un açaí. Para el brunch de domingo.",
+      tags: ["brunch", "vegano", "insta"],
+    },
+    {
+      id: "bella-mia", nombre: "Bella Mia", zona: "Tías", direccion: "Av. Central, 83",
+      precio: null, fuente: "web", ll: [28.9549492,-13.6556764], google: [4.9,354],
+      horario: [null, "9:00-19:00", null, null, null, "9:00-19:00", "9:00-19:00"],
+      descripcion: "Heladería italiana que también da desayunos. Pide: el helado de pistacho, el cannolo o la focaccia vegana. Para la tarde de calor.",
+      tags: ["vegano", "bolleria"],
+    },
+    {
+      id: "munchys", nombre: "Munchys", zona: "Arrecife", direccion: "C. Triana, 91",
+      precio: null, fuente: "web", ll: [28.9617907,-13.5577388], google: [4.8,137],
+      horario: ["8:00-16:00", "8:00-16:00", "8:00-16:00", "8:00-16:00", "8:00-16:00", "", ""],
+      descripcion: "Tranquilo, con juegos y desayunos riquísimos. Pide: el burrito, el brownie o la limonada. Para echar una partida.",
+      tags: ["brunch", "tartaqueso"],
+    },
+    {
+      id: "brunch-break", nombre: "The Brunch Break", zona: "Arrecife", direccion: "Av. Olof Palme, S/N",
+      precio: null, fuente: "web", ll: [28.962248,-13.5390827], google: [4.6,304],
+      horario: ["8:00-16:00", "8:00-16:00", null, "8:00-16:00", null, "8:00-16:00", "8:00-16:00"],
+      descripcion: "Ambiente suave y donuts que entran por los ojos. Pide: el de pistacho o la palmera. Para el antojo de Arrecife; hay vegano.",
+      tags: ["brunch", "vegano", "bolleria"],
     },
   ],
 };

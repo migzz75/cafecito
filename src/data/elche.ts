@@ -11,7 +11,7 @@ export const elche: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [38.2294,-0.6286],
   zoom: 11.0,
-  bbox: { n: 38.28, s: 38.179, w: -0.728, e: -0.539 },
+  bbox: { n: 38.281, s: 38.179, w: -0.728, e: -0.539 },
   cafes: [
     {
       id: "peppos-elche", nombre: "Peppo's", zona: "Elche", direccion: "Carrer Empedrat, 2",
@@ -90,6 +90,48 @@ export const elche: Ciudad = {
       horario: ["8:30-13:00", "8:30-13:00", null, "8:30-13:00", null, "", ""],
       descripcion: "Terraza agradable y combinaciones de temporada. Pide: la tostada del momento con un matcha. Para el descanso con buen café.",
       tags: ["especialidad", "matcha", "brunch", "terraza"],
+    },
+    {
+      id: "macadamia-elche", nombre: "Macadamia", zona: "Elche", direccion: "Plaça del Pont, 1",
+      precio: null, fuente: "web", ll: [38.2631114,-0.7005301], google: [4.7,1113],
+      horario: ["7:30-21:00", "7:30-21:00", "7:30-21:00", "7:30-14:00", "7:30-21:00", "7:30-21:00", "8:00-21:00"],
+      descripcion: "Terraza en la plaza del Pont, junto al río. Pide: la tarta de queso de Lotus o la de Kinder Bueno. Para la merienda golosa.",
+      tags: ["tartaqueso", "terraza", "bolleria"],
+    },
+    {
+      id: "daily-santapola", nombre: "Daily Coffee", zona: "Santa Pola", direccion: "Carrer de la Victoria, 41",
+      precio: null, fuente: "web", ll: [38.1934543,-0.5575995], google: [4.9,202],
+      horario: [null, "7:00-20:00", null, "7:00-20:00", null, "7:00-20:00", "7:00-14:00"],
+      descripcion: "Tiene algo especial y apetece volver. Pide: una empanada o un dulce del día. Para el desayuno con sonrisa.",
+      tags: ["bolleria"],
+    },
+    {
+      id: "depaso", nombre: "DePaso", zona: "Santa Pola", direccion: "Av. Canalejas, 46",
+      precio: null, fuente: "web", ll: [38.1928539,-0.5601579], google: [5.0,71],
+      horario: ["8:00-13:00,16:00-19:00", null, "8:00-13:00,16:00-19:00", null, null, null, null],
+      descripcion: "Precioso, acogedor y montado por emprendedoras argentinas. Pide: una cookie o el alfajor. Para quedarte, aunque diga de paso.",
+      tags: ["cookies", "bolleria", "insta"],
+    },
+    {
+      id: "catura", nombre: "Cátura", zona: "Elche", direccion: "C. Mestre Albéniz, 7",
+      precio: null, fuente: "web", ll: [38.2685012,-0.6959682], google: [4.8,255],
+      horario: ["", "9:00-13:00,16:00-21:00", "9:00-13:00,16:00-21:00", "9:00-13:00,16:00-21:00", "9:00-13:00,16:00-21:00", "9:00-13:00,16:00-21:00", "9:00-14:00"],
+      descripcion: "Café de confianza de mucha gente en Elche. Pide: el golfeado, el brioche de pistacho o un matcha; hay sin gluten. Para merendar bonito.",
+      tags: ["matcha", "bolleria", "brunch", "singluten"],
+    },
+    {
+      id: "dalua", nombre: "Dalúa", zona: "Santa Pola", direccion: "Calle Muelle, 2",
+      precio: null, fuente: "web", ll: [38.1918545,-0.5555619], google: [4.8,2964],
+      horario: ["8:00-21:30", "8:00-21:30", "8:00-21:30", "8:00-21:30", "8:00-23:00", "8:00-23:00", "8:00-22:00"],
+      descripcion: "La pastelería famosa de Santa Pola. Pide: el milhojas o la ensaimada. Para el dulce que hay que probar una vez.",
+      tags: ["bolleria"],
+    },
+    {
+      id: "royal-santapola", nombre: "Royal", zona: "Santa Pola", direccion: "C/ Creu, 1",
+      precio: null, fuente: "web", ll: [38.19291,-0.55495], google: [4.8,354],
+      horario: ["8:00-20:30", "8:00-20:30", "8:00-20:30", "8:00-20:30", null, "8:00-20:30", "8:00-20:30"],
+      descripcion: "Tan bonita que parece carísima, y no lo es. Pide: el brioche de pistacho o la focaccia de mortadela. Para sorprenderte.",
+      tags: ["bolleria", "insta"],
     },
   ],
 };

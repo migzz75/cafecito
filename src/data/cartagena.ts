@@ -11,7 +11,7 @@ export const cartagena: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [37.7012,-0.9155],
   zoom: 10.2,
-  bbox: { n: 37.814, s: 37.588, w: -1.018, e: -0.813 },
+  bbox: { n: 37.814, s: 37.588, w: -1.745, e: -0.813 },
   cafes: [
     {
       id: "madness-cartagena", nombre: "Madness", zona: "Cartagena", direccion: "C. Floridablanca, 57",
@@ -41,6 +41,48 @@ export const cartagena: Ciudad = {
       horario: ["8:30-13:00,17:00-20:00", "8:30-13:00,17:00-20:00", null, null, null, "9:00-13:00,17:00-20:00", "9:00-13:30"],
       descripcion: "Tartas, bagels y sitio para trabajar un rato. Pide: la de pistacho o un bowl. Para la pausa cerca del Mar Menor.",
       tags: ["bolleria", "brunch", "portatil"],
+    },
+    {
+      id: "shab", nombre: "Shab", zona: "Cartagena", direccion: "C. Tierno Galván, 16",
+      precio: null, fuente: "web", ll: [37.6073026,-0.9829558], google: [5.0,55],
+      horario: ["8:30-14:30,17:00-20:30", "8:30-14:30,17:00-20:30", "8:30-14:30,17:00-20:30", "8:30-14:30,17:00-20:30", "8:30-14:30,17:00-24:00", "10:00-14:30,17:00-20:30", "10:00-15:00"],
+      descripcion: "Muy bonito, relajante y con música suave. Pide: una tostada con ingredientes de los buenos. Para un desayuno con paz.",
+      tags: ["brunch", "insta", "tranquilo"],
+    },
+    {
+      id: "cafe-verde-ct", nombre: "Café Verde", zona: "Cartagena", direccion: "C. Tierno Galván, 4",
+      precio: null, fuente: "web", ll: [37.6057292,-0.982899], google: [4.8,185],
+      horario: ["9:00-16:00", "9:00-16:00", null, null, null, "9:00-16:00", "9:00-16:00"],
+      descripcion: "Desayunos buenísimos en un ambiente tranquilo. Pide: una tostada con un matcha; hay sin gluten. Para cuidarte en Cartagena.",
+      tags: ["especialidad", "matcha", "singluten", "tranquilo"],
+    },
+    {
+      id: "blossom-ct", nombre: "Blossom", zona: "Cartagena", direccion: "C. Jiménez de la Espada, 9C",
+      precio: null, fuente: "web", ll: [37.6078271,-0.9902731], google: [4.8,341],
+      horario: [null, "9:00-13:30,16:30-20:00", null, null, null, "9:00-13:30,16:30-20:00", "9:30-13:30"],
+      descripcion: "Cheesecakes y talleres de pintura o de velas. Pide: la de pistacho con un ube o un matcha. Para un plan creativo con amigas.",
+      tags: ["tartaqueso", "matcha", "insta"],
+    },
+    {
+      id: "cafelab-ct", nombre: "CaféLab", zona: "Cartagena", direccion: "C. Intendencia, 8",
+      precio: null, fuente: "web", ll: [37.6016545,-0.9878144], google: [4.6,2430],
+      horario: [null, null, null, null, null, "8:30-21:00", "8:30-21:00"],
+      descripcion: "Decoración llena de cafeteras y buen sitio para charlar. Pide: el asiático, el café de Cartagena, o la tarta de zanahoria. Para probar lo típico bien hecho.",
+      tags: ["especialidad", "insta"],
+    },
+    {
+      id: "cachito-lorca", nombre: "Cachito Roasters", zona: "Lorca", direccion: "Carr. Hospital Rafael Méndez",
+      precio: null, fuente: "web", ll: [37.6422097,-1.7300179], google: [5.0,74],
+      horario: ["9:00-14:00", "9:00-14:00", null, null, null, null, null],
+      descripcion: "Proyecto joven con tostador y talleres. Pide: un filtro y pregunta. Para engancharte a la especialidad en Lorca.",
+      tags: ["especialidad"],
+    },
+    {
+      id: "sabores-lorca", nombre: "Sabores", zona: "Lorca", direccion: "C. Pérez Casas, 20",
+      precio: null, fuente: "web", ll: [37.6697132,-1.701845], google: [4.7,67],
+      horario: ["8:00-13:00,17:00-22:00", "8:00-13:00,17:00-22:00", "8:00-13:00,17:00-22:00", "8:00-13:00,17:00-22:00", "8:00-13:00,17:00-22:00", "9:00-13:00,17:00-22:00", ""],
+      descripcion: "Personal amable y toque venezolano. Pide: una arepa, una crep o la tostada de hummus. Para el brunch de Lorca.",
+      tags: ["brunch", "vegano", "singluten"],
     },
   ],
 };

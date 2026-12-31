@@ -11,7 +11,7 @@ export const tenerifesur: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [28.2226,-16.6845],
   zoom: 9.4,
-  bbox: { n: 28.43, s: 28.04, w: -16.856, e: -16.513 },
+  bbox: { n: 28.43, s: 28.038, w: -16.856, e: -16.513 },
   cafes: [
     {
       id: "kaldi-playa-sanjuan", nombre: "Kaldi", zona: "Playa San Juan", direccion: "Av. Juan Carlos I",
@@ -142,6 +142,43 @@ export const tenerifesur: Ciudad = {
       horario: ["10:00-15:00", "10:00-15:00", null, null, null, "10:00-15:00", "10:00-15:00"],
       descripcion: "Pequeñito, acogedor y ambientado con gusto. Pide: un flat white con avena o un cold brew. Para el café serio del norte de la isla.",
       tags: ["especialidad", "avena", "iced"],
+    },
+    {
+      id: "toc-toc", nombre: "Toc-Toc", zona: "Puerto de la Cruz", direccion: "Pl. 3 de abril",
+      precio: null, fuente: "web", ll: [28.415967,-16.5532073], google: [4.8,333],
+      horario: ["9:00-14:00", "9:00-14:00", "9:00-14:00", "9:00-13:00", "", "9:00-14:00", "9:00-14:00"],
+      descripcion: "Cien por cien vegano y sin gluten. Pide: una tosta o la tostada de aguacate. Para que nadie pregunte por alérgenos.",
+      tags: ["vegano", "singluten", "brunch"],
+    },
+    {
+      id: "jardin-ines", nombre: "Jardín de Inés", zona: "Puerto de la Cruz", direccion: "C. Dr. Pisaca",
+      precio: null, fuente: "web", ll: [28.4152988,-16.5467189], google: [4.7,53],
+      horario: ["", "8:30-17:00", "8:30-17:00", "8:30-17:00", "8:30-17:00", "8:30-14:00", "8:30-14:00"],
+      descripcion: "Brunch para regalar y salir encantado. Pide: el brunch completo con capuchino. Para una mañana especial.",
+      tags: ["brunch"],
+    },
+    {
+      id: "oops-waffle", nombre: "Oops Bubble Waffle", zona: "Los Realejos", direccion: "Paseo maritimo, 11",
+      precio: null, fuente: "web", ll: [28.0497396,-16.713936], google: [4.8,1091],
+      horario: ["9:00-17:30", "9:00-17:30", "9:00-17:30", "9:00-17:30", "9:00-17:30", "9:00-17:30", "9:00-17:30"],
+      descripcion: "Encantador, familiar y con gofres sin gluten. Pide: el bubble waffle con helado o los poffertjes. Para la merienda más divertida.",
+      tags: ["singluten", "bolleria", "insta"],
+    },
+    {
+      id: "mito-adeje", nombre: "MiTO", zona: "Costa Adeje", direccion: "C. El Brezo, 5",
+      precio: null, fuente: "web", ll: [28.0908223,-16.7283884], google: [4.9,935],
+      instagram: "mito.modernbistro",
+      horario: [null, null, null, null, null, "9:00-16:30", "9:00-16:30"],
+      descripcion: "Presentación preciosa, de la mañana al atardecer. Pide: la tostada francesa de tiramisú o los huevos turcos. Para el brunch de lujo del sur.",
+      tags: ["brunch", "insta"],
+    },
+    {
+      id: "suka", nombre: "Suka", zona: "Costa Adeje", direccion: "C. Roma",
+      precio: null, fuente: "web", ll: [28.0843309,-16.7358658], google: [4.6,833],
+      instagram: "suka_fruit",
+      horario: ["10:00-18:00", "10:00-18:00", "10:00-18:00", "10:00-18:00", "", "10:00-18:00", "10:00-18:00"],
+      descripcion: "Pequeñito y sano al lado de la playa. Pide: un açaí, un smoothie o una crep. Para refrescarte.",
+      tags: ["vegano", "brunch"],
     },
   ],
 };

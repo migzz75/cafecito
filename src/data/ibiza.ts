@@ -11,7 +11,7 @@ export const ibiza: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [38.9479,1.4802],
   zoom: 11.4,
-  bbox: { n: 38.998, s: 38.897, w: 1.41, e: 1.551 },
+  bbox: { n: 38.998, s: 38.897, w: 1.286, e: 1.551 },
   cafes: [
     {
       id: "wasi-ibiza", nombre: "Wasi", zona: "Ibiza", direccion: "Carrer de Sant Cristòfol, 17",
@@ -71,6 +71,13 @@ export const ibiza: Ciudad = {
       horario: ["", "8:00-15:00", "8:00-15:00", "8:00-15:00", "8:00-15:00", "8:00-15:00", ""],
       descripcion: "Para brunchear fuera o abrir el portátil dentro. Pide: los benedictinos o un capuchino de pistacho. Para trabajar en la isla con buen café.",
       tags: ["especialidad", "matcha", "portatil", "brunch", "terraza"],
+    },
+    {
+      id: "meraki-ibiza", nombre: "Meraki", zona: "Sant Antoni", direccion: "Carrer de la Soledat, 48",
+      precio: null, fuente: "web", ll: [38.9836599,1.3007366], google: [4.9,160],
+      horario: ["8:00-13:00,16:00-19:00", "8:00-13:00,16:00-19:00", "8:00-13:00,16:00-19:00", "8:00-13:00,16:00-19:00", "8:00-13:00", "8:00-13:00", ""],
+      descripcion: "Panadería argentina con mucha variedad. Pide: las medialunas, la chipa o los sándwiches de miga. Para el desayuno o el picnic.",
+      tags: ["bolleria"],
     },
   ],
 };

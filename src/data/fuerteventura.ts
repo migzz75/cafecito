@@ -56,5 +56,12 @@ export const fuerteventura: Ciudad = {
       descripcion: "Escondido y de los que se encuentran por casualidad. Pide: el alfajor, una galleta o el bocadillo de queso de cabra. Para la parada en el sur.",
       tags: ["cookies"],
     },
+    {
+      id: "cafe-barista", nombre: "Café Barista", zona: "Corralejo", direccion: "Av. Juan Carlos I, 6",
+      precio: null, fuente: "web", ll: [28.7368366,-13.872092], google: [5.0,89],
+      horario: ["8:00-13:00", "8:00-13:00", "8:00-13:00", "8:00-13:00", "8:00-13:00", "9:00-14:00", ""],
+      descripcion: "Bonito, cómodo y agradable. Pide: el banana bread o un muffin con buen café. Para parar un rato en Corralejo.",
+      tags: ["bolleria"],
+    },
   ],
 };
