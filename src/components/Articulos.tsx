@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { articulos, conReto, type Articulo } from '../data/articulos';
-import type { Cafe, Ciudad, LatLng, TagId } from '../data/tipos';
+import type { Cafe, Ciudad, TagId } from '../data/tipos';
 import { backend } from '../lib/opiniones';
 import { claveVisita, useVisitas, visitar } from '../lib/visitas';
 import { Icono, type IconoId } from './Icono';
@@ -11,13 +11,11 @@ interface Props {
   ciudad: Ciudad;
   /** Con cuenta de Google, las visitas y las listas completadas dan puntos */
   conCuenta: boolean;
-  /** Pide la ubicación; null si no la da */
-  onLocalizar: () => Promise<LatLng | null>;
   onAbrir: (id: string) => void;
 }
 
 /** Carrusel de listas para ir tachando y, al tocar una, sus cafeterías */
-export function Articulos({ ciudad, conCuenta, onLocalizar, onAbrir }: Props) {
+export function Articulos({ ciudad, conCuenta, onAbrir }: Props) {
   const { reto, lista } = conReto(articulos(ciudad));
   const mes = new Date().toLocaleDateString('es-ES', { month: 'long' });
   const [abierto, setAbierto] = useState<Articulo | null>(null);
@@ -40,15 +38,15 @@ export function Articulos({ ciudad, conCuenta, onLocalizar, onAbrir }: Props) {
           </li>
         ))}
       </ul>
-      {abierto && <Lista a={abierto} ciudad={ciudad} esReto={abierto.tema === reto?.tema} conCuenta={conCuenta} estuve={estuve} onLocalizar={onLocalizar} onCerrar={() => setAbierto(null)}
+      {abierto && <Lista a={abierto} ciudad={ciudad} esReto={abierto.tema === reto?.tema} conCuenta={conCuenta} estuve={estuve} onCerrar={() => setAbierto(null)}
         onAbrir={id => { setAbierto(null); onAbrir(id); }} />}
     </section>
   );
 }
 
-function Lista({ a, ciudad, esReto, conCuenta, estuve, onLocalizar, onCerrar, onAbrir }: {
+function Lista({ a, ciudad, esReto, conCuenta, estuve, onCerrar, onAbrir }: {
   a: Articulo; ciudad: Ciudad; esReto: boolean; conCuenta: boolean; estuve: (id: string) => boolean;
-  onLocalizar: Props['onLocalizar']; onCerrar: () => void; onAbrir: (id: string) => void;
+  onCerrar: () => void; onAbrir: (id: string) => void;
 }) {
   const dialogo = useRef<HTMLDialogElement>(null);
   const [aviso, setAviso] = useState('');
@@ -66,8 +64,8 @@ function Lista({ a, ciudad, esReto, conCuenta, estuve, onLocalizar, onCerrar, on
   }, [completa, conCuenta, ciudad.id, a, esReto]);
 
   const comprobar = async (c: Cafe) => {
-    setAviso(''); setBuscando(c.id);
-    const r = await visitar(ciudad, c, onLocalizar, conCuenta);
+    setAviso('Comprobando que estás allí…'); setBuscando(c.id);
+    const r = await visitar(ciudad, c, conCuenta);
     setBuscando(null);
     setAviso(r.txt);
   };

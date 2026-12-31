@@ -1,4 +1,4 @@
-import type { Cafe, Ciudad, LatLng, TagId } from '../data/tipos';
+import type { Cafe, Ciudad, TagId } from '../data/tipos';
 import { PROXIMAMENTE } from '../data/ciudades';
 import { SelectorCiudad } from './SelectorCiudad';
 import { PERFILES, type PerfilId } from '../data/perfiles';
@@ -35,7 +35,6 @@ interface Props {
   onOfertaVista: (c: Cafe) => void;
   /** Abre un sitio en el mapa (desde las listas para ir tachando) */
   onAbrirSitio: (id: string) => void;
-  onLocalizar: () => Promise<LatLng | null>;
 }
 
 export function Inicio(p: Props) {
@@ -99,7 +98,7 @@ export function Inicio(p: Props) {
           <PrecioSlider id="precio-inicio" valor={p.precioMax} onCambio={p.onPrecio} titulo="Precio del café con leche" />
         </div>
 
-        <Articulos key={ciudad.id} ciudad={ciudad} conCuenta={!!p.cuenta?.google} onAbrir={p.onAbrirSitio} onLocalizar={p.onLocalizar} />
+        <Articulos key={ciudad.id} ciudad={ciudad} conCuenta={!!p.cuenta?.google} onAbrir={p.onAbrirSitio} />
 
         <p className="datos">
           <strong>{ciudad.cafes.length} sitios en {ciudad.nombre}</strong>

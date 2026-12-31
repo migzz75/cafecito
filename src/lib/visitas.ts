@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import type { Cafe, Ciudad, LatLng } from '../data/tipos';
+import type { Cafe, Ciudad } from '../data/tipos';
 import { metros } from './geo';
 import { backend } from './opiniones';
 
@@ -38,16 +38,34 @@ export async function sincronizarVisitas() {
   poner({ ...actual, ...Object.fromEntries(enCuenta.map(v => [claveVisita(v.ciudad, v.cafe), v.dia])) });
 }
 
-/** Metros que faltan para poder marcarla; 0 si ya estás allí */
-const faltan = (yo: LatLng, c: Cafe) => { const m = c.ll ? metros(yo, c.ll) : Infinity; return m <= RADIO_VISITA ? 0 : m; };
+
+/**
+ * Metros hasta la cafetería, con el GPS preciso. La ubicación general de la app no vale aquí: para ir rápido empieza por una aproximada, que puede irse kilómetros.
+ * Termina en cuanto una lectura buena te sitúa allí o deja claro que estás lejos; si no, a los 12 s con la mejor que haya. null: no se sabe.
+ */
+function medir(c: Cafe): Promise<number | null> {
+  const ll = c.ll, gps = navigator.geolocation;
+  if (!ll || !gps) return Promise.resolve(null);
+  return new Promise(ok => {
+    let mejor: { m: number; error: number } | null = null, buenas = 0;
+    const fin = (m: number | null) => { gps.clearWatch(watch); window.clearTimeout(reloj); ok(m); };
+    const reloj = window.setTimeout(() => fin(mejor && mejor.error <= 200 ? mejor.m : null), 12_000);
+    const watch = gps.watchPosition(p => {
+      const m = metros([p.coords.latitude, p.coords.longitude], ll), error = p.coords.accuracy;
+      if (!mejor || error <= mejor.error) mejor = { m, error };
+      if (error > 100) return;
+      buenas++;
+      if (m <= RADIO_VISITA || (buenas >= 2 && m > 1000)) fin(m);
+    }, e => { if (e.code === e.PERMISSION_DENIED) fin(null); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 12_000 });
+  });
+}
 const lejosTxt = (m: number) => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(m < 10_000 ? 1 : 0).replace('.', ',')} km`;
 
 /** «Estoy aquí»: comprueba que estás y lo apunta. Devuelve lo que hay que decir. */
-export async function visitar(ciudad: Ciudad, c: Cafe, localizar: () => Promise<LatLng | null>, conCuenta: boolean): Promise<{ hecha: boolean; txt: string }> {
-  const yo = await localizar();
-  if (!yo) return { hecha: false, txt: 'Sin tu ubicación no podemos comprobar que estás allí.' };
-  const m = faltan(yo, c);
-  if (m) return { hecha: false, txt: `${c.nombre} te queda a ${lejosTxt(m)}. Márcala cuando estés allí.` };
+export async function visitar(ciudad: Ciudad, c: Cafe, conCuenta: boolean): Promise<{ hecha: boolean; txt: string }> {
+  const m = await medir(c);
+  if (m === null) return { hecha: false, txt: 'No hemos podido comprobar dónde estás. Revisa que la ubicación esté activada y prueba cerca de la puerta.' };
+  if (m > RADIO_VISITA) return { hecha: false, txt: `${c.nombre} te queda a ${lejosTxt(m)}. Márcala cuando estés allí.` };
   const dia = hoy();
   poner({ ...actual, [claveVisita(ciudad.id, c.id)]: dia });
   const suma = conCuenta && await backend.apuntarVisitas([{ ciudad: ciudad.id, cafe: c.id, dia }]) > 0;

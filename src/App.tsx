@@ -156,7 +156,8 @@ export default function App() {
   );
 
   const estoyAqui = async (c: Cafe) => {
-    const r = await visitar(ciudad, c, async () => (await localizar()).ll, !!cuentaId);
+    setAviso('Comprobando que estás allí…');
+    const r = await visitar(ciudad, c, !!cuentaId);
     setAviso(r.hecha && !cuentaId && backend.remoto ? `${r.txt} Entra con Google para que sume puntos.` : r.txt);
   };
   const abrirNuevoSitio = () => conCuenta(() => setNuevoSitio({ ll: null, oculto: false }));
@@ -402,7 +403,7 @@ export default function App() {
           instalar={instalar} onAyudaIOS={() => setAyudaIOS(true)} buscando={estado === 'buscando' && !sos}
           cuenta={cuenta} onCuenta={() => setBienvenida({ modo: 'cuenta' })}
           ofertas={enPortada} onOfertaVista={c => contar('carrusel', c, andando(yo, c))}
-          onAbrir={abrirPromo} onAbrirSitio={abrirSitio} onLocalizar={async () => (await localizar()).ll} />
+          onAbrir={abrirPromo} onAbrirSitio={abrirSitio} />
         {dialogoPerfil && (
           <PerfilDialogo perfil={perfil} ajustes={ajustes} editar={dialogoPerfil === 'editar'}
             onElegir={elegirPerfil} onGuardarAjustes={guardarPerfil} onCerrar={() => setDialogoPerfil(null)} />
