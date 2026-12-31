@@ -1,5 +1,7 @@
+import type { Prepara } from './catas';
+
 /* Locales que sirven café de filtro (dic 2026): v = V60, c = Chemex, a = AeroPress, j = de jarra (batch brew), f = filtro, sin saber cuál.
-   Solo si está en su carta o su web (cafecito-datos/filtro_web.py), en su ficha o en opiniones, revisado a mano. No cuentan los que solo venden el aparato. */
+   Solo si está en su carta o su web (cafecito-datos/filtro_web.py), en su ficha o en opiniones (Pamplona, reseñas de Google leídas local por local), revisado a mano. No cuentan los que solo venden el aparato. */
 const FILTRO: Record<string, Record<string, string>> = {
   alcala: { "bartolo-store": "f" },
   alicante: { "flamante": "f", "hnas-martinez": "j", "socium": "j" },
@@ -21,7 +23,7 @@ const FILTRO: Record<string, Record<string, string>> = {
   malaga: { "bloom-malaga": "j", "fresh-doughnuts": "j", "ganbaru": "f", "le-chat": "vj", "onecup-malaga": "j", "sagrado": "vcj" },
   oviedo: { "pionero": "ca" },
   palma: { "bacan": "vj", "bacan-2": "vj", "grano-cafe": "v", "hotto": "f", "mistral": "vaj" },
-  pamplona: { "afortunato": "v", "allegro": "f" },
+  pamplona: { "afortunato": "vcaj", "allegro": "f", "claro": "j", "coffing": "f", "coffing-aralar": "f", "coffing-lezkairu": "v", "compania": "f", "frida-iturrama": "f", "gosaria": "v", "kanela": "f", "macchiato": "vcaj", "xalba": "f" },
   santiago: { "acafecafe": "v", "bruma": "c" },
   sevilla: { "delatribu": "va" },
   sierramadrid: { "connexus": "f" },
@@ -31,6 +33,9 @@ const FILTRO: Record<string, Record<string, string>> = {
   valles: { "no-name-granollers": "j" },
   vigo: { "sananton": "f" },
 };
+const METODO: Record<string, Prepara> = { v: 'v60', c: 'chemex', a: 'aeropress', j: 'jarra' };
+/** Los métodos que se saben de un local */
+export const metodosDe = (ciudad: string, sitio: string): Prepara[] => [...(FILTRO[ciudad]?.[sitio] ?? '')].flatMap(x => METODO[x] ?? []);
 const NOMBRE: Record<string, string> = { v: 'V60', c: 'Chemex', a: 'AeroPress' };
 /** Lo que se lee en la ficha: «V60 y Chemex» o, si no se sabe cuál o es de jarra, «Café de filtro» */
 export function filtroTxt(ciudad: string, sitio: string): string | undefined {

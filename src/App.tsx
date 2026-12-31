@@ -7,7 +7,7 @@ import type { Cafe, LatLng } from './data/tipos';
 import { CIUDADES, ciudadDe, ciudadesCerca } from './data/ciudades';
 import { TOSTADOR_LOCAL } from './data/tostadores-locales';
 import { vendeCafe } from './data/venden-cafe';
-import { filtroTxt } from './data/filtro-locales';
+import { filtroTxt, metodosDe } from './data/filtro-locales';
 import { SelectorCiudad } from './components/SelectorCiudad';
 import { ENLACE } from './lib/enlace';
 import { claveVisita, sincronizarVisitas, useVisitas, visitar } from './lib/visitas';
@@ -124,7 +124,7 @@ export default function App() {
     if (tostador) c = { ...c, tostador };
     if (vendeCafe(ciudad.id, c.id)) c = { ...c, vende: true };
     const filtro = filtroTxt(ciudad.id, c.id);
-    if (filtro) c = { ...c, filtro };
+    if (filtro) c = { ...c, filtro, metodos: metodosDe(ciudad.id, c.id) };
     if (molinos[c.id]) c = { ...c, molino: molinos[c.id] };
     const r = resumen[c.id];
     if (!r) return c;
@@ -258,7 +258,7 @@ export default function App() {
     if (!CIUDADES[id] || id === ciudadId) return;
     anclaLista.current = null;
     localStorage.setItem('cafecito:ciudad', id);
-    setCiudadIdRaw(id); setSel(null); setFichaMapaAbierta(null); set({ zona: '', origen: '', metodo: '' });
+    setCiudadIdRaw(id); setSel(null); setFichaMapaAbierta(null); set({ zona: '', origen: '', metodo: '', marca: '' });
   };
   const cambiarCiudadRef = useRef(cambiarCiudad);
   cambiarCiudadRef.current = cambiarCiudad;
@@ -323,7 +323,7 @@ export default function App() {
     if (!aqui) { setSos({ tipo: 'fuera', cerca: ciudadesCerca(ll, 3).map(c => c.nombre) }); return; }
     if (aqui.id !== ciudad.id) { cambiarCiudad(aqui.id); setSosPendiente(ll); return; }
     /* Respeta tu perfil y tu tope de precio; si nada encaja, el más cercano a secas */
-    const encajan = filtrar(cafes, { ...f, minutosMax: 0, zona: '', origen: '', metodo: '', q: '' }, favs, null).lista;
+    const encajan = filtrar(cafes, { ...f, minutosMax: 0, zona: '', origen: '', metodo: '', marca: '', q: '' }, favs, null).lista;
     const conPin = masCercanos(encajan, ll, f.prefs);
     const todos = conPin.length ? conPin : masCercanos(cafes, ll, f.prefs);
     /* Con prisa, nada de sitios que sabemos cerrados; los de horario sin confirmar se quedan, avisando */

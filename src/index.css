@@ -333,6 +333,8 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .pegatina.p-canela { background: color-mix(in srgb, #C8743A 22%, var(--surface)); }
 .pegatina.p-especialidad { background: color-mix(in srgb, var(--matcha) 18%, var(--surface)); }
 .pegatina.p-tostador { background: #6E3B1C; color: #FFFDF6; }
+.gustos-cafe summary { cursor: pointer; font-weight: 700; padding: .5rem 0; }
+.gustos-cafe .chips { margin-bottom: .75rem; }
 .pegatina.p-vende { background: color-mix(in srgb, #6E3B1C 14%, var(--surface)); }
 .pegatina.p-insta { background: color-mix(in srgb, var(--cherry) 16%, var(--surface)); }
 .pegatina.p-matcha { background: color-mix(in srgb, #7DBE5A 30%, var(--surface)); }

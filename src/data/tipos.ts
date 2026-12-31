@@ -1,5 +1,5 @@
 import type { Resumen } from '../lib/opiniones';
-import type { Molino } from './catas';
+import type { Molino, Prepara } from './catas';
 
 export type LatLng = [lat: number, lng: number];
 
@@ -50,6 +50,8 @@ export interface Cafe {
   vende?: boolean;
   /** De filtro-locales.ts: «V60», «V60 y Chemex» o «Café de filtro» */
   filtro?: string;
+  /** Los métodos de filtro que se saben del local, además de lo que apunte la gente */
+  metodos?: Prepara[];
   /** Promoción del local, con caducidad: deja de verse sola al pasar «hasta» */
   promo?: Promo;
 }

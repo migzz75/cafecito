@@ -8,6 +8,9 @@ export const SABORES = { afrutado: 'Afrutado', floral: 'Floral', citrico: 'Cítr
 
 export type Origen = keyof typeof ORIGENES;
 export type Metodo = keyof typeof METODOS;
+/** Preparaciones por las que se puede buscar: las de las catas y Chemex */
+export type Prepara = Metodo | 'chemex';
+export const PREPARA: Record<Prepara, string> = { v60: 'V60', chemex: 'Chemex', aeropress: 'AeroPress', jarra: 'Filtro de jarra (batch brew)', coldbrew: 'Cold brew', espresso: 'Espresso', leche: 'Con leche' };
 export type Sabor = keyof typeof SABORES;
 
 /** Los que cuentan para el pasaporte: países, sin «mezcla» */

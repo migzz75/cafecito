@@ -1,6 +1,6 @@
 import type { TagId } from './tipos';
 import type { IconoId } from '../components/Icono';
-import type { Filtros } from '../lib/filtrar';
+import type { Filtros, Gusto } from '../lib/filtrar';
 import type { Dimension } from '../lib/opiniones';
 
 export type PerfilId = 'portatil' | 'instagramer' | 'barista' | 'canela' | 'matcha' | 'personalizado';
@@ -34,6 +34,8 @@ export interface Ajustes {
   minutosMax: number;
   /** Nota de la gente que más te importa */
   nota?: Dimension;
+  /** Gustos de muy cafetero: métodos, orígenes, si tuestan... */
+  cafe?: Gusto[];
   /** (versiones antiguas) */
   orden?: string;
 }
@@ -49,7 +51,7 @@ export function filtrosDePerfil(id: PerfilId, ajustes: Ajustes): Partial<Filtros
     const nota = ajustes.nota ?? 'general';
     return {
       orden: 'parati', notaDe: nota,
-      prefs: { tags: ajustes.tags, nota, precioIdeal: ajustes.precioMax, minutosIdeal: ajustes.minutosMax },
+      prefs: { tags: ajustes.tags, nota, precioIdeal: ajustes.precioMax, minutosIdeal: ajustes.minutosMax, cafe: ajustes.cafe },
     };
   }
   const p = PERFILES.find(x => x.id === id)!;

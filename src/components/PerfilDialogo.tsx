@@ -2,10 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import type { TagId } from '../data/tipos';
 import { TAGS } from '../data/etiquetas';
 import { PERFILES, type Ajustes, type PerfilId } from '../data/perfiles';
-import { SIN_LIMITE } from '../lib/filtrar';
+import { claves, ORIGENES, PREPARA, type Prepara } from '../data/catas';
+import { SIN_LIMITE, type Gusto } from '../lib/filtrar';
 import { eur } from '../lib/geo';
 import { Mascota } from './Mascota';
 import { DIMENSIONES, type Dimension } from '../lib/opiniones';
+
+const FILTRADOS: Prepara[] = ['v60', 'chemex', 'aeropress', 'jarra', 'coldbrew'];
 
 interface Props {
   perfil: PerfilId | null;
@@ -25,6 +28,12 @@ export function PerfilDialogo({ perfil, ajustes, editar, onElegir, onGuardarAjus
 
   const toggleTag = (t: TagId) =>
     setA(prev => ({ ...prev, tags: prev.tags.includes(t) ? prev.tags.filter(x => x !== t) : [...prev.tags, t] }));
+
+  const toggleGusto = (g: Gusto) =>
+    setA(prev => { const c = prev.cafe ?? []; return { ...prev, cafe: c.includes(g) ? c.filter(x => x !== g) : [...c, g] }; });
+  const gusto = (g: Gusto, texto: string) => (
+    <button type="button" key={g} className="chip" aria-pressed={!!a.cafe?.includes(g)} onClick={() => toggleGusto(g)}>{texto}</button>
+  );
 
   return (
     <dialog ref={dialogo} className="sos-dialogo perfil-dialogo" onClose={onCerrar} onCancel={onCerrar}>
@@ -55,6 +64,20 @@ export function PerfilDialogo({ perfil, ajustes, editar, onElegir, onGuardarAjus
               <button type="button" key={t} className="chip" aria-pressed={a.tags.includes(t)} onClick={() => toggleTag(t)}>{TAGS[t]}</button>
             ))}
           </div>
+          <details className="gustos-cafe" open={!!a.cafe?.length}>
+            <summary>Si eres muy cafetero{a.cafe?.length ? ` (${a.cafe.length})` : ''}</summary>
+            <div className="chips">
+              <span className="etiqueta">Cómo lo preparan</span>
+              {FILTRADOS.map(m => gusto(`m:${m}`, PREPARA[m]))}
+              {gusto('tuestan', 'Tuestan su café')}
+              {gusto('venden', 'Venden café para casa')}
+            </div>
+            <div className="chips">
+              <span className="etiqueta">Orígenes que te gustan</span>
+              {claves(ORIGENES).filter(o => o !== 'mezcla').map(o => gusto(`o:${o}`, ORIGENES[o]))}
+            </div>
+            <p className="nota-gris">Los orígenes cuentan donde alguien los haya apuntado en una cata.</p>
+          </details>
           <div className="precio-rango">
             <label className="etiqueta" htmlFor="perfil-precio">Precio ideal del café con leche</label>
             <input id="perfil-precio" type="range" min={1} max={SIN_LIMITE} step={0.1} value={a.precioMax}

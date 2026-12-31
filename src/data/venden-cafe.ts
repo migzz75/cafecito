@@ -29,7 +29,7 @@ const VENDEN: Record<string, string[]> = {
   madrid: ["black-ristretto", "casto", "cryptocafe", "dopico", "east-crema-alfonso", "east-crema-castellana", "east-crema-eloy", "east-crema-hermosilla", "east-crema-nieremberg", "east-crema-principe", "feliz-stay", "hey-my-alonso", "hey-my-goya", "hey-my-sol", "hola-coffee-fourquet", "hola-coffee-lagasca", "hola-roastery", "licensed", "maemuki", "miners-plaza-espana", "miners-zerolo", "pan-pepinillos", "religion-molina", "religion-shop", "ricolatto", "toma-cafe", "toma-cafe-2", "utopico", "utopico-matbakh", "zeris-madrid"],
   malaga: ["bertani", "delicotte", "delicotte-refino", "ganbaru", "m-materia", "mryou", "next-level-2", "onecup-malaga", "sagrado", "santa-camas", "santa-soho", "the-lab"],
   palma: ["bacan", "bacan-2", "mistral", "mistral-ponent", "molienda-arxiduc", "sevenam", "surry-hills"],
-  pamplona: ["afortunato"],
+  pamplona: ["afortunato", "xalba"],
   penedes: ["atom-igualada", "makondo"],
   santander: ["aromme"],
   sevilla: ["alquimista-svq", "black-jebena", "cafe-en-vena", "delatribu-colon", "miners-sauceda"],

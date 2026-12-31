@@ -1,4 +1,4 @@
-import type { Metodo, Origen } from '../data/catas';
+import type { Origen, Prepara } from '../data/catas';
 import type { Cafe, LatLng, TagId } from '../data/tipos';
 import { andando, minutos } from './geo';
 import type { Dimension } from './opiniones';
@@ -15,7 +15,19 @@ export interface Preferencias {
   precioIdeal: number;
   /** Minutos andando que te parecen bien (0 = me da igual) */
   minutosIdeal: number;
+  /** Gustos de muy cafetero (ver GUSTOS): suben los sitios que los cumplen */
+  cafe?: Gusto[];
 }
+
+/** «m:v60» un método, «o:kenia» un origen, «tuestan» o «venden» */
+export type Gusto = `m:${Prepara}` | `o:${Origen}` | 'tuestan' | 'venden';
+
+export const prepara = (c: Cafe, m: Prepara) => !!c.metodos?.includes(m) || !!c.molino?.metodos.some(x => x === m);
+export const conOrigen = (c: Cafe, o: Origen) => !!c.molino?.origenes.some(x => x.id === o);
+/** Marcas de tostador que se saben de un sitio (sin contar si lo tuestan ellos) */
+export const marcasDe = (c: Cafe) => [...new Set([...(c.tostador && c.tostador !== 'propio' ? [c.tostador] : []), ...(c.molino?.tostadores ?? []).filter(t => t.id !== 'propio').map(t => t.nombre)])];
+const cumple = (c: Cafe, g: Gusto) => g === 'tuestan' ? c.tostador === 'propio' : g === 'venden' ? !!c.vende
+  : g.startsWith('m:') ? prepara(c, g.slice(2) as Prepara) : conOrigen(c, g.slice(2) as Origen);
 
 export interface Filtros {
   q: string;
@@ -25,7 +37,9 @@ export interface Filtros {
   zona: string;
   /** Del Barista: cafeterías donde alguien ha probado ese origen o esa preparación en los últimos 60 días */
   origen: Origen | '';
-  metodo: Metodo | '';
+  metodo: Prepara | '';
+  /** Solo donde sirven café de esta marca de tostador */
+  marca: string;
   orden: 'parati' | 'cerca' | 'precio' | 'az' | 'nota';
   /** Con orden «nota»: qué nota manda */
   notaDe: Dimension;
@@ -44,7 +58,7 @@ export interface Filtros {
 }
 
 export const filtrosIniciales = (): Filtros => ({
-  q: '', tags: new Set(), precioMax: SIN_LIMITE, zona: '', origen: '', metodo: '', orden: 'precio', notaDe: 'general', soloFavs: false, tuestan: false, venden: false, deFiltro: false, abierto: false, minutosMax: 0, prefs: null,
+  q: '', tags: new Set(), precioMax: SIN_LIMITE, zona: '', origen: '', metodo: '', marca: '', orden: 'precio', notaDe: 'general', soloFavs: false, tuestan: false, venden: false, deFiltro: false, abierto: false, minutosMax: 0, prefs: null,
 });
 
 /**
@@ -55,6 +69,7 @@ export function puntuacion(c: Cafe, p: Preferencias | null, yo: LatLng | null): 
   let s = 0;
   if (p) {
     for (const t of p.tags) if (c.tags.includes(t)) s += 4;
+    for (const g of p.cafe ?? []) if (cumple(c, g)) s += 4;
     const n = c.opinion?.notas[p.nota];
     if (n !== undefined) s += (n - 3) * 1.5;
     if (p.precioIdeal < SIN_LIMITE && c.precio) s += c.precio[0] <= p.precioIdeal + 1e-9 ? 1.5 : -1.5;
@@ -84,8 +99,9 @@ export function filtrar(cafes: Cafe[], f: Filtros, favs: Set<string>, yo: LatLng
     if (c.fuente === 'gente' && (c.opinion?.votos ?? 0) >= 3 && (c.opinion?.notas.general ?? 5) < 2.5) return false;
     if (q && !`${c.nombre} ${c.direccion} ${c.zona} ${c.tostador ?? ''} ${c.filtro ?? ''}`.toLowerCase().includes(q)) return false;
     if (f.zona && c.zona !== f.zona) return false;
-    if (f.origen && !c.molino?.origenes.some(o => o.id === f.origen)) return false;
-    if (f.metodo && !c.molino?.metodos.includes(f.metodo)) return false;
+    if (f.origen && !conOrigen(c, f.origen)) return false;
+    if (f.metodo && !prepara(c, f.metodo)) return false;
+    if (f.marca && !marcasDe(c).includes(f.marca)) return false;
     if (f.soloFavs && !favs.has(c.id)) return false;
     if (f.deFiltro && !c.filtro) return false;
     if (f.venden && !c.vende) return false;
