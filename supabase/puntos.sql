@@ -74,24 +74,7 @@ begin
   return found;
 end $$;
 
--- ---------- Mis puntos ----------
--- Valorar 10 (+10 si eres quien la estrena) · decir lo que cuesta el café +5 (+10 si nadie lo había dicho)
--- Visitar 20 (+10 si la estrenas) · completar una lista 150 · completar el reto del mes 300
-create or replace function public.mis_puntos() returns jsonb
-language sql stable security definer set search_path = public as $$
-  with mias as (
-    -- Dan puntos las 10 primeras valoraciones de cada día
-    select v.*, row_number() over (partition by creado::date order by creado) k from valoraciones v where user_id = auth.uid()
-  ), val as (
-    select count(*) n, count(precio) c,
-      count(*) filter (where not exists (select 1 from valoraciones o where o.ciudad = m.ciudad and o.cafe_id = m.cafe_id and o.creado < m.creado)) p,
-      count(precio) filter (where not exists (select 1 from valoraciones o where o.ciudad = m.ciudad and o.cafe_id = m.cafe_id and o.precio is not null and o.creado < m.creado)) pc
-    from mias m where k <= 10
-  ), vis as (select count(*) n, count(*) filter (where primera) p from visitas where user_id = auth.uid()),
-     ret as (select count(*) n, count(*) filter (where del_mes) m from retos where user_id = auth.uid())
-  select jsonb_build_object('puntos', val.n * 10 + val.p * 10 + val.c * 5 + val.pc * 10 + vis.n * 20 + vis.p * 10 + ret.n * 150 + ret.m * 150,
-    'valoraciones', val.n, 'visitas', vis.n, 'retos', ret.n) from val, vis, ret;
-$$;
+-- mis_puntos() está en catas.sql, que se ejecuta después
 
-revoke all on function public.apuntar_visitas(jsonb), public.completar_reto(text, text, text[], boolean), public.mis_puntos() from public, anon;
-grant execute on function public.apuntar_visitas(jsonb), public.completar_reto(text, text, text[], boolean), public.mis_puntos() to authenticated;
+revoke all on function public.apuntar_visitas(jsonb), public.completar_reto(text, text, text[], boolean) from public, anon;
+grant execute on function public.apuntar_visitas(jsonb), public.completar_reto(text, text, text[], boolean) to authenticated;

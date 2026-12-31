@@ -12,3 +12,7 @@ Ideas del usuario, «tipo Waze». Hecho el 31 dic 2026: visitas, puntos, reto de
 - Tabla de visitas en Supabase ligada a la cuenta, con sus reglas. El SQL lo ejecuta el usuario. Las visitas del móvil (`cafecito:visitas`) se suben al entrar.
 - Los puntos los calcula el servidor. La ubicación se puede falsear desde el móvil: límite de visitas al día, una por sitio y nada de premios con valor en dinero mientras solo se compruebe así.
 - Guardar dónde ha estado alguien es un dato personal: contarlo en `privacidad.html` y poder borrarlo.
+
+## Catas (31 dic 2026)
+
+Para los muy cafeteros, sin estorbar a los demás: pestaña «Cata» al valorar (origen, preparación y sabores, opciones cerradas), varios cafés por visita. En la ficha, «En el molino» abierto para el perfil Barista y plegado para el resto; caduca a los 60 días porque los cafés rotan. Filtros de origen y preparación para el Barista. En el perfil, pasaporte con mapa del mundo que se tuesta con cada café y cuaderno de catas. 15 puntos por cata, +10 si nadie había apuntado ese origen allí ese mes. Base: `supabase/catas.sql`. Más adelante: tostador y proceso.

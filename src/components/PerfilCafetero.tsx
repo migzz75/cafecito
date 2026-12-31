@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CIUDADES } from '../data/ciudades';
+import { Pasaporte } from './Pasaporte';
 import { TAGS } from '../data/etiquetas';
 import type { TagId } from '../data/tipos';
 import { categoria, mote } from '../lib/cafetero';
@@ -53,9 +54,10 @@ export function PerfilCafetero({ id }: { id: string }) {
           <p><b>{cat.nombre}</b> · {puntos.puntos} puntos</p>
           <progress value={cat.avance} max={1} aria-label="Avance hacia la siguiente categoría" />
           <small>{cat.sig ? `${cat.sig.desde - puntos.puntos} puntos para ${cat.sig.nombre}` : 'La categoría más alta. Enhorabuena.'}</small>
-          <small>Valorar suma 10; decir el precio, 5; visitar, 20; completar una lista, 150; y el reto del mes, 300. Si eres quien estrena la valoración, el precio o la visita, 10 más cada vez.</small>
+          <small>Valorar suma 10; decir el precio, 5; apuntar una cata, 15; visitar, 20; completar una lista, 150; y el reto del mes, 300. Si eres quien estrena la valoración, el precio, la visita o un café nuevo en el molino, 10 más cada vez.</small>
         </div>
       )}
+      <Pasaporte />
       <h3>Tus cafés</h3>
       {todo.length === 0 ? <p className="nota-gris">Aún no hay ninguno. Toca «Estoy aquí» en la ficha de una cafetería cuando estés en ella, o valórala.</p> : (
         <>

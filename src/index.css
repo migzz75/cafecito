@@ -389,6 +389,30 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .ficha-promo p { margin: 0; }
 .ficha-promo small { color: var(--muted); }
 .inicio-promos { display: grid; gap: 10px; width: 100%; max-width: 520px; padding-top: 12px; border-top: 1px solid var(--line); }
+/* Solo para lectores de pantalla */
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Catas: lo que hay en el molino, pasaporte y cuaderno */
+.molino { padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); font-size: .92rem; }
+.molino p { margin: 0; }
+.molino p + p { margin-top: 3px; }
+.molino summary, .cuaderno summary { cursor: pointer; font-weight: 700; padding: 3px 0; }
+.mapa-cafe { display: grid; gap: 8px; }
+.mapa-cafe svg { width: 100%; height: auto; aspect-ratio: 700 / 330; display: block; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--butter) 14%, var(--surface)); }
+.mapa-cafe-hueco { aspect-ratio: 700 / 330; }
+.mapa-cafe path { stroke: var(--surface); stroke-width: .6px; vector-effect: non-scaling-stroke; }
+.mapa-cafe .tierra { fill: var(--line); }
+.mapa-cafe [data-tueste="0"] { fill: color-mix(in srgb, var(--butter) 55%, var(--surface)); }
+.mapa-cafe [data-tueste="1"] { fill: #D9A066; }
+.mapa-cafe [data-tueste="2"] { fill: #B97A45; }
+.mapa-cafe [data-tueste="3"] { fill: #8F5429; }
+.mapa-cafe [data-tueste="4"] { fill: #633414; }
+.mapa-cafe [data-tueste="5"] { fill: #35190A; }
+.sellos { display: flex; flex-wrap: wrap; gap: 6px; }
+.cafetero .sellos li { padding: 5px 11px; border: 1.5px dashed var(--muted); border-radius: 999px; font-size: .86rem; color: var(--muted); }
+.cafetero .sellos li[data-probado] { border: 1.5px solid var(--matcha); background: var(--matcha); color: var(--on-matcha); font-weight: 700; }
+.cafetero .cuaderno .enlace { justify-self: start; }
+
 /* Perfil cafetero, dentro de «Tu cuenta» */
 .visitada { font-size: .88rem; font-weight: 700; color: var(--matcha); }
 .bienvenida:has(.cafetero) { max-height: min(88svh, 760px); overflow-y: auto; }

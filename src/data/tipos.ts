@@ -1,4 +1,5 @@
 import type { Resumen } from '../lib/opiniones';
+import type { Molino } from './catas';
 
 export type LatLng = [lat: number, lng: number];
 
@@ -41,6 +42,8 @@ export interface Cafe {
   tagsGente?: TagId[];
   /** Sitio añadido por la gente */
   gente?: { sitioId: string; mio: boolean };
+  /** Lo que han apuntado los cafeteros en los últimos 60 días */
+  molino?: Molino;
   /** Promoción del local, con caducidad: deja de verse sola al pasar «hasta» */
   promo?: Promo;
 }

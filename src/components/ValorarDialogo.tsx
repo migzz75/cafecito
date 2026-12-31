@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Cafe, TagId } from '../data/tipos';
 import { TAGS } from '../data/etiquetas';
 import { DIMENSIONES, backend, comprimir, type Dimension, type Foto, type Valoracion } from '../lib/opiniones';
+import { Cata } from './Cata';
 import { Estrellas } from './Estrellas';
 
 interface Props {
@@ -9,14 +10,16 @@ interface Props {
   ciudad: string;
   /** Abre directamente en la pestaña de fotos */
   enFotos?: boolean;
+  /** Abre directamente en la cata */
+  enCata?: boolean;
   onCerrar: () => void;
   onGuardado: () => void;
 }
 
 /** Valorar una cafetería (varias notas + precio) y ver/subir fotos. */
-export function ValorarDialogo({ cafe, ciudad, enFotos, onCerrar, onGuardado }: Props) {
+export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuardado }: Props) {
   const dialogo = useRef<HTMLDialogElement>(null);
-  const [pestaña, setPestaña] = useState<'notas' | 'fotos'>(enFotos ? 'fotos' : 'notas');
+  const [pestaña, setPestaña] = useState<'notas' | 'cata' | 'fotos'>(enFotos ? 'fotos' : enCata ? 'cata' : 'notas');
   const [v, setV] = useState<Partial<Valoracion>>({});
   const [precio, setPrecio] = useState('');
   const [tags, setTags] = useState<Set<TagId>>(new Set());
@@ -93,12 +96,13 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, onCerrar, onGuardado }: 
 
       <div className="seg pestañas" role="tablist">
         <button role="tab" aria-selected={pestaña === 'notas'} aria-pressed={pestaña === 'notas'} onClick={() => setPestaña('notas')}>Valorar</button>
+        <button role="tab" aria-selected={pestaña === 'cata'} aria-pressed={pestaña === 'cata'} onClick={() => setPestaña('cata')}>Cata</button>
         <button role="tab" aria-selected={pestaña === 'fotos'} aria-pressed={pestaña === 'fotos'} onClick={() => setPestaña('fotos')}>
           Fotos{fotos && fotos.length > 0 ? ` (${fotos.length})` : ''}
         </button>
       </div>
 
-      {pestaña === 'notas' ? (
+      {pestaña === 'cata' ? <Cata cafe={cafe} ciudad={ciudad} onGuardado={onGuardado} /> : pestaña === 'notas' ? (
         <form className="editor" onSubmit={enviar}>
           {dims.map(d => (
             <div key={d.id} className="dim">
@@ -177,7 +181,7 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, onCerrar, onGuardado }: 
         </div>
       )}
 
-      {estado.msg && estado.tipo !== 'nada' && (
+      {pestaña !== 'cata' && estado.msg && estado.tipo !== 'nada' && (
         <p className={estado.tipo === 'error' ? 'error' : 'ok'} role="status">{estado.msg}</p>
       )}
       {!backend.remoto && <p className="nota-gris aviso-local">Modo de pruebas: de momento tus notas y fotos solo se guardan en este móvil.</p>}

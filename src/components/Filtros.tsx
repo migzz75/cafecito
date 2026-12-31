@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import type { Ciudad, TagId } from '../data/tipos';
+import { claves, METODOS, ORIGENES, type Metodo, type Origen } from '../data/catas';
+import type { Cafe, Ciudad, TagId } from '../data/tipos';
 import { PRECIO_TIESO, TAGS } from '../data/etiquetas';
 import { PERFILES, type PerfilId } from '../data/perfiles';
 import { SIN_LIMITE, type Filtros as F } from '../lib/filtrar';
@@ -10,6 +11,8 @@ import { DIMENSIONES, type Dimension } from '../lib/opiniones';
 
 interface Props {
   ciudad: Ciudad;
+  /** Los sitios con lo que ha apuntado la gente: de ahí salen los orígenes que hay */
+  cafes: Cafe[];
   f: F;
   set: (cambio: Partial<F>) => void;
   hayUbicacion: boolean;
@@ -21,10 +24,10 @@ interface Props {
   buscando: boolean;
 }
 
-export function Filtros({ ciudad, f, set, hayUbicacion, perfil, onPerfil, onEditarPerfil, onReset, onSos, buscando }: Props) {
+export function Filtros({ ciudad, cafes, f, set, hayUbicacion, perfil, onPerfil, onEditarPerfil, onReset, onSos, buscando }: Props) {
   const [abierto, setAbierto] = useState(false);
   const zonas = [...new Set(ciudad.cafes.map(c => c.zona))].sort((a, b) => a.localeCompare(b, 'es'));
-  const activos = f.tags.size + (f.precioMax < SIN_LIMITE ? 1 : 0) + (f.zona ? 1 : 0) + (f.soloFavs ? 1 : 0) + (f.abierto ? 1 : 0) + (f.minutosMax ? 1 : 0);
+  const activos = f.tags.size + (f.precioMax < SIN_LIMITE ? 1 : 0) + (f.zona ? 1 : 0) + (f.origen ? 1 : 0) + (f.metodo ? 1 : 0) + (f.soloFavs ? 1 : 0) + (f.abierto ? 1 : 0) + (f.minutosMax ? 1 : 0);
   const hayHorarios = ciudad.cafes.some(c => c.horario);
   const tieso = f.precioMax === PRECIO_TIESO;
 
@@ -77,6 +80,25 @@ export function Filtros({ ciudad, f, set, hayUbicacion, perfil, onPerfil, onEdit
             <button className="chip" aria-pressed={f.soloFavs} onClick={() => set({ soloFavs: !f.soloFavs })}>Solo mis favs</button>
             {activos > 0 && <button className="boton fantasma" onClick={onReset}>Limpiar filtros</button>}
           </div>
+          {(perfil === 'barista' || f.origen || f.metodo) && (
+            <div className="dim" role="group" aria-label="Para cafeteros">
+              <span className="etiqueta">En el molino, según otros cafeteros</span>
+              {cafes.some(c => c.molino) ? (
+                <div className="fila">
+                  <select aria-label="Origen del café" value={f.origen} onChange={e => set({ origen: e.target.value as Origen | '' })}>
+                    <option value="">Cualquier origen</option>
+                    {claves(ORIGENES).map(o => ({ o, n: cafes.filter(c => c.molino?.origenes.some(x => x.id === o)).length })).filter(x => x.n > 0 || x.o === f.origen)
+                      .map(({ o, n }) => <option key={o} value={o}>{ORIGENES[o]} ({n})</option>)}
+                  </select>
+                  <select aria-label="Preparación" value={f.metodo} onChange={e => set({ metodo: e.target.value as Metodo | '' })}>
+                    <option value="">Cualquier preparación</option>
+                    {claves(METODOS).map(m => ({ m, n: cafes.filter(c => c.molino?.metodos.includes(m)).length })).filter(x => x.n > 0 || x.m === f.metodo)
+                      .map(({ m, n }) => <option key={m} value={m}>{METODOS[m]} ({n})</option>)}
+                  </select>
+                </div>
+              ) : <p className="nota-gris">Nadie ha apuntado todavía qué café tienen en {ciudad.nombre}. Estrénalo tú con una cata.</p>}
+            </div>
+          )}
           {(hayUbicacion || f.orden === 'nota') && (
             <div className="fila">
               {f.orden === 'nota' && (

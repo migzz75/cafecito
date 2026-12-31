@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { Cafe, LatLng, TagId } from '../data/tipos';
 import { DESTACADAS, TAGS } from '../data/etiquetas';
 import { DIMENSIONES } from '../lib/opiniones';
+import { EnElMolino } from './EnElMolino';
 import { Icono } from './Icono';
 import { Nota } from './Estrellas';
 import { andando, comoLlegarUrl, distanciaTxt, precioTxt } from '../lib/geo';
@@ -22,6 +23,9 @@ interface Props {
   resumen?: boolean;
   onVerFicha?: () => void;
   onValorar: (enFotos: boolean) => void;
+  /** Abre la cata; solo se ofrece en la ficha al perfil Barista */
+  onCata?: () => void;
+  barista?: boolean;
   /** «Estoy aquí»: se comprueba con la ubicación */
   onVisitar?: () => void;
   visitada?: boolean;
@@ -31,7 +35,7 @@ interface Props {
 
 const ETIQUETAS_CORTAS: Partial<Record<TagId, string>> = { portatil: 'Portátil', especialidad: 'Especialidad' };
 
-export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVerMapa, resumen, onVerFicha, onValorar, onVisitar, visitada, onBorrar, onDenunciar }: Props) {
+export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVerMapa, resumen, onVerFicha, onValorar, onCata, barista, onVisitar, visitada, onBorrar, onDenunciar }: Props) {
   const m = andando(yo, c);
   /* Cuenta una vista cuando media tarjeta lleva un segundo en pantalla */
   const caja = useRef<HTMLElement>(null);
@@ -97,6 +101,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
           {!resumen && promo.oferta && <Recordar oferta={promo.oferta} hasta={promo.hasta} />}
         </div>
       )}
+      {c.molino && (barista || !resumen) && <EnElMolino m={c.molino} abierto={!!barista} />}
       {resumen && c.descripcion && <p className="ficha-gancho">{c.descripcion}</p>}
       {!resumen && (
         <>
@@ -126,6 +131,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
             </div>
             <button className="enlace verde" onClick={() => onValorar(false)}>Valorar</button>
             <button className="enlace" onClick={() => onValorar(true)}>Fotos</button>
+            {barista && onCata && <button className="enlace" onClick={onCata}>Cata</button>}
             {c.ll && !c.gente && (visitada ? <span className="visitada">Ya has estado ✓</span> : onVisitar && <button className="enlace" onClick={onVisitar}>Estoy aquí</button>)}
           </div>
         )}

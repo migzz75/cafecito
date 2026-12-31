@@ -91,8 +91,8 @@ export default function App() {
   const [sos, setSos] = useState<EstadoSos | null>(null);
   const [aviso, setAviso] = useState('');
   const [ayudaIOS, setAyudaIOS] = useState(false);
-  const [valorando, setValorando] = useState<{ cafe: Cafe; fotos: boolean } | null>(null);
-  const { resumen, sitios: sitiosGente, recargar } = useOpiniones(ciudad.id);
+  const [valorando, setValorando] = useState<{ cafe: Cafe; fotos: boolean; cata?: boolean } | null>(null);
+  const { resumen, sitios: sitiosGente, molinos, recargar } = useOpiniones(ciudad.id);
   /* SOS pedido desde otra ciudad: se resuelve cuando ya se han cargado los sitios de la ciudad nueva */
   const [sosPendiente, setSosPendiente] = useState<LatLng | null>(null);
 
@@ -117,6 +117,7 @@ export default function App() {
     let c = c0.marca && porMarca[c0.marca] > 1 ? { ...c0, locales: porMarca[c0.marca] } : c0;
     const of = ofertas.find(o => o.sitio === c0.id && o.texto !== null);
     if (of) c = { ...c, promo: { texto: of.texto!, condiciones: of.condiciones || undefined, hasta: `${of.hasta}T23:59:59`, oferta: of.id } };
+    if (molinos[c.id]) c = { ...c, molino: molinos[c.id] };
     const r = resumen[c.id];
     if (!r) return c;
     /* Lo que ha marcado la gente en «¿Qué tienen?» se suma a las etiquetas */
@@ -126,7 +127,7 @@ export default function App() {
     return { ...c, opinion: r, tags: [...c.tags, ...tagsGente], tagsGente,
       precio: deGente ? [r.precioMediano!] : c.precio, precioGente: deGente ? r.precios : undefined };
     });
-  }, [ciudad, resumen, sitiosGente, ofertas]);
+  }, [ciudad, resumen, sitiosGente, molinos, ofertas]);
   /* En la portada, las de «tu barrio» solo si sabemos que estás a menos de 1 km */
   const enPortada = useMemo(() => ofertas.flatMap(o => {
     const c = ciudad.cafes.find(x => x.id === o.sitio);
@@ -249,7 +250,7 @@ export default function App() {
     if (!CIUDADES[id] || id === ciudadId) return;
     anclaLista.current = null;
     localStorage.setItem('cafecito:ciudad', id);
-    setCiudadIdRaw(id); setSel(null); setFichaMapaAbierta(null); set({ zona: '' });
+    setCiudadIdRaw(id); setSel(null); setFichaMapaAbierta(null); set({ zona: '', origen: '', metodo: '' });
   };
   const cambiarCiudadRef = useRef(cambiarCiudad);
   cambiarCiudadRef.current = cambiarCiudad;
@@ -314,7 +315,7 @@ export default function App() {
     if (!aqui) { setSos({ tipo: 'fuera', cerca: ciudadesCerca(ll, 3).map(c => c.nombre) }); return; }
     if (aqui.id !== ciudad.id) { cambiarCiudad(aqui.id); setSosPendiente(ll); return; }
     /* Respeta tu perfil y tu tope de precio; si nada encaja, el más cercano a secas */
-    const encajan = filtrar(cafes, { ...f, minutosMax: 0, zona: '', q: '' }, favs, null).lista;
+    const encajan = filtrar(cafes, { ...f, minutosMax: 0, zona: '', origen: '', metodo: '', q: '' }, favs, null).lista;
     const conPin = masCercanos(encajan, ll, f.prefs);
     const todos = conPin.length ? conPin : masCercanos(cafes, ll, f.prefs);
     /* Con prisa, nada de sitios que sabemos cerrados; los de horario sin confirmar se quedan, avisando */
@@ -441,7 +442,7 @@ export default function App() {
 
       {aviso && <p className="aviso" role="status">{aviso} <button onClick={() => setAviso('')} aria-label="Cerrar aviso">×</button></p>}
 
-      <Filtros ciudad={ciudad} f={f} set={set} hayUbicacion={tienesUbicacion}
+      <Filtros ciudad={ciudad} cafes={cafes} f={f} set={set} hayUbicacion={tienesUbicacion}
         perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
         onSos={pedirSos} buscando={estado === 'buscando'}
         onReset={() => set({ ...filtrosIniciales(), orden: f.orden, notaDe: f.notaDe, prefs: f.prefs })} />
@@ -474,7 +475,7 @@ export default function App() {
             <Ficha key={c.id} cafe={c} ciudad={ciudad.nombre} yo={yo} tagsActivos={resaltar}
               fav={favs.has(c.id)} onFav={() => toggle(c.id)} sel={c.id === selValido} onVerMapa={() => verEnMapa(c)}
               onValorar={fotos => (fotos ? setValorando({ cafe: c, fotos }) : conCuenta(() => setValorando({ cafe: c, fotos })))}
-              onVisitar={() => void estoyAqui(c)} visitada={claveVisita(ciudad.id, c.id) in visitas} onBorrar={() => void borrarSitio(c)} onDenunciar={() => void denunciarSitio(c)} />
+              barista={perfil === 'barista'} onCata={() => conCuenta(() => setValorando({ cafe: c, fotos: false, cata: true }))} onVisitar={() => void estoyAqui(c)} visitada={claveVisita(ciudad.id, c.id) in visitas} onBorrar={() => void borrarSitio(c)} onDenunciar={() => void denunciarSitio(c)} />
           )) : (
             <div className="vacio"><b>Cero resultados, literal.</b>Afloja algún filtro y vuelve a probar.</div>
           )}
@@ -499,7 +500,7 @@ export default function App() {
                 resumen={fichaMapaAbierta !== cafeSel.id}
                 onVerFicha={() => setFichaMapaAbierta(id => id === cafeSel.id ? null : cafeSel.id)}
                 onValorar={fotos => (fotos ? setValorando({ cafe: cafeSel, fotos }) : conCuenta(() => setValorando({ cafe: cafeSel, fotos })))}
-                onVisitar={() => void estoyAqui(cafeSel)} visitada={claveVisita(ciudad.id, cafeSel.id) in visitas} onBorrar={() => void borrarSitio(cafeSel)} onDenunciar={() => void denunciarSitio(cafeSel)} />
+                barista={perfil === 'barista'} onCata={() => conCuenta(() => setValorando({ cafe: cafeSel, fotos: false, cata: true }))} onVisitar={() => void estoyAqui(cafeSel)} visitada={claveVisita(ciudad.id, cafeSel.id) in visitas} onBorrar={() => void borrarSitio(cafeSel)} onDenunciar={() => void denunciarSitio(cafeSel)} />
               : <p className="vacio">Toca un pin y te enseñamos el sitio.</p>}
           </div>
         </div>
@@ -519,7 +520,7 @@ export default function App() {
       )}
 
       {valorando && (
-        <ValorarDialogo cafe={valorando.cafe} ciudad={ciudad.id} enFotos={valorando.fotos}
+        <ValorarDialogo cafe={valorando.cafe} ciudad={ciudad.id} enFotos={valorando.fotos} enCata={valorando.cata}
           onCerrar={() => setValorando(null)} onGuardado={() => void recargar()} />
       )}
 

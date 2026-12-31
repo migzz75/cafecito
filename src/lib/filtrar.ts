@@ -1,3 +1,4 @@
+import type { Metodo, Origen } from '../data/catas';
 import type { Cafe, LatLng, TagId } from '../data/tipos';
 import { andando, minutos } from './geo';
 import type { Dimension } from './opiniones';
@@ -22,6 +23,9 @@ export interface Filtros {
   tags: Set<TagId>;
   precioMax: number;      // SIN_LIMITE = me da igual
   zona: string;
+  /** Del Barista: cafeterías donde alguien ha probado ese origen o esa preparación en los últimos 60 días */
+  origen: Origen | '';
+  metodo: Metodo | '';
   orden: 'parati' | 'cerca' | 'precio' | 'az' | 'nota';
   /** Con orden «nota»: qué nota manda */
   notaDe: Dimension;
@@ -34,7 +38,7 @@ export interface Filtros {
 }
 
 export const filtrosIniciales = (): Filtros => ({
-  q: '', tags: new Set(), precioMax: SIN_LIMITE, zona: '', orden: 'precio', notaDe: 'general', soloFavs: false, abierto: false, minutosMax: 0, prefs: null,
+  q: '', tags: new Set(), precioMax: SIN_LIMITE, zona: '', origen: '', metodo: '', orden: 'precio', notaDe: 'general', soloFavs: false, abierto: false, minutosMax: 0, prefs: null,
 });
 
 /**
@@ -74,6 +78,8 @@ export function filtrar(cafes: Cafe[], f: Filtros, favs: Set<string>, yo: LatLng
     if (c.fuente === 'gente' && (c.opinion?.votos ?? 0) >= 3 && (c.opinion?.notas.general ?? 5) < 2.5) return false;
     if (q && !`${c.nombre} ${c.direccion} ${c.zona}`.toLowerCase().includes(q)) return false;
     if (f.zona && c.zona !== f.zona) return false;
+    if (f.origen && !c.molino?.origenes.some(o => o.id === f.origen)) return false;
+    if (f.metodo && !c.molino?.metodos.includes(f.metodo)) return false;
     if (f.soloFavs && !favs.has(c.id)) return false;
     if (f.abierto && !estadoAhora(c)?.abierto) return false;
     for (const t of f.tags) if (!c.tags.includes(t)) return false;

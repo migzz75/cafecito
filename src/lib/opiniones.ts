@@ -1,3 +1,4 @@
+import { METODOS, ORIGENES, SABORES, type Metodo, type MiCata, type Molino, type Origen, type Sabor } from '../data/catas';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { Capacitor } from '@capacitor/core';
 import { abrirGoogleEnMovil } from './googleMovil';
@@ -104,6 +105,11 @@ export interface Backend {
   misPuntos(): Promise<MisPuntos | null>;
   misValoraciones(): Promise<MiValoracion[]>;
   borrarVisitas(): Promise<void>;
+  /* Catas (supabase/catas.sql) */
+  molinos(ciudad: string): Promise<Record<string, Molino>>;
+  apuntarCata(ciudad: string, cafe: string, c: Pick<MiCata, 'origen' | 'metodo' | 'sabores'>): Promise<{ nueva: boolean; primera: boolean }>;
+  misCatas(): Promise<MiCata[]>;
+  borrarCata(id: string): Promise<void>;
 }
 
 export interface OfertaPublica {
@@ -402,6 +408,29 @@ function backendSupabase(url: string, clave: string): Backend {
       const r = await Promise.all([sb.from('visitas').delete().eq('user_id', uid), sb.from('retos').delete().eq('user_id', uid)]);
       if (r.some(x => x.error)) throw new Error('No se pudieron borrar. Prueba otra vez.');
     },
+    async molinos(ciudad) {
+      const { data, error } = await sb.rpc('catas_ciudad', { p_ciudad: ciudad });
+      if (error) return {};
+      const filas = data as { sitio: string; origenes: Record<string, string>; metodos: string[]; sabores: string[] }[];
+      return Object.fromEntries(filas.map(f => [f.sitio, {
+        origenes: Object.entries(f.origenes).filter(([o]) => o in ORIGENES).map(([id, dia]) => ({ id: id as Origen, dia })).sort((a, b) => b.dia.localeCompare(a.dia)),
+        metodos: f.metodos.filter((m): m is Metodo => m in METODOS), sabores: f.sabores.filter((x): x is Sabor => x in SABORES),
+      }]));
+    },
+    async apuntarCata(ciudad, cafe, c) {
+      await conCuenta();
+      const { data, error } = await sb.rpc('apuntar_cata', { p_ciudad: ciudad, p_cafe: cafe, p_origen: c.origen, p_metodo: c.metodo, p_sabores: c.sabores });
+      if (error) throw new Error(error.code === 'P0001' ? error.message : 'No se pudo guardar la cata. Prueba otra vez.');
+      return data as { nueva: boolean; primera: boolean };
+    },
+    async misCatas() {
+      const { data, error } = await sb.from('catas').select('id,ciudad,cafe_id,dia,origen,metodo,sabores').order('dia', { ascending: false });
+      return error ? [] : data.map(c => ({ id: c.id, ciudad: c.ciudad, cafe: c.cafe_id, dia: c.dia, origen: c.origen, metodo: c.metodo, sabores: c.sabores }) as MiCata);
+    },
+    async borrarCata(id) {
+      const { error } = await sb.from('catas').delete().eq('id', id);
+      if (error) throw new Error('No se pudo borrar la cata.');
+    },
     async guardarDispositivo(token, plataforma, ciudad, claves) {
       await yo();
       const { error } = await sb.rpc('guardar_aviso', { p_token: token, p_plataforma: plataforma, p_ciudad: ciudad, p_p256dh: claves?.p256dh ?? null, p_auth: claves?.auth ?? null });
@@ -487,6 +516,10 @@ function backendLocal(): Backend {
     async misPuntos() { return null; },
     async misValoraciones() { return []; },
     async borrarVisitas() { /* en local solo están en el móvil */ },
+    async molinos() { return {}; },
+    async apuntarCata() { throw new Error('En el modo local de pruebas no se guardan catas.'); },
+    async misCatas() { return []; },
+    async borrarCata() { /* en local no hay catas */ },
     async guardarDispositivo() { /* en local no hay avisos */ },
     async quitarAviso() {},
     async avisosDisponibles() { return null; },
