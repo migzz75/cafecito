@@ -11,7 +11,7 @@ export const costablanca: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [38.6764,-0.0241],
   zoom: 9.5,
-  bbox: { n: 38.858, s: 38.494, w: -0.489, e: 0.204 },
+  bbox: { n: 38.858, s: 38.494, w: -0.489, e: 0.205 },
   cafes: [
     {
       id: "sorbos-xabia", nombre: "Sorbos", zona: "Xàbia", direccion: "Carrer Príncep d'Astúries, 21",
@@ -233,6 +233,14 @@ export const costablanca: Ciudad = {
       horario: ["7:30-13:00", "", "7:30-13:00,17:00-19:30", "7:30-13:00,16:30-19:30", "7:30-13:00,16:30-19:30", "9:00-13:00,16:30-19:30", "9:00-13:00"],
       descripcion: "La lleva una pareja joven con muchas ganas. Pide: la tostada en pan de aceitunas con café de especialidad. Para estrenar plan en Alcoi.",
       tags: ["especialidad", "brunch", "insta"],
+    },
+    {
+      id: "nostro-puerto", nombre: "Nostro Puerto", zona: "Xàbia", direccion: "Av. de la Llibertat, 15",
+      precio: null, fuente: "web", ll: [38.7717306,0.1903104], google: [4.4,757],
+      marca: "Nostro",
+      horario: ["8:00-19:00", "8:00-19:00", "8:00-19:00", null, null, "8:00-19:00", "8:00-19:00"],
+      descripcion: "Pequeño, con encanto y junto al mar. Pide: una tostada o un matcha con bollería; hay sin gluten. Para el café bueno del Arenal.",
+      tags: ["especialidad", "matcha", "singluten", "bolleria"],
     },
   ],
 };

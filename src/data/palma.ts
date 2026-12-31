@@ -310,5 +310,28 @@ export const palma: Ciudad = {
       descripcion: "El açaí más querido de Palma. Pide: el bowl con mango, granola y todas las cremas que quieras. Para la merienda fresca.",
       tags: ["vegano"],
     },
+    {
+      id: "arabay-palma", nombre: "Arabay", zona: "Centro", direccion: "Carrer Del Sindicat, 5",
+      precio: null, fuente: "web", ll: [39.5710613,2.6525526], google: [4.3,1321],
+      marca: "Arabay",
+      horario: ["7:30-20:00", "7:30-20:00", "7:30-20:00", "7:30-19:00", "7:30-20:00", "7:30-20:00", "8:00-20:00"],
+      descripcion: "Varios pisos, plantas y sitio para el portátil. Pide: un capuchino y un llonguet. Para trabajar en la calle Sindicat.",
+      tags: ["especialidad", "portatil", "insta"],
+    },
+    {
+      id: "montys", nombre: "Monty's", zona: "Santa Catalina", direccion: "C. de la Fàbrica, 52",
+      precio: null, fuente: "web", ll: [39.5732491,2.6353703], google: [4.8,1086],
+      instagram: "montys.cafe.palma",
+      horario: ["", "9:00-15:00", "9:00-15:00", "", "9:00-15:00", "9:00-14:00", "9:00-14:00"],
+      descripcion: "Dueños atentos y pan de masa madre. Pide: el bagel, las tortitas o el banana bread. Para el desayuno favorito del barrio.",
+      tags: ["brunch"],
+    },
+    {
+      id: "mama-carmens", nombre: "Mama Carmen's", zona: "Santa Catalina", direccion: "Carrer de Cervantes, 21",
+      precio: null, fuente: "web", ll: [39.5727813,2.6345316], google: [4.4,1287],
+      horario: ["8:30-14:30", "", "8:30-14:30", "8:30-14:30", "8:30-14:30", "8:30-14:30", "8:30-14:30"],
+      descripcion: "Terracita para merendar vegano a gusto. Pide: los pancakes, el açaí o la granola. Para el sábado en Santa Catalina.",
+      tags: ["vegano", "terraza", "brunch", "avena"],
+    },
   ],
 };

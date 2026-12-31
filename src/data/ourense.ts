@@ -11,7 +11,7 @@ export const ourense: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [42.3427,-7.8653],
   zoom: 14.2,
-  bbox: { n: 42.361, s: 42.276, w: -8.16, e: -7.847 },
+  bbox: { n: 42.361, s: 42.276, w: -8.16, e: -7.846 },
   cafes: [
     {
       id: "canalla-ourense", nombre: "Canalla", zona: "Ourense", direccion: "Praza Correxidor, 1",
@@ -63,6 +63,13 @@ export const ourense: Ciudad = {
       horario: ["9:00-22:00", "9:00-22:00", "9:00-22:00", "9:00-22:00", "9:00-2:00", "9:30-2:00", "9:30-22:00"],
       descripcion: "Súper cool, en pleno casco antiguo. Pide: un bagel, un gofre o la tosta de salmón; hay sin gluten. Para el desayuno con más estilo de Ourense.",
       tags: ["brunch", "singluten", "insta"],
+    },
+    {
+      id: "pacifico-ou", nombre: "Pacífico", zona: "Ourense", direccion: "Rúa Pena Trevinca, 37",
+      precio: null, fuente: "web", ll: [42.3335224,-7.860969], google: [4.6,1475],
+      horario: ["9:00-16:00", null, null, "9:00-16:00", null, "9:00-16:00", "10:00-16:00"],
+      descripcion: "Desayunos de día y cocina creativa después. Pide: el cinnamon roll o las tortitas. Para un brunch con nivel.",
+      tags: ["canela", "brunch", "bolleria"],
     },
   ],
 };

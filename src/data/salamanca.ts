@@ -109,5 +109,13 @@ export const salamanca: Ciudad = {
       descripcion: "Venezuela en un local pequeñito del centro. Pide: una arepa, los tequeños o el cinnamon roll. Para el brunch con sabor de Salamanca.",
       tags: ["brunch", "canela"],
     },
+    {
+      id: "flor-cafe", nombre: "La Flor del Café", zona: "Centro", direccion: "Pl. Carmelitas, 4",
+      precio: null, fuente: "web", ll: [40.9686382,-5.6680202], google: [4.6,350],
+      instagram: "laflordelcafe_salamanca",
+      horario: ["9:00-13:30,17:00-21:00", "9:00-13:30,17:00-21:00", null, "9:00-13:30,17:00-21:00", null, "10:00-13:30,17:00-21:30", "10:00-13:30,17:00-21:30"],
+      descripcion: "Tranquila, con flores y una decoración curiosa y bonita. Pide: el croffle, una cookie o el roll de canela. Para estudiar o charlar.",
+      tags: ["canela", "cookies", "tranquilo", "insta"],
+    },
   ],
 };

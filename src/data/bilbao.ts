@@ -245,5 +245,20 @@ export const bilbao: Ciudad = {
       descripcion: "El açaí más querido de Bilbao, hecho con cariño. Pide: el bowl con fruta y granola. Para la merienda sana.",
       tags: ["vegano"],
     },
+    {
+      id: "bohemian-lane", nombre: "Bohemian Lane", zona: "Casco Viejo", direccion: "Harategi Zahar Kalea, 3",
+      precio: null, fuente: "web", ll: [43.2563657,-2.9248526], google: [4.7,1583],
+      horario: ["9:30-13:30,16:00-20:00", "9:30-13:30,16:00-20:00", null, "9:30-13:30,16:00-20:00", null, "9:30-14:00,16:00-20:00", ""],
+      descripcion: "Pastelería vegana que convence a todos. Pide: la palmera, un cupcake o la tarta de zanahoria. Para el dulce vegano del Casco.",
+      tags: ["vegano", "bolleria"],
+    },
+    {
+      id: "taula-indautxu", nombre: "Taula Indautxu", zona: "Indautxu", direccion: "Gregorio de la Revilla Zumarkalea, 25",
+      precio: null, fuente: "web", ll: [43.2599631,-2.9404987], google: [4.7,2222],
+      marca: "Taula",
+      horario: ["9:00-21:00", "9:00-21:00", "9:00-21:00", null, null, "9:00-21:30", "9:00-21:00"],
+      descripcion: "Bonito, acogedor y pet friendly. Pide: el brioche, un gofre o un matcha para compartir. Para el brunch de Bilbao.",
+      tags: ["brunch", "matcha", "insta"],
+    },
   ],
 };

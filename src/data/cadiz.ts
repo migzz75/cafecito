@@ -156,5 +156,12 @@ export const cadiz: Ciudad = {
       descripcion: "Vitrina que deja con la boca abierta. Pide: un donut, un cruasán relleno o un gofre. Para después de la playa.",
       tags: ["bolleria"],
     },
+    {
+      id: "canas-01", nombre: "Cañas 01", zona: "El Puerto de Santa María", direccion: "C. Cañas, 1",
+      precio: null, fuente: "web", ll: [36.596108,-6.2262633], google: [4.3,966],
+      horario: ["8:00-15:00", "", "8:00-15:00,17:00-23:00", "8:00-15:00,17:00-23:00", "8:00-15:00,17:00-23:00", "8:30-15:00,17:00-23:00", "8:30-15:00,17:00-23:00"],
+      descripcion: "Terraza junto al castillo y decoración de los sesenta. Pide: el mollete, la granola o un bizcocho. Para desayunar con vistas.",
+      tags: ["terraza", "bolleria", "insta"],
+    },
   ],
 };

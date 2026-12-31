@@ -214,5 +214,12 @@ export const donostia: Ciudad = {
       descripcion: "Acogedor y con terraza amplia. Pide: la tarta de queso, un bizcocho o una tostada. Para desayunar al aire en Amara.",
       tags: ["terraza", "tartaqueso", "bolleria"],
     },
+    {
+      id: "berryhouse", nombre: "BerryHouse", zona: "Centro", direccion: "Pl. del Buen Pastor, 3",
+      precio: null, fuente: "web", ll: [43.3172612,-1.9813607], google: [4.8,762],
+      horario: ["15:00-20:00", "15:00-20:00", "15:00-20:00", "15:00-20:00", "15:00-20:00", "15:00-20:00", "15:00-20:00"],
+      descripcion: "Fresas con chocolate frente al Buen Pastor. Pide: el vaso de fresas con pistacho o un açaí. Para el antojo de media tarde.",
+      tags: ["especialidad", "insta"],
+    },
   ],
 };

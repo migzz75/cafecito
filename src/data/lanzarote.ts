@@ -198,5 +198,13 @@ export const lanzarote: Ciudad = {
       descripcion: "El hermano de la capital, con el mismo café de especialidad. Pide: un latte con una galleta. Para la pausa en la calle León y Castillo.",
       tags: ["especialidad", "cookies"],
     },
+    {
+      id: "kalma-reina", nombre: "Kalma Reina", zona: "Puerto del Carmen", direccion: "C. Reina Sofía, 42",
+      precio: null, fuente: "web", ll: [28.9239315,-13.6723855], google: [4.7,1691],
+      marca: "Kalma",
+      horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00"],
+      descripcion: "No para de llegar gente, y se entiende. Pide: los benedictinos con pastrami, las tortitas o el açaí; hay vegano. Para el brunch de la isla.",
+      tags: ["brunch", "vegano"],
+    },
   ],
 };

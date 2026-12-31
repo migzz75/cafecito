@@ -71,5 +71,12 @@ export const costadaurada: Ciudad = {
       descripcion: "Presentación de pasada y camareras súper amables. Pide: los benedictinos, un gofre o un bagel; hay sin gluten. Para el brunch del puerto.",
       tags: ["brunch", "singluten", "insta"],
     },
+    {
+      id: "coffee-break-salou", nombre: "Coffee Break", zona: "Salou", direccion: "Carrer de Berenguer de Palou, 5",
+      precio: null, fuente: "web", ll: [41.0798022,1.1319593], google: [4.7,1217],
+      horario: ["8:00-20:15", "8:00-20:15", null, null, null, "8:30-14:00", "8:30-14:00"],
+      descripcion: "Desayuno espectacular y atento con el gluten. Pide: los pancakes, el bagel o la focaccia. Para coger fuerzas antes del parque.",
+      tags: ["brunch", "singluten"],
+    },
   ],
 };

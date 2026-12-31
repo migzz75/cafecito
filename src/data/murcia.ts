@@ -165,5 +165,12 @@ export const murcia: Ciudad = {
       descripcion: "Detrás del ayuntamiento y con carta para golosos. Pide: una crep o una tostada con un matcha. Para el desayuno de premio en Molina.",
       tags: ["brunch", "matcha", "bolleria"],
     },
+    {
+      id: "piccadilly", nombre: "Piccadilly", zona: "Murcia", direccion: "Ronda Norte, 9",
+      precio: null, fuente: "web", ll: [37.9918326,-1.1377761], google: [4.3,780],
+      horario: ["8:00-20:30", "8:00-20:30", "8:00-20:30", "8:00-20:30", "8:00-20:30", "9:00-13:00", ""],
+      descripcion: "Un mítico de Murcia, tranquilo y con wifi. Pide: el moca, un batido o el gofre de Nutella. Para estudiar toda la tarde.",
+      tags: ["portatil", "bolleria", "tranquilo"],
+    },
   ],
 };
