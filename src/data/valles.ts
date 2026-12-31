@@ -128,5 +128,12 @@ export const valles: Ciudad = {
       descripcion: "Bowls espectaculares con fruta fresca. Pide: el de yogur o el de açaí, y un matcha. Para el desayuno sano de camino a la playa.",
       tags: ["brunch", "matcha", "especialidad"],
     },
+    {
+      id: "strati", nombre: "Strati", zona: "Sabadell", direccion: "Via de Massagué, 26",
+      precio: null, fuente: "web", ll: [41.5501053,2.1077164], google: [4.9,70],
+      horario: ["16:00-20:00", "16:00-20:00", "16:00-20:00", null, null, "10:00-20:00", "10:00-20:00"],
+      descripcion: "Pequeñito, acogedor y dedicado al tiramisú. Pide: el clásico, el de pistacho o el de horchata. Para el postre como plan.",
+      tags: ["especialidad", "matcha", "bolleria"],
+    },
   ],
 };

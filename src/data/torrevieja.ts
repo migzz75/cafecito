@@ -48,5 +48,13 @@ export const torrevieja: Ciudad = {
       descripcion: "Platos exquisitos y presentados con gusto. Pide: los benedictinos o una tosta con matcha. Para el brunch de Torrevieja.",
       tags: ["especialidad", "brunch", "matcha", "insta"],
     },
+    {
+      id: "maito-to-go", nombre: "Maíto To Go", zona: "Torrevieja", direccion: "C. Concepción, 7",
+      precio: null, fuente: "web", ll: [37.9769147,-0.6828739], google: [4.9,69],
+      marca: "Maíto",
+      horario: [null, "10:00-13:00,16:00-20:00", "10:00-13:00,16:00-20:00", null, null, "10:00-13:00,16:00-21:00", null],
+      descripcion: "La versión para llevar de Maíto, bonita y sin ruido. Pide: un matcha o el banana bread. Para el paseo junto al mar.",
+      tags: ["especialidad", "matcha", "insta", "tranquilo"],
+    },
   ],
 };

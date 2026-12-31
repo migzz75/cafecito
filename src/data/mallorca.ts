@@ -11,7 +11,7 @@ export const mallorca: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [39.7103,2.7990],
   zoom: 8.6,
-  bbox: { n: 39.887, s: 39.533, w: 2.376, e: 3.222 },
+  bbox: { n: 39.89, s: 39.533, w: 2.376, e: 3.227 },
   cafes: [
     {
       id: "alameda-soller", nombre: "Alameda", zona: "Sóller", direccion: "Carrer des Metge A. Maiol, 2",
@@ -72,6 +72,35 @@ export const mallorca: Ciudad = {
       horario: ["10:00-16:30", "10:00-16:30", "10:00-16:30", "10:00-16:30", "10:00-16:30", "10:00-14:30", "10:00-14:30"],
       descripcion: "Decoración estupenda y terracita al sol. Pide: las tortitas o la tosta de jamón ibérico. Para el brunch de Alcúdia.",
       tags: ["brunch", "terraza", "insta"],
+    },
+    {
+      id: "espai-alcudia", nombre: "Espai Food Lovers", zona: "Alcúdia", direccion: "Carrer de Pollèntia, 12",
+      precio: null, fuente: "web", ll: [39.852227,3.1246312], google: [4.8,473],
+      horario: ["9:15-14:00", "9:15-14:00", "9:15-14:00", "9:15-14:00", null, "9:15-14:00", "9:15-14:00"],
+      descripcion: "Todo bonito, casero y con pan de masa madre. Pide: la quiche, la focaccia o una empanada; hay vegano y sin gluten. Para el brunch de Alcúdia.",
+      tags: ["brunch", "vegano", "singluten", "bolleria"],
+    },
+    {
+      id: "bos-pollenca", nombre: "Bo's", zona: "Pollença", direccion: "Carrer del Martell, 6",
+      precio: null, fuente: "web", ll: [39.8778369,3.0144192], google: [4.5,361],
+      instagram: "bospollenca",
+      horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", null, "9:00-16:00", "9:00-16:00"],
+      descripcion: "Terraza en las escaleras de Pollença y trato de casa. Pide: la focaccia de burrata o un matcha. Para ver pasar la tarde; se paga.",
+      tags: ["especialidad", "matcha", "terraza", "brunch"],
+    },
+    {
+      id: "buff-inca", nombre: "Buff", zona: "Inca", direccion: "Avinguda del Bisbe Llompart, 98",
+      precio: null, fuente: "web", ll: [39.71914,2.9070013], google: [5.0,127],
+      horario: ["", "", "9:00-17:00", "9:00-17:00", "9:00-13:30,19:00-23:00", "9:00-13:30,20:00-23:00", "9:00-13:30"],
+      descripcion: "Local muy bonito con helados artesanos. Pide: el cheesecake de pistacho o la tostada de salmón. Para merendar en Inca.",
+      tags: ["tartaqueso", "brunch", "insta"],
+    },
+    {
+      id: "dulce-mania", nombre: "Dulce Manía", zona: "Manacor", direccion: "Avinguda de Baix d'es Cos, 6",
+      precio: null, fuente: "web", ll: [39.5677456,3.2118425], google: [4.8,162],
+      horario: ["9:00-14:00,17:00-21:00", "9:00-14:00,17:00-21:00", "", "9:00-14:00,17:00-21:00", "9:00-14:00,17:00-21:00", "9:00-14:00,17:00-21:00", "9:00-14:00,17:00-21:00"],
+      descripcion: "Muy acogedor y con mucha variedad de tostadas. Pide: una tostada de aguacate o algo de pistacho. Para el desayuno de Manacor.",
+      tags: ["brunch", "bolleria"],
     },
   ],
 };

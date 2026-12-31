@@ -11,7 +11,7 @@ export const elche: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [38.2294,-0.6286],
   zoom: 11.0,
-  bbox: { n: 38.28, s: 38.179, w: -0.718, e: -0.539 },
+  bbox: { n: 38.28, s: 38.179, w: -0.728, e: -0.539 },
   cafes: [
     {
       id: "peppos-elche", nombre: "Peppo's", zona: "Elche", direccion: "Carrer Empedrat, 2",
@@ -76,6 +76,20 @@ export const elche: Ciudad = {
       horario: ["9:00-13:30,16:00-20:30", "9:00-13:30,16:00-20:30", "9:00-13:30,16:00-20:30", "9:00-13:30,16:00-20:30", null, "9:00-14:00,16:00-21:00", "9:00-14:00,16:00-21:00"],
       descripcion: "Equipo majísimo y café a la altura. Pide: el rollo de canela con un latte o un matcha. Para quedar en Elche.",
       tags: ["especialidad", "canela", "matcha"],
+    },
+    {
+      id: "la-saca-vintage", nombre: "La Saca Vintage", zona: "Elche", direccion: "C. Pere Joan Perpinyà, 120",
+      precio: null, fuente: "web", ll: [38.2599686,-0.7131873], google: [4.8,307],
+      horario: [null, null, null, null, null, "9:00-13:00,16:30-20:30", "9:00-13:00,16:30-20:30"],
+      descripcion: "Decoración vintage con muchísimo encanto. Pide: una cookie de Lotus o de Nutella con matcha. Para una tarde tranquila.",
+      tags: ["cookies", "matcha", "insta", "tranquilo"],
+    },
+    {
+      id: "homies-elche", nombre: "Homie's", zona: "Elche", direccion: "C. Vicente Antón Selva, 18",
+      precio: null, fuente: "web", ll: [38.2544237,-0.6966767], google: [4.9,225],
+      horario: ["8:30-13:00", "8:30-13:00", null, "8:30-13:00", null, "", ""],
+      descripcion: "Terraza agradable y combinaciones de temporada. Pide: la tostada del momento con un matcha. Para el descanso con buen café.",
+      tags: ["especialidad", "matcha", "brunch", "terraza"],
     },
   ],
 };

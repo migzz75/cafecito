@@ -45,10 +45,14 @@ import { mallorca } from './mallorca';
 import { torrevieja } from './torrevieja';
 import { sitges } from './sitges';
 import { lanzarote } from './lanzarote';
+import { jerez } from './jerez';
+import { fuerteventura } from './fuerteventura';
+import { tenerifesur } from './tenerifesur';
+import { costadaurada } from './costadaurada';
 import { pasaListon } from './liston';
 
 /** Ciudades activas. Para abrir una nueva: crear su archivo de datos y añadirla aquí. */
-export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia, bilbao, vitoria, logrono, zaragoza, valencia, madrid, barcelona, granada, salamanca, sevilla, malaga, santiago, oviedo, gijon, santander, coruna, vigo, valladolid, alicante, palma, murcia, laspalmas, cordoba, cadiz, tenerife, leon, burgos, girona, tarragona, castellon, almeria, caceres, toledo, costadelsol, elche, ibiza, valles, costablanca, costabrava, mallorca, torrevieja, sitges, lanzarote, estella };
+export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia, bilbao, vitoria, logrono, zaragoza, valencia, madrid, barcelona, granada, salamanca, sevilla, malaga, santiago, oviedo, gijon, santander, coruna, vigo, valladolid, alicante, palma, murcia, laspalmas, cordoba, cadiz, tenerife, leon, burgos, girona, tarragona, castellon, almeria, caceres, toledo, costadelsol, elche, ibiza, valles, costablanca, costabrava, mallorca, torrevieja, sitges, lanzarote, jerez, fuerteventura, tenerifesur, costadaurada, estella };
 
 /* En desarrollo: avisa si algún sitio de los datos no pasa el listón de calidad */
 if (import.meta.env.DEV) {

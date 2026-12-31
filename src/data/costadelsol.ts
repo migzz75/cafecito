@@ -331,5 +331,27 @@ export const costadelsol: Ciudad = {
       descripcion: "Merienda argentina de las buenas. Pide: las medialunas, un alfajor o los sándwiches de miga. Para quedarte o llevarte la bandeja a casa.",
       tags: ["bolleria"],
     },
+    {
+      id: "latte-brew-lab", nombre: "Latte Brew Lab", zona: "Fuengirola", direccion: "P.º Marítimo Rey de España, 95",
+      precio: null, fuente: "web", ll: [36.5578355,-4.6098134], google: [4.8,267],
+      horario: ["9:00-20:00", "9:00-20:00", "9:00-20:00", "9:00-20:00", null, "9:00-20:00", "9:00-20:00"],
+      descripcion: "Laboratorio de bebidas cerca del mar. Pide: un matcha con espuma de coco, un cold brew o una galleta. Para el vaso de la foto.",
+      tags: ["especialidad", "matcha", "iced", "cookies", "insta"],
+    },
+    {
+      id: "margots-marbella", nombre: "Margot's", zona: "Marbella", direccion: "C. Sevillano, 23b",
+      precio: null, fuente: "web", ll: [36.507582,-4.8895158], google: [5.0,333],
+      instagram: "margots_marbella",
+      horario: ["9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:00"],
+      descripcion: "Llama la atención desde el paseo, y dentro cumple. Pide: los pancakes, los benedictinos o el club sándwich. Para una cita con música y sin prisa.",
+      tags: ["brunch", "insta"],
+    },
+    {
+      id: "rincon-cheesecake", nombre: "El Rincón del Cheesecake", zona: "Ronda", direccion: "C. Molino, 6",
+      precio: null, fuente: "web", ll: [36.7437965,-5.1660533], google: [4.7,111],
+      horario: ["", "8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-20:00"],
+      descripcion: "Todo en rosa y blanco: parece una tarta por dentro. Pide: el cheesecake de payoyo o el de pistacho. Para la merienda más dulce de Ronda.",
+      tags: ["tartaqueso", "canela", "insta", "bolleria"],
+    },
   ],
 };

@@ -1,0 +1,54 @@
+import type { Ciudad } from './tipos';
+
+/*
+ * Costa Daurada: cafeterías elegidas por encaje con la app, no solo por nota.
+ * Descubiertas y contrastadas en Google Maps (nota, dirección, pin, horario y opiniones) con scripts/maps, diciembre de 2026.
+ * google: [nota, número de reseñas]
+ */
+export const costadaurada: Ciudad = {
+  id: "costadaurada",
+  nombre: "Costa Daurada",
+  actualizado: "diciembre de 2026",
+  centro: [41.1267,1.3159],
+  zoom: 9.2,
+  bbox: { n: 41.199, s: 41.054, w: 1.047, e: 1.585 },
+  cafes: [
+    {
+      id: "jacaranda-cambrils", nombre: "Jacaranda", zona: "Cambrils", direccion: "Carrer de Galceran Marquet, 2",
+      precio: null, fuente: "web", ll: [41.0667791,1.064897], google: [4.5,162],
+      instagram: "jacaranda.coffee",
+      horario: ["9:00-13:00", "9:00-13:00", "9:00-13:00", "9:00-13:00", "9:00-13:00", "9:00-13:00", "9:00-13:00"],
+      descripcion: "Como en casa: paz, tranquilidad y café de especialidad. Pide: un cruasán, un donut o un smoothie. Para desconectar en Cambrils.",
+      tags: ["especialidad", "bolleria", "tranquilo"],
+    },
+    {
+      id: "oroma-calafell", nombre: "Oroma", zona: "Calafell", direccion: "Av. Sant Joan de Déu, 35",
+      precio: [2.2], precioVisto: "abril de 2026", fuente: "web", ll: [41.1869621,1.5697967], google: [4.5,1364],
+      horario: ["8:15-14:00,16:30-21:00", "8:15-14:00,16:30-21:00", null, null, null, "8:15-21:00", "8:15-21:00"],
+      descripcion: "Terraza cerca del mar y merendolas de las grandes. Pide: un gofre o un batido. Para ir con tu gente, que tranquilo no es.",
+      tags: ["brunch", "terraza", "bolleria"],
+    },
+    {
+      id: "ble-cambrils", nombre: "Blé", zona: "Cambrils", direccion: "Carrer de Sant Pere, 18",
+      precio: null, fuente: "web", ll: [41.0664764,1.0622711], google: [4.9,132],
+      horario: [null, "8:30-19:00", null, null, null, "8:30-19:00", "8:30-19:00"],
+      descripcion: "Desayunos completos a buen precio. Pide: la tarta de queso o la quiche con un café con leche. Para empezar bien el día en Cambrils.",
+      tags: ["brunch", "tartaqueso"],
+    },
+    {
+      id: "noa-cambrils", nombre: "Noa", zona: "Cambrils", direccion: "Carrer de Sant Pere, 28",
+      precio: null, fuente: "web", ll: [41.0669266,1.0620907], google: [4.9,103],
+      horario: ["9:30-16:00", "9:30-16:00", "9:30-16:00", "9:30-16:00", "", "9:30-14:00", "9:30-16:00"],
+      descripcion: "Tranquilo y con el croffle como estrella. Pide: el croffle, el sándwich de cruasán o la tosta de burrata. Para probar algo distinto.",
+      tags: ["brunch", "bolleria", "tranquilo"],
+    },
+    {
+      id: "sofia-salou", nombre: "Sofia", zona: "Salou", direccion: "Passeig de Miramar, 10",
+      precio: null, fuente: "web", ll: [41.075555,1.1297592], google: [4.7,1262],
+      instagram: "sofiabrunch_",
+      horario: ["8:30-14:30", "8:30-16:30", "8:30-16:30", "8:30-16:30", "8:30-13:30", "8:30-16:30", "8:30-16:30"],
+      descripcion: "Pequeño, acogedor y enfrente de la playa de Llevant. Pide: los benedictinos, un açaí o un frappé. Para el brunch con mar delante.",
+      tags: ["especialidad", "brunch", "iced"],
+    },
+  ],
+};

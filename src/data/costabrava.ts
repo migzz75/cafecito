@@ -11,7 +11,7 @@ export const costabrava: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [41.9678,2.9602],
   zoom: 8.6,
-  bbox: { n: 42.279, s: 41.656, w: 2.737, e: 3.183 },
+  bbox: { n: 42.28, s: 41.656, w: 2.737, e: 3.19 },
   cafes: [
     {
       id: "la-menuda-banyoles", nombre: "La Menuda", zona: "Banyoles", direccion: "Passeig de la Generalitat, 22",
@@ -75,6 +75,43 @@ export const costabrava: Ciudad = {
       horario: [null, null, null, "9:30-13:00,17:00-19:45", null, "9:30-13:00,17:00-19:45", null],
       descripcion: "Acogedor, chill y especialista en rolls. Pide: el de canela o una galleta. Para enrollarte una tarde entera.",
       tags: ["canela", "cookies", "bolleria", "tranquilo"],
+    },
+    {
+      id: "cafune-roses", nombre: "Cafuné", zona: "Roses", direccion: "Ctra. de les Arenes, 12",
+      precio: null, fuente: "web", ll: [42.2675379,3.1751998], google: [4.8,184],
+      instagram: "cafunepasteleria",
+      horario: ["8:30-12:30,16:00-20:00", "8:30-12:30,16:00-20:00", "8:30-12:30,16:00-20:00", "8:30-12:30,16:00-20:00", "8:30-12:30,16:00-20:00", "8:30-13:00,16:00-20:00", "8:30-13:30,16:00-20:00"],
+      descripcion: "Pastelería preciosa y cien por cien sin gluten. Pide: el alfajor o la tarta de queso con un ice matcha. Para que ningún celíaco se quede mirando.",
+      tags: ["singluten", "especialidad", "tartaqueso", "matcha", "insta"],
+    },
+    {
+      id: "cacau-blanes", nombre: "Cacau", zona: "Blanes", direccion: "Carrer de Tapioles, 21",
+      precio: null, fuente: "web", ll: [41.6748669,2.7910871], google: [4.8,488],
+      instagram: "cacau_cafe_blanes",
+      horario: ["8:00-13:30,16:00-20:30", "8:00-13:30,16:00-20:30", null, "8:00-13:30,16:00-20:30", null, "8:00-13:30,16:30-20:30", "8:30-13:30,17:00-20:30"],
+      descripcion: "Súper cuca, acogedora y con una terraza genial. Pide: un bagel, la tarta de zanahoria o un gofre. Para la merienda larga de Blanes.",
+      tags: ["brunch", "terraza", "bolleria", "insta"],
+    },
+    {
+      id: "maison-marcel", nombre: "Maison Marcel", zona: "Sant Feliu de Guíxols", direccion: "Carrer Major, 5",
+      precio: null, fuente: "web", ll: [41.7815205,3.0298971], google: [4.8,395],
+      horario: ["", "8:30-13:30,16:30-19:00", "8:30-13:30,16:30-19:00", "8:30-13:30,16:30-19:00", "8:30-13:30,16:30-19:00", "8:30-13:30,16:30-19:00", "8:30-14:00"],
+      descripcion: "Cruasanes de aire francés al lado del mercado. Pide: un cruasán con chai latte o matcha. Para un café tranquilo.",
+      tags: ["bolleria", "matcha", "tranquilo"],
+    },
+    {
+      id: "mes-nua", nombre: "+nuà", zona: "Palamós", direccion: "Carrer Major, 12",
+      precio: null, fuente: "web", ll: [41.8478745,3.1294282], google: [4.7,250],
+      horario: ["8:00-16:00", "8:00-16:00", null, "8:00-16:00", null, "8:00-16:00", "9:00-15:00"],
+      descripcion: "Excelente para brunchear en plena calle comercial. Pide: los benedictinos o el pulled pork con pan de masa madre. Para ir con hambre.",
+      tags: ["especialidad", "brunch", "avena"],
+    },
+    {
+      id: "zero-palamos", nombre: "Zero", zona: "Palamós", direccion: "Carrer Pagès Ortiz, 55",
+      precio: null, fuente: "web", ll: [41.8459634,3.1295585], google: [4.6,249],
+      horario: ["9:00-14:00", "9:00-14:00", "9:00-14:00", "9:00-14:00", "9:00-14:00", "8:00-17:00", "8:00-17:00"],
+      descripcion: "Estético, con coworking y clases de yoga. Pide: un matcha con avena o un bikini. Para trabajar un rato cerca del mar.",
+      tags: ["especialidad", "matcha", "avena", "portatil", "insta"],
     },
   ],
 };

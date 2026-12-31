@@ -12,7 +12,7 @@ export const cadiz: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [36.5265,-6.2900],
   zoom: 14,
-  bbox: { n: 36.626, s: 36.47, w: -6.32, e: -6.223 },
+  bbox: { n: 36.626, s: 36.47, w: -6.32, e: -6.211 },
   cafes: [
     {
       id: "duo-placer", nombre: "Dúo Placer", zona: "San Severiano", direccion: "Pl. San Severiano, 1",
@@ -134,6 +134,20 @@ export const cadiz: Ciudad = {
       horario: ["10:00-13:30,18:00-20:00", null, null, null, null, "10:00-13:30", null],
       descripcion: "Tostador con todo cuidado, hasta la música. Pide: un flat white o un espresso de la casa. Para tomar café muy bueno a buen precio.",
       tags: ["especialidad"],
+    },
+    {
+      id: "ribera-puerto", nombre: "Ribera Café", zona: "El Puerto de Santa María", direccion: "Av. de la Bajamar, s/n",
+      precio: null, fuente: "web", ll: [36.5946805,-6.2259235], google: [4.9,30],
+      horario: ["", "12:00-24:00", "14:00-24:00", "12:00-24:00", "12:00-24:00", "12:00-24:00", "15:00-24:00"],
+      descripcion: "Al lado del mercado y perfecto después de comer. Pide: un iced latte de pistacho y una cookie. Para el postre con café fresquito.",
+      tags: ["iced", "cookies", "matcha"],
+    },
+    {
+      id: "bec-puerto", nombre: "Bacon Egg & Cheese", zona: "El Puerto de Santa María", direccion: "Av. de Fuentebravía, 19",
+      precio: null, fuente: "web", ll: [36.5990688,-6.244125], google: [4.5,127],
+      horario: ["8:30-13:30,16:30-20:30", "8:30-13:30,16:30-20:30", "8:30-13:30,16:30-20:30", "8:30-13:30,16:30-20:30", "8:30-13:30,16:30-20:30", "8:30-13:30,16:30-20:30", "8:30-13:30,16:30-20:30"],
+      descripcion: "Desayuno neoyorquino en El Puerto. Pide: el burrito de desayuno o un frappé. Para la mañana de después.",
+      tags: ["brunch", "matcha", "iced"],
     },
   ],
 };

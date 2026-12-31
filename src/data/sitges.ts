@@ -11,7 +11,7 @@ export const sitges: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [41.2842,1.8396],
   zoom: 10.1,
-  bbox: { n: 41.358, s: 41.21, w: 1.68, e: 2.0 },
+  bbox: { n: 41.358, s: 41.21, w: 1.68, e: 2.004 },
   cafes: [
     {
       id: "anouk-castelldefels", nombre: "Anouk", zona: "Castelldefels", direccion: "Av. dels Banys, 33",
@@ -121,6 +121,20 @@ export const sitges: Ciudad = {
       horario: ["8:00-13:30,16:30-20:30", "8:00-13:30,16:30-20:30", "8:00-13:30,16:30-20:30", "8:00-13:30,16:30-20:30", "8:00-13:30,16:30-20:30", "8:00-14:00", "8:00-14:00"],
       descripcion: "Pequeño, coqueto y con comida sana. Pide: un açaí, un bagel o un smoothie. Para desayunar en la terraza; paciencia si hay lío.",
       tags: ["brunch", "vegano", "terraza"],
+    },
+    {
+      id: "entrepans-sitges", nombre: "Entrepans", zona: "Sitges", direccion: "Carrer Bonaire, 4",
+      precio: null, fuente: "web", ll: [41.2362504,1.8078357], google: [5.0,112],
+      horario: ["6:15-18:30", "6:15-18:30", "6:15-18:30", "6:15-18:30", "6:15-18:30", "6:30-13:00", "7:00-13:00"],
+      descripcion: "Abre muy temprano y desayunas de maravilla. Pide: un cruasán, una crep o un batido. Para antes de la playa o de la vuelta a casa.",
+      tags: ["bolleria", "brunch"],
+    },
+    {
+      id: "js-brrrunch", nombre: "J's Brrrunch", zona: "Castelldefels", direccion: "Carrer de la Ginesta, 7",
+      precio: null, fuente: "web", ll: [41.2702396,1.9887773], google: [4.9,65],
+      horario: ["10:00-17:30", "10:00-17:30", null, null, null, "10:00-17:30", ""],
+      descripcion: "Tortitas y gofres con muy buena mano. Pide: los pancakes, un açaí o un batido. Para salir rodando y feliz.",
+      tags: ["brunch", "matcha"],
     },
   ],
 };

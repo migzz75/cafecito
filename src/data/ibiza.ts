@@ -11,7 +11,7 @@ export const ibiza: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [38.9479,1.4802],
   zoom: 11.4,
-  bbox: { n: 38.998, s: 38.898, w: 1.41, e: 1.551 },
+  bbox: { n: 38.998, s: 38.897, w: 1.41, e: 1.551 },
   cafes: [
     {
       id: "wasi-ibiza", nombre: "Wasi", zona: "Ibiza", direccion: "Carrer de Sant Cristòfol, 17",
@@ -64,6 +64,13 @@ export const ibiza: Ciudad = {
       horario: ["8:00-18:00", "8:00-18:00", "", "8:00-18:00", "8:00-18:00", "8:00-18:00", "8:00-18:00"],
       descripcion: "Local muy chulo con terracita para relajarse. Pide: un sándwich de huevos revueltos o una cookie. Para el brunch cafetero de la isla.",
       tags: ["especialidad", "brunch", "terraza", "cookies"],
+    },
+    {
+      id: "pascucci-ibiza", nombre: "Caffè Pascucci", zona: "Ibiza", direccion: "Avinguda d'Ignasi Wallis, 19",
+      precio: null, fuente: "web", ll: [38.9099816,1.4315879], google: [4.6,117],
+      horario: ["", "8:00-15:00", "8:00-15:00", "8:00-15:00", "8:00-15:00", "8:00-15:00", ""],
+      descripcion: "Para brunchear fuera o abrir el portátil dentro. Pide: los benedictinos o un capuchino de pistacho. Para trabajar en la isla con buen café.",
+      tags: ["especialidad", "matcha", "portatil", "brunch", "terraza"],
     },
   ],
 };
