@@ -205,5 +205,12 @@ export const santiago: Ciudad = {
       descripcion: "Crepes junto al parque y atención rapidísima. Pide: la de plátano, el gofre o un bowl; hay vegano y sin gluten. Para después del paseo.",
       tags: ["vegano", "singluten", "brunch"],
     },
+    {
+      id: "liam", nombre: "Liam", zona: "Ensanche", direccion: "Rúa do Xeneral Pardiñas, 6",
+      precio: null, fuente: "web", ll: [42.8761157,-8.546481], google: [4.2,1182],
+      horario: ["9:30-21:30", "9:30-21:30", "9:30-21:30", "9:30-21:30", null, "9:30-21:30", "9:30-21:30"],
+      descripcion: "Brunch para todos los gustos junto a la zona nueva. Pide: las tortitas, el açaí o algo de pistacho; hay sin gluten. Para el sábado de resaca en Compostela.",
+      tags: ["brunch", "matcha", "singluten"],
+    },
   ],
 };

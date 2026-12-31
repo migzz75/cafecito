@@ -103,5 +103,12 @@ export const oviedo: Ciudad = {
       descripcion: "Parada rápida y dulce en el centro. Pide: la galleta de Kinder, el alfajor o un smoothie. Para el café de camino.",
       tags: ["cookies", "bolleria"],
     },
+    {
+      id: "dos-azucar", nombre: "Dos de Azúcar", zona: "Centro", direccion: "C. Fierro, 19",
+      precio: null, fuente: "web", ll: [43.3597683,-5.8453374], google: [4.2,1136],
+      horario: ["9:00-21:00", "9:00-21:00", "9:00-21:00", "9:00-21:00", "9:00-21:00", "9:00-21:00", "9:00-21:00"],
+      descripcion: "Cupcakes y repostería junto al mercado, con opciones veganas. Pide: un cupcake, el bizcocho o el alfajor. Para la merienda dulce de Oviedo.",
+      tags: ["bolleria", "vegano", "insta"],
+    },
   ],
 };

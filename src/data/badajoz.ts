@@ -27,5 +27,13 @@ export const badajoz: Ciudad = {
       descripcion: "Tostadas especiales y diferentes en pan de masa madre. Pide: los benedictinos, un açaí o un matcha. Para el brunch de Badajoz.",
       tags: ["brunch", "matcha"],
     },
+    {
+      id: "floco-alfereces", nombre: "Floco", zona: "Badajoz", direccion: "Pl. de los Alféreces, 4",
+      precio: [1.7], precioVisto: "2025", fuente: "web", ll: [38.8726914,-6.9770328], google: [4.2,1341],
+      marca: "Floco",
+      horario: ["8:00-21:00", "8:00-21:00", "8:00-21:00", null, null, "8:00-21:00", "8:00-21:00"],
+      descripcion: "Moderno, minimalista y siempre con gente merendando. Pide: el gofre, la crep o una tostada. Para la tarde de viernes en Badajoz.",
+      tags: ["especialidad", "bolleria"],
+    },
   ],
 };

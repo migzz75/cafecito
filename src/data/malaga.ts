@@ -482,5 +482,21 @@ export const malaga: Ciudad = {
       descripcion: "Decoración muy cuidada, matchas y aire acondicionado en verano. Pide: la crep o un matcha. Para la merienda estética.",
       tags: ["matcha", "brunch", "insta"],
     },
+    {
+      id: "bella-julieta", nombre: "La Bella Julieta", zona: "Centro", direccion: "C. Prta del Mar, 20",
+      precio: null, fuente: "web", ll: [36.718066,-4.4228158], google: [4.1,5818],
+      marca: "Julieta",
+      horario: ["7:30-21:00", "7:30-21:00", "7:30-21:00", "7:30-21:00", "7:30-21:00", "8:00-21:00", "8:00-21:00"],
+      descripcion: "Batidos y gofres en plena Puerta del Mar. Pide: la red velvet, el bagel o el batido de Oreo. Para el descanso de las compras.",
+      tags: ["bolleria", "brunch"],
+    },
+    {
+      id: "julieta-coffee", nombre: "Julieta", zona: "Centro", direccion: "C/ Trinidad Grund, 15",
+      precio: null, fuente: "web", ll: [36.7170586,-4.4222102], google: [4.2,1840],
+      marca: "Julieta",
+      horario: ["7:30-21:00", "7:30-21:00", "7:30-21:00", "7:30-21:00", "7:30-21:00", "7:30-21:00", "7:30-21:00"],
+      descripcion: "Merienda completa en Trinidad Grund, con opciones sin gluten. Pide: el gofre, el bagel o un matcha. Para reponerse camino del puerto.",
+      tags: ["matcha", "bolleria", "brunch", "singluten"],
+    },
   ],
 };

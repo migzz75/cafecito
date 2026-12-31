@@ -148,5 +148,12 @@ export const gijon: Ciudad = {
       descripcion: "Pequeño, mono y con lattes de colores. Pide: el de pitaya, un matcha o el cruasán. Para el acierto de media tarde.",
       tags: ["matcha", "bolleria", "insta"],
     },
+    {
+      id: "catlove", nombre: "Catlove", zona: "Centro", direccion: "C. de la Merced, 42",
+      precio: null, fuente: "web", ll: [43.5401586,-5.6614099], google: [4.2,1558],
+      horario: ["9:00-16:00", "9:00-16:00", null, "9:00-16:00", null, "10:00-16:00", "10:00-16:00"],
+      descripcion: "De los más conocidos de Asturias, bonito y bien decorado. Pide: el bagel de salmón, el açaí o un café con avena. Para el brunch de Gijón.",
+      tags: ["especialidad", "brunch", "avena", "insta"],
+    },
   ],
 };

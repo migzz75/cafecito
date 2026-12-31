@@ -568,5 +568,12 @@ export const sevilla: Ciudad = {
       descripcion: "Pequeño, acogedor y pegado a la Catedral. Pide: un cold brew con hojaldre. Para muy cafeteros de paso.",
       tags: ["especialidad", "iced", "bolleria"],
     },
+    {
+      id: "pikislabis", nombre: "Pikislabis", zona: "Centro", direccion: "C. Alfonso XII, 25",
+      precio: null, fuente: "web", ll: [37.392928,-5.9985498], google: [4.1,1652],
+      horario: ["7:00-20:00", "7:00-20:00", "7:00-20:00", "7:00-20:00", "7:00-20:00", "7:00-20:00", "7:00-16:00"],
+      descripcion: "Desayunos para todos en Alfonso XII, con opciones veganas. Pide: el bagel, el açaí o la tarta de queso. Para antes del Bellas Artes.",
+      tags: ["brunch", "vegano", "tartaqueso"],
+    },
   ],
 };

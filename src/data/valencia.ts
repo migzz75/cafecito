@@ -823,5 +823,12 @@ export const valencia: Ciudad = {
       descripcion: "Pequeñita y con encanto en el centro. Pide: la cookie, el chocolate caliente o un matcha helado. Para una parada estética.",
       tags: ["especialidad", "matcha", "cookies", "iced", "insta"],
     },
+    {
+      id: "mas-bonita-ruzafa", nombre: "La Más Bonita", zona: "Russafa", direccion: "C/ de Cadis, 61",
+      precio: null, fuente: "web", ll: [39.4605422,-0.3725178], google: [4.2,1935],
+      horario: ["8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-16:30", "", "8:30-21:00", "8:30-21:00"],
+      descripcion: "Decoración que hace honor al nombre. Pide: el cheesecake, la red velvet o la carrot cake de su obrador. Para una merienda de las de verdad en Russafa.",
+      tags: ["tartaqueso", "bolleria", "insta"],
+    },
   ],
 };

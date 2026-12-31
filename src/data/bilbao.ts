@@ -283,5 +283,20 @@ export const bilbao: Ciudad = {
       descripcion: "Muy tranquilo y agradable en el centro. Pide: un latte, un matcha o una tostada. Para trabajar un ratito con aire acondicionado.",
       tags: ["especialidad", "matcha", "tranquilo"],
     },
+    {
+      id: "cinnamon-bilbao", nombre: "Cinnamon", zona: "Abando", direccion: "Done Bikendi Kalea, 3",
+      precio: null, fuente: "web", ll: [43.2639915,-2.9281106], google: [4.0,1921],
+      instagram: "cinnamonbilbao",
+      horario: ["9:00-14:00", "9:00-14:00", null, null, null, "9:00-14:00", "9:00-14:00"],
+      descripcion: "Muebles vintage y brunch de los que llenan. Pide: los huevos turcos, el gofre o el yogur. Para el sábado en el centro.",
+      tags: ["brunch", "insta"],
+    },
+    {
+      id: "bolge", nombre: "Bølge", zona: "Indautxu", direccion: "Poza Lizentziatuaren Kalea, 14",
+      precio: [2.95], precioVisto: "marzo de 2026", fuente: "web", ll: [43.2612694,-2.9368425], google: [4.2,1104],
+      horario: ["8:30-20:00", "8:30-20:00", null, "8:30-20:00", null, "8:30-20:00", "8:30-19:00"],
+      descripcion: "Muy bonito, con galería de arte y todo. Pide: el banana bread, la tosta de burrata o un matcha. Para una charla con diseño alrededor.",
+      tags: ["especialidad", "matcha", "brunch", "insta"],
+    },
   ],
 };

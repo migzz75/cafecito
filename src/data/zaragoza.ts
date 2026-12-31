@@ -260,5 +260,12 @@ export const zaragoza: Ciudad = {
       descripcion: "Cálido y con pancakes soufflé, de los que tiemblan. Pide: esos, el tiramisú o un matcha. Para el vídeo del domingo.",
       tags: ["especialidad", "matcha", "brunch", "cookies", "insta"],
     },
+    {
+      id: "dona-hipolita", nombre: "Doña Hipólita", zona: "Centro", direccion: "C. de Joaquín Gil Berges, 4",
+      precio: null, fuente: "web", ll: [41.6544596,-0.8819921], google: [4.0,5015],
+      horario: ["9:00-14:00,16:00-22:00", "9:00-14:00,16:00-22:00", "9:00-14:00,16:00-22:00", "9:00-14:00,16:00-22:00", "9:00-14:00,16:00-24:00", "9:30-24:00", null],
+      descripcion: "Vintage de pies a cabeza y con perros bienvenidos. Pide: la red velvet, la tarta de zanahoria o el batido de Oreo. Para la merienda más instagrameable de Zaragoza.",
+      tags: ["bolleria", "insta"],
+    },
   ],
 };

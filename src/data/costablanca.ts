@@ -255,5 +255,12 @@ export const costablanca: Ciudad = {
       descripcion: "Café, ropa y alquiler de bicis en la carretera a Calp. Pide: la tarta de zanahoria o una galleta. Para la parada ciclista perfecta.",
       tags: ["especialidad", "cookies"],
     },
+    {
+      id: "wanderlust", nombre: "Wanderlust", zona: "L'Alfàs del Pi", direccion: "Camí de la Cantera, 4",
+      precio: [3], precioVisto: "agosto de 2026", fuente: "web", ll: [38.5708885,-0.0682766], google: [4.2,2083],
+      horario: ["9:00-16:00", "9:00-16:00", null, "9:00-16:00", null, "9:00-17:00", "9:00-17:00"],
+      descripcion: "Amplio, luminoso y con comida para todos. Pide: los pancakes, el hummus o los benedictinos. Para ir en grupo; el café no es barato.",
+      tags: ["brunch", "terraza"],
+    },
   ],
 };

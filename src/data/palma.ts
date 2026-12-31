@@ -431,5 +431,12 @@ export const palma: Ciudad = {
       descripcion: "Original y acogedor en plena Plaza Mayor. Pide: el bagel, el açaí o la bollería; hay vegano. Para el brunch del casco antiguo.",
       tags: ["especialidad", "brunch", "vegano", "bolleria", "insta"],
     },
+    {
+      id: "santina", nombre: "Santina", zona: "Santa Catalina", direccion: "Carrer d'Anníbal, 19",
+      precio: null, fuente: "web", ll: [39.5715209,2.6379039], google: [4.2,1257],
+      horario: ["9:00-18:00", "9:00-18:00", "9:00-18:00", "9:00-18:00", "9:00-18:00", "9:00-18:00", "9:00-16:00"],
+      descripcion: "Comida sana y mucha opción vegana y sin gluten. Pide: los huevos turcos, el bagel o el açaí. Para el brunch de Santa Catalina.",
+      tags: ["brunch", "vegano", "singluten"],
+    },
   ],
 };
