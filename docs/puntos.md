@@ -17,3 +17,7 @@ Ideas del usuario, «tipo Waze». Hecho el 31 dic 2026: visitas, puntos, reto de
 ## Catas (31 dic 2026)
 
 Para los muy cafeteros, sin estorbar a los demás: pestaña «Cata» al valorar (origen, preparación y sabores, opciones cerradas), varios cafés por visita. En la ficha, «En el molino» abierto para el perfil Barista y plegado para el resto; caduca a los 60 días porque los cafés rotan. Filtros de origen y preparación para el Barista. En el perfil, pasaporte con mapa del mundo que se tuesta con cada café y cuaderno de catas. 15 puntos por cata, +10 si nadie había apuntado ese origen allí ese mes. Base: `supabase/catas.sql`. Más adelante: tostador y proceso.
+
+## Retos (31 dic 2026)
+
+Sustituyen al reto del mes. **Camino** de 19 retos predefinidos, de fácil a difícil; el carrusel del inicio enseña los 3 siguientes (nunca dos del mismo tipo) y adelanta uno del gusto de tu perfil. **Especiales** con fechas, en amarillo y los primeros: 9 programados para 2027; solo cuentan lo hecho esos días y sus puntos se quedan. Se definen en la tabla `retos_defs` (`supabase/retos.sql`): añadir uno es insertar una fila, sin publicar la app. A finales de 2027 hay que programar los de 2028. Los de visitar necesitan GPS y la app abierta; los de valorar, no. Las listas «Para ir tachando» siguen abajo, con GPS y 150 puntos.
