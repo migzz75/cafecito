@@ -210,5 +210,27 @@ export const granada: Ciudad = {
       descripcion: "Tostadas de las mejores de Granada a buen precio y banquitos fuera. Pide: una tostada y el banana bread con flat white. Para desayunar en la Romanilla.",
       tags: ["especialidad", "brunch", "terraza"],
     },
+    {
+      id: "epicureum", nombre: "Epicureum", zona: "Centro", direccion: "C. Buensuceso, 9",
+      precio: null, fuente: "web", ll: [37.1753982,-3.6024075], google: [4.5,1043],
+      horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", null, "9:00-16:00", "9:00-16:00"],
+      descripcion: "Muy bonito y tranquilo, con aire mediterráneo y platos veganos. Pide: los benedictinos, una crep o la tarta de queso. Para desayunar antes de la Alhambra.",
+      tags: ["brunch", "vegano", "tartaqueso", "tranquilo", "insta"],
+    },
+    {
+      id: "dsano", nombre: "D'Sano", zona: "Centro", direccion: "C. San Jerónimo, 24",
+      precio: null, fuente: "web", ll: [37.1779482,-3.6008364], google: [4.8,7731],
+      instagram: "dsanogranada",
+      horario: ["8:30-13:00,17:00-20:30", "8:30-13:00,17:00-20:30", "8:30-13:00,17:00-20:30", "8:30-13:00,17:00-20:30", "8:30-13:00,17:00-20:30", "8:30-13:00,17:00-20:30", "8:30-13:00,17:00-20:30"],
+      descripcion: "Muchísima variedad saludable a un paso de la Catedral. Pide: una crep, la tostada de aguacate o el bowl de yogur. Para el desayuno más famoso de Granada.",
+      tags: ["brunch", "vegano"],
+    },
+    {
+      id: "bouquet-origen", nombre: "Bouquet Origen", zona: "Ronda", direccion: "Ca",
+      precio: null, fuente: "web", ll: [37.1711423,-3.6062222], google: [4.6,100],
+      horario: ["8:00-13:00,16:00-20:00", "8:00-13:00,16:00-20:00", "8:00-13:00,16:00-20:00", "8:00-13:00,16:00-20:00", "8:00-13:00,16:00-20:00", "8:00-13:00,16:00-20:00", ""],
+      descripcion: "Pequeño, relajado y con un dueño detallista. Pide: un matcha o un café con cookie. Para sentirte de la casa.",
+      tags: ["especialidad", "matcha", "cookies", "tranquilo"],
+    },
   ],
 };

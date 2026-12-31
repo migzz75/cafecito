@@ -13,7 +13,7 @@ export const coruna: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [43.3680,-8.4040],
   zoom: 14.3,
-  bbox: { n: 43.39, s: 43.33, w: -8.45, e: -8.37 },
+  bbox: { n: 43.39, s: 43.314, w: -8.45, e: -8.363 },
   cafes: [
     {
       id: "onda", nombre: "Onda Cafe Foundation", zona: "Centro", direccion: "Plaza Vista, 6",
@@ -151,6 +151,27 @@ export const coruna: Ciudad = {
       horario: ["9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00", ""],
       descripcion: "Acogedor, bonito y de lo mejor de su zona. Pide: un café de especialidad con galleta o una tosta. Para desayunar cerca de la estación.",
       tags: ["especialidad", "matcha", "cookies", "brunch"],
+    },
+    {
+      id: "dadi-coffee", nombre: "Dadi", zona: "Oleiros", direccion: "Av. Santa Cristina, 2",
+      precio: null, fuente: "web", ll: [43.3349918,-8.377848], google: [4.3,476],
+      horario: ["9:00-20:30", "9:00-20:30", null, "9:00-20:30", null, "9:00-20:30", "9:00-20:30"],
+      descripcion: "Junto al paseo de Santa Cristina, para después de correr. Pide: un bowl de açaí, un batido o una tosta. Para el brunch sano con playa al lado.",
+      tags: ["brunch", "vegano"],
+    },
+    {
+      id: "veracruz-boutique", nombre: "Veracruz Boutique", zona: "Centro", direccion: "Avenida Finisterre, 3",
+      precio: null, fuente: "web", ll: [43.3668348,-8.4092909], google: [4.4,746],
+      horario: ["7:30-14:30,16:00-20:30", "7:30-14:30,16:00-20:30", null, "7:30-14:30,16:00-20:30", null, "9:00-14:30,16:00-20:30", "9:00-14:30,16:00-20:30"],
+      descripcion: "Para muchos, la mejor bollería de Coruña. Pide: el roll de canela o el cruasán relleno de pistacho. Para el capricho dulce del día.",
+      tags: ["canela", "bolleria"],
+    },
+    {
+      id: "nole-brunch", nombre: "NoLe", zona: "Culleredo", direccion: "Rúa Rafael Alberti",
+      precio: null, fuente: "web", ll: [43.3259476,-8.3816661], google: [4.9,110],
+      horario: ["", "8:00-22:00", "8:00-22:00", "8:00-22:00", null, "9:00-22:00", "9:00-21:00"],
+      descripcion: "Trato de diez y detalles para tu perro. Pide: la tosta de burrata o la de jamón. Para el brunch de domingo cerca del aeropuerto.",
+      tags: ["brunch", "bolleria"],
     },
   ],
 };

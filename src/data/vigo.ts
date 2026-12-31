@@ -14,7 +14,7 @@ export const vigo: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [42.2340,-8.7200],
   zoom: 14.0,
-  bbox: { n: 42.26, s: 42.19, w: -8.77, e: -8.67 },
+  bbox: { n: 42.294, s: 42.14, w: -8.841, e: -8.594 },
   cafes: [
     {
       id: "la-maniere", nombre: "La Manière", zona: "Freixeiro", direccion: "Rúa Tomás A. Alonso, 59",
@@ -111,6 +111,29 @@ export const vigo: Ciudad = {
       horario: ["9:30-13:00,16:00-20:00", null, "9:30-13:00,16:00-20:00", "9:30-13:00,16:00-20:00", null, "10:00-13:00,16:00-20:00", "10:00-13:00,16:00-20:00"],
       descripcion: "Café de especialidad, tés e infusiones con brunch. Pide: un matcha con galleta. Para parar un rato en el centro.",
       tags: ["especialidad", "matcha", "cookies", "brunch"],
+    },
+    {
+      id: "agarimo", nombre: "Agarimo", zona: "Redondela", direccion: "Rúa Pai Crespo",
+      precio: null, fuente: "web", ll: [42.2815226,-8.609039], google: [4.6,295],
+      instagram: "agarimobrunchytapas",
+      horario: ["", "", "9:00-17:00,20:00-22:00", "9:00-17:00,20:00-22:00", "9:00-17:00,20:00-22:00", "9:00-16:00,20:00-22:00", "9:00-16:00,20:00-22:00"],
+      descripcion: "Brunch con platos vegetarianos y veganos; también tiene tapas. Pide: la shakshuka o las tortitas. Para desayunar acogido en Redondela.",
+      tags: ["brunch", "vegano"],
+    },
+    {
+      id: "patos-beach", nombre: "Patos Beach", zona: "Nigrán", direccion: "Rúa Tomás Mirambell, 136",
+      precio: null, fuente: "web", ll: [42.1524102,-8.8263053], google: [4.7,62],
+      instagram: "patosbeachbar",
+      horario: ["", "7:30-12:00", "7:30-12:00", "7:30-12:00", "7:30-12:00", "7:30-18:00", "7:30-18:00"],
+      descripcion: "Rollo surfero al lado de la playa de Patos. Pide: un bagel de aguacate, una cookie o un smoothie. Para después de las olas.",
+      tags: ["brunch", "cookies"],
+    },
+    {
+      id: "anaquel", nombre: "Anaquel", zona: "Redondela", direccion: "Rúa Pai Crespo, 46",
+      precio: null, fuente: "web", ll: [42.2805445,-8.6104224], google: [4.8,255],
+      horario: ["8:00-14:00,17:00-20:00", "7:00-14:00", "7:00-14:00", "7:00-14:00", "7:00-14:00", "8:00-14:00", "10:00-14:00"],
+      descripcion: "Brunch espectacular y muy atento con el sin gluten. Pide: el brunch o un bizcocho con café. Para regalárselo a alguien.",
+      tags: ["especialidad", "brunch", "singluten"],
     },
   ],
 };
