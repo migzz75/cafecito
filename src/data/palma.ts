@@ -13,7 +13,7 @@ export const palma: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [39.5725,2.6480],
   zoom: 14.6,
-  bbox: { n: 39.61, s: 38.983, w: -1.871, e: 2.702 },
+  bbox: { n: 39.61, s: 39.538, w: 2.582, e: 2.702 },
   cafes: [
     {
       id: "mistral", nombre: "Mistral Coffee House", marca: "Mistral", zona: "Centro", direccion: "Plaça de Weyler, A2",
@@ -269,13 +269,6 @@ export const palma: Ciudad = {
       tags: ["bolleria", "brunch"],
     },
     {
-      id: "acai-san", nombre: "Açaí San", zona: "Centro", direccion: "Pl. la Constitución, 1",
-      precio: null, fuente: "web", ll: [38.9946757,-1.8560633], google: [4.7,115],
-      horario: ["16:30-22:00", "14:30-22:00", "14:30-22:00", "14:30-22:00", "14:30-22:00", "11:00-22:00", "11:00-22:00"],
-      descripcion: "El açaí más querido de Palma. Pide: el bowl con mango, granola y todas las cremas que quieras. Para la merienda fresca.",
-      tags: ["vegano"],
-    },
-    {
       id: "vi-da", nombre: "Vi&da", zona: "Norte", direccion: "Carrer Joan Bonet, 1a",
       precio: null, fuente: "web", ll: [39.5891072,2.6574833], google: [4.8,423],
       horario: ["7:00-20:00", "7:00-20:00", "7:00-20:00", "8:00-16:00", "9:00-14:00", "9:00-16:00", "8:00-15:00"],
@@ -309,6 +302,13 @@ export const palma: Ciudad = {
       horario: ["8:30-15:30", "8:30-15:30", "8:30-15:30", "8:30-15:30", "8:30-15:30", "", "9:30-15:00"],
       descripcion: "Muy tranquilo y acogedor, también en domingo. Pide: un bagel, un batido o un matcha. Para el desayuno sin ruido.",
       tags: ["brunch", "matcha", "tranquilo"],
+    },
+    {
+      id: "acai-san", nombre: "Açaí San", zona: "Centro", direccion: "Carrer del Baró de Santa Maria del Sepulcre, 8",
+      precio: null, fuente: "web", ll: [39.5730729,2.6442481], google: [4.8,324],
+      horario: ["10:00-21:00", "10:00-21:00", "10:00-21:00", "10:00-16:00", "", "", "10:00-21:00"],
+      descripcion: "El açaí más querido de Palma. Pide: el bowl con mango, granola y todas las cremas que quieras. Para la merienda fresca.",
+      tags: ["vegano"],
     },
   ],
 };

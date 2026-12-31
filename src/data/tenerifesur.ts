@@ -136,5 +136,12 @@ export const tenerifesur: Ciudad = {
       descripcion: "Juegos, gatito y alma surfera. Pide: el rollo de canela o un açaí. Para el postre de después de las olas.",
       tags: ["canela", "brunch"],
     },
+    {
+      id: "slow-tenerife", nombre: "Slow Coffee", zona: "Puerto de la Cruz", direccion: "C. Agustín de Betancourt, 19",
+      precio: [3], precioVisto: "junio de 2026", fuente: "web", ll: [28.4159795,-16.5489638], google: [4.9,1323],
+      horario: ["10:00-15:00", "10:00-15:00", null, null, null, "10:00-15:00", "10:00-15:00"],
+      descripcion: "Pequeñito, acogedor y ambientado con gusto. Pide: un flat white con avena o un cold brew. Para el café serio del norte de la isla.",
+      tags: ["especialidad", "avena", "iced"],
+    },
   ],
 };
