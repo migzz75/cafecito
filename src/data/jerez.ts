@@ -11,7 +11,7 @@ export const jerez: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [36.7006,-6.1319],
   zoom: 12.7,
-  bbox: { n: 36.727, s: 36.674, w: -6.171, e: -6.093 },
+  bbox: { n: 36.727, s: 36.671, w: -6.171, e: -6.093 },
   cafes: [
     {
       id: "vitamina-t", nombre: "Vitamina T", zona: "Jerez", direccion: "Av. Tío Pepe, 45",
@@ -61,6 +61,13 @@ export const jerez: Ciudad = {
       horario: ["", "15:30-21:00", "15:30-21:00", "15:30-21:00", "15:30-21:00", "15:30-21:00", "15:30-21:00"],
       descripcion: "Dulce, limpia y con decoración divertida. Pide: el gofre de Nutella, una crep o un batido. Para la merienda con la pandilla; es autoservicio.",
       tags: ["bolleria", "insta"],
+    },
+    {
+      id: "la-foto", nombre: "La Foto", zona: "Jerez", direccion: "Pl. del Progreso",
+      precio: null, fuente: "web", ll: [36.6831795,-6.137396], google: [4.8,353],
+      horario: ["9:30-15:30", "9:00-13:30", "9:30-13:00", "9:00-15:00", "9:00-15:00", "9:00-19:00", "9:00-15:30"],
+      descripcion: "Con ese nombre, ya sabes a qué vienes. Pide: la shakshuka, el mollete de salmón o un bagel. Para un brunch largo con ambiente.",
+      tags: ["brunch", "insta"],
     },
   ],
 };

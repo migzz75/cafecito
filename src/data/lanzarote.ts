@@ -125,5 +125,19 @@ export const lanzarote: Ciudad = {
       descripcion: "Precioso, amplio y con vistas al mar. Pide: los benedictinos con pastrami y un capuchino de coco. Para el desayuno más completo de Costa Teguise.",
       tags: ["brunch"],
     },
+    {
+      id: "amelie-arrecife", nombre: "Amelie and Friends", zona: "Arrecife", direccion: "Av. Olof Palme",
+      precio: null, fuente: "web", ll: [28.9625049,-13.5384837], google: [4.7,92],
+      horario: ["7:00-16:00", "7:00-16:00", "7:00-16:00", "7:00-16:00", "7:00-16:00", "8:00-13:00", ""],
+      descripcion: "Tranquilo, acogedor y rápido, cerca del puerto. Pide: las tortitas, un barraquito o un matcha. Para el desayuno de Arrecife.",
+      tags: ["brunch", "matcha", "tranquilo"],
+    },
+    {
+      id: "greens-teguise", nombre: "Greens", zona: "Costa Teguise", direccion: "Av. del Mar, 24",
+      precio: null, fuente: "web", ll: [28.9923785,-13.5003881], google: [4.8,489],
+      horario: ["9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30"],
+      descripcion: "Comida fresca y sana, con mucho vegano. Pide: un poke, un açaí o las tortitas. Para compensar los excesos de las vacaciones.",
+      tags: ["vegano", "brunch"],
+    },
   ],
 };

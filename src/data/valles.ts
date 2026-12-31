@@ -135,5 +135,12 @@ export const valles: Ciudad = {
       descripcion: "Pequeñito, acogedor y dedicado al tiramisú. Pide: el clásico, el de pistacho o el de horchata. Para el postre como plan.",
       tags: ["especialidad", "matcha", "bolleria"],
     },
+    {
+      id: "evaly-mataro", nombre: "Evaly Paris", zona: "Mataró", direccion: "Camí de la Geganta, 109",
+      precio: null, fuente: "web", ll: [41.5411455,2.4368057], google: [4.9,97],
+      horario: ["7:00-20:30", "", "7:00-20:30", "7:00-20:30", "7:00-20:30", "7:00-20:30", "7:00-20:30"],
+      descripcion: "Muy bonito, impecable y con pastelería fina. Pide: un pastel de pistacho o los benedictinos. Para sentirte en París sin salir de Mataró.",
+      tags: ["bolleria", "brunch", "insta"],
+    },
   ],
 };

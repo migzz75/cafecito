@@ -11,7 +11,7 @@ export const tenerifesur: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [28.2226,-16.6845],
   zoom: 9.4,
-  bbox: { n: 28.406, s: 28.04, w: -16.856, e: -16.513 },
+  bbox: { n: 28.43, s: 28.04, w: -16.856, e: -16.513 },
   cafes: [
     {
       id: "kaldi-playa-sanjuan", nombre: "Kaldi", zona: "Playa San Juan", direccion: "Av. Juan Carlos I",
@@ -113,6 +113,28 @@ export const tenerifesur: Ciudad = {
       horario: ["8:30-16:00", "8:30-16:00", "8:30-16:00", "8:30-14:00", "8:30-16:00", "8:30-16:00", "8:30-16:00"],
       descripcion: "Muchísimas opciones veganas y platos bonitos. Pide: un wrap, un poke o una limonada. Para el brunch vegano del sur.",
       tags: ["vegano", "brunch", "iced"],
+    },
+    {
+      id: "yugen", nombre: "Yugen", zona: "Costa Adeje", direccion: "Av. de España, 9 C.C",
+      precio: null, fuente: "web", ll: [28.0817334,-16.7335705], google: [4.9,492],
+      horario: [null, "10:00-16:00", "10:00-16:00", null, null, "10:00-14:00", "10:00-14:00"],
+      descripcion: "Chemex, shakerato y baristas con ganas. Pide: un cold brew o un flat white con banana bread. Para el café de especialidad del sur.",
+      tags: ["especialidad", "iced", "avena"],
+    },
+    {
+      id: "lete-adeje", nombre: "Lete", zona: "Adeje", direccion: "Av. de los Océanos, 9",
+      precio: null, fuente: "web", ll: [28.1157746,-16.7311447], google: [4.7,230],
+      instagram: "letebistro_tenerife",
+      horario: ["8:30-16:00", "8:30-16:00", "8:30-16:00", "8:30-16:00", "8:30-16:00", "9:00-16:00", "9:00-16:00"],
+      descripcion: "Terraza con vistas y bollería propia. Pide: los syrniki, un cruasán o el brioche con huevo poché. Para un desayuno mirando al mar.",
+      tags: ["brunch", "bolleria", "terraza"],
+    },
+    {
+      id: "el-michi", nombre: "El Michi", zona: "Puerto de la Cruz", direccion: "Av. Familia de Betancourt y Molina, 33",
+      precio: null, fuente: "web", ll: [28.4179831,-16.5429712], google: [4.9,307],
+      horario: ["10:30-17:00", null, null, null, null, "10:30-19:00", "10:30-19:00"],
+      descripcion: "Juegos, gatito y alma surfera. Pide: el rollo de canela o un açaí. Para el postre de después de las olas.",
+      tags: ["canela", "brunch"],
     },
   ],
 };

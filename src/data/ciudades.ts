@@ -49,10 +49,26 @@ import { jerez } from './jerez';
 import { fuerteventura } from './fuerteventura';
 import { tenerifesur } from './tenerifesur';
 import { costadaurada } from './costadaurada';
+import { gandia } from './gandia';
+import { riasbaixas } from './riasbaixas';
+import { alcala } from './alcala';
+import { huelva } from './huelva';
+import { jaen } from './jaen';
+import { grancanariasur } from './grancanariasur';
+import { guadalajara } from './guadalajara';
+import { costavasca } from './costavasca';
+import { asturias } from './asturias';
+import { lugo } from './lugo';
+import { ciudadreal } from './ciudadreal';
+import { cartagena } from './cartagena';
+import { ourense } from './ourense';
+import { cuenca } from './cuenca';
+import { costadelaluz } from './costadelaluz';
+import { albacete } from './albacete';
 import { pasaListon } from './liston';
 
 /** Ciudades activas. Para abrir una nueva: crear su archivo de datos y añadirla aquí. */
-export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia, bilbao, vitoria, logrono, zaragoza, valencia, madrid, barcelona, granada, salamanca, sevilla, malaga, santiago, oviedo, gijon, santander, coruna, vigo, valladolid, alicante, palma, murcia, laspalmas, cordoba, cadiz, tenerife, leon, burgos, girona, tarragona, castellon, almeria, caceres, toledo, costadelsol, elche, ibiza, valles, costablanca, costabrava, mallorca, torrevieja, sitges, lanzarote, jerez, fuerteventura, tenerifesur, costadaurada, estella };
+export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia, bilbao, vitoria, logrono, zaragoza, valencia, madrid, barcelona, granada, salamanca, sevilla, malaga, santiago, oviedo, gijon, santander, coruna, vigo, valladolid, alicante, palma, murcia, laspalmas, cordoba, cadiz, tenerife, leon, burgos, girona, tarragona, castellon, almeria, caceres, toledo, costadelsol, elche, ibiza, valles, costablanca, costabrava, mallorca, torrevieja, sitges, lanzarote, jerez, fuerteventura, tenerifesur, costadaurada, gandia, riasbaixas, alcala, huelva, jaen, grancanariasur, guadalajara, costavasca, asturias, lugo, ciudadreal, cartagena, ourense, cuenca, costadelaluz, albacete, estella };
 
 /* En desarrollo: avisa si algún sitio de los datos no pasa el listón de calidad */
 if (import.meta.env.DEV) {

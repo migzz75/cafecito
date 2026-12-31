@@ -1,0 +1,68 @@
+import type { Ciudad } from './tipos';
+
+/*
+ * Rías Baixas: cafeterías elegidas por encaje con la app, no solo por nota.
+ * Descubiertas y contrastadas en Google Maps (nota, dirección, pin, horario y opiniones) con scripts/maps, diciembre de 2026.
+ * google: [nota, número de reseñas]
+ */
+export const riasbaixas: Ciudad = {
+  id: "riasbaixas",
+  nombre: "Rías Baixas",
+  actualizado: "diciembre de 2026",
+  centro: [42.2702,-8.7544],
+  zoom: 9.1,
+  bbox: { n: 42.506, s: 42.035, w: -8.879, e: -8.63 },
+  cafes: [
+    {
+      id: "hi-coffee-pontevedra", nombre: "Hi Coffee", zona: "Pontevedra", direccion: "Rúa Michelena, 9",
+      precio: null, fuente: "web", ll: [42.4311135,-8.6453196], google: [4.4,479],
+      horario: ["9:00-13:30,17:00-21:00", "9:00-13:30,17:00-21:00", "9:00-13:30,17:00-21:00", null, null, "10:00-13:30,17:00-21:00", "10:00-13:30,17:00-21:00"],
+      descripcion: "Local fantástico y siempre con movimiento. Pide: un matcha, algo de pistacho o el chocolate con churros. Para quedar en el centro de Pontevedra.",
+      tags: ["especialidad", "matcha", "bolleria"],
+    },
+    {
+      id: "maruxa-tui", nombre: "Maruxa", zona: "Tui", direccion: "Camiño Maristas, 40",
+      precio: null, fuente: "web", ll: [42.0526383,-8.646628], google: [4.9,46],
+      instagram: "maruxamarket",
+      horario: ["", "8:00-14:00", "8:00-14:00", "8:00-14:00", "8:00-14:00,17:00-20:00", "9:00-14:00", ""],
+      descripcion: "La parada perfecta del Camino portugués. Pide: el brownie o un bizcocho casero. Para el mejor café de Tui.",
+      tags: ["especialidad", "bolleria"],
+    },
+    {
+      id: "pancho-tui", nombre: "Pancho 3.0", zona: "Tui", direccion: "Al lado de la",
+      precio: null, fuente: "web", ll: [42.0468924,-8.6584975], google: [4.7,507],
+      horario: ["9:00-16:00", null, null, "9:00-16:00", null, "9:30-15:00", "9:30-15:00"],
+      descripcion: "Buena mano en la barra y tostas espectaculares. Pide: una tosta con lo que te recomiende el barista. Para el Camino portugués con energía.",
+      tags: ["especialidad", "brunch"],
+    },
+    {
+      id: "cafe-singular-ogrove", nombre: "Café Singular", zona: "O Grove", direccion: "Rúa da Platería, 4",
+      precio: null, fuente: "web", ll: [42.49344,-8.86355], google: [4.7,342],
+      horario: ["9:30-14:00", "9:30-14:00", null, "9:30-14:00", null, "10:00-15:00", "10:00-15:00"],
+      descripcion: "Nivel de gran ciudad en pleno centro de O Grove. Pide: los benedictinos o una tostada con matcha; hay sin gluten. Para el desayuno de las Rías.",
+      tags: ["especialidad", "brunch", "matcha", "singluten"],
+    },
+    {
+      id: "bretema", nombre: "Brétema", zona: "Sanxenxo", direccion: "Rua San Isidro, 16",
+      precio: null, fuente: "web", ll: [42.3993818,-8.8069766], google: [4.9,147],
+      horario: ["", "", "9:30-13:30,16:30-20:00", "9:30-14:00", "16:30-20:00", "9:30-14:00,16:30-20:00", "9:30-14:00,16:30-20:00"],
+      descripcion: "Matcha japonés de alta calidad en plena Sanxenxo. Pide: ese matcha, un frappé o una tosta. Para el desayuno antes de la playa.",
+      tags: ["especialidad", "matcha", "iced", "brunch"],
+    },
+    {
+      id: "torrada-ogrove", nombre: "Torrada", zona: "O Grove", direccion: "R. O Marino, 6",
+      precio: null, fuente: "web", ll: [42.4935526,-8.8630288], google: [4.6,101],
+      instagram: "torrada_bruch_cafe",
+      horario: ["9:00-14:00", "", "9:00-14:30,17:00-20:30", "9:00-14:30,17:00-20:30", "9:00-14:30,17:00-20:30", "9:00-14:30,17:00-20:30", "9:00-14:30,17:00-20:30"],
+      descripcion: "Personal muy amable y un detalle dulce con cada café. Pide: las tortitas o el bizcocho; hay sin gluten. Para ir con tu perro.",
+      tags: ["brunch", "singluten", "bolleria"],
+    },
+    {
+      id: "migajas", nombre: "Migajas", zona: "Meaño", direccion: "Aldea Coirón",
+      precio: null, fuente: "web", ll: [42.4624847,-8.8038721], google: [4.9,87],
+      horario: ["6:45-14:00", null, "6:45-14:00", "6:45-14:00", null, "8:00-14:30", "8:00-14:30"],
+      descripcion: "Tostas deliciosas y café impresionante entre viñedos y playas. Pide: la de salmón marinado o las tortitas con fruta. Para el brunch del Salnés.",
+      tags: ["brunch", "especialidad"],
+    },
+  ],
+};
