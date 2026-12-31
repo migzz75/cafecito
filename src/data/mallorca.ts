@@ -11,7 +11,7 @@ export const mallorca: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [39.7103,2.7990],
   zoom: 8.6,
-  bbox: { n: 39.89, s: 39.533, w: 2.376, e: 3.227 },
+  bbox: { n: 39.89, s: 39.533, w: 2.376, e: 3.398 },
   cafes: [
     {
       id: "alameda-soller", nombre: "Alameda", zona: "Sóller", direccion: "Carrer des Metge A. Maiol, 2",
@@ -130,6 +130,14 @@ export const mallorca: Ciudad = {
       horario: ["9:00-20:00", "", "9:00-20:00", "9:00-20:00", "9:00-20:00", "9:00-20:00", "9:00-20:00"],
       descripcion: "Muy cerca de la playa y con buena música. Pide: la tarta de queso, un açaí o algo de pistacho. Para el dulce después del baño.",
       tags: ["tartaqueso", "brunch"],
+    },
+    {
+      id: "mas-q-coffee", nombre: "Más Q Coffee", zona: "Cala Millor", direccion: "Camí de son Moro",
+      precio: null, fuente: "web", ll: [39.5883519,3.3827266], google: [4.6,153],
+      instagram: "masqcoffee",
+      horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00"],
+      descripcion: "Muy acogedora y bonita, con gente amable. Pide: los rolls, una tarta o la tosta de salmón. Para el desayuno del este de la isla.",
+      tags: ["brunch", "bolleria", "insta"],
     },
   ],
 };

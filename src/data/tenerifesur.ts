@@ -11,7 +11,7 @@ export const tenerifesur: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [28.2226,-16.6845],
   zoom: 9.4,
-  bbox: { n: 28.43, s: 28.038, w: -16.856, e: -16.513 },
+  bbox: { n: 28.43, s: 28.021, w: -16.856, e: -16.513 },
   cafes: [
     {
       id: "kaldi-playa-sanjuan", nombre: "Kaldi", zona: "Playa San Juan", direccion: "Av. Juan Carlos I",
@@ -179,6 +179,27 @@ export const tenerifesur: Ciudad = {
       horario: ["10:00-18:00", "10:00-18:00", "10:00-18:00", "10:00-18:00", "", "10:00-18:00", "10:00-18:00"],
       descripcion: "Pequeñito y sano al lado de la playa. Pide: un açaí, un smoothie o una crep. Para refrescarte.",
       tags: ["vegano", "brunch"],
+    },
+    {
+      id: "lille-medano", nombre: "Lille", zona: "El Médano", direccion: "Av. José Miguel Galván Bello, 38",
+      precio: null, fuente: "web", ll: [28.0461687,-16.5376807], google: [4.7,953],
+      horario: ["8:00-14:30", "8:00-14:30", "8:00-14:30", "8:00-14:30", "8:00-14:30", "8:00-14:30", "8:00-14:30"],
+      descripcion: "Pequeño y muy solicitado, así que reserva. Pide: los benedictinos, un açaí o un bikini; hay vegano. Para el brunch de los surferos.",
+      tags: ["brunch", "vegano"],
+    },
+    {
+      id: "ubuntu-medano", nombre: "Ubuntu", zona: "El Médano", direccion: "C. la Pilarica, 2",
+      precio: null, fuente: "web", ll: [28.044276,-16.5359651], google: [4.5,1007],
+      horario: ["9:00-18:00", "9:00-18:00", "9:00-18:00", "9:00-18:00", "9:00-18:00", "9:00-18:00", "9:00-18:00"],
+      descripcion: "Junto al mar y con opciones sin gluten, sin lactosa y veganas. Pide: el brownie vegano, un bagel o el barraquito. Para que coman todos.",
+      tags: ["brunch", "vegano", "singluten"],
+    },
+    {
+      id: "nabi", nombre: "Nabi", zona: "Los Abrigos", direccion: "Av",
+      precio: null, fuente: "web", ll: [28.0330162,-16.562963], google: [4.7,85],
+      horario: ["8:00-18:00", "8:00-18:00", "8:00-18:00", "8:00-18:00", "8:00-18:00", "8:00-18:00", "8:00-18:00"],
+      descripcion: "Tostador con cocina italiana. Pide: un café de la casa con focaccia o un pastel. Para la parada junto al puerto pesquero.",
+      tags: ["especialidad", "bolleria"],
     },
   ],
 };

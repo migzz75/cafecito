@@ -11,7 +11,7 @@ export const ourense: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [42.3427,-7.8653],
   zoom: 14.2,
-  bbox: { n: 42.361, s: 42.324, w: -7.883, e: -7.847 },
+  bbox: { n: 42.361, s: 42.276, w: -8.16, e: -7.847 },
   cafes: [
     {
       id: "canalla-ourense", nombre: "Canalla", zona: "Ourense", direccion: "Praza Correxidor, 1",
@@ -48,6 +48,14 @@ export const ourense: Ciudad = {
       horario: ["9:00-14:00,18:00-21:00", null, "9:00-14:00,18:00-21:00", "9:00-14:00,18:00-21:00", null, "9:00-14:00,18:00-21:00", "9:00-14:00"],
       descripcion: "Buena música a volumen de conversación y trato de lujo. Pide: los cachitos, el ube o un matcha. Para una charla larga.",
       tags: ["matcha", "bolleria", "tranquilo"],
+    },
+    {
+      id: "meu-pan", nombre: "Meu Pan", zona: "Ribadavia", direccion: "Rúa do Progreso, 13",
+      precio: null, fuente: "web", ll: [42.2880788,-8.1448592], google: [4.9,22],
+      instagram: "meu_pan",
+      horario: [null, "9:30-14:30", "9:30-14:30", "9:30-14:30", null, "9:30-14:30", "9:30-14:30"],
+      descripcion: "Café buenísimo y bizcochos caseros. Pide: una tosta o un bizcocho con matcha. Para la parada en la capital del Ribeiro.",
+      tags: ["especialidad", "matcha", "bolleria"],
     },
   ],
 };

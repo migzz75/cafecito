@@ -11,7 +11,7 @@ export const costadaurada: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [41.1267,1.3159],
   zoom: 9.2,
-  bbox: { n: 41.199, s: 41.054, w: 1.047, e: 1.585 },
+  bbox: { n: 41.199, s: 41.053, w: 1.043, e: 1.585 },
   cafes: [
     {
       id: "jacaranda-cambrils", nombre: "Jacaranda", zona: "Cambrils", direccion: "Carrer de Galceran Marquet, 2",
@@ -63,6 +63,13 @@ export const costadaurada: Ciudad = {
       horario: ["9:00-17:00", "9:00-17:00", null, "9:00-17:00", null, "9:00-17:00", "9:00-17:00"],
       descripcion: "Delicioso y bien presentado, frente a una plaza tranquila. Pide: los benedictinos, un bagel o una cookie. Para el brunch rico; caro, pero rico.",
       tags: ["especialidad", "brunch", "cookies"],
+    },
+    {
+      id: "raco-moll", nombre: "El Racó del Moll", zona: "Cambrils", direccion: "Carrer de Frederic Mompou, 4",
+      precio: null, fuente: "web", ll: [41.0648827,1.058059], google: [4.8,324],
+      horario: ["8:30-13:30", null, null, "8:30-13:30", null, "8:30-13:30", "8:30-24:00"],
+      descripcion: "Presentación de pasada y camareras súper amables. Pide: los benedictinos, un gofre o un bagel; hay sin gluten. Para el brunch del puerto.",
+      tags: ["brunch", "singluten", "insta"],
     },
   ],
 };

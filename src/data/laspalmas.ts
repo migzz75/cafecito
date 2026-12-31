@@ -254,5 +254,19 @@ export const laspalmas: Ciudad = {
       descripcion: "Limpio, tranquilo y con mucha luz. Pide: la tarta de queso, que hay varias, o el rollo de canela. Para los de cheesecake.",
       tags: ["tartaqueso", "canela", "tranquilo"],
     },
+    {
+      id: "makai-lpgc", nombre: "Makai", zona: "Ciudad Jardín", direccion: "Av. Juan XXIII, 23",
+      precio: null, fuente: "web", ll: [28.118935,-15.4267734], google: [4.7,43],
+      horario: ["7:30-13:30", "7:30-13:30", "7:30-13:30", "7:30-13:30", "7:30-13:30", "", ""],
+      descripcion: "Local y terraza muy agradables. Pide: la tosta de cebolla caramelizada y jamón, o una tarta. Para desayunar o merendar al fresco.",
+      tags: ["brunch", "terraza", "bolleria"],
+    },
+    {
+      id: "cantamananas", nombre: "Cantamañanas", zona: "Triana", direccion: "Av. Primero de Mayo, 64",
+      precio: null, fuente: "web", ll: [28.1066867,-15.4204676], google: [4.7,66],
+      horario: ["8:00-16:00", "8:00-16:00", "8:00-16:00", "8:00-16:00", "8:00-16:00", "", ""],
+      descripcion: "Café de alta calidad y bocados novedosos. Pide: el latte de ube o el de pistacho y coco. Para salirte de lo de siempre.",
+      tags: ["especialidad", "matcha", "insta"],
+    },
   ],
 };

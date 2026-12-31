@@ -11,7 +11,7 @@ export const costatropical: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [36.7347,-3.7232],
   zoom: 12.5,
-  bbox: { n: 36.75, s: 36.719, w: -3.764, e: -3.682 },
+  bbox: { n: 36.75, s: 36.719, w: -3.764, e: -3.676 },
   cafes: [
     {
       id: "coche-coche", nombre: "Coche Coche", zona: "La Herradura", direccion: "P.º Andrés Segovia, 58",
@@ -26,6 +26,13 @@ export const costatropical: Ciudad = {
       horario: ["9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-19:00", "9:00-19:00"],
       descripcion: "Ambiente tranquilo, gente muy amable y comida riquísima. Pide: la tarta de queso, las tortitas o un matcha. Para el brunch cerca de la playa.",
       tags: ["brunch", "matcha", "tartaqueso", "tranquilo"],
+    },
+    {
+      id: "latte-y-sol", nombre: "Latte y Sol", zona: "Almuñécar", direccion: "P.º del Altillo",
+      precio: [1.6, 2.35], precioVisto: "2026", fuente: "web", ll: [36.7314244,-3.6907467], google: [4.9,124],
+      horario: ["9:30-13:30,16:30-19:00", "9:30-13:30,16:30-19:00", "9:30-13:30,16:30-19:00", "9:30-13:30,16:30-19:00", "9:30-13:30,16:30-19:00", "9:30-14:00", ""],
+      descripcion: "Café rico y rápido a un paso de la playa. Pide: un matcha o un café helado de especialidad. Para el vaso de camino a la arena.",
+      tags: ["especialidad", "matcha", "iced"],
     },
   ],
 };

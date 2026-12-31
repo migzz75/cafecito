@@ -11,7 +11,7 @@ export const gandia: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [38.9773,-0.3544],
   zoom: 9.8,
-  bbox: { n: 39.175, s: 38.951, w: -0.544, e: -0.145 },
+  bbox: { n: 39.177, s: 38.951, w: -0.544, e: -0.145 },
   cafes: [
     {
       id: "drop-xativa", nombre: "Drop", zona: "Xàtiva", direccion: "Carrer de la Reina, 60",
@@ -90,6 +90,21 @@ export const gandia: Ciudad = {
       precio: null, fuente: "web", ll: [38.9911096,-0.5223488], google: [4.6,197],
       descripcion: "Begoña cuida cada detalle. Pide: un açaí o un donut; hay pan sin gluten. Para desayunar sano en Xàtiva.",
       tags: ["singluten", "avena", "brunch"],
+    },
+    {
+      id: "momoko", nombre: "Momoko", zona: "Gandia", direccion: "Paseo Brunel, 18",
+      precio: null, fuente: "web", ll: [38.9674521,-0.1816432], google: [4.9,90],
+      instagram: "momoko.tea",
+      horario: ["10:00-13:00,17:00-21:00", "10:00-13:00,17:00-21:00", "10:00-13:00,17:00-21:00", null, null, "10:00-13:00,17:00-21:00", "10:00-13:00,17:00-21:00"],
+      descripcion: "Tetería con una breve y bonita ceremonia del té. Pide: el matcha o la infusión que te expliquen. Para leer en paz absoluta.",
+      tags: ["matcha", "tranquilo", "insta"],
+    },
+    {
+      id: "poppy-cullera", nombre: "Poppy", zona: "Cullera", direccion: "C. del Pintor Ferrer Cabrera, 4",
+      precio: null, fuente: "web", ll: [39.164527,-0.2451144], google: [4.8,172],
+      horario: ["9:30-13:30,17:30-20:30", null, null, null, null, "9:30-13:30,17:30-20:30", "9:30-13:30,17:30-20:30"],
+      descripcion: "Muy bonito, acogedor y con perros y celíacos bienvenidos. Pide: una cookie sin gluten o algo con dulce de leche. Para la merienda de Cullera.",
+      tags: ["singluten", "cookies", "insta"],
     },
   ],
 };

@@ -231,5 +231,12 @@ export const zaragoza: Ciudad = {
       descripcion: "Tranquilo y con baristas que saben. Pide: la red velvet o una tostada con flat white de avena. Para una parada de especialidad.",
       tags: ["especialidad", "avena", "bolleria", "tranquilo"],
     },
+    {
+      id: "bear-coffee", nombre: "Bear Coffee", zona: "Zaragoza", direccion: "Andador de Ignacio Menaya Reinoso, 15",
+      precio: null, fuente: "web", ll: [41.6591696,-0.8953991], google: [4.8,41],
+      horario: [null, "9:00-14:00,16:30-20:30", null, "9:00-14:00,16:30-20:30", null, "9:30-14:00,16:30-20:30", "9:30-14:00,16:00-20:00"],
+      descripcion: "Nueva en la zona y muy acogedora. Pide: las tortitas, el burrito o el desayuno americano. Para un sábado de osos.",
+      tags: ["brunch"],
+    },
   ],
 };

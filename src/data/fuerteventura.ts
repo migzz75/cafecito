@@ -70,5 +70,19 @@ export const fuerteventura: Ciudad = {
       descripcion: "Cupcakes y galletas decoradas con mucho arte. Pide: un cupcake o una crep; hay opciones veganas. Para celebrar algo o nada.",
       tags: ["bolleria", "cookies", "vegano", "insta"],
     },
+    {
+      id: "cotillo-smoothie", nombre: "El Cotillo Smoothie Spot", zona: "El Cotillo", direccion: "C. 3 de Abril de 1979",
+      precio: null, fuente: "web", ll: [28.6822925,-14.009103], google: [4.8,303],
+      horario: ["7:00-15:00", "7:00-15:00", "7:00-15:00", "7:00-15:00", "7:00-15:00", "7:00-15:00", ""],
+      descripcion: "Comida sana para antes o después de surfear. Pide: el smoothie bowl o las medialunas. Para la mañana de playa.",
+      tags: ["brunch", "vegano"],
+    },
+    {
+      id: "cocote", nombre: "Cocoté", zona: "El Cotillo", direccion: "Plazuela de Sta. Catalina",
+      precio: null, fuente: "web", ll: [28.6848965,-14.0114023], google: [4.3,256],
+      horario: ["8:00-15:00", "8:00-15:00", "8:00-15:00", "", "8:00-15:00", "8:00-15:00", "8:00-15:00"],
+      descripcion: "Café y tienda en tonos pastel. Pide: los pancakes o la tosta de huevo poché y salmón. Para un desayuno tranquilo y fotogénico.",
+      tags: ["brunch", "insta", "tranquilo"],
+    },
   ],
 };

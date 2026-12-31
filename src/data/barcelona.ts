@@ -1152,5 +1152,33 @@ export const barcelona: Ciudad = {
       descripcion: "De lo mejor del Clot, en un local pequeñito. Pide: un flat white con hojaldre o un matcha con avena. Para el café de camino.",
       tags: ["especialidad", "matcha", "avena", "bolleria"],
     },
+    {
+      id: "faire", nombre: "Faire", zona: "Eixample", direccion: "Carrer de Girona, 81",
+      precio: null, fuente: "web", ll: [41.3951452,2.1703149], google: [4.8,3419],
+      horario: ["8:30-16:30", "8:30-16:30", "8:30-16:30", null, null, "8:30-16:30", "8:30-16:30"],
+      descripcion: "Brunch sostenible con muchísimo vegetal. Pide: los huevos turcos, la shakshuka o el açaí. Para un desayuno sano y rico de verdad.",
+      tags: ["brunch", "vegano"],
+    },
+    {
+      id: "brunch-cake", nombre: "Brunch & Cake", zona: "Eixample", direccion: "Carrer d'Enric Granados, 19",
+      precio: null, fuente: "web", ll: [41.3882802,2.1615037], google: [4.4,9898],
+      horario: ["9:00-17:00", "9:00-17:00", "9:00-17:00", "9:00-17:00", null, "8:00-17:00", "8:00-18:00"],
+      descripcion: "El brunch más fotografiado de Enric Granados. Pide: la red velvet, la carrot cake o el salmón. Para el postureo con ganas; suele haber cola.",
+      tags: ["brunch", "bolleria", "insta"],
+    },
+    {
+      id: "belliny", nombre: "Belliny", zona: "El Born", direccion: "Carrer de la Pescateria, 6",
+      precio: null, fuente: "web", ll: [41.3840671,2.1838873], google: [4.7,649],
+      horario: ["9:30-16:00", "", "", "9:30-16:00", "9:30-16:00", "9:30-17:00", "9:30-17:00"],
+      descripcion: "Decoración cuidada y sorpresa desde el primer momento. Pide: los benedictinos con un bellini o un smoothie. Para el brunch bonito del Born.",
+      tags: ["brunch", "insta"],
+    },
+    {
+      id: "couleur-cafe", nombre: "Couleur Café", zona: "Sant Pere", direccion: "Carrer de Sant Pere Més Baix, 82",
+      precio: null, fuente: "web", ll: [41.3884091,2.1789405], google: [4.8,307],
+      horario: ["9:00-20:00", "9:00-20:00", "9:00-20:00", "9:00-20:00", "9:00-20:00", "9:00-20:00", "9:00-20:00"],
+      descripcion: "Muy bien decorado, dan ganas de sentarse. Pide: una crep de mascarpone, la tarta de queso vasca o el banana bread. Para una merienda afrancesada.",
+      tags: ["brunch", "matcha", "tartaqueso", "vegano", "insta"],
+    },
   ],
 };
