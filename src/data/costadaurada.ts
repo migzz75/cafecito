@@ -50,5 +50,19 @@ export const costadaurada: Ciudad = {
       descripcion: "Pequeño, acogedor y enfrente de la playa de Llevant. Pide: los benedictinos, un açaí o un frappé. Para el brunch con mar delante.",
       tags: ["especialidad", "brunch", "iced"],
     },
+    {
+      id: "charo-salou", nombre: "Charo", zona: "Salou", direccion: "Via Augusta, 16",
+      precio: null, fuente: "web", ll: [41.0795622,1.1325892], google: [5.0,255],
+      horario: ["8:30-13:00,17:00-19:30", "8:30-13:00,17:00-19:30", "8:30-13:00,17:00-19:30", "8:30-13:00,17:00-19:30", null, "9:00-13:00,17:00-19:30", "9:00-13:00,17:00-19:30"],
+      descripcion: "Precioso y argentino hasta la última factura. Pide: el alfajor, las facturas de dulce de leche o un matcha. Para merendar en Salou.",
+      tags: ["bolleria", "matcha", "brunch", "insta"],
+    },
+    {
+      id: "naioh", nombre: "Naioh", zona: "Salou", direccion: "Plaça del Carrilet",
+      precio: null, fuente: "web", ll: [41.0784298,1.1302531], google: [4.8,663],
+      horario: ["9:00-17:00", "9:00-17:00", null, "9:00-17:00", null, "9:00-17:00", "9:00-17:00"],
+      descripcion: "Delicioso y bien presentado, frente a una plaza tranquila. Pide: los benedictinos, un bagel o una cookie. Para el brunch rico; caro, pero rico.",
+      tags: ["especialidad", "brunch", "cookies"],
+    },
   ],
 };

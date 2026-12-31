@@ -102,5 +102,12 @@ export const salamanca: Ciudad = {
       descripcion: "Café histórico de la Plaza Mayor, abierto desde 1905. Pide: un café con vistas a la plaza. Para un café con historia; zona muy turística.",
       tags: ["clasico"],
     },
+    {
+      id: "panka", nombre: "Panka", zona: "Centro", direccion: "Pl. del Corrillo, 22",
+      precio: null, fuente: "web", ll: [40.9646503,-5.6647012], google: [4.7,580],
+      horario: [null, "11:00-23:00", "11:00-23:00", "11:00-23:00", null, "11:00-23:00", "11:00-23:00"],
+      descripcion: "Venezuela en un local pequeñito del centro. Pide: una arepa, los tequeños o el cinnamon roll. Para el brunch con sabor de Salamanca.",
+      tags: ["brunch", "canela"],
+    },
   ],
 };

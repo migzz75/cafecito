@@ -12,7 +12,7 @@ export const tarragona: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [41.117, 1.25],
   zoom: 14.2,
-  bbox: { n: 41.17, s: 41.09, w: 1.17, e: 1.31 },
+  bbox: { n: 41.171, s: 41.09, w: 1.089, e: 1.31 },
   cafes: [
     {
       id: "odila", nombre: "Odila", zona: "Eixample", direccion: "C. de Soler, 5",
@@ -82,6 +82,27 @@ export const tarragona: Ciudad = {
       precio: null, fuente: "web", ll: [41.1387925,1.2502015], google: [4.6,359],
       descripcion: "Merienda sin prisas en Sant Pere i Sant Pau, lejos del centro. Pide: un matcha, un frappé, un gofre con Nutella o un bocadillo. Abre todos los días y entre semana hasta las 21:00.",
       tags: ["matcha","iced"],
+    },
+    {
+      id: "la-favorita-reus", nombre: "La Favorita", zona: "Reus", direccion: "Carrer de la Presó, 15",
+      precio: null, fuente: "web", ll: [41.154999,1.1102477], google: [4.7,331],
+      horario: ["9:00-13:30,16:30-21:00", "9:00-13:30,16:30-21:00", null, "9:00-13:30,16:30-21:00", null, "9:00-13:30,16:30-21:00", "9:30-14:00"],
+      descripcion: "Aire vintage y carta larguísima de cafés fríos y calientes. Pide: un gofre o una tostada con matcha. Para merendar en Reus.",
+      tags: ["matcha", "iced", "bolleria", "insta"],
+    },
+    {
+      id: "ross-origen", nombre: "Ross Origen", zona: "Reus", direccion: "Av. del Carrilet, 17",
+      precio: null, fuente: "web", ll: [41.1516,1.1092], google: [4.4,1020],
+      horario: ["", "17:00-20:00", "17:00-20:00", "17:00-20:00", "17:00-20:00", "10:30-13:30,17:00-20:00", "10:30-13:30"],
+      descripcion: "Brunch y talleres, como el de velas. Pide: un batido y algo dulce; hay opciones veganas. Para un plan distinto con amigas.",
+      tags: ["brunch", "vegano", "insta"],
+    },
+    {
+      id: "koa-reus", nombre: "Koa", zona: "Reus", direccion: "Carrer Ample, 47",
+      precio: null, fuente: "web", ll: [41.159482,1.1036527], google: [4.7,168],
+      horario: ["8:30-16:00", "8:30-16:00", null, "8:30-16:00", null, "9:00-14:00", ""],
+      descripcion: "Muy acogedor y bien decorado. Pide: una tostada con zumo natural o una crep. Para el brunch de Reus.",
+      tags: ["brunch", "insta"],
     },
   ],
 };

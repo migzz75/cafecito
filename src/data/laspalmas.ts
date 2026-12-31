@@ -13,7 +13,7 @@ export const laspalmas: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [28.1240,-15.4320],
   zoom: 13.2,
-  bbox: { n: 28.19, s: 28.03, w: -15.50, e: -15.39 },
+  bbox: { n: 28.19, s: 27.985, w: -15.512, e: -15.39 },
   cafes: [
     {
       id: "kafema-canteras", nombre: "Kafema Las Canteras", zona: "Las Canteras", direccion: "C. José Franchy Roca, 66",
@@ -232,6 +232,27 @@ export const laspalmas: Ciudad = {
       instagram: "roll_stars1",
       descripcion: "Rollos de canela recién hechos en mil sabores. Pide: el de pistacho, el de Kinder o el de manzana. Abre sobre todo por la tarde, ideal para merendar; domingos y lunes cierra.",
       tags: ["canela"],
+    },
+    {
+      id: "julias-bouquet", nombre: "Julia's Bouquet", zona: "Telde", direccion: "C. los Gofiones, 18",
+      precio: [3.5], precioVisto: "diciembre de 2026", fuente: "web", ll: [27.9965583,-15.4127057], google: [4.3,64],
+      horario: [null, "8:30-13:00,16:30-19:30", null, "8:30-13:00,16:30-19:30", null, "9:30-13:30", "9:30-13:30"],
+      descripcion: "Muy bonito y tranquilo, con tostadas para rato. Pide: el roll de canela, una crep o un matcha. Para el café especial de Telde.",
+      tags: ["especialidad", "canela", "matcha", "brunch", "tranquilo", "insta"],
+    },
+    {
+      id: "saborges", nombre: "SaboRges", zona: "Santa Brígida", direccion: "Carr. del Centro Monte Lentiscal",
+      precio: null, fuente: "web", ll: [28.045195,-15.4786832], google: [4.9,136],
+      horario: ["9:00-13:00,16:30-19:30", "9:00-13:00,16:30-19:30", "", "9:00-13:00,16:30-19:30", "9:00-13:00,16:30-19:30", "9:00-13:00,16:30-19:30", "9:00-13:00,16:30-19:30"],
+      descripcion: "Para desconectar con música y dulce. Pide: la red velvet, la tarta de zanahoria o la tosta de carne mechada. Para la excursión al norte.",
+      tags: ["bolleria", "cookies", "tranquilo"],
+    },
+    {
+      id: "taylor-sweets", nombre: "Taylor Sweets", zona: "Santa Brígida", direccion: "C. El Galeón, 2",
+      precio: null, fuente: "web", ll: [28.0373777,-15.4968666], google: [4.7,91],
+      horario: [null, "16:00-20:00", "16:00-20:00", null, null, "9:00-13:00,16:00-20:00", "9:00-13:00,16:00-20:00"],
+      descripcion: "Limpio, tranquilo y con mucha luz. Pide: la tarta de queso, que hay varias, o el rollo de canela. Para los de cheesecake.",
+      tags: ["tartaqueso", "canela", "tranquilo"],
     },
   ],
 };

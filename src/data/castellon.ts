@@ -12,7 +12,7 @@ export const castellon: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [39.9845, -0.043],
   zoom: 14,
-  bbox: { n: 40.03, s: 39.93, w: -0.11, e: 0.03 },
+  bbox: { n: 40.068, s: 39.922, w: -0.112, e: 0.081 },
   cafes: [
     {
       id: "sin-filtro", nombre: "Sin Filtro", zona: "Centro", direccion: "Av. de Pérez Galdós, 3",
@@ -78,6 +78,27 @@ export const castellon: Ciudad = {
       precio: null, fuente: "web", ll: [39.9876851,-0.0515119], google: [4.9,97],
       descripcion: "Café argentino al lado de la estación, perfecto antes del tren. Pide: un alfajor de maicena, que los bordan, o una tostada. Tiene terraza y buen precio; solo mañanas entre semana.",
       tags: ["terraza"],
+    },
+    {
+      id: "madre-superiora", nombre: "Madre Superiora", zona: "Benicàssim", direccion: "Carrer Sant Tomàs, 131",
+      precio: null, fuente: "web", ll: [40.0564526,0.066219], google: [4.7,265],
+      horario: ["", "9:00-24:00", "9:00-13:30", "9:00-13:30", "", "9:00-13:30", "9:00-13:30"],
+      descripcion: "Tueste impecable y buena música. Pide: un cortado o lo que te recomiende el barista. Para el café más serio de Benicàssim.",
+      tags: ["especialidad"],
+    },
+    {
+      id: "minis-bakery", nombre: "Mini's Coffee Bakery", zona: "Benicàssim", direccion: "Carrer Sant Tomàs, 32",
+      precio: null, fuente: "web", ll: [40.0546713,0.0631784], google: [4.6,112],
+      horario: ["9:00-13:30,16:30-20:00", "9:00-13:30,16:30-20:00", null, null, null, "9:00-13:30,16:30-20:00", "9:00-13:30,16:30-20:00"],
+      descripcion: "Nació en memoria de una perrita, así que tu perro es bienvenido. Pide: una galleta o la red velvet con matcha. Para merendar con ternura.",
+      tags: ["cookies", "matcha", "bolleria"],
+    },
+    {
+      id: "herbote", nombre: "Herboté", zona: "Vila-real", direccion: "Av. França, 37",
+      precio: null, fuente: "web", ll: [39.9340494,-0.096564], google: [4.9,42],
+      horario: ["9:00-14:00,17:00-21:00", "9:00-14:00,17:00-21:00", "9:00-14:00,17:00-21:00", "9:00-14:00,17:00-21:00", "9:00-14:00,17:00-21:00", "10:00-14:00,17:00-21:00", ""],
+      descripcion: "Muy acogedor y tranquilo, con bisutería para curiosear. Pide: una tarta, un batido o los tequeños; hay opciones veganas. Para una tarde mágica.",
+      tags: ["vegano", "matcha", "tranquilo", "avena"],
     },
   ],
 };

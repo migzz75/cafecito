@@ -13,7 +13,7 @@ export const santander: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [43.4635,-3.8030],
   zoom: 14.3,
-  bbox: { n: 43.49, s: 43.44, w: -3.85, e: -3.76 },
+  bbox: { n: 43.49, s: 43.406, w: -3.857, e: -3.76 },
   cafes: [
     {
       id: "mood", nombre: "MOOD Specialty Coffee", zona: "Centro", direccion: "Calle Juan de Herrera, 24",
@@ -95,6 +95,20 @@ export const santander: Ciudad = {
       precio: null, fuente: "web", ll: [43.462473,-3.79858], google: [4.7,465],
       descripcion: "Gofres, crepes y batidos, con mucho cuidado para celíacos. Pide: un gofre o un açaí para merendar. Solo por la tarde (16:30-21:00), de jueves a domingo.",
       tags: ["singluten"],
+    },
+    {
+      id: "caffe-latte-maliano", nombre: "Caffè Latte", zona: "Maliaño", direccion: "Av. de Cantabria, 2",
+      precio: null, fuente: "web", ll: [43.4180625,-3.8419533], google: [4.8,867],
+      horario: ["9:15-13:45", "9:15-13:45", "", "9:15-13:00", "", "9:00-13:45", "9:00-13:45"],
+      descripcion: "Acogedor, muy bien decorado y con terraza para ir con perro. Pide: los benedictinos, un bagel o un açaí. Para el brunch de la bahía.",
+      tags: ["especialidad", "brunch", "terraza", "insta"],
+    },
+    {
+      id: "cocoa-santander", nombre: "Cocoa", zona: "Santander", direccion: "C. Francisco Tomás y Valiente, 11A",
+      precio: null, fuente: "web", ll: [43.4391866,-3.8415851], google: [4.6,115],
+      horario: [null, "9:30-13:00,17:00-20:00", null, null, null, "9:30-13:00,17:00-20:00", null],
+      descripcion: "Pastelería argentina preciosa y llena de luz. Pide: los rollitos de canela, una cookie o un açaí. Para la merienda más bonita de Santander.",
+      tags: ["canela", "cookies", "bolleria", "avena", "insta"],
     },
   ],
 };
