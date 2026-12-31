@@ -11,7 +11,7 @@ export const grancanariasur: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [27.8000,-15.5716],
   zoom: 10.3,
-  bbox: { n: 27.868, s: 27.74, w: -15.713, e: -15.375 },
+  bbox: { n: 27.918, s: 27.74, w: -15.713, e: -15.375 },
   cafes: [
     {
       id: "anfitrion-coffee", nombre: "Anfitrión Coffee Corner", zona: "Arguineguín", direccion: "Al lado de Recepción Club Monte",
@@ -55,6 +55,13 @@ export const grancanariasur: Ciudad = {
       horario: [null, "12:00-20:00", null, "12:00-20:00", null, "12:00-20:00", "12:00-20:00"],
       descripcion: "Jardín junto al mar y una dueña con mucha energía. Pide: el té negro pakistaní con leche, la arepa o un gofre. Para un plan distinto en Arinaga.",
       tags: ["brunch", "terraza"],
+    },
+    {
+      id: "nevalia", nombre: "The Nevalia", zona: "Agüimes", direccion: "C. el Progreso",
+      precio: null, fuente: "web", ll: [27.9060833,-15.4467078], google: [4.9,34],
+      horario: ["8:00-14:00,16:30-20:00", "8:00-14:00,16:30-20:00", "8:00-14:00,16:30-20:00", "", "8:00-14:00,16:30-20:00", "8:00-14:00,16:30-20:00", "8:00-20:00"],
+      descripcion: "Patio acogedor de los de repetir cada día. Pide: una crep o la tarta de queso. Para desayunar en el casco de Agüimes.",
+      tags: ["tartaqueso", "terraza", "tranquilo"],
     },
   ],
 };

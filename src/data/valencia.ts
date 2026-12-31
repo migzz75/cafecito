@@ -633,5 +633,19 @@ export const valencia: Ciudad = {
       descripcion: "Preciosa y con mucha personalidad. Pide: la tarta de queso, la focaccia trufada o el pincho de tortilla. Para engancharse, como avisa el nombre.",
       tags: ["especialidad", "tartaqueso", "brunch", "insta"],
     },
+    {
+      id: "lungo-vlc", nombre: "Lungo", zona: "Benimaclet", direccion: "Carrer del Doctor Garcia Brustenga, 3",
+      precio: null, fuente: "web", ll: [39.4802944,-0.356597], google: [4.9,217],
+      instagram: "lungovalencia",
+      descripcion: "Café y bistró de barrio universitario. Pide: los benedictinos, el bagel o el chivito. Para desayunar tarde en Benimaclet.",
+      tags: ["especialidad", "brunch"],
+    },
+    {
+      id: "miksi", nombre: "Miksi", zona: "Russafa", direccion: "Carrer de Joaquín Costa, 38",
+      precio: null, fuente: "web", ll: [39.4647486,-0.3663051], google: [4.7,199],
+      horario: ["8:30-19:00", "8:30-19:00", "8:30-19:00", null, null, "", ""],
+      descripcion: "Pensado para trabajar en compañía, con diseño y luz. Pide: un café y algo de brunch. Para tu oficina de Russafa.",
+      tags: ["especialidad", "portatil", "insta"],
+    },
   ],
 };

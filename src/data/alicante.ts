@@ -331,5 +331,12 @@ export const alicante: Ciudad = {
       descripcion: "Gelato de verdad y café de especialidad. Pide: el helado de pistacho, el de sambayón o un affogato. Para la tarde de calor.",
       tags: ["especialidad", "bolleria"],
     },
+    {
+      id: "maldita-gloria", nombre: "Maldita Gloria", zona: "Playa de San Juan", direccion: "Av. de la Condomina, 40",
+      precio: null, fuente: "web", ll: [38.3634265,-0.4295751], google: [4.5,313],
+      horario: ["8:30-20:00", null, "8:30-20:00", null, null, "9:00-15:00", "9:00-15:00"],
+      descripcion: "Bowls de los que se fotografían antes de probar. Pide: el de açaí con granola o el alfajor. Para después de la playa.",
+      tags: ["especialidad", "brunch", "insta"],
+    },
   ],
 };
