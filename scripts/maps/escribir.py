@@ -21,6 +21,8 @@ for ciudad, fichas in json.load(open(sys.argv[1], encoding="utf-8")).items():
         if i in usados: print("!! id repetido:", i); continue
         if len(t) > 220: print("!! larga:", i, len(t)); continue
         x = G[c[0]]
+        la, lo = map(float, x["ll"].split(","))
+        if not (27.5 < la < 43.9 and -18.3 < lo < 4.4): print("!! fuera de España:", i, x.get("dir")); continue
         if not d:  # sin escribirla a mano: lo que va antes del código postal, sin plantas ni locales
             t0 = re.split(r",?\s*\d{5}\s", x.get("dir") or "")[0]; q = [y.strip() for y in t0.split(",")]
             while len(q) > 1 and not re.match(r"(C\.|C/|Calle|Carrer|Av|Pl|Pg|P\.|Paseo|Rda|Ronda|Ctra|Cam|Trav|Rbla|Rambla|Ptge|Pje|G\.|Gta|Kalea|R[uú]a)", q[0], re.I) and any(re.match(r"(C\.|C/|Calle|Av|Pl)", y) for y in q[1:]): q.pop(0)

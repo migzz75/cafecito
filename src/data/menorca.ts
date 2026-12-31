@@ -11,7 +11,7 @@ export const menorca: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [39.9442,4.0519],
   zoom: 9.5,
-  bbox: { n: 40.015, s: 39.877, w: 3.787, e: 4.282 },
+  bbox: { n: 40.015, s: 39.822, w: 3.787, e: 4.282 },
   cafes: [
     {
       id: "bubus-corner", nombre: "Bubu's Corner", zona: "Ciutadella", direccion: "Carrer del Nou de Juliol, 17",
@@ -41,6 +41,13 @@ export const menorca: Ciudad = {
       horario: ["8:30-13:00", "8:30-13:00", "8:30-13:00", "", "8:30-13:00", "8:30-13:00", "8:30-13:00"],
       descripcion: "Brunch de vacaciones con pan sin gluten y platos veganos. Pide: los pancakes o el english breakfast. Para desayunar tarde; también dan cenas.",
       tags: ["brunch", "vegano", "singluten"],
+    },
+    {
+      id: "cardenal-menorca", nombre: "Cardenal", zona: "Sant Lluís", direccion: "Carretera de Binibèquer",
+      precio: null, fuente: "web", ll: [39.8340024,4.2393615], google: [5.0,46],
+      horario: ["8:30-13:00", "8:30-13:00", "8:30-13:00", "8:30-13:00", "8:30-13:00", "8:30-13:00", ""],
+      descripcion: "Auténtico, agradable y tranquilo, con tostador propio. Pide: un café con hielo de los suyos. Para el mejor café de la isla.",
+      tags: ["especialidad", "iced", "tranquilo"],
     },
   ],
 };

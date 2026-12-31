@@ -11,7 +11,7 @@ export const torrevieja: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [38.0302,-0.8049],
   zoom: 10.1,
-  bbox: { n: 38.096, s: 37.964, w: -0.959, e: -0.651 },
+  bbox: { n: 38.096, s: 37.919, w: -0.959, e: -0.651 },
   cafes: [
     {
       id: "mania-torrevieja", nombre: "Manía", zona: "Torrevieja", direccion: "Calle Ramón Gallud, 163",
@@ -70,6 +70,20 @@ export const torrevieja: Ciudad = {
       horario: ["9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-20:00"],
       descripcion: "Merienda argentina y atención sobresaliente. Pide: el alfajor de maicena o algo con dulce de leche. Para que Soledad te cuide.",
       tags: ["bolleria"],
+    },
+    {
+      id: "coffee-del-mar", nombre: "Coffee del Mar", zona: "Playa Flamenca", direccion: "Calle de las Orquídeas",
+      precio: null, fuente: "web", ll: [37.9311455,-0.7206151], google: [4.8,221],
+      horario: ["", "9:30-15:00", "9:30-15:00", "9:30-15:00", "9:30-15:00", "10:00-15:00", "10:00-15:00"],
+      descripcion: "Frente al mar, para conversar sin prisa. Pide: un bagel o la tostada de salmón. Para un café con horizonte.",
+      tags: ["brunch", "terraza", "tranquilo"],
+    },
+    {
+      id: "lolyta", nombre: "Lolyta", zona: "Torrevieja", direccion: "C. Joaquín Chapaprieta, 26A",
+      precio: null, fuente: "web", ll: [37.9780157,-0.6810222], google: [4.3,1558],
+      horario: ["8:00-21:00", "8:00-21:00", "8:00-21:00", "8:00-21:00", "8:00-21:00", "8:00-21:00", "8:00-21:00"],
+      descripcion: "Muy bonita, céntrica y con raciones que llenan. Pide: la tarta de queso con pistacho o los benedictinos. Para merendar con foto.",
+      tags: ["brunch", "tartaqueso", "insta"],
     },
   ],
 };

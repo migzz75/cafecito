@@ -11,7 +11,7 @@ export const huelva: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [37.2564,-6.9518],
   zoom: 14.3,
-  bbox: { n: 37.27, s: 37.243, w: -6.967, e: -6.937 },
+  bbox: { n: 37.271, s: 37.243, w: -6.971, e: -6.937 },
   cafes: [
     {
       id: "cafe-brujas", nombre: "El café de las brujas", zona: "Huelva", direccion: "Calle Vázquez López, 12",
@@ -34,6 +34,13 @@ export const huelva: Ciudad = {
       horario: ["9:00-13:00,16:00-20:00", "9:00-13:00,16:00-20:00", null, null, null, "9:30-13:00,16:00-20:00", "9:30-13:00,16:00-20:00"],
       descripcion: "Local precioso y nuevo en pleno centro, con terraza. Pide: el bizcocho de zanahoria o algo de pistacho con un matcha. Para la merienda bonita.",
       tags: ["especialidad", "matcha", "terraza", "insta"],
+    },
+    {
+      id: "hortelano", nombre: "Hortelano", zona: "Huelva", direccion: "Av. Dr. Rubio, 5",
+      precio: null, fuente: "web", ll: [37.2590359,-6.9563045], google: [5.0,23],
+      horario: ["8:30-16:30", null, null, null, null, null, null],
+      descripcion: "Tostador joven que está gustando mucho. Pide: el café de la casa. Para muy cafeteros de Huelva.",
+      tags: ["especialidad"],
     },
   ],
 };

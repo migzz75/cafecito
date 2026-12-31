@@ -118,5 +118,12 @@ export const leon: Ciudad = {
       descripcion: "Brunch espectacular en plena plaza de San Marcelo. Pide: los benedictinos con cecina o algo de pistacho. Para el desayuno leonés del siglo XXI.",
       tags: ["brunch", "bolleria", "insta"],
     },
+    {
+      id: "drop-leon", nombre: "Drop Coffee Club", zona: "Centro", direccion: "C. la Rúa, 49",
+      precio: null, fuente: "web", ll: [42.5956835,-5.5695563], google: [4.6,108],
+      horario: [null, "9:30-14:00", null, null, null, null, null],
+      descripcion: "Bollería salada y dulce de la que se recuerda. Pide: el cruasán de pistacho y mascarpone con café de calidad. Para el nuevo desayuno de León.",
+      tags: ["especialidad", "bolleria"],
+    },
   ],
 };

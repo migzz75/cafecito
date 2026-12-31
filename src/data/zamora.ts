@@ -11,7 +11,7 @@ export const zamora: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [41.5069,-5.7441],
   zoom: 14.3,
-  bbox: { n: 41.52, s: 41.494, w: -5.76, e: -5.728 },
+  bbox: { n: 41.52, s: 41.492, w: -5.76, e: -5.727 },
   cafes: [
     {
       id: "baburu-zamora", nombre: "Baburu", zona: "Zamora", direccion: "Pl. del Maestro, 2",
@@ -35,6 +35,13 @@ export const zamora: Ciudad = {
       horario: ["9:30-14:00,16:00-20:00", "9:30-14:00,16:00-20:00", "9:30-14:00,16:00-20:00", "9:30-14:00,16:00-20:00", "9:30-14:00,16:00-20:00", "10:00-14:00,17:00-21:00", ""],
       descripcion: "Donuts, batidos y decoración de cuento. Pide: el donut que más te mire. Para la merienda con amigos.",
       tags: ["bolleria", "insta"],
+    },
+    {
+      id: "la-golosa-zamora", nombre: "La Golosa", zona: "Zamora", direccion: "C. Flores de San Pablo",
+      precio: null, fuente: "web", ll: [41.5042151,-5.7420619], google: [4.5,701],
+      horario: [null, "8:30-14:00,16:00-21:00", null, null, null, "8:30-14:00,16:00-21:00", "9:15-14:00,16:00-21:00"],
+      descripcion: "Cafetería de libro, acogedora y con vitrina peligrosa. Pide: la tarta de queso de pistacho. Para la merienda clásica de Zamora.",
+      tags: ["tartaqueso", "bolleria", "insta"],
     },
   ],
 };

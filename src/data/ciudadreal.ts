@@ -11,7 +11,7 @@ export const ciudadreal: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [39.1810,-3.5747],
   zoom: 8.8,
-  bbox: { n: 39.407, s: 38.955, w: -3.946, e: -3.204 },
+  bbox: { n: 39.407, s: 38.95, w: -3.95, e: -3.204 },
   cafes: [
     {
       id: "quiero-coffee", nombre: "Quiero", zona: "Alcázar de San Juan", direccion: "Av. Constitución, 35",

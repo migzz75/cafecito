@@ -11,7 +11,7 @@ export const asturias: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [43.5180,-5.6792],
   zoom: 9.3,
-  bbox: { n: 43.57, s: 43.468, w: -5.94, e: -5.42 },
+  bbox: { n: 43.57, s: 43.296, w: -5.94, e: -5.42 },
   cafes: [
     {
       id: "oniriko", nombre: "Oníriko", zona: "Avilés", direccion: "Calle Alfonso VII, 3",
@@ -47,6 +47,13 @@ export const asturias: Ciudad = {
       horario: ["8:00-15:00", "8:00-15:00", "8:00-15:00", "8:00-15:00", null, "8:00-15:00", "8:00-15:00"],
       descripcion: "Obrador propio y de los mejores cafés de la ciudad. Pide: la cookie de pistacho y chocolate blanco con un matcha. Para allí o para llevar.",
       tags: ["especialidad", "cookies", "matcha", "bolleria"],
+    },
+    {
+      id: "sant-paul", nombre: "Sant Paul", zona: "Langreo", direccion: "C. Ramón Bautista Clavería, 12",
+      precio: null, fuente: "web", ll: [43.3082937,-5.6923832], google: [4.8,45],
+      horario: ["10:00-14:00,16:00-21:00", "9:00-14:00,16:00-21:00", "9:00-14:00,16:00-21:00", "9:00-14:00,16:00-21:00", "9:00-14:00,16:00-21:00", "9:00-14:30,17:30-22:00", ""],
+      descripcion: "Amplia variedad y ambiente tranquilo. Pide: el rollo de canela o un pastel. Para la merienda de la cuenca.",
+      tags: ["especialidad", "canela", "bolleria", "tranquilo"],
     },
   ],
 };

@@ -225,5 +225,18 @@ export const bilbao: Ciudad = {
       descripcion: "Café con acento argentino en Deusto. Pide: las medialunas, un alfajor o una tostada, que también hay sin gluten. Para desayunar antes de la uni.",
       tags: ["especialidad", "bolleria", "singluten"],
     },
+    {
+      id: "east-crema-astarloa", nombre: "East Crema Astarloa", zona: "Abando", direccion: "Astarloa Kalea, 5",
+      precio: null, fuente: "web", ll: [43.2627084,-2.9312127], google: [4.3,99],
+      marca: "East Crema",
+      descripcion: "Carta amplia de cafés y arte en la taza. Pide: un flat white, un açaí o un matcha con galleta. Para la pausa cerca de la Gran Vía.",
+      tags: ["especialidad", "matcha", "cookies"],
+    },
+    {
+      id: "bascoffee", nombre: "Bascoffee", zona: "Abando", direccion: "Mazarredo Zumarkalea, 81",
+      precio: null, fuente: "web", ll: [43.2667538,-2.937019], google: [4.3,225],
+      descripcion: "Decoración que llama la atención y ambiente tranquilo. Pide: el matcha con jazmín, una cookie o el bollo de mantequilla. Para después del Guggenheim.",
+      tags: ["especialidad", "matcha", "cookies", "bolleria", "insta"],
+    },
   ],
 };

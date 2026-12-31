@@ -11,7 +11,7 @@ export const riasbaixas: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [42.2702,-8.7544],
   zoom: 9.1,
-  bbox: { n: 42.506, s: 42.035, w: -8.879, e: -8.626 },
+  bbox: { n: 42.607, s: 42.035, w: -8.879, e: -8.625 },
   cafes: [
     {
       id: "hi-coffee-pontevedra", nombre: "Hi Coffee", zona: "Pontevedra", direccion: "Rúa Michelena, 9",
@@ -84,6 +84,20 @@ export const riasbaixas: Ciudad = {
       horario: ["", "6:00-13:30,17:00-21:00", "6:00-13:30,17:00-21:00", "6:00-13:30,17:00-21:00", "6:00-13:30,17:00-22:00", "6:00-13:30,17:00-22:00", "9:00-17:00"],
       descripcion: "Escaparate italiano que para a los peregrinos. Pide: el cannolo de pistacho o el cruasán de Lotus. Para el capricho del Camino.",
       tags: ["bolleria"],
+    },
+    {
+      id: "brunch-limon", nombre: "Brunch Limón", zona: "Pontevedra", direccion: "Rúa da Virxe do Camiño, 26",
+      precio: null, fuente: "web", ll: [42.4275202,-8.6402126], google: [4.3,1063],
+      horario: ["", "8:30-21:30", "8:30-21:30", "8:30-21:30", "8:30-21:30", "8:30-21:30", "9:00-15:00"],
+      descripcion: "Bonito y con carta golosa. Pide: los pancakes de Oreo, los benedictinos o el bao. Para el brunch de finde en Pontevedra.",
+      tags: ["brunch", "insta"],
+    },
+    {
+      id: "enjoy-vilagarcia", nombre: "Enjoy", zona: "Vilagarcía de Arousa", direccion: "Rúa Arcebispo Lago, 14",
+      precio: null, fuente: "web", ll: [42.5949434,-8.7672508], google: [4.3,1170],
+      horario: ["8:00-23:00", "8:00-23:00", "8:00-23:00", "8:00-23:00", "8:00-23:00", "8:00-23:00", ""],
+      descripcion: "Terraza, cargadores en la mesa y tarde con amigos. Pide: un gofre, una crep o un batido. Para quedar sin quedarte sin batería.",
+      tags: ["terraza", "portatil", "bolleria"],
     },
   ],
 };

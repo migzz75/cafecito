@@ -11,7 +11,7 @@ export const fuerteventura: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [28.3951,-14.1046],
   zoom: 8.5,
-  bbox: { n: 28.753, s: 28.037, w: -14.356, e: -13.853 },
+  bbox: { n: 28.753, s: 28.037, w: -14.356, e: -13.85 },
   cafes: [
     {
       id: "sommes", nombre: "Sommes", zona: "Corralejo", direccion: "C. Pizarro, 8",
@@ -62,6 +62,13 @@ export const fuerteventura: Ciudad = {
       horario: ["8:00-13:00", "8:00-13:00", "8:00-13:00", "8:00-13:00", "8:00-13:00", "9:00-14:00", ""],
       descripcion: "Bonito, cómodo y agradable. Pide: el banana bread o un muffin con buen café. Para parar un rato en Corralejo.",
       tags: ["bolleria"],
+    },
+    {
+      id: "cafe-nubes", nombre: "Café en las Nubes", zona: "Puerto del Rosario", direccion: "C. León y Castillo, 88",
+      precio: null, fuente: "web", ll: [28.5005189,-13.8646118], google: [4.5,76],
+      horario: ["9:30-13:30,17:30-20:30", "9:30-13:30,17:30-20:30", "9:30-13:30,17:30-20:30", "9:30-13:30,17:30-20:30", "9:30-13:30,17:30-20:30", "9:30-13:30", ""],
+      descripcion: "Cupcakes y galletas decoradas con mucho arte. Pide: un cupcake o una crep; hay opciones veganas. Para celebrar algo o nada.",
+      tags: ["bolleria", "cookies", "vegano", "insta"],
     },
   ],
 };

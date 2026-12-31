@@ -62,5 +62,12 @@ export const costadelaluz: Ciudad = {
       descripcion: "Café fantástico y tartas de caerse de espaldas. Pide: la de queso payoyo. Para la mejor merienda de Chiclana.",
       tags: ["especialidad", "tartaqueso", "bolleria"],
     },
+    {
+      id: "amai-conil", nombre: "Amai", zona: "Conil", direccion: "Carr. del Pradillo",
+      precio: null, fuente: "web", ll: [36.2860631,-6.0918669], google: [4.4,46],
+      horario: ["", "", "9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:00"],
+      descripcion: "Buen trato y música para una mañana larga. Pide: el sándwich de pastrami, la tosta de salmón o la tarta de queso. Para el brunch de Conil.",
+      tags: ["brunch", "tartaqueso"],
+    },
   ],
 };
