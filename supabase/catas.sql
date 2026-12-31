@@ -63,7 +63,7 @@ grant execute on function public.catas_ciudad(text) to anon, authenticated;
 -- ---------- Mis puntos ----------
 -- Valorar 10 (+10 si eres quien la estrena) · decir lo que cuesta el café +5 (+10 si nadie lo había dicho)
 -- Apuntar una cata 15 (+10 si nadie había apuntado ese origen allí este mes)
--- Visitar 20 (+10 si la estrenas) · completar una lista 150 · completar el reto del mes 300 · primer reto, valorar 3 cafeterías: 50
+-- Visitar 20 (+10 si la estrenas) · completar una lista 150 · completar el reto del mes 300 · retos de valorar: 3 cafeterías 50, 10 cafeterías 150 · catas de 3 países distintos: 100
 create or replace function public.mis_puntos() returns jsonb
 language sql stable security definer set search_path = public as $$
   with mias as (
@@ -75,10 +75,10 @@ language sql stable security definer set search_path = public as $$
       count(precio) filter (where not exists (select 1 from valoraciones o where o.ciudad = m.ciudad and o.cafe_id = m.cafe_id and o.precio is not null and o.creado < m.creado)) pc
     from mias m where k <= 10
   ), vis as (select count(*) n, count(*) filter (where primera) p from visitas where user_id = auth.uid()),
-     cat as (select count(*) n, count(*) filter (where primera) p from catas where user_id = auth.uid()),
+     cat as (select count(*) n, count(*) filter (where primera) p, count(distinct origen) filter (where origen <> 'mezcla') pa from catas where user_id = auth.uid()),
      ret as (select count(*) n, count(*) filter (where del_mes) m from retos where user_id = auth.uid())
-  select jsonb_build_object('puntos', val.n * 10 + val.p * 10 + val.c * 5 + val.pc * 10 + vis.n * 20 + vis.p * 10 + cat.n * 15 + cat.p * 10 + ret.n * 150 + ret.m * 150 + (case when val.n >= 3 then 50 else 0 end),
-    'valoraciones', val.n, 'visitas', vis.n, 'catas', cat.n, 'retos', ret.n) from val, vis, cat, ret;
+  select jsonb_build_object('puntos', val.n * 10 + val.p * 10 + val.c * 5 + val.pc * 10 + vis.n * 20 + vis.p * 10 + cat.n * 15 + cat.p * 10 + ret.n * 150 + ret.m * 150 + (case when val.n >= 3 then 50 else 0 end) + (case when val.n >= 10 then 150 else 0 end) + (case when cat.pa >= 3 then 100 else 0 end),
+    'valoraciones', val.n, 'visitas', vis.n, 'catas', cat.n, 'paises', cat.pa, 'retos', ret.n) from val, vis, cat, ret;
 $$;
 
 revoke all on function public.mis_puntos() from public, anon;

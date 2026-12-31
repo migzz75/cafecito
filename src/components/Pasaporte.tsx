@@ -25,7 +25,7 @@ export function Pasaporte() {
   return (
     <>
       <h3>Pasaporte cafetero</h3>
-      <p className="nota-gris">{n ? `${n} de ${PAISES.length} países probados. Cuantos más cafés de un país, más tostado sale.` : 'Cada país se tuesta en el mapa cuando pruebas su café. Para empezar, abre una cafetería, toca «Valorar» y elige «Cata».'}</p>
+      <p className="nota-gris">{n ? `${n} de ${PAISES.length} orígenes probados. Cuantos más cafés de un origen, más tostado sale.` : 'Cada origen se tuesta en el mapa cuando pruebas su café. Para empezar, abre una cafetería, toca «Valorar» y elige «Cata».'}</p>
       <Suspense fallback={<div className="mapa-cafe-hueco" />}><MapaCafe cuantos={cuantos} /></Suspense>
       <ul className="sellos">{PAISES.map(p => <li key={p} data-probado={cuantos.has(p) || undefined}>{ORIGENES[p]}{cuantos.has(p) && ` · ${cuantos.get(p)}`}</li>)}</ul>
       {catas.length > 0 && <details className="cuaderno"><summary>Cuaderno de catas ({catas.length})</summary>

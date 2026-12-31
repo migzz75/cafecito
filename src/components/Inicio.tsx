@@ -10,7 +10,8 @@ import type { Cuenta, OfertaPublica } from '../lib/opiniones';
 import { AvisosOfertas } from './AvisosOfertas';
 import { Articulos } from './Articulos';
 import { Nivel } from './Nivel';
-import { PrimerReto } from './PrimerReto';
+import { RetoPaises } from './RetoPaises';
+import { RetoValorar } from './RetoValorar';
 import { Promos } from './Promos';
 import { CintaRango, TazaRango } from './TazaRango';
 import { usePuntos } from '../hooks/usePuntos';
@@ -82,7 +83,8 @@ export function Inicio(p: Props) {
 
         <div className="inicio-cafetero">
           <Nivel cuentaId={cuentaId} puntos={puntos} onCuenta={p.onCuenta} />
-          <PrimerReto cuentaId={cuentaId} puntos={puntos} onEntrar={p.onCuenta} onValorar={p.onLista} />
+          <RetoValorar cuentaId={cuentaId} puntos={puntos} onEntrar={p.onCuenta} onValorar={p.onLista} />
+          <RetoPaises puntos={puntos} barista={p.perfil === 'barista'} onValorar={p.onLista} />
           <Articulos key={ciudad.id} parte="reto" ciudad={ciudad} conCuenta={!!p.cuenta?.google} onAbrir={p.onAbrirSitio} />
         </div>
 

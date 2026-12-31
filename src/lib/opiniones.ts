@@ -54,7 +54,9 @@ export type NuevoSitio = Omit<SitioGente, 'id' | 'mio'>;
 /** Cuenta con la que se ha entrado. Sin cuenta de Google se sigue siendo anónimo. */
 export interface MiVisita { ciudad: string; cafe: string; dia: string }
 export interface MiValoracion { ciudad: string; cafe: string; dia: string; general: number }
-export interface MisPuntos { puntos: number; valoraciones: number; visitas: number; retos: number }
+export interface MisPuntos { puntos: number; valoraciones: number; visitas: number; retos: number;
+  /** Países distintos en tus catas */
+  paises?: number }
 
 export interface Cuenta {
   id: string;
