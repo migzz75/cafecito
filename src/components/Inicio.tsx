@@ -8,8 +8,7 @@ import { PrecioSlider } from './Filtros';
 import { Icono } from './Icono';
 import type { Cuenta, OfertaPublica } from '../lib/opiniones';
 import { AvisosOfertas } from './AvisosOfertas';
-import { TarjetaOferta } from './TarjetaOferta';
-import { hastaTxt, promoActiva } from '../lib/promos';
+import { Promos } from './Promos';
 
 interface Props {
   ciudad: Ciudad;
@@ -40,9 +39,6 @@ export function Inicio(p: Props) {
   const conPrecio = ciudad.cafes.filter(c => c.precio).map(c => c.precio![0]);
   const desde = conPrecio.length ? Math.min(...conPrecio) : null;
   const cuenta = (tag: TagId) => ciudad.cafes.filter(c => c.tags.includes(tag)).length;
-  const promos = ciudad.cafes.flatMap(c => { const pr = promoActiva(c); return pr ? [{ c, pr }] : []; });
-
-  const total = promos.length + p.ofertas.length;
 
   return (
     <main className="inicio">
@@ -72,37 +68,7 @@ export function Inicio(p: Props) {
 
         <section className="inicio-promos" aria-labelledby="inicio-promos-titulo">
           <h2 id="inicio-promos-titulo">Promos en {ciudad.nombre}</h2>
-          <ul aria-label={total > 1 ? `${total} promos, desliza para ver más` : undefined}>
-            {p.ofertas.map(({ o, c }) => (
-              <li key={o.id}><TarjetaOferta o={o} cafe={c} onAbrir={() => p.onAbrir(c.id)} onEntrar={p.onCuenta} onVista={() => p.onOfertaVista(c)} /></li>
-            ))}
-            {promos.map(({ c, pr }) => (
-              <li key={c.id}>
-                <button className="promo-tarjeta" onClick={() => p.onAbrir(c.id)}>
-                  <span className="promo-etiqueta">Promo</span>
-                  <span className="promo-texto"><b>{pr.texto}</b><small>{c.nombre} · {c.zona} · {hastaTxt(pr)}</small></span>
-                  <Icono id="flecha" size={18} />
-                </button>
-              </li>
-            ))}
-            {total === 0 && !p.cuenta?.google && (
-              <li>
-                <button className="promo-tarjeta" onClick={p.onCuenta}>
-                  <span className="promo-etiqueta">Promos</span>
-                  <span className="promo-texto"><b>Suscríbete para ver ofertas</b><small>Descuentos y 2x1 de cafeterías de {ciudad.nombre}. Gratis, con tu cuenta de Google</small></span>
-                  <Icono id="flecha" size={18} />
-                </button>
-              </li>
-            )}
-            {total === 0 && p.cuenta?.google && (
-              <li>
-                <div className="promo-tarjeta promo-pronto">
-                  <span className="promo-etiqueta">Pronto</span>
-                  <span className="promo-texto"><b>Ahora mismo no hay ofertas</b><small>¡Te avisamos cuando salgan!</small></span>
-                </div>
-              </li>
-            )}
-          </ul>
+          <Promos ciudad={ciudad} cuenta={p.cuenta} onCuenta={p.onCuenta} ofertas={p.ofertas} onOfertaVista={p.onOfertaVista} onAbrir={p.onAbrir} />
           {p.cuenta?.google && <AvisosOfertas ciudad={ciudad} />}
         </section>
 

@@ -389,6 +389,9 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .ficha-promo p { margin: 0; }
 .ficha-promo small { color: var(--muted); }
 .inicio-promos { display: grid; gap: 10px; width: 100%; max-width: 520px; padding-top: 12px; border-top: 1px solid var(--line); }
+/* En explorar va pegado al mapa: sin título ni raya, para no robarle sitio */
+.promos-explorar { max-width: none; padding-top: 0; border-top: 0; }
+@media (min-width: 741px) { .promos-explorar li, .promos-explorar li:not(:only-child) { flex-basis: min(100%, 420px); } }
 .inicio-promos h2 { font-size: clamp(1.35rem, 6.2vw, 1.65rem); letter-spacing: -.025em; margin: 0; }
 /* Carrusel: se desliza con el dedo; con varias, cada tarjeta deja asomar la siguiente */
 .inicio-promos ul { list-style: none; margin: 0; padding: 0 0 4px; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;

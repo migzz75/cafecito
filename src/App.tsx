@@ -14,6 +14,7 @@ import { usePerfil } from './hooks/usePerfil';
 import { filtrosDePerfil, sinPerfil, tagsSinPerfil, type Ajustes, type PerfilId } from './data/perfiles';
 import { PerfilDialogo } from './components/PerfilDialogo';
 import { Inicio } from './components/Inicio';
+import { Promos } from './components/Promos';
 import { Filtros, Orden } from './components/Filtros';
 import { Ficha } from './components/Ficha';
 import { Icono } from './components/Icono';
@@ -360,6 +361,17 @@ export default function App() {
     return () => { void escucha.then(x => x.remove()); };
   }, []);
 
+  /* Desde una promo: se quitan los filtros para que el sitio salga seguro. Se abre donde estabas: en el mapa, o en la lista */
+  const abrirPromo = (id: string) => {
+    const c = cafes.find(x => x.id === id);
+    if (!c) return;
+    contar('promo', c, andando(yo, c));
+    const enMapa = pantalla === 'explorar' && vista === 'mapa' && !!c.ll;
+    set({ ...filtrosIniciales(), q: enMapa ? '' : c.nombre, orden: f.orden, notaDe: f.notaDe, prefs: f.prefs });
+    if (enMapa) { verEnMapa(c); return; }
+    setSel(id); setVista('lista'); irA('explorar');
+  };
+
   if (pantalla === 'inicio') {
     return (
       <>
@@ -369,14 +381,7 @@ export default function App() {
           instalar={instalar} onAyudaIOS={() => setAyudaIOS(true)} buscando={estado === 'buscando' && !sos}
           cuenta={cuenta} onCuenta={() => setBienvenida({ modo: 'cuenta' })}
           ofertas={enPortada} onOfertaVista={c => contar('carrusel', c, andando(yo, c))}
-          onAbrir={id => {
-            /* Desde una promo: se quitan los filtros para que el sitio salga seguro, y se abre en la lista */
-            const c = cafes.find(x => x.id === id);
-            if (!c) return;
-            contar('promo', c, andando(yo, c));
-            set({ ...filtrosIniciales(), q: c.nombre, orden: f.orden, notaDe: f.notaDe, prefs: f.prefs });
-            setSel(id); setVista('lista'); irA('explorar');
-          }} />
+          onAbrir={abrirPromo} />
         {dialogoPerfil && (
           <PerfilDialogo perfil={perfil} ajustes={ajustes} editar={dialogoPerfil === 'editar'}
             onElegir={elegirPerfil} onGuardarAjustes={guardarPerfil} onCerrar={() => setDialogoPerfil(null)} />
@@ -435,6 +440,11 @@ export default function App() {
         </div>
         <Orden f={f} set={set} hayUbicacion={tienesUbicacion} />
       </div>
+
+      <section className="inicio-promos promos-explorar" aria-label={`Promos en ${ciudad.nombre}`}>
+        <Promos ciudad={ciudad} cuenta={cuenta} onCuenta={() => setBienvenida({ modo: 'cuenta' })}
+          ofertas={enPortada} onOfertaVista={c => contar('carrusel', c, andando(yo, c))} onAbrir={abrirPromo} />
+      </section>
 
       <div className="explorar" data-vista={vista}>
         <div className="lista">
