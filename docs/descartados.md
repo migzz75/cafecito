@@ -426,3 +426,7 @@ Ciudad pequeña sin cafeterías de especialidad; entran 4 sitios con café y mes
 
 ## Tudela (diciembre de 2026)
 - Trigo Dulce (tres locales; Ctra. Corella 4,0 con 1.063): bollería y pinchos, y el usuario lo descarta por el local, feo en las fotos.
+
+## Sin comprobar: Google no enseña sus opiniones (31 dic 2026)
+- Con posible encaje, mirar a mano: cÓ. (Gijón, 4,9 con 145), Natury (Clot, Barcelona, 4,8 con 358), Dulce Gloria (Sevilla Este, 4,7 con 128), lahuevería11 (Retiro, Madrid, 4,7 con 165), Amics (Lleida, 4,6 con 120), Lemon Book & Coffee (Murcia, 4,3 con 111), Origem Açaí Argüelles (Madrid, 4,9 con 947).
+- Parecen cafetería de barrio: Matienzo, Cincinnati, Aquitania, Ansbach, B.A, Versalles, tamayo29, Ocho Montealto, Por Dentro & Por Fuera, Aladdin, L Antic Cafè del Mar.
