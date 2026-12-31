@@ -11,6 +11,8 @@ export default defineConfig(({ mode }) => ({
   build: { rollupOptions: { input: mode === 'nativo' ? ['index.html'] : ['index.html', 'cafeterias.html'] } },
   plugins: [
     react(),
+    /* Dirección pública de la web (la misma que usa scripts/paginas.mjs): al cambiar de dominio, basta con URL_SITIO y BASE_PATH */
+    { name: 'direccion', transformIndexHtml: (html: string) => html.replaceAll('%DIRECCION%', (process.env.URL_SITIO || 'https://migzz75.github.io').replace(/\/$/, '') + (process.env.BASE_PATH || '/cafecito/')) },
     VitePWA({
       // En la APK (vite build --mode nativo) la app ya va dentro: sin service worker
       disable: mode === 'nativo',
