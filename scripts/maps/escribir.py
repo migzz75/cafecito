@@ -18,7 +18,12 @@ for ciudad, fichas in json.load(open(sys.argv[1], encoding="utf-8")).items():
         if len(c) != 1: print("!! sin lectura única:", i, c); continue
         if i in usados: print("!! id repetido:", i); continue
         if len(t) > 220: print("!! larga:", i, len(t)); continue
-        x = G[c[0]]; pr = f'precio: {ex["precio"]}, precioVisto: "{ex["visto"]}"' if "precio" in ex else "precio: null"
+        x = G[c[0]]
+        if not d:  # sin escribirla a mano: lo que va antes del código postal, sin plantas ni locales
+            t0 = re.split(r",?\s*\d{5}\s", x.get("dir") or "")[0]; q = [y.strip() for y in t0.split(",")]
+            while len(q) > 1 and not re.match(r"(C\.|C/|Calle|Carrer|Av|Pl|Pg|P\.|Paseo|Rda|Ronda|Ctra|Cam|Trav|Rbla|Rambla|Ptge|Pje|G\.|Gta|Kalea|R[uú]a)", q[0], re.I) and any(re.match(r"(C\.|C/|Calle|Av|Pl)", y) for y in q[1:]): q.pop(0)
+            d = ", ".join(q[:2] if len(q) > 1 and re.match(r"\d|s/n", q[1], re.I) else q[:1]).replace('"', "")
+        pr = f'precio: {ex["precio"]}, precioVisto: "{ex["visto"]}"' if "precio" in ex else "precio: null"
         ig = re.search(r"instagram\.com/([\w.]+)", x.get("ig") or "") if ex.get("ig", True) else None
         new += f'    {{\n      id: "{i}", nombre: {json.dumps(n, ensure_ascii=False)}, zona: "{z}", direccion: "{d}",\n      {pr}, fuente: "web", ll: [{x["ll"]}],\n' + (f'      instagram: "{ig[1]}",\n' if ig else "") + (f'      marca: "{ex["marca"]}",\n' if "marca" in ex else "") + f"      descripcion: {json.dumps(t, ensure_ascii=False)},\n      tags: {json.dumps(tg.split())},\n    }},\n"
         lee.append(json.dumps({**x, "id": i}, ensure_ascii=False)); usados.add(i)
