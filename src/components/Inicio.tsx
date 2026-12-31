@@ -83,9 +83,12 @@ export function Inicio(p: Props) {
 
         <div className="inicio-cafetero">
           <Nivel cuentaId={cuentaId} puntos={puntos} onCuenta={p.onCuenta} />
-          <RetoValorar cuentaId={cuentaId} puntos={puntos} onEntrar={p.onCuenta} onValorar={p.onLista} />
-          <RetoPaises puntos={puntos} barista={p.perfil === 'barista'} onValorar={p.onLista} />
-          <Articulos key={ciudad.id} parte="reto" ciudad={ciudad} conCuenta={!!p.cuenta?.google} onAbrir={p.onAbrirSitio} />
+          {/* Se deslizan con el dedo, como las ofertas; el del mes, el primero */}
+          <div className="retos" role="group" aria-label="Retos">
+            <Articulos key={ciudad.id} parte="reto" ciudad={ciudad} conCuenta={!!p.cuenta?.google} onAbrir={p.onAbrirSitio} />
+            <RetoValorar cuentaId={cuentaId} puntos={puntos} onEntrar={p.onCuenta} onValorar={p.onLista} />
+            <RetoPaises puntos={puntos} barista={p.perfil === 'barista'} onValorar={p.onLista} />
+          </div>
         </div>
 
         <section className="inicio-promos" aria-labelledby="inicio-promos-titulo">
