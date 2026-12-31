@@ -48,7 +48,7 @@ export interface Filtros {
   tuestan: boolean;
   /** Solo los que venden café para casa */
   venden: boolean;
-  /** Solo los que sirven café de filtro (V60, Chemex, de jarra...) */
+  /** Solo los que hacen V60, Chemex, AeroPress o batch brew */
   deFiltro: boolean;
   /** Solo los que sabemos que están abiertos ahora */
   abierto: boolean;

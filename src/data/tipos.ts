@@ -48,7 +48,7 @@ export interface Cafe {
   tostador?: string;
   /** De venden-cafe.ts: venden café en grano o molido para casa */
   vende?: boolean;
-  /** De filtro-locales.ts: «V60», «V60 y Chemex» o «Café de filtro» */
+  /** De filtro-locales.ts: «V60», «V60 y Chemex» o «Batch brew» */
   filtro?: string;
   /** Los métodos de filtro que se saben del local, además de lo que apunte la gente */
   metodos?: Prepara[];

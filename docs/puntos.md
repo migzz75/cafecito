@@ -28,6 +28,6 @@ Sustituyen al reto del mes. **Camino** de 19 retos predefinidos, de fácil a dif
 
 **Café para casa** (`src/data/venden-cafe.ts`): 140 locales que venden café en grano o molido, en el local o en su web; etiqueta y filtro. Los enlaces a sus tiendas están en `cafecito-datos/venden-cafe.json`, para un futuro «Comprar su café» con comisión, marcado como publicidad.
 
-**Café de filtro** (`src/data/filtro-locales.ts`): locales con V60, Chemex, AeroPress o de jarra en su carta, su ficha o las opiniones; etiqueta, filtro y buscador («v60»). Los que solo venden el aparato no cuentan.
+**V60, Chemex, AeroPress y batch brew** (`src/data/filtro-locales.ts`; solo técnicas con nombre: «café de filtro» a secas se confunde con el de goteo o el americano): locales que las tienen en su carta, su ficha o las opiniones; etiqueta, filtro y buscador («v60»). Los que solo venden el aparato no cuentan.
 
 **Filtros de barista**: con el perfil Barista, «Más filtros» empieza por preparación, tostador y origen (solo lo que hay en la ciudad). En «Personalizado», «Si eres muy cafetero» guarda gustos que suben sitios sin esconder ninguno. Los orígenes solo salen de las catas (cambian cada poco).

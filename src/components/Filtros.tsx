@@ -73,7 +73,7 @@ export function Filtros({ ciudad, cafes, f, set, hayUbicacion, perfil, onPerfil,
               <button key={t} className="chip" aria-pressed={f.tags.has(t)} onClick={() => toggleTag(t)}>{TAGS[t]}</button>
             ))}
             {(f.tuestan || cafes.some(c => c.tostador === 'propio')) && <button className="chip" aria-pressed={f.tuestan} onClick={() => set({ tuestan: !f.tuestan })}>Tuestan su café</button>}
-            {(f.deFiltro || cafes.some(c => c.filtro)) && <button className="chip" aria-pressed={f.deFiltro} onClick={() => set({ deFiltro: !f.deFiltro })}>Café de filtro (V60…)</button>}
+            {(f.deFiltro || cafes.some(c => c.filtro)) && <button className="chip" aria-pressed={f.deFiltro} onClick={() => set({ deFiltro: !f.deFiltro })}>V60, Chemex, AeroPress…</button>}
             {(f.venden || cafes.some(c => c.vende)) && <button className="chip" aria-pressed={f.venden} onClick={() => set({ venden: !f.venden })}>Venden café para casa</button>}
           </div>
           <div className="fila">
