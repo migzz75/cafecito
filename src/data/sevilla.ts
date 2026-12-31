@@ -422,5 +422,20 @@ export const sevilla: Ciudad = {
       descripcion: "Cafetería coreana que la gente espera meses para visitar. Pide: el french toast, el croffle o un matcha. Para fans de Corea y de los gatitos.",
       tags: ["matcha", "brunch", "insta"],
     },
+    {
+      id: "ringo-banana", nombre: "Ringo Banana", zona: "Alfalfa", direccion: "C. Alhondiga, 8",
+      precio: null, fuente: "web", ll: [37.3930959,-5.9884131], google: [4.5,603],
+      horario: ["8:30-15:30", "8:30-15:30", "8:30-15:30", "8:30-14:30", "10:00-17:30", "8:30-18:30", "8:30-15:30"],
+      descripcion: "Acogedor y con opciones sin gluten y con avena. Pide: el banana bread, las gachas o la avo toast. Para hacer un alto en la Alfalfa.",
+      tags: ["especialidad", "brunch", "singluten", "avena"],
+    },
+    {
+      id: "billy-pedro-toro", nombre: "Billy Brunch", zona: "Centro", direccion: "C. Pedro del Toro, 12",
+      precio: null, fuente: "web", ll: [37.391857,-6.000568], google: [4.8,4041],
+      marca: "Billy Brunch",
+      horario: ["9:30-17:00", "9:30-17:00", "9:30-17:00", "9:30-17:00", null, "9:30-17:00", "9:30-17:00"],
+      descripcion: "Personal increíble y pegatinas de regalo. Pide: los benedictinos, la shakshuka o el açaí; hay vegano. Para una mañana maravillosa.",
+      tags: ["brunch", "vegano", "insta"],
+    },
   ],
 };

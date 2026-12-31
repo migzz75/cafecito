@@ -324,5 +324,12 @@ export const alicante: Ciudad = {
       descripcion: "Vitrina grande y opciones sanas. Pide: el bizcocho, una tarta o la tosta de salmón. Para merendar en la Condomina.",
       tags: ["bolleria", "brunch"],
     },
+    {
+      id: "anomaly", nombre: "Anomaly", zona: "Centro", direccion: "C. San Ildefonso, 10",
+      precio: null, fuente: "web", ll: [38.3454923,-0.4859602], google: [4.9,1501],
+      horario: ["11:00-23:00", "11:00-23:00", "11:00-23:00", null, null, "11:00-24:00", "11:00-23:00"],
+      descripcion: "Gelato de verdad y café de especialidad. Pide: el helado de pistacho, el de sambayón o un affogato. Para la tarde de calor.",
+      tags: ["especialidad", "bolleria"],
+    },
   ],
 };

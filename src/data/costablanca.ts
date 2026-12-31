@@ -11,7 +11,7 @@ export const costablanca: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [38.6764,-0.0241],
   zoom: 9.5,
-  bbox: { n: 38.858, s: 38.494, w: -0.489, e: 0.205 },
+  bbox: { n: 38.875, s: 38.494, w: -0.489, e: 0.205 },
   cafes: [
     {
       id: "sorbos-xabia", nombre: "Sorbos", zona: "Xàbia", direccion: "Carrer Príncep d'Astúries, 21",
@@ -241,6 +241,12 @@ export const costablanca: Ciudad = {
       horario: ["8:00-19:00", "8:00-19:00", "8:00-19:00", null, null, "8:00-19:00", "8:00-19:00"],
       descripcion: "Pequeño, con encanto y junto al mar. Pide: una tostada o un matcha con bollería; hay sin gluten. Para el café bueno del Arenal.",
       tags: ["especialidad", "matcha", "singluten", "bolleria"],
+    },
+    {
+      id: "emmi", nombre: "Emmi", zona: "Dénia", direccion: "Carr. de les Marines a Dénia, 2",
+      precio: null, fuente: "web", ll: [38.8633325,0.0111553], google: [5.0,93],
+      descripcion: "Especialidad pequeñita junto a la carretera de Las Marinas. Pide: el banana bread o una tarta. Para la parada fácil con el coche.",
+      tags: ["especialidad", "bolleria"],
     },
   ],
 };

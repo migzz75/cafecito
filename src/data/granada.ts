@@ -232,5 +232,13 @@ export const granada: Ciudad = {
       descripcion: "Pequeño, relajado y con un dueño detallista. Pide: un matcha o un café con cookie. Para sentirte de la casa.",
       tags: ["especialidad", "matcha", "cookies", "tranquilo"],
     },
+    {
+      id: "tienda-unicornios", nombre: "La Tienda de los Unicornios", zona: "Centro", direccion: "C. Cruz, 16",
+      precio: null, fuente: "web", ll: [37.1734169,-3.6022185], google: [4.9,1137],
+      instagram: "latiendadelosunicornios",
+      horario: [null, "10:30-19:00", "10:30-19:00", null, null, "13:30-17:00", "13:30-19:00"],
+      descripcion: "Un rincón mágico con juegos de mesa. Pide: el roll de canela, el alfajor o el latte de calabaza. Para creer en los unicornios un rato.",
+      tags: ["canela", "bolleria", "insta"],
+    },
   ],
 };

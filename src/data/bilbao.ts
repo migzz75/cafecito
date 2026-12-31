@@ -260,5 +260,13 @@ export const bilbao: Ciudad = {
       descripcion: "Bonito, acogedor y pet friendly. Pide: el brioche, un gofre o un matcha para compartir. Para el brunch de Bilbao.",
       tags: ["brunch", "matcha", "insta"],
     },
+    {
+      id: "taula-mazarredo", nombre: "Taula Mazarredo", zona: "Abando", direccion: "Mazarredo Zumarkalea, 20",
+      precio: null, fuente: "web", ll: [43.2676113,-2.9306896], google: [4.7,688],
+      marca: "Taula",
+      horario: ["9:00-20:30", "9:00-20:30", "9:00-20:30", null, null, "9:00-21:00", "9:00-21:00"],
+      descripcion: "Grande y con galería acristalada junto a la ría. Pide: los benedictinos, el gofre o la focaccia. Para el brunch con vistas.",
+      tags: ["brunch", "tartaqueso", "insta"],
+    },
   ],
 };

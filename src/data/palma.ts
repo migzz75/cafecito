@@ -333,5 +333,19 @@ export const palma: Ciudad = {
       descripcion: "Terracita para merendar vegano a gusto. Pide: los pancakes, el açaí o la granola. Para el sábado en Santa Catalina.",
       tags: ["vegano", "terraza", "brunch", "avena"],
     },
+    {
+      id: "rapha-palma", nombre: "Rapha", zona: "Centro", direccion: "Plaça del Rosari, 1",
+      precio: null, fuente: "web", ll: [39.5694457,2.6483433], google: [4.5,930],
+      horario: ["9:30-20:00", "9:30-20:00", null, null, null, "9:30-20:00", null],
+      descripcion: "Club ciclista con cafetería en pleno centro. Pide: un espresso, un sándwich o un matcha. Para la parada antes de la Tramuntana.",
+      tags: ["especialidad", "matcha"],
+    },
+    {
+      id: "greengo", nombre: "Greengo", zona: "Santa Catalina", direccion: "Avinguda Argentina, 30",
+      precio: null, fuente: "web", ll: [39.5762121,2.6410209], google: [4.7,650],
+      horario: ["9:00-14:00", "9:00-14:00", null, "9:00-14:00", null, "9:00-14:00", "9:00-14:00"],
+      descripcion: "Siempre un acierto, y con comida sana. Pide: el bagel, la tosta de aguacate o un smoothie; hay sin gluten. Para el brunch de avenida Argentina.",
+      tags: ["especialidad", "brunch", "singluten"],
+    },
   ],
 };
