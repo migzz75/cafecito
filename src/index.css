@@ -389,6 +389,33 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .ficha-promo p { margin: 0; }
 .ficha-promo small { color: var(--muted); }
 .inicio-promos { display: grid; gap: 10px; width: 100%; max-width: 520px; padding-top: 12px; border-top: 1px solid var(--line); }
+/* Listas para ir tachando */
+.articulos { display: grid; gap: 10px; width: 100%; max-width: 520px; }
+.articulos h2 { font-size: clamp(1.35rem, 6.2vw, 1.65rem); letter-spacing: -.025em; margin: 0; }
+.articulos ul { list-style: none; margin: 0; padding: 0 0 6px; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.articulos ul::-webkit-scrollbar { display: none; }
+.articulos li { flex: 0 0 min(62%, 230px); scroll-snap-align: start; display: flex; }
+.articulo { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  padding: 13px 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
+.articulo b { font: 800 1.02rem/1.2 var(--f-display); letter-spacing: -.01em; text-wrap: balance; }
+.articulo small { color: var(--muted); font-weight: 700; margin-top: auto; }
+.articulo[data-reto] { background: var(--butter); color: var(--on-butter); border: 2px solid var(--ink); }
+.articulo[data-reto] small { color: inherit; }
+.articulo-reto { font-size: .75rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: var(--ink); color: var(--surface); }
+.articulo-dialogo { max-height: min(86svh, 720px); overflow-y: auto; }
+.articulo-dialogo h2 { font-size: 1.45rem; line-height: 1.12; padding-right: 34px; }
+.articulo-dialogo .selector-cerrar { position: absolute; top: 14px; right: 14px; }
+.articulo-dialogo progress { width: 100%; height: 10px; accent-color: var(--accion); }
+.articulo-dialogo .articulo-aviso { min-height: 1.5em; margin: 4px 0; font-weight: 700; }
+.articulo-dialogo ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.articulo-dialogo ol li { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); }
+.articulo-check { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; padding: 0; cursor: pointer; color: var(--on-matcha); font-weight: 800; position: relative; }
+.articulo-check::before { content: ''; position: absolute; inset: 8px; z-index: -1; border: 2px solid var(--ink); border-radius: 9px; }
+.articulo-check { isolation: isolate; }
+[data-hecha] .articulo-check::before { background: var(--matcha); }
+.articulo-sitio { flex: 1; min-width: 0; display: grid; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 10px 0; cursor: pointer; }
+.articulo-sitio small { color: var(--muted); }
+.inicio-enlaces { display: flex; gap: 16px; margin: 0; }
 /* En explorar va pegado al mapa: sin título ni raya, para no robarle sitio */
 .promos-explorar { max-width: none; padding-top: 0; border-top: 0; }
 @media (min-width: 741px) { .promos-explorar li, .promos-explorar li:not(:only-child) { flex-basis: min(100%, 420px); } }

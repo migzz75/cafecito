@@ -37,10 +37,10 @@ export default defineConfig(({ mode }) => ({
         // Recibir avisos con la app cerrada
         importScripts: ['avisos-sw.js'],
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
-        globIgnores: ['cafeterias.html', 'assets/cafeterias*'],
+        globIgnores: ['cafeterias.html', 'assets/cafeterias*', 'compartir.png', 'cafes/**'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         // La política de privacidad es una página aparte: que no la sustituya la app
-        navigateFallbackDenylist: [/privacidad\.html/, /cafeterias\.html/],
+        navigateFallbackDenylist: [/privacidad\.html/, /cafeterias\.html/, /\/cafes\//, /sitemap\.xml/],
         runtimeCaching: [
           {
             // Teselas y estilos del mapa: se guardan para que vaya rápido y aguante sin cobertura

@@ -1538,14 +1538,14 @@ export const madrid: Ciudad = {
     },
     {
       id: "billy-fuencarral", nombre: "Billy Brunch", zona: "Malasaña", direccion: "Calle de Fuencarral, 82",
-      precio: null, fuente: "web", ll: [40.4266612,-3.7012815],
+      precio: null, fuente: "web", ll: [40.4266612,-3.7012815], google: [4.9,6214],
       marca: "Billy Brunch",
       descripcion: "De los brunch más populares de Madrid. Pide: los benedictinos, los pancakes o un açaí. Para ir en grupo por Fuencarral.",
       tags: ["brunch", "insta"],
     },
     {
       id: "billy-toledo", nombre: "Billy Brunch La Latina", zona: "La Latina", direccion: "C. de Toledo, 82",
-      precio: null, fuente: "web", ll: [40.4089639,-3.7103954],
+      precio: null, fuente: "web", ll: [40.4089639,-3.7103954], google: [4.9,1837],
       marca: "Billy Brunch",
       descripcion: "La versión de La Latina, igual de querida. Pide: las tortitas o los benedictinos. Para el brunch de domingo con amigos.",
       tags: ["brunch", "insta"],

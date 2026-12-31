@@ -1,4 +1,4 @@
-import type { Cafe, Ciudad, TagId } from '../data/tipos';
+import type { Cafe, Ciudad, LatLng, TagId } from '../data/tipos';
 import { PROXIMAMENTE } from '../data/ciudades';
 import { SelectorCiudad } from './SelectorCiudad';
 import { PERFILES, type PerfilId } from '../data/perfiles';
@@ -8,6 +8,7 @@ import { PrecioSlider } from './Filtros';
 import { Icono } from './Icono';
 import type { Cuenta, OfertaPublica } from '../lib/opiniones';
 import { AvisosOfertas } from './AvisosOfertas';
+import { Articulos } from './Articulos';
 import { Promos } from './Promos';
 
 interface Props {
@@ -32,6 +33,9 @@ interface Props {
   onAbrir: (id: string) => void;
   ofertas: { o: OfertaPublica; c: Cafe }[];
   onOfertaVista: (c: Cafe) => void;
+  /** Abre un sitio en el mapa (desde las listas para ir tachando) */
+  onAbrirSitio: (id: string) => void;
+  onLocalizar: () => Promise<LatLng | null>;
 }
 
 export function Inicio(p: Props) {
@@ -95,6 +99,8 @@ export function Inicio(p: Props) {
           <PrecioSlider id="precio-inicio" valor={p.precioMax} onCambio={p.onPrecio} titulo="Precio del café con leche" />
         </div>
 
+        <Articulos key={ciudad.id} ciudad={ciudad} onAbrir={p.onAbrirSitio} onLocalizar={p.onLocalizar} />
+
         <p className="datos">
           <strong>{ciudad.cafes.length} sitios en {ciudad.nombre}</strong>
           <span>{cuenta('especialidad')} de especialidad · {cuenta('canela')} con cinnamon rolls{desde !== null && <> · precios desde {eur(desde)}</>}</span>
@@ -105,7 +111,7 @@ export function Inicio(p: Props) {
             Instalar app
           </button>
         )}
-        <a className="enlace privacidad" href="privacidad.html">Privacidad</a>
+        <p className="inicio-enlaces"><a className="enlace privacidad" href="cafes/">Todas las ciudades</a> <a className="enlace privacidad" href="privacidad.html">Privacidad</a></p>
       </div>
 
       <div className="inicio-taza" aria-hidden="true">

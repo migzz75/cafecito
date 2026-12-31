@@ -6,7 +6,8 @@ import { App as AppNativa } from '@capacitor/app';
 import type { Cafe, LatLng } from './data/tipos';
 import { CIUDADES, ciudadDe, ciudadesCerca } from './data/ciudades';
 import { SelectorCiudad } from './components/SelectorCiudad';
-import { filtrar, filtrosIniciales, masCercanos, type Filtros as F } from './lib/filtrar';
+import { ENLACE } from './lib/enlace';
+import { filtrar, filtrosIniciales, SIN_LIMITE, masCercanos, type Filtros as F } from './lib/filtrar';
 import { useFavs } from './hooks/useFavs';
 import { useUbicacion } from './hooks/useUbicacion';
 import { useInstalar } from './hooks/useInstalar';
@@ -64,23 +65,26 @@ function leerAnclaLista(): AnclaLista | null {
 export default function App() {
   const [pantalla, setPantalla] = useState<Pantalla>(leerPantalla);
   const [ciudadId, setCiudadIdRaw] = useState(() => {
+    if (ENLACE) return ENLACE.ciudad;
     const g = localStorage.getItem('cafecito:ciudad');
     return g && CIUDADES[g] ? g : 'pamplona';
   });
   const ciudad = CIUDADES[ciudadId];
   const { perfil, ajustes, elegir, guardarAjustes } = usePerfil();
-  const [f, setF] = useState<F>(() => ({ ...filtrosIniciales(), ...(perfil ? filtrosDePerfil(perfil, ajustes) : {}) }));
+  const [f, setF] = useState<F>(() => ({ ...filtrosIniciales(), ...(perfil ? filtrosDePerfil(perfil, ajustes) : {}),
+    /* Desde una página de Cafecito: justo lo que se estaba mirando, sin filtros del perfil que lo escondan */
+    ...(ENLACE ? { precioMax: SIN_LIMITE, minutosMax: 0, zona: ENLACE.zona, tags: new Set(ENLACE.tema ? [ENLACE.tema] : []) } : {}) }));
   const [dialogoPerfil, setDialogoPerfil] = useState<null | 'elegir' | 'editar'>(null);
   const { favs, toggle } = useFavs();
   const anclaLista = useRef<AnclaLista | null>(null);
   const guardarAnclaLista = useCallback(() => { anclaLista.current ??= leerAnclaLista(); }, []);
   const { yo, estado, localizar, ponerManual } = useUbicacion(guardarAnclaLista);
   const instalar = useInstalar();
-  const [sel, setSel] = useState<string | null>(null);
-  const [vista, setVista] = useState<'lista' | 'mapa'>('lista');
+  const [sel, setSel] = useState<string | null>(ENLACE?.sitio?.id ?? null);
+  const [vista, setVista] = useState<'lista' | 'mapa'>(ENLACE ? 'mapa' : 'lista');
   const escritorio = useSyncExternalStore(escucharEscritorio, esEscritorio);
   const [fichaMapaAbierta, setFichaMapaAbierta] = useState<string | null>(null);
-  const [foco, setFoco] = useState<Foco | null>(null);
+  const [foco, setFoco] = useState<Foco | null>(ENLACE?.sitio?.ll ? { ll: ENLACE.sitio.ll, zoom: 16, n: 1 } : null);
   const [marcando, setMarcando] = useState<null | 'normal' | 'sos' | 'sitio'>(null);
   const [nuevoSitio, setNuevoSitio] = useState<{ ll: LatLng | null; oculto: boolean } | null>(null);
   const [sos, setSos] = useState<EstadoSos | null>(null);
@@ -128,7 +132,8 @@ export default function App() {
   /* Añadir sitio: el punto se pone con el GPS o tocando el mapa */
   /* Cuenta: la bienvenida sale la primera vez; aportar sin cuenta abre el login */
   const [bienvenida, setBienvenida] = useState<{ modo: ModoBienvenida; paso?: 'cuenta' | 'permisos' } | null>(() => {
-    const paso = bienvenidaPendiente();
+    /* Quien llega desde un buscador va directo a lo que buscaba; la bienvenida, la próxima vez */
+    const paso = ENLACE ? null : bienvenidaPendiente();
     return paso ? { modo: 'inicio', paso } : null;
   });
   useEffect(() => {
@@ -372,6 +377,14 @@ export default function App() {
     setSel(id); setVista('lista'); irA('explorar');
   };
 
+  /* Desde una lista: el sitio, en el mapa */
+  const abrirSitio = (id: string) => {
+    const c = cafes.find(x => x.id === id);
+    if (!c?.ll) return;
+    set({ ...filtrosIniciales(), orden: f.orden, notaDe: f.notaDe, prefs: f.prefs });
+    irA('explorar'); verEnMapa(c);
+  };
+
   if (pantalla === 'inicio') {
     return (
       <>
@@ -381,7 +394,7 @@ export default function App() {
           instalar={instalar} onAyudaIOS={() => setAyudaIOS(true)} buscando={estado === 'buscando' && !sos}
           cuenta={cuenta} onCuenta={() => setBienvenida({ modo: 'cuenta' })}
           ofertas={enPortada} onOfertaVista={c => contar('carrusel', c, andando(yo, c))}
-          onAbrir={abrirPromo} />
+          onAbrir={abrirPromo} onAbrirSitio={abrirSitio} onLocalizar={async () => (await localizar()).ll} />
         {dialogoPerfil && (
           <PerfilDialogo perfil={perfil} ajustes={ajustes} editar={dialogoPerfil === 'editar'}
             onElegir={elegirPerfil} onGuardarAjustes={guardarPerfil} onCerrar={() => setDialogoPerfil(null)} />

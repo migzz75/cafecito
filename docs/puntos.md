@@ -1,0 +1,14 @@
+# Puntos de cafetero (plan, 31 dic 2026)
+
+Ideas del usuario, «tipo Waze». Nada de esto está hecho todavía, salvo las listas y el reto del mes (sin puntos, guardados solo en el móvil).
+
+- **Cómo se ganan:** valorar una cafetería da puntos; visitarla, comprobado con la ubicación, también; cada cafetería tiene los suyos. Completar una lista («10 cafés con cinnamon rolls…») da bastantes más. Completar el **reto del mes** dentro del mes, más aún.
+- **Propuesta de Claude, sin confirmar:** puntos por confirmar un precio o avisar de un cierre. Mantiene los datos al día sin trabajo del usuario.
+- **Perfil:** la app te pone un **mote cafetero** y una **categoría** que sube con los puntos. Siempre en positivo desde la primera: nada de «novato». P. ej. «Alma cafetera» → «Leyenda del café».
+- **Histórico de tus cafés** en el perfil, visitados y valorados, con fecha y filtros (ciudad, tipo).
+
+## Lo que hace falta
+
+- Tabla de visitas en Supabase ligada a la cuenta, con sus reglas. El SQL lo ejecuta el usuario. Las visitas del móvil (`cafecito:visitas`) se suben al entrar.
+- Los puntos los calcula el servidor. La ubicación se puede falsear desde el móvil: límite de visitas al día, una por sitio y nada de premios con valor en dinero mientras solo se compruebe así.
+- Guardar dónde ha estado alguien es un dato personal: contarlo en `privacidad.html` y poder borrarlo.
