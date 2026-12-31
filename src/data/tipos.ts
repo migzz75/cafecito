@@ -46,6 +46,8 @@ export interface Cafe {
   molino?: Molino;
   /** De tostadores-locales.ts: el nombre, o «propio» si lo tuestan ellos */
   tostador?: string;
+  /** De venden-cafe.ts: venden café en grano o molido para casa */
+  vende?: boolean;
   /** Promoción del local, con caducidad: deja de verse sola al pasar «hasta» */
   promo?: Promo;
 }

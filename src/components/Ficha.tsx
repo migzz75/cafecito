@@ -87,9 +87,10 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
         <span className={`precio${c.precio ? '' : ' nose'}`}>{c.precioGente || c.precioVisto ? '~' : ''}{precioTxt(c.precio)}</span>
       </div>
 
-      {(estrellas.length > 0 || tostador) && (
+      {(estrellas.length > 0 || tostador || c.vende) && (
         <div className="pegatinas">
           {tostador && <span className="pegatina p-tostador"><Icono id="tueste" size={16} /> {tostador}</span>}
+          {c.vende && <span className="pegatina p-vende"><Icono id="bolsa" size={16} /> Café para casa</span>}
           {estrellas.map(t => (
             <span key={t} className={`pegatina p-${t}${tagsActivos.has(t) ? ' hit' : ''}`}>
               <Icono id={DESTACADAS[t]!} size={16} /> {ETIQUETAS_CORTAS[t] ?? TAGS[t]}
@@ -157,7 +158,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
               : onDenunciar && <button className="enlace rojo" onClick={onDenunciar}>Denunciar</button>)}
           </div>
         )}
-        <span className="fuente">{fuente}{tostador && !resumen && ' · Tostador: según su web o las opiniones'}</span>
+        <span className="fuente">{fuente}{!resumen && c.vende && ' · Venden café para casa, en el local o en su web'}{!resumen && tostador && ' · Tostador: según su web o las opiniones'}</span>
       </div>
     </article>
   );
