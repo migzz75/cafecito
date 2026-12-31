@@ -87,9 +87,10 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
         <span className={`precio${c.precio ? '' : ' nose'}`}>{c.precioGente || c.precioVisto ? '~' : ''}{precioTxt(c.precio)}</span>
       </div>
 
-      {(estrellas.length > 0 || tostador || c.vende) && (
+      {(estrellas.length > 0 || tostador || c.vende || c.filtro) && (
         <div className="pegatinas">
           {tostador && <span className="pegatina p-tostador"><Icono id="tueste" size={16} /> {tostador}</span>}
+          {c.filtro && <span className="pegatina p-vende"><Icono id="filtro" size={16} /> {c.filtro}</span>}
           {c.vende && <span className="pegatina p-vende"><Icono id="bolsa" size={16} /> Café para casa</span>}
           {estrellas.map(t => (
             <span key={t} className={`pegatina p-${t}${tagsActivos.has(t) ? ' hit' : ''}`}>

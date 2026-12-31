@@ -27,7 +27,7 @@ interface Props {
 export function Filtros({ ciudad, cafes, f, set, hayUbicacion, perfil, onPerfil, onEditarPerfil, onReset, onSos, buscando }: Props) {
   const [abierto, setAbierto] = useState(false);
   const zonas = [...new Set(ciudad.cafes.map(c => c.zona))].sort((a, b) => a.localeCompare(b, 'es'));
-  const activos = f.tags.size + (f.precioMax < SIN_LIMITE ? 1 : 0) + (f.zona ? 1 : 0) + (f.origen ? 1 : 0) + (f.metodo ? 1 : 0) + (f.soloFavs ? 1 : 0) + (f.tuestan ? 1 : 0) + (f.venden ? 1 : 0) + (f.abierto ? 1 : 0) + (f.minutosMax ? 1 : 0);
+  const activos = f.tags.size + (f.precioMax < SIN_LIMITE ? 1 : 0) + (f.zona ? 1 : 0) + (f.origen ? 1 : 0) + (f.metodo ? 1 : 0) + (f.soloFavs ? 1 : 0) + (f.tuestan ? 1 : 0) + (f.venden ? 1 : 0) + (f.deFiltro ? 1 : 0) + (f.abierto ? 1 : 0) + (f.minutosMax ? 1 : 0);
   const hayHorarios = ciudad.cafes.some(c => c.horario);
   const tieso = f.precioMax === PRECIO_TIESO;
 
@@ -72,6 +72,7 @@ export function Filtros({ ciudad, cafes, f, set, hayUbicacion, perfil, onPerfil,
               <button key={t} className="chip" aria-pressed={f.tags.has(t)} onClick={() => toggleTag(t)}>{TAGS[t]}</button>
             ))}
             {(f.tuestan || cafes.some(c => c.tostador === 'propio')) && <button className="chip" aria-pressed={f.tuestan} onClick={() => set({ tuestan: !f.tuestan })}>Tuestan su café</button>}
+            {(f.deFiltro || cafes.some(c => c.filtro)) && <button className="chip" aria-pressed={f.deFiltro} onClick={() => set({ deFiltro: !f.deFiltro })}>Café de filtro (V60…)</button>}
             {(f.venden || cafes.some(c => c.vende)) && <button className="chip" aria-pressed={f.venden} onClick={() => set({ venden: !f.venden })}>Venden café para casa</button>}
           </div>
           <div className="fila">

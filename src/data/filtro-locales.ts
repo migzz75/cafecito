@@ -1,0 +1,41 @@
+/* Locales que sirven café de filtro (dic 2026): v = V60, c = Chemex, a = AeroPress, j = de jarra (batch brew), f = filtro, sin saber cuál.
+   Solo si está en su carta o su web (cafecito-datos/filtro_web.py), en su ficha o en opiniones, revisado a mano. No cuentan los que solo venden el aparato. */
+const FILTRO: Record<string, Record<string, string>> = {
+  alcala: { "bartolo-store": "f" },
+  alicante: { "flamante": "f", "hnas-martinez": "j", "socium": "j" },
+  barcelona: { "la-mala-bcn": "vc", "lilo-diputacio": "j", "nomad-lab": "f", "saga-casp": "j", "siriri": "vca", "slowmov": "a", "sukun": "j", "the-coffee-girona": "v", "three-marks": "f", "wake": "v", "zentral": "f" },
+  bilbao: { "arvo": "j", "bihotz": "v", "bramar-urkijo": "f", "cocoa-getxo": "j", "dupla": "j", "milos": "v", "nokora": "j", "siembra": "f" },
+  cartagena: { "cachito-lorca": "f" },
+  coruna: { "mos-moris": "j" },
+  costablanca: { "brunch-box": "f" },
+  costabrava: { "victoria-palafolls": "j" },
+  costadelsol: { "beno-marbella": "v", "berries-estepona": "v", "el-camaradu": "f", "mi-casa-tu-casa": "v" },
+  donostia: { "colors-sakona": "f", "driper": "v", "satori": "f" },
+  gijon: { "nubo": "j" },
+  granada: { "epicureum": "va" },
+  haro: { "aqui-calahorra": "f" },
+  huelva: { "cafe-brujas": "f" },
+  laspalmas: { "caracolillo": "f" },
+  leon: { "pangea-leon": "j" },
+  madrid: { "1000-cups": "f", "36-coffee": "f", "coco-social-mad": "j", "cofi": "f", "dabov": "f", "dopa": "v", "freemom": "f", "hola-roastery": "f", "junta-cafe": "vj", "kissaten": "vc", "kora-cafe": "vj", "licensed": "vj", "muto": "vj", "pan-pepinillos": "j", "sippers": "a", "space-atocha": "vj", "toma-cafe-2": "f" },
+  malaga: { "bloom-malaga": "j", "fresh-doughnuts": "j", "ganbaru": "f", "le-chat": "vj", "onecup-malaga": "j", "sagrado": "vcj" },
+  oviedo: { "pionero": "ca" },
+  palma: { "bacan": "vj", "bacan-2": "vj", "grano-cafe": "v", "hotto": "f", "mistral": "vaj" },
+  pamplona: { "afortunato": "v", "allegro": "f" },
+  santiago: { "acafecafe": "v", "bruma": "c" },
+  sevilla: { "delatribu": "va" },
+  sierramadrid: { "connexus": "f" },
+  tarragona: { "cafeteo": "v" },
+  tenerife: { "jr-roasters": "f", "regina-nivaria": "c" },
+  tenerifesur: { "yugen": "c" },
+  valles: { "no-name-granollers": "j" },
+  vigo: { "sananton": "f" },
+};
+const NOMBRE: Record<string, string> = { v: 'V60', c: 'Chemex', a: 'AeroPress' };
+/** Lo que se lee en la ficha: «V60 y Chemex» o, si no se sabe cuál o es de jarra, «Café de filtro» */
+export function filtroTxt(ciudad: string, sitio: string): string | undefined {
+  const k = FILTRO[ciudad]?.[sitio];
+  if (!k) return undefined;
+  const n = [...k].flatMap(x => NOMBRE[x] ?? []);
+  return n.length > 1 ? `${n.slice(0, -1).join(', ')} y ${n[n.length - 1]}` : n[0] ?? 'Café de filtro';
+}

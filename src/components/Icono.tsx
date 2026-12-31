@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 export type IconoId = 'portatil' | 'insta' | 'especialidad' | 'canela' | 'terraza' | 'tieso' | 'ajustes' | 'brunch' | 'vegano' | 'matcha'
-  | 'tueste' | 'bolsa' | 'buscar' | 'cerca' | 'mapa' | 'pin' | 'rayo' | 'flecha' | 'persona';
+  | 'tueste' | 'bolsa' | 'filtro' | 'buscar' | 'cerca' | 'mapa' | 'pin' | 'rayo' | 'flecha' | 'persona';
 
 /* Iconos de trazo propios, en currentColor para que tomen el color del contexto */
 const TRAZOS: Record<IconoId, ReactNode> = {
@@ -17,6 +17,7 @@ const TRAZOS: Record<IconoId, ReactNode> = {
   vegano: <><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" /><path d="M5 19l7-7" /></>,
   tueste: <path d="M12 21c-4 0-6.5-2.7-6.5-6.2 0-4.6 4.7-6 4.2-11.8 4.6 2 8.8 6.700 8.800 11.500 0 3.900-2.500 6.500-6.500 6.500zM12 21c-1.800-1.300-2-3.800 0-6 2 2.200 1.800 4.700 0 6z" />,
   bolsa: <><path d="M6 7h12v13H6zM6 7l1.500-3h9L18 7" /><path d="M9.500 13.500h5" /></>,
+  filtro: <><path d="M5 5h14l-5 7h-4z" /><path d="M12 14v1.500M8 18h8v2.500H8z" /></>,
   buscar: <><circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4.5 4.5" /></>,
   cerca: <><circle cx="12" cy="12" r="6.5" /><circle cx="12" cy="12" r="1.5" fill="currentColor" /><path d="M12 2.5v3m0 13v3M2.5 12h3m13 0h3" /></>,
   mapa: <path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zm6-2v14m6-12v14" />,

@@ -7,6 +7,7 @@ import type { Cafe, LatLng } from './data/tipos';
 import { CIUDADES, ciudadDe, ciudadesCerca } from './data/ciudades';
 import { TOSTADOR_LOCAL } from './data/tostadores-locales';
 import { vendeCafe } from './data/venden-cafe';
+import { filtroTxt } from './data/filtro-locales';
 import { SelectorCiudad } from './components/SelectorCiudad';
 import { ENLACE } from './lib/enlace';
 import { claveVisita, sincronizarVisitas, useVisitas, visitar } from './lib/visitas';
@@ -122,6 +123,8 @@ export default function App() {
     const tostador = TOSTADOR_LOCAL[ciudad.id]?.[c.id];
     if (tostador) c = { ...c, tostador };
     if (vendeCafe(ciudad.id, c.id)) c = { ...c, vende: true };
+    const filtro = filtroTxt(ciudad.id, c.id);
+    if (filtro) c = { ...c, filtro };
     if (molinos[c.id]) c = { ...c, molino: molinos[c.id] };
     const r = resumen[c.id];
     if (!r) return c;
