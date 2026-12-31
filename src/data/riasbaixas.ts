@@ -106,5 +106,13 @@ export const riasbaixas: Ciudad = {
       descripcion: "Local renovado, con futbolín y muy de Instagram. Pide: las tortitas, un bagel o un frappé. Para la merienda con amigos en Marín.",
       tags: ["brunch", "iced", "insta"],
     },
+    {
+      id: "sublime-ogrove", nombre: "Sublime Brunch", zona: "O Grove", direccion: "Av. de Beiramar, 80",
+      precio: null, fuente: "web", ll: [42.4945454,-8.8604527], google: [4.8,164],
+      instagram: "sublime.brunch",
+      horario: ["8:30-20:30", "8:30-20:30", null, null, null, "8:30-20:30", "8:30-14:00"],
+      descripcion: "Frente al puerto y con perros bienvenidos. Pide: el bizcocho de nueces, una tosta o las tortitas. Para el brunch marinero.",
+      tags: ["brunch", "avena"],
+    },
   ],
 };

@@ -11,7 +11,7 @@ export const lanzarote: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [28.9306,-13.6586],
   zoom: 9.8,
-  bbox: { n: 29.016, s: 28.851, w: -13.844, e: -13.471 },
+  bbox: { n: 29.078, s: 28.851, w: -13.844, e: -13.471 },
   cafes: [
     {
       id: "oppa-lanzarote", nombre: "Oppa", zona: "Costa Teguise", direccion: "Av. de las Islas Canarias, 3",
@@ -205,6 +205,21 @@ export const lanzarote: Ciudad = {
       horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00"],
       descripcion: "No para de llegar gente, y se entiende. Pide: los benedictinos con pastrami, las tortitas o el açaí; hay vegano. Para el brunch de la isla.",
       tags: ["brunch", "vegano"],
+    },
+    {
+      id: "va-de-postres", nombre: "Va de Postres", zona: "Arrecife", direccion: "C. los Rodeos, 6",
+      precio: null, fuente: "web", ll: [28.9806556,-13.5524808], google: [4.9,168],
+      instagram: "vadepostres",
+      horario: [null, "8:00-15:30", null, "8:00-15:30", null, "8:00-20:00", "9:00-14:00"],
+      descripcion: "Apartado del centro y muy tranquilo. Pide: el alfajor, el brownie o el cruasán de pistacho. Para los que miran primero la vitrina.",
+      tags: ["bolleria", "tranquilo"],
+    },
+    {
+      id: "rinconcito-tinajo", nombre: "El Rinconcito", zona: "Tinajo", direccion: "Av. de los Volcanes, 4",
+      precio: null, fuente: "web", ll: [29.0655426,-13.6775211], google: [4.8,229],
+      horario: ["8:30-19:00", "", "", "8:30-15:00", "", "8:30-20:00", "8:30-19:00"],
+      descripcion: "Súper bonito, camino de Timanfaya. Pide: la galleta de pistacho, el café con hielo o el sándwich de queso ahumado. Para la parada volcánica.",
+      tags: ["matcha", "cookies", "iced", "insta"],
     },
   ],
 };

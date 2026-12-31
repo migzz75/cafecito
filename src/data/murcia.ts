@@ -172,5 +172,13 @@ export const murcia: Ciudad = {
       descripcion: "Un mítico de Murcia, tranquilo y con wifi. Pide: el moca, un batido o el gofre de Nutella. Para estudiar toda la tarde.",
       tags: ["portatil", "bolleria", "tranquilo"],
     },
+    {
+      id: "abolengo-ronda", nombre: "Abolengo Ronda Sur", zona: "Murcia", direccion: "C. Rda. Sur, 14",
+      precio: null, fuente: "web", ll: [37.9698758,-1.1250966], google: [4.5,139],
+      marca: "Abolengo",
+      horario: ["8:00-13:30,16:00-20:00", "8:00-13:30,16:00-20:00", "8:00-13:30,16:00-20:00", "8:00-13:30,16:00-20:00", "8:00-13:30,16:00-20:00", "8:00-13:30,16:00-20:00", "8:00-13:30,16:00-20:00"],
+      descripcion: "Merienda larga con carta golosa. Pide: el gofre de Kinder, la crep o una tosta. Para el plan de Ronda Sur.",
+      tags: ["brunch", "bolleria"],
+    },
   ],
 };

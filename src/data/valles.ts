@@ -11,7 +11,7 @@ export const valles: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [41.5730,2.2286],
   zoom: 9.5,
-  bbox: { n: 41.942, s: 41.525, w: 1.881, e: 2.461 },
+  bbox: { n: 41.944, s: 41.525, w: 1.881, e: 2.461 },
   cafes: [
     {
       id: "wattios", nombre: "Wattios", zona: "Terrassa", direccion: "Av. de Béjar, 168",
@@ -235,6 +235,21 @@ export const valles: Ciudad = {
       horario: ["8:00-14:00,16:00-20:00", null, null, "8:00-14:00,16:00-20:00", null, "8:00-14:00,17:00-20:00", "8:00-14:00"],
       descripcion: "Pastelería de las que da gusto encontrar. Pide: el roll de canela o el cruasán. Para el paseo modernista por La Garriga.",
       tags: ["canela", "bolleria", "especialidad"],
+    },
+    {
+      id: "tulip-granollers", nombre: "Tulip Café", zona: "Granollers", direccion: "Carrer d'Alfons IV, 87",
+      precio: null, fuente: "web", ll: [41.6033277,2.288043], google: [4.9,142],
+      horario: ["9:00-13:00,17:00-20:00", "9:00-13:00,17:00-20:00", null, null, null, "9:00-13:30,17:00-19:00", null],
+      descripcion: "Cafetería dentro de una floristería. Pide: el roll de canela, el alfajor o un matcha entre flores. Para la cita más bonita de Granollers.",
+      tags: ["especialidad", "canela", "matcha", "insta"],
+    },
+    {
+      id: "citio", nombre: "Citio", zona: "Vic", direccion: "Carrer del Pla de Balenyà, 2",
+      precio: null, fuente: "web", ll: [41.9322505,2.2552371], google: [4.4,186],
+      instagram: "citio_bcn",
+      horario: ["", "9:00-13:30,16:00-19:00", "9:00-13:30,16:00-19:00", "9:00-13:30,16:00-19:00", "9:00-13:30,16:00-19:00", "9:00-13:30,16:00-19:00", ""],
+      descripcion: "Muy bonito y cuidado al detalle. Pide: el bun de cardamomo, el banana bread o un matcha con avena. Para tu sitio en Vic.",
+      tags: ["especialidad", "matcha", "avena", "cookies", "insta"],
     },
   ],
 };

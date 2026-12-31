@@ -11,7 +11,7 @@ export const costadelsol: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [36.5928,-4.5181],
   zoom: 8.5,
-  bbox: { n: 36.772, s: 36.412, w: -5.181, e: -3.855 },
+  bbox: { n: 36.772, s: 36.409, w: -5.181, e: -3.855 },
   cafes: [
     {
       id: "dam-fuengirola", nombre: "Dam", zona: "Fuengirola", direccion: "C. Maestra Ángeles Aspiazu, 14",
@@ -443,6 +443,21 @@ export const costadelsol: Ciudad = {
       horario: ["8:00-13:00,16:30-20:00", "8:00-13:00,16:30-20:00", "8:00-13:00,16:30-20:00", "8:00-13:00,16:30-20:00", "8:00-13:00,16:30-20:00", "", ""],
       descripcion: "Donuts y meriendas a buen precio en calle peatonal. Pide: un donut o una crep. Para endulzar la visita a Ronda.",
       tags: ["bolleria"],
+    },
+    {
+      id: "musa-estepona", nombre: "Musa", zona: "Estepona", direccion: "C. San Roque, 41",
+      precio: null, fuente: "web", ll: [36.4209558,-5.1502656], google: [4.8,84],
+      horario: ["8:30-13:30", "8:30-13:30", null, "8:30-13:30", null, "", "9:30-13:30"],
+      descripcion: "Pequeñito para llevar o tomar allí mismo. Pide: la tarta de zanahoria con un flat white. Para el mejor café de tu ruta por Estepona.",
+      tags: ["especialidad"],
+    },
+    {
+      id: "kafein-boulevard", nombre: "Kafein Boulevard", zona: "Marbella", direccion: "Av. Bulevar Príncipe Alfonso de Hohenlohe",
+      precio: null, fuente: "web", ll: [36.5082864,-4.9159028], google: [4.6,118],
+      marca: "Kafein",
+      horario: ["8:30-17:00", "8:30-17:00", null, null, null, "9:00-17:00", "9:00-17:00"],
+      descripcion: "El Kafein de la Milla de Oro. Pide: el hojaldre de pistacho o un matcha. Para la merienda con más glamour.",
+      tags: ["especialidad", "matcha", "bolleria", "insta"],
     },
   ],
 };

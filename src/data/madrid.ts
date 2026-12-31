@@ -2291,7 +2291,7 @@ export const madrid: Ciudad = {
       tags: ["especialidad", "vegano", "cookies", "insta"],
     },
     {
-      id: "indiscreto", nombre: "Indiscreto", zona: "Madrid", direccion: "C. de la Reina, 25",
+      id: "indiscreto", nombre: "Indiscreto", zona: "Chueca", direccion: "C. de la Reina, 25",
       precio: null, fuente: "web", ll: [40.42009,-3.69915], google: [4.7,696],
       horario: ["9:00-16:00", "9:00-16:00", null, "9:00-16:00", null, "9:00-16:00", "9:00-16:00"],
       descripcion: "Un acierto para desayunar largo. Pide: los pancakes, el bagel de beicon o los benedictinos. Para comentar los cotilleos de la semana.",
@@ -2433,7 +2433,7 @@ export const madrid: Ciudad = {
       tags: ["especialidad", "matcha", "tartaqueso", "bolleria"],
     },
     {
-      id: "circulo-cafe", nombre: "Círculo", zona: "Madrid", direccion: "C de Víctor de la Serna, 6",
+      id: "circulo-cafe", nombre: "Círculo", zona: "Chamartín", direccion: "C de Víctor de la Serna, 6",
       precio: null, fuente: "web", ll: [40.4526914,-3.6728972], google: [4.8,117],
       horario: ["8:30-16:30", "8:30-16:30", null, null, null, "9:00-14:00", "9:00-14:00"],
       descripcion: "De los sitios donde comer sola se siente bien. Pide: el sándwich caprese o la tostada de remolacha; hay vegano. Para un rato contigo.",

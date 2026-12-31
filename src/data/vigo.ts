@@ -209,5 +209,20 @@ export const vigo: Ciudad = {
       descripcion: "Bonito, con música y gente amable. Pide: la tostada de jamón o un gofre. Para un desayuno sin complicaciones.",
       tags: ["brunch", "insta"],
     },
+    {
+      id: "gemma-naza", nombre: "Gemma & Naza", zona: "Centro", direccion: "Rúa Elduayen, 55",
+      precio: null, fuente: "web", ll: [42.237131,-8.7278079], google: [4.6,229],
+      horario: ["11:00-13:30,15:30-21:00", "11:00-13:30,15:30-21:00", "11:00-13:30,15:30-21:00", "11:00-13:30,15:30-21:00", null, "11:00-22:00", "11:00-21:00"],
+      descripcion: "Cheesecakes premiadas y cookies. Pide: la de pistacho, la de limón o el latte de cúrcuma. Para el dulce del casco viejo.",
+      tags: ["tartaqueso", "cookies", "matcha"],
+    },
+    {
+      id: "hippie-baker", nombre: "The Hippie Baker", zona: "Centro", direccion: "Baixada Fonte, 10",
+      precio: null, fuente: "web", ll: [42.2399361,-8.7254498], google: [4.8,323],
+      instagram: "the_hippie_baker",
+      horario: [null, "10:00-14:00", null, "10:00-14:00", null, "10:00-14:00", "10:00-14:00"],
+      descripcion: "Pequeño, vegano y con mucha paz. Pide: el cinnamon roll, el donut o la napolitana. Para la bollería más buena onda de Vigo.",
+      tags: ["especialidad", "vegano", "canela", "bolleria", "avena"],
+    },
   ],
 };

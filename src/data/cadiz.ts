@@ -12,7 +12,7 @@ export const cadiz: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [36.5265,-6.2900],
   zoom: 14,
-  bbox: { n: 36.626, s: 36.47, w: -6.32, e: -6.211 },
+  bbox: { n: 36.626, s: 36.449, w: -6.32, e: -6.19 },
   cafes: [
     {
       id: "duo-placer", nombre: "Dúo Placer", zona: "San Severiano", direccion: "Pl. San Severiano, 1",
@@ -162,6 +162,13 @@ export const cadiz: Ciudad = {
       horario: ["8:00-15:00", "", "8:00-15:00,17:00-23:00", "8:00-15:00,17:00-23:00", "8:00-15:00,17:00-23:00", "8:30-15:00,17:00-23:00", "8:30-15:00,17:00-23:00"],
       descripcion: "Terraza junto al castillo y decoración de los sesenta. Pide: el mollete, la granola o un bizcocho. Para desayunar con vistas.",
       tags: ["terraza", "bolleria", "insta"],
+    },
+    {
+      id: "balloon", nombre: "Balloon", zona: "San Fernando", direccion: "Calle Director del Observatorio Tomás de Azcarate esquina",
+      precio: null, fuente: "web", ll: [36.4613109,-6.2045224], google: [4.4,145],
+      horario: ["8:00-21:00", "8:00-21:00", "8:00-21:00", "8:00-21:00", "8:00-1:00", "8:00-1:00", "8:00-21:00"],
+      descripcion: "Distinto, curioso y con una decoración que sorprende. Pide: algo de pistacho o una tostada; hay sin gluten. Para merendar en La Isla.",
+      tags: ["brunch", "singluten", "insta"],
     },
   ],
 };

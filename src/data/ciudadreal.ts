@@ -11,7 +11,7 @@ export const ciudadreal: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [39.1810,-3.5747],
   zoom: 8.8,
-  bbox: { n: 39.407, s: 38.95, w: -3.95, e: -3.204 },
+  bbox: { n: 39.407, s: 38.95, w: -3.95, e: -3.004 },
   cafes: [
     {
       id: "quiero-coffee", nombre: "Quiero", zona: "Alcázar de San Juan", direccion: "Av. Constitución, 35",
@@ -41,6 +41,13 @@ export const ciudadreal: Ciudad = {
       horario: ["8:30-13:30,17:30-20:30", "8:30-13:30,17:30-20:30", null, null, null, null, null],
       descripcion: "Tazas rosas, donuts y todo muy cuqui, como promete. Pide: el tres leches, el rollo de canela o una arepa. Para la merienda con foto.",
       tags: ["canela", "bolleria", "insta"],
+    },
+    {
+      id: "kopi-green", nombre: "Kopi Green", zona: "Tomelloso", direccion: "Av. Don Antonio Huertas, 61",
+      precio: null, fuente: "web", ll: [39.1498155,-3.0193022], google: [5.0,52],
+      horario: [null, "9:30-13:00", null, "9:30-13:00", null, "9:30-13:00", null],
+      descripcion: "Preciosa, alegre y saludable. Pide: la tosta de hummus, la de aguacate o un dulce vegano. Para la sorpresa de Tomelloso.",
+      tags: ["especialidad", "vegano", "brunch", "insta"],
     },
   ],
 };

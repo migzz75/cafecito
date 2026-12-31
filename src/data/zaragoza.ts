@@ -238,5 +238,27 @@ export const zaragoza: Ciudad = {
       descripcion: "Nueva en la zona y muy acogedora. Pide: las tortitas, el burrito o el desayuno americano. Para un sábado de osos.",
       tags: ["brunch"],
     },
+    {
+      id: "bore", nombre: "Bore", zona: "Centro", direccion: "Av. de César Augusto, 40",
+      precio: null, fuente: "web", ll: [41.6532201,-0.8842039], google: [4.4,531],
+      instagram: "borebistro",
+      horario: ["", "8:00-14:00", "8:00-14:00", "8:00-14:00", "8:00-14:00", "9:00-14:00,18:00-22:00", "9:00-14:00"],
+      descripcion: "Tranquilo, bonito y con comida muy buena. Pide: la tosta de aguacate y salmón, el brioche o las tortitas. Para un brunch en César Augusto.",
+      tags: ["brunch", "insta", "tranquilo"],
+    },
+    {
+      id: "plaxinta", nombre: "Plaxinta", zona: "Zaragoza", direccion: "C. de Fuendejalón, 4",
+      precio: null, fuente: "web", ll: [41.6593432,-0.8652117], google: [4.9,338],
+      horario: [null, "8:00-16:00", "8:00-16:00", null, null, "9:00-16:00,20:00-23:00", "9:00-16:00"],
+      descripcion: "Dulces de Moldavia que descubren mundo. Pide: la placinta de manzana o la de pistacho. Para merendar algo que no conoces.",
+      tags: ["bolleria"],
+    },
+    {
+      id: "jota-cafe", nombre: "Jota Café", zona: "Centro", direccion: "P.º Gran Vía, 33",
+      precio: null, fuente: "web", ll: [41.6449732,-0.8899254], google: [4.4,245],
+      horario: ["8:00-21:00", "8:00-21:00", "8:00-21:00", "8:00-21:00", "8:00-21:00", "8:30-21:00", "8:30-21:00"],
+      descripcion: "Cálido y con pancakes soufflé, de los que tiemblan. Pide: esos, el tiramisú o un matcha. Para el vídeo del domingo.",
+      tags: ["especialidad", "matcha", "brunch", "cookies", "insta"],
+    },
   ],
 };

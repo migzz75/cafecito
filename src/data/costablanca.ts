@@ -248,5 +248,12 @@ export const costablanca: Ciudad = {
       descripcion: "Especialidad pequeñita junto a la carretera de Las Marinas. Pide: el banana bread o una tarta. Para la parada fácil con el coche.",
       tags: ["especialidad", "bolleria"],
     },
+    {
+      id: "53-eleven", nombre: "53.eleven", zona: "Moraira", direccion: "Ctra. Moraira a Calpe, 195",
+      precio: null, fuente: "web", ll: [38.6793815,0.113358], google: [4.7,110],
+      horario: ["9:30-17:30", "9:30-17:30", null, null, null, "9:30-16:30", "11:30-16:30"],
+      descripcion: "Café, ropa y alquiler de bicis en la carretera a Calp. Pide: la tarta de zanahoria o una galleta. Para la parada ciclista perfecta.",
+      tags: ["especialidad", "cookies"],
+    },
   ],
 };

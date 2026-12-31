@@ -133,5 +133,12 @@ export const elche: Ciudad = {
       descripcion: "Tan bonita que parece carísima, y no lo es. Pide: el brioche de pistacho o la focaccia de mortadela. Para sorprenderte.",
       tags: ["bolleria", "insta"],
     },
+    {
+      id: "isla-elche", nombre: "Isla", zona: "Elche", direccion: "Carrer Mare de Déu del Carme, 11",
+      precio: null, fuente: "web", ll: [38.2646195,-0.6989327], google: [4.9,149],
+      horario: [null, null, "9:40-14:40,17:50-23:30", null, null, "9:45-1:00", "10:00-15:00"],
+      descripcion: "Brunch de palmera y agua de coco. Pide: el brioche, las tortitas o un matcha. Para vuestra tradición de domingo.",
+      tags: ["especialidad", "matcha", "brunch", "insta"],
+    },
   ],
 };

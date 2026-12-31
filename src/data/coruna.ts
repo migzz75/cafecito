@@ -195,5 +195,12 @@ export const coruna: Ciudad = {
       descripcion: "Producto de calidad y desayunos de los que alimentan. Pide: la torrija de brioche, un bowl o un matcha. Para un buen brunch si andas cerca.",
       tags: ["brunch", "matcha"],
     },
+    {
+      id: "kaffa-coruna", nombre: "Kaffa", zona: "A Coruña", direccion: "Av. Arteixo, 90",
+      precio: null, fuente: "web", ll: [43.3538196,-8.4149512], google: [4.4,110],
+      horario: ["8:00-22:30", "7:30-22:30", "8:00-22:30", "8:00-22:30", "8:00-22:30", "", "9:30-15:30"],
+      descripcion: "Muy acogedor y con mano latina. Pide: la arepa, las tortitas o la tortilla. Para el brunch de avenida de Arteixo.",
+      tags: ["brunch"],
+    },
   ],
 };

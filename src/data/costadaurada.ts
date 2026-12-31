@@ -11,7 +11,7 @@ export const costadaurada: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [41.1267,1.3159],
   zoom: 9.2,
-  bbox: { n: 41.199, s: 41.053, w: 1.043, e: 1.585 },
+  bbox: { n: 41.199, s: 41.053, w: 1.042, e: 1.585 },
   cafes: [
     {
       id: "jacaranda-cambrils", nombre: "Jacaranda", zona: "Cambrils", direccion: "Carrer de Galceran Marquet, 2",
@@ -77,6 +77,19 @@ export const costadaurada: Ciudad = {
       horario: ["8:00-20:15", "8:00-20:15", null, null, null, "8:30-14:00", "8:30-14:00"],
       descripcion: "Desayuno espectacular y atento con el gluten. Pide: los pancakes, el bagel o la focaccia. Para coger fuerzas antes del parque.",
       tags: ["brunch", "singluten"],
+    },
+    {
+      id: "fadri", nombre: "Café Fadrí", zona: "Cambrils", direccion: "Carrer de les Tres Eres, 5",
+      precio: null, fuente: "web", ll: [41.0733171,1.0572398], google: [4.9,154],
+      descripcion: "Cafetería vegana, acogedora y muy cuidada. Pide: el roll de canela, de los mejores según sus fans. Para el paseo por Cambrils.",
+      tags: ["vegano", "canela", "especialidad"],
+    },
+    {
+      id: "dulce-tentacion", nombre: "Dulce Tentación", zona: "Salou", direccion: "Carrer del Francolí, 12",
+      precio: null, fuente: "web", ll: [41.0800263,1.1333062], google: [4.7,441],
+      horario: ["9:00-13:00,16:30-19:30", "9:00-13:00,16:30-19:30", null, null, null, "9:00-13:00", "9:00-13:00"],
+      descripcion: "Dulces argentinos y buen café en Salou. Pide: el alfajor, el cruasán o algo de dulce de leche. Para la tentación del día.",
+      tags: ["bolleria"],
     },
   ],
 };

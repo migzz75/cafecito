@@ -42,5 +42,12 @@ export const huelva: Ciudad = {
       descripcion: "Tostador joven que está gustando mucho. Pide: el café de la casa. Para muy cafeteros de Huelva.",
       tags: ["especialidad"],
     },
+    {
+      id: "pava-negra", nombre: "La Pava Negra", zona: "Huelva", direccion: "C. Cardenal Albornoz, 8",
+      precio: null, fuente: "web", ll: [37.2584985,-6.9546969], google: [4.7,180],
+      horario: ["8:30-14:30", "8:30-14:30", null, null, null, null, "10:00-14:00"],
+      descripcion: "Decoración bonita y concepto propio. Pide: una tostada o un dulce con flat white. Para otro café serio en Huelva.",
+      tags: ["especialidad", "insta"],
+    },
   ],
 };

@@ -221,5 +221,20 @@ export const donostia: Ciudad = {
       descripcion: "Fresas con chocolate frente al Buen Pastor. Pide: el vaso de fresas con pistacho o un açaí. Para el antojo de media tarde.",
       tags: ["especialidad", "insta"],
     },
+    {
+      id: "aromme-donostia", nombre: "Aromme", zona: "Gros", direccion: "Iparragirre K., 17",
+      precio: null, fuente: "web", ll: [43.323018,-1.9759362], google: [4.8,116],
+      marca: "Aromme",
+      horario: ["8:30-20:00", "8:30-20:00", "8:30-20:00", null, null, "9:00-19:00", ""],
+      descripcion: "Aroma, dibujos en la taza y granos para elegir. Pide: un flat white y algo de chocolate negro. Para cafeteros de Gros.",
+      tags: ["especialidad"],
+    },
+    {
+      id: "milena", nombre: "Milena", zona: "Centro", direccion: "Urdaneta Kalea, 3",
+      precio: null, fuente: "web", ll: [43.3165739,-1.9801541], google: [4.8,259],
+      horario: ["", "10:00-19:00", "10:00-19:00", "10:00-13:00", "", "10:00-20:00", "11:00-19:00"],
+      descripcion: "Muy bonito, acogedor y con repostería cuidada. Pide: la tarta de queso, la de zanahoria o un matcha con fresa. Para la merienda más mona de Donostia.",
+      tags: ["matcha", "tartaqueso", "bolleria", "insta"],
+    },
   ],
 };

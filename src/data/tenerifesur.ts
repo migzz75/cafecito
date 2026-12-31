@@ -208,5 +208,20 @@ export const tenerifesur: Ciudad = {
       descripcion: "Pequeña, acogedora y con mano italiana. Pide: la focaccia de burrata o el cruasán de pistacho. Para el paseo por La Orotava.",
       tags: ["brunch", "bolleria"],
     },
+    {
+      id: "ohh-my-waff", nombre: "Ohh My Waff", zona: "Los Cristianos", direccion: "C. Juan XXIII, 22",
+      precio: null, fuente: "web", ll: [28.0517325,-16.7188815], google: [4.9,306],
+      instagram: "ohhmywaff.tenerife",
+      horario: ["", "9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30"],
+      descripcion: "Gofres y pancakes japoneses de los que tiemblan. Pide: esos o la tarta de queso. Para la merienda más alta de la isla.",
+      tags: ["brunch", "bolleria", "tartaqueso", "insta"],
+    },
+    {
+      id: "caffe-italiano", nombre: "Caffé Italiano", zona: "Los Cristianos", direccion: "Av. de Suecia, 6",
+      precio: [3.5], precioVisto: "2026", fuente: "web", ll: [28.0525166,-16.7173514], google: [4.7,216],
+      horario: ["7:00-15:00", "", "7:00-15:00", "7:00-15:00", "7:00-15:00", "7:00-13:00", "8:00-14:00"],
+      descripcion: "Céntrico y muy italiano. Pide: el cornetto de pistacho o el tramezzino con capuchino. Para sentirte en Nápoles con playa.",
+      tags: ["bolleria"],
+    },
   ],
 };

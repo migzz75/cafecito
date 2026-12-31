@@ -96,5 +96,12 @@ export const oviedo: Ciudad = {
       descripcion: "Confitería de 1926 con salón, la de las moscovitas. Pide: carbayones, milhojas o tortitas para merendar. Abre todos los días de 9:00 a 21:00.",
       tags: ["clasico","bolleria"],
     },
+    {
+      id: "alcoffee", nombre: "Alcoffee", zona: "Centro", direccion: "C. Covadonga, 13",
+      precio: null, fuente: "web", ll: [43.3642909,-5.8488686], google: [4.4,268],
+      horario: ["8:30-14:00,16:00-20:30", "8:30-14:00,16:00-20:30", "8:30-14:00,16:00-20:30", "8:30-14:00,16:00-20:30", "8:30-14:00,16:00-20:30", "8:30-14:00,16:00-20:30", ""],
+      descripcion: "Parada rápida y dulce en el centro. Pide: la galleta de Kinder, el alfajor o un smoothie. Para el café de camino.",
+      tags: ["cookies", "bolleria"],
+    },
   ],
 };

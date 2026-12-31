@@ -182,5 +182,28 @@ export const santiago: Ciudad = {
       descripcion: "Panadería sin gluten en plena rúa do Vilar. Pide: el rollito de canela, la empanada o la tarta de Santiago. Para que los celíacos también celebren el Camino.",
       tags: ["singluten", "canela", "bolleria"],
     },
+    {
+      id: "serendipia", nombre: "Serendipia", zona: "Ensanche", direccion: "Rúa dos Bautizados, 10",
+      precio: null, fuente: "web", ll: [42.8774522,-8.5454597], google: [4.8,141],
+      instagram: "serendipia_cafeparalevar",
+      horario: ["8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "10:00-16:00", ""],
+      descripcion: "Café bueno y barato para llevar. Pide: la cookie de pistacho o el brownie; hay vegano y sin gluten. Para el camino a clase.",
+      tags: ["vegano", "singluten", "cookies"],
+    },
+    {
+      id: "aura-santiago", nombre: "Aura", zona: "Ensanche", direccion: "Rúa Nova de Abaixo, 10",
+      precio: null, fuente: "web", ll: [42.8750089,-8.5503354], google: [4.3,60],
+      instagram: "aurabrunch_sdc",
+      horario: ["", "9:00-21:00", "9:00-21:00", "9:00-21:00", "9:00-21:00", "9:00-21:00", "9:00-17:00"],
+      descripcion: "Decorado bonito y música relajante. Pide: el tres leches o el cruasán. Para una tarde tranquila en Santiago.",
+      tags: ["brunch", "bolleria", "insta"],
+    },
+    {
+      id: "chez-boubou", nombre: "Chez Boubou", zona: "Santiago", direccion: "Rúa das Galeras, 17",
+      precio: null, fuente: "web", ll: [42.8840567,-8.5483671], google: [4.4,235],
+      horario: [null, null, null, "9:00-16:00,18:00-22:30", null, "10:00-16:00,18:00-22:30", "10:00-20:00"],
+      descripcion: "Crepes junto al parque y atención rapidísima. Pide: la de plátano, el gofre o un bowl; hay vegano y sin gluten. Para después del paseo.",
+      tags: ["vegano", "singluten", "brunch"],
+    },
   ],
 };

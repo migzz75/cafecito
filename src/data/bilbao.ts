@@ -268,5 +268,20 @@ export const bilbao: Ciudad = {
       descripcion: "Grande y con galería acristalada junto a la ría. Pide: los benedictinos, el gofre o la focaccia. Para el brunch con vistas.",
       tags: ["brunch", "tartaqueso", "insta"],
     },
+    {
+      id: "milos", nombre: "Milos", zona: "Abando", direccion: "C/ General Concha 4",
+      precio: null, fuente: "web", ll: [43.2610023,-2.9340949], google: [4.9,49],
+      horario: ["9:00-14:00,15:00-19:00", null, null, null, null, "9:00-14:00,17:00-19:00", null],
+      descripcion: "Pequeña, con una atención gigante de su dueña. Pide: un V60 o un cold brew. Para aprender de café en cinco minutos.",
+      tags: ["especialidad", "iced"],
+    },
+    {
+      id: "east-crema-ajuriaguerra", nombre: "East Crema Ajuriaguerra", zona: "Abando", direccion: "Calle Juan Ajuriaguerra Kalea, 17",
+      precio: null, fuente: "web", ll: [43.2658411,-2.9342463], google: [4.4,56],
+      marca: "East Crema",
+      horario: ["8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-20:00", "9:00-20:00", "9:00-20:00"],
+      descripcion: "Muy tranquilo y agradable en el centro. Pide: un latte, un matcha o una tostada. Para trabajar un ratito con aire acondicionado.",
+      tags: ["especialidad", "matcha", "tranquilo"],
+    },
   ],
 };

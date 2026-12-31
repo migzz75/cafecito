@@ -153,5 +153,12 @@ export const mallorca: Ciudad = {
       descripcion: "Diseño bonito y arte en cada taza, cerca del puerto. Pide: un matcha, el sándwich o el açaí. Para antes o después de las cuevas.",
       tags: ["especialidad", "matcha", "brunch", "cookies", "insta"],
     },
+    {
+      id: "cocou", nombre: "Cocou", zona: "Valldemossa", direccion: "Plaça Ramon Llull, 3",
+      precio: null, fuente: "web", ll: [39.70981,2.62254], google: [4.7,138],
+      horario: ["10:00-17:00", "10:00-17:00", "10:00-17:00", "10:00-17:00", "10:00-17:00", "10:00-18:00", "10:00-18:00"],
+      descripcion: "Tienda muy bonita con café de especialidad. Pide: un matcha o un café con hielo. Para la visita a Valldemossa con regalo.",
+      tags: ["especialidad", "matcha", "iced", "insta"],
+    },
   ],
 };

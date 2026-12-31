@@ -157,5 +157,13 @@ export const girona: Ciudad = {
       descripcion: "Templo ciclista en la Rambla. Pide: el banana bread o un sándwich con café de especialidad. Para la foto con la bici aparcada.",
       tags: ["especialidad"],
     },
+    {
+      id: "la-llavor-besalu", nombre: "La Llavor", zona: "Besalú", direccion: "Carrer del Forn, 1",
+      precio: null, fuente: "web", ll: [42.1985947,2.6981074], google: [4.8,150],
+      marca: "La Llavor",
+      horario: ["9:00-13:30", "9:00-13:30", null, "9:00-13:30", null, "9:00-17:00", "9:00-13:30"],
+      descripcion: "Espectacular café en pueblo medieval. Pide: el roll de canela, el açaí o un flat white. Para la ruta en bici por la Garrotxa.",
+      tags: ["especialidad", "canela", "brunch"],
+    },
   ],
 };
