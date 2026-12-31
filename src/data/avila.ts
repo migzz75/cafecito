@@ -11,7 +11,7 @@ export const avila: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [40.6579,-4.6900],
   zoom: 14.3,
-  bbox: { n: 40.672, s: 40.644, w: -4.708, e: -4.672 },
+  bbox: { n: 40.672, s: 40.644, w: -4.715, e: -4.672 },
   cafes: [
     {
       id: "catacafe", nombre: "Catacafé", zona: "Ávila", direccion: "C. Hornos Caleros, 3",
@@ -26,6 +26,13 @@ export const avila: Ciudad = {
       horario: ["9:00-13:00,16:00-19:00", "9:00-13:00,16:00-19:00", "9:00-13:00,16:00-19:00", null, null, "9:30-13:30", ""],
       descripcion: "Muy acogedor, con música de fondo. Pide: un bizcocho o un latte de pistacho. Para la tarde de frío.",
       tags: ["especialidad", "matcha", "bolleria", "tranquilo"],
+    },
+    {
+      id: "picco-avila", nombre: "Picco", zona: "Ávila", direccion: "C. Caballeros, 2",
+      precio: [2.2], precioVisto: "enero de 2026", fuente: "web", ll: [40.6557725,-4.7003032], google: [4.9,270],
+      horario: ["9:00-13:00,16:00-19:00", null, null, null, null, "9:30-13:00,16:00-19:00", "9:30-19:00"],
+      descripcion: "Producto cuidado y un trato que se nota. Pide: una tostada de jamón, el bizcocho o un chai latte. Para entrar en calor cerca de la muralla.",
+      tags: ["especialidad", "matcha", "brunch"],
     },
   ],
 };

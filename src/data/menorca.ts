@@ -11,7 +11,7 @@ export const menorca: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [39.9442,4.0519],
   zoom: 9.5,
-  bbox: { n: 40.012, s: 39.877, w: 3.822, e: 4.282 },
+  bbox: { n: 40.015, s: 39.877, w: 3.787, e: 4.282 },
   cafes: [
     {
       id: "bubus-corner", nombre: "Bubu's Corner", zona: "Ciutadella", direccion: "Carrer del Nou de Juliol, 17",
@@ -34,6 +34,13 @@ export const menorca: Ciudad = {
       horario: ["", "10:00-16:00", "10:00-16:00", "10:00-16:00", "10:00-16:00", "10:00-16:00", "10:00-16:00"],
       descripcion: "Sano, fresco y con opciones veganas. Pide: el brownie, la tarta de queso o un poke. Para después de la cala.",
       tags: ["vegano", "tartaqueso"],
+    },
+    {
+      id: "shelby-menorca", nombre: "Shelby", zona: "Cala en Blanes", direccion: "Plaza España, 20",
+      precio: null, fuente: "web", ll: [40.0027374,3.8017869], google: [4.8,373],
+      horario: ["8:30-13:00", "8:30-13:00", "8:30-13:00", "", "8:30-13:00", "8:30-13:00", "8:30-13:00"],
+      descripcion: "Brunch de vacaciones con pan sin gluten y platos veganos. Pide: los pancakes o el english breakfast. Para desayunar tarde; también dan cenas.",
+      tags: ["brunch", "vegano", "singluten"],
     },
   ],
 };
