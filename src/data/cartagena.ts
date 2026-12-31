@@ -84,5 +84,12 @@ export const cartagena: Ciudad = {
       descripcion: "Personal amable y toque venezolano. Pide: una arepa, una crep o la tostada de hummus. Para el brunch de Lorca.",
       tags: ["brunch", "vegano", "singluten"],
     },
+    {
+      id: "roshita", nombre: "Roshita", zona: "San Javier", direccion: "Av. el Recuerdo, 7",
+      precio: null, fuente: "web", ll: [37.8021255,-0.8277817], google: [4.6,368],
+      horario: ["8:00-13:00,17:00-20:00", "8:00-13:00,17:00-20:00", null, null, null, "9:00-13:00", null],
+      descripcion: "Acogedor, tranquilo y con carta golosa. Pide: el rollito de canela, una crep o la tostada francesa. Para merendar cerca del Mar Menor.",
+      tags: ["canela", "bolleria", "tranquilo"],
+    },
   ],
 };

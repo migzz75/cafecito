@@ -42,5 +42,12 @@ export const jaen: Ciudad = {
       descripcion: "Patio bonito en ciudad renacentista; también es vermutería. Pide: el ochío o un dulce. Para desayunar entre palacios.",
       tags: ["brunch", "singluten", "bolleria"],
     },
+    {
+      id: "quesos-sentidos", nombre: "Quesos y Sentidos", zona: "Jaén", direccion: "C. Manuel Caballero Venzalá",
+      precio: null, fuente: "web", ll: [37.7818572,-3.7888468], google: [4.8,371],
+      horario: ["8:30-12:00,16:00-20:00", "8:30-12:00,16:00-20:00", "8:30-12:00,16:00-20:00", "8:30-12:00,16:00-20:00", "8:30-12:00,16:00-20:00", "8:30-12:00,16:00-20:00", "16:00-20:00"],
+      descripcion: "Desayunos especiales con café de especialidad. Pide: la tarta de queso con pistacho o la tostada gratinada. Para queseros sin remedio.",
+      tags: ["especialidad", "tartaqueso", "brunch"],
+    },
   ],
 };

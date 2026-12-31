@@ -78,5 +78,12 @@ export const riasbaixas: Ciudad = {
       descripcion: "Pequeñito y siempre lleno, por algo será. Pide: la tarta de queso o el bizcocho. Para la merienda casera.",
       tags: ["tartaqueso", "bolleria"],
     },
+    {
+      id: "formia", nombre: "For-mia", zona: "Pontevedra", direccion: "Rúa dos Soportais, 4",
+      precio: null, fuente: "web", ll: [42.4314842,-8.6447664], google: [4.4,93],
+      horario: ["", "6:00-13:30,17:00-21:00", "6:00-13:30,17:00-21:00", "6:00-13:30,17:00-21:00", "6:00-13:30,17:00-22:00", "6:00-13:30,17:00-22:00", "9:00-17:00"],
+      descripcion: "Escaparate italiano que para a los peregrinos. Pide: el cannolo de pistacho o el cruasán de Lotus. Para el capricho del Camino.",
+      tags: ["bolleria"],
+    },
   ],
 };

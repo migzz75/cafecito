@@ -11,7 +11,7 @@ export const valles: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [41.5730,2.2286],
   zoom: 9.5,
-  bbox: { n: 41.94, s: 41.525, w: 1.996, e: 2.461 },
+  bbox: { n: 41.942, s: 41.525, w: 1.996, e: 2.461 },
   cafes: [
     {
       id: "wattios", nombre: "Wattios", zona: "Terrassa", direccion: "Av. de Béjar, 168",
@@ -199,6 +199,13 @@ export const valles: Ciudad = {
       horario: ["8:30-13:00,16:30-19:30", "8:30-13:00,16:30-19:30", "8:30-13:00,16:30-19:30", "8:30-13:00,16:30-19:30", "8:30-13:00,16:30-19:30", "9:30-13:00", ""],
       descripcion: "Patio con jardín y juegos. Pide: una cookie o un bikini; hay sin gluten. Para la tarde al aire libre.",
       tags: ["cookies", "terraza", "singluten"],
+    },
+    {
+      id: "la-nour", nombre: "La Nour", zona: "Vic", direccion: "Plaça Major, 2",
+      precio: null, fuente: "web", ll: [41.9300873,2.2546846], google: [4.7,83],
+      horario: ["10:00-22:00", "", "10:00-22:00", "10:00-22:00", "10:00-23:00", "10:00-22:00", "10:00-22:00"],
+      descripcion: "Pastelería con aire marroquí. Pide: el milhojas de pistacho con té de hierbabuena o un matcha. Para la merienda diferente de Vic.",
+      tags: ["matcha", "bolleria"],
     },
   ],
 };

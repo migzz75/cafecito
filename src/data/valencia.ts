@@ -13,7 +13,7 @@ export const valencia: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [39.469,-0.372],
   zoom: 13.4,
-  bbox: { n: 39.673, s: 39.413, w: -0.485, e: -0.21 },
+  bbox: { n: 39.676, s: 39.413, w: -0.485, e: -0.195 },
   cafes: [
     {
       id: "mestizo", nombre: "MESTIZO", zona: "El Carmen", direccion: "C/ del Portal de Valldigna, 9",
@@ -554,6 +554,13 @@ export const valencia: Ciudad = {
       horario: ["8:30-13:00,16:30-19:30", "8:30-13:00,16:30-19:30", null, "8:30-13:00,16:30-19:30", null, "8:30-13:00", ""],
       descripcion: "Cafetería diferente con repostería que engancha. Pide: los rollitos de canela, claro. Para la merienda del Puerto.",
       tags: ["especialidad", "canela", "bolleria"],
+    },
+    {
+      id: "pin-pon", nombre: "Pin&Pon", zona: "Port de Sagunt", direccion: "Av. Mediterráneo, 139",
+      precio: null, fuente: "web", ll: [39.6636814,-0.2096258], google: [4.7,153],
+      horario: ["", "7:00-17:00", "7:00-17:00", "7:00-17:00", "7:00-17:00", "7:00-17:00", "7:00-17:00"],
+      descripcion: "Terraza cerca de la playa y café muy bueno. Pide: una tostada en pan crujiente. Para el almuerzo del Puerto.",
+      tags: ["terraza"],
     },
   ],
 };

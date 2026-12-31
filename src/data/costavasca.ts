@@ -57,5 +57,12 @@ export const costavasca: Ciudad = {
       descripcion: "La cafetería que le faltaba al centro de Tolosa, con terraza. Pide: un açaí, un bizcocho o un helado. Para el sábado de mercado.",
       tags: ["brunch", "bolleria", "terraza"],
     },
+    {
+      id: "bizilagun", nombre: "Bizilagun", zona: "Tolosa", direccion: "Korreo Kalea, 23",
+      precio: null, fuente: "web", ll: [43.1383402,-2.0727464], google: [5.0,35],
+      horario: ["", "8:00-13:20,16:00-19:30", "8:00-13:20,16:00-19:30", "8:00-13:20,16:00-19:30", "8:00-13:20,16:00-19:30", "8:30-13:20", "8:30-12:30"],
+      descripcion: "Saben de lo que hablan y lo sirven con gusto. Pide: el rollo de canela, la tarta de queso o la galleta sin gluten. Para merendar en Tolosa.",
+      tags: ["canela", "tartaqueso", "singluten", "cookies"],
+    },
   ],
 };

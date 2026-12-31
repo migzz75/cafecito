@@ -174,5 +174,12 @@ export const lanzarote: Ciudad = {
       descripcion: "Ambiente suave y donuts que entran por los ojos. Pide: el de pistacho o la palmera. Para el antojo de Arrecife; hay vegano.",
       tags: ["brunch", "vegano", "bolleria"],
     },
+    {
+      id: "flamingos", nombre: "Flamingo's", zona: "Puerto del Carmen", direccion: "Calle Timanfaya 2",
+      precio: null, fuente: "web", ll: [28.9207419,-13.6667312], google: [4.8,453],
+      horario: [null, "8:30-15:30", null, null, null, "8:30-15:30", null],
+      descripcion: "Pequeño, acogedor y cerca de la playa. Pide: el desayuno completo o un smoothie; hay vegano. Para empezar el día de sol.",
+      tags: ["brunch", "vegano"],
+    },
   ],
 };

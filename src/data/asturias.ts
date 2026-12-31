@@ -11,7 +11,7 @@ export const asturias: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [43.5180,-5.6792],
   zoom: 9.3,
-  bbox: { n: 43.57, s: 43.468, w: -5.938, e: -5.42 },
+  bbox: { n: 43.57, s: 43.468, w: -5.94, e: -5.42 },
   cafes: [
     {
       id: "oniriko", nombre: "Oníriko", zona: "Avilés", direccion: "Calle Alfonso VII, 3",
@@ -33,6 +33,20 @@ export const asturias: Ciudad = {
       horario: ["8:30-14:00", "8:30-14:00", "8:30-14:00", "8:30-14:00", "8:30-14:00", "8:30-14:00", ""],
       descripcion: "Dentro de la plaza de Abastos, con mimo y cero postureo. Pide: un flat white o un matcha con avena. Para el café más auténtico de Avilés.",
       tags: ["especialidad", "matcha", "avena"],
+    },
+    {
+      id: "mis-dulces-26", nombre: "Mis Dulces 26", zona: "Avilés", direccion: "Calle Julia de la Riva, 5",
+      precio: null, fuente: "web", ll: [43.5552358,-5.9248316], google: [4.7,620],
+      horario: ["9:00-13:30,16:00-20:00", "9:00-13:30,16:00-20:00", "9:00-13:30,16:00-20:00", "9:00-13:30,16:00-20:00", "9:00-13:30,16:00-20:00", "9:30-13:30,17:00-20:00", ""],
+      descripcion: "De las de volver a merendar una y otra vez. Pide: una galleta, el bizcocho de limón o algo con Nutella. Para la tarde de lluvia.",
+      tags: ["bolleria", "cookies", "insta"],
+    },
+    {
+      id: "bengala-aviles", nombre: "Bengala", zona: "Avilés", direccion: "Pl. Pedro Menéndez, 8",
+      precio: null, fuente: "web", ll: [43.5584804,-5.9228436], google: [4.8,196],
+      horario: ["8:00-15:00", "8:00-15:00", "8:00-15:00", "8:00-15:00", null, "8:00-15:00", "8:00-15:00"],
+      descripcion: "Obrador propio y de los mejores cafés de la ciudad. Pide: la cookie de pistacho y chocolate blanco con un matcha. Para allí o para llevar.",
+      tags: ["especialidad", "cookies", "matcha", "bolleria"],
     },
   ],
 };

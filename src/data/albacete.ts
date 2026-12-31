@@ -35,5 +35,13 @@ export const albacete: Ciudad = {
       descripcion: "Obrador de tartas de queso con ideas propias. Pide: la de parmesano o la de pistacho. Para volver a por la que te faltó; se agotan.",
       tags: ["tartaqueso", "especialidad", "matcha"],
     },
+    {
+      id: "golosa-street", nombre: "La Golosa Street", zona: "Albacete", direccion: "Pje. de la Posada, 4",
+      precio: null, fuente: "web", ll: [38.9928517,-1.8570746], google: [4.7,64],
+      marca: "La Golosa",
+      horario: ["8:30-13:30,16:00-20:00", "8:30-13:30,16:00-20:00", "8:30-13:30,16:00-20:00", "8:30-13:30,16:00-20:00", "8:30-13:30,16:00-20:00", "9:00-13:30", ""],
+      descripcion: "La hermana pequeña de La Golosa, igual de bonita. Pide: el cinnamon roll o algo de pistacho con un matcha. Para el dulce sobre la marcha.",
+      tags: ["canela", "matcha", "bolleria", "insta"],
+    },
   ],
 };

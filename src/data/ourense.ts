@@ -42,5 +42,12 @@ export const ourense: Ciudad = {
       descripcion: "Decoración de granja con animales por todas partes. Pide: un gofre de Nutella o una tosta. Para la merienda más divertida de Ourense.",
       tags: ["brunch", "bolleria", "insta"],
     },
+    {
+      id: "take-a-lua", nombre: "Take a Lúa", zona: "Ourense", direccion: "Rúa Ervedelo, 9",
+      precio: null, fuente: "web", ll: [42.3395936,-7.8680574], google: [4.9,58],
+      horario: ["9:00-14:00,18:00-21:00", null, "9:00-14:00,18:00-21:00", "9:00-14:00,18:00-21:00", null, "9:00-14:00,18:00-21:00", "9:00-14:00"],
+      descripcion: "Buena música a volumen de conversación y trato de lujo. Pide: los cachitos, el ube o un matcha. Para una charla larga.",
+      tags: ["matcha", "bolleria", "tranquilo"],
+    },
   ],
 };
