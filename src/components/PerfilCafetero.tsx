@@ -3,7 +3,8 @@ import { CIUDADES } from '../data/ciudades';
 import { TAGS } from '../data/etiquetas';
 import type { TagId } from '../data/tipos';
 import { categoria, mote } from '../lib/cafetero';
-import { backend, type MiValoracion, type MisPuntos } from '../lib/opiniones';
+import { puntosCambiados, usePuntos } from '../hooks/usePuntos';
+import { backend, type MiValoracion } from '../lib/opiniones';
 import { olvidarVisitas, useVisitas } from '../lib/visitas';
 
 const TIPOS: TagId[] = ['especialidad', 'matcha', 'brunch', 'canela', 'portatil', 'insta', 'terraza', 'tartaqueso', 'cookies', 'vegano', 'singluten'];
@@ -12,13 +13,12 @@ const fecha = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('es-ES
 /** Dentro de «Tu cuenta»: mote, categoría, puntos y el histórico de tus cafés con filtros */
 export function PerfilCafetero({ id }: { id: string }) {
   const visitas = useVisitas();
-  const [puntos, setPuntos] = useState<MisPuntos | null>(null);
+  const puntos = usePuntos(id);
   const [valoradas, setValoradas] = useState<MiValoracion[]>([]);
   const [ciudad, setCiudad] = useState(''), [tipo, setTipo] = useState(''), [que, setQue] = useState('');
   const [aviso, setAviso] = useState('');
   useEffect(() => {
     let vivo = true;
-    void backend.misPuntos().then(p => { if (vivo) setPuntos(p); });
     void backend.misValoraciones().then(v => { if (vivo) setValoradas(v); });
     return () => { vivo = false; };
   }, []);
@@ -41,7 +41,7 @@ export function PerfilCafetero({ id }: { id: string }) {
 
   const borrar = async () => {
     if (!window.confirm('¿Borrar tus visitas y tus listas completadas? Perderás esos puntos y no se puede deshacer. Tus valoraciones se quedan.')) return;
-    try { await backend.borrarVisitas(); olvidarVisitas(); setPuntos(await backend.misPuntos()); setAviso('Visitas borradas.'); }
+    try { await backend.borrarVisitas(); olvidarVisitas(); puntosCambiados(); setAviso('Visitas borradas.'); }
     catch (e) { setAviso((e as Error).message); }
   };
 
@@ -53,7 +53,7 @@ export function PerfilCafetero({ id }: { id: string }) {
           <p><b>{cat.nombre}</b> · {puntos.puntos} puntos</p>
           <progress value={cat.avance} max={1} aria-label="Avance hacia la siguiente categoría" />
           <small>{cat.sig ? `${cat.sig.desde - puntos.puntos} puntos para ${cat.sig.nombre}` : 'La categoría más alta. Enhorabuena.'}</small>
-          <small>Valorar suma 10; visitar, 20; completar una lista, 150; y el reto del mes, 300.</small>
+          <small>Valorar suma 10; decir el precio, 5; visitar, 20; completar una lista, 150; y el reto del mes, 300. Si eres quien estrena la valoración, el precio o la visita, 10 más cada vez.</small>
         </div>
       )}
       <h3>Tus cafés</h3>

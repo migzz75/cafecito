@@ -2,7 +2,7 @@
 
 Ideas del usuario, «tipo Waze». Hecho el 31 dic 2026: visitas, puntos, reto del mes, mote, categoría e histórico (`supabase/puntos.sql`, ya ejecutado). Falta lo marcado como propuesta.
 
-- **Cómo se ganan:** valorar una cafetería da puntos; visitarla, comprobado con la ubicación, también; cada cafetería tiene los suyos. Completar una lista («10 cafés con cinnamon rolls…») da bastantes más. Completar el **reto del mes** dentro del mes, más aún.
+- **Cómo se ganan:** valorar 10; decir el precio 5; visitar 20; estrenar la valoración, el precio o la visita, 10 más cada vez; completar una lista 150; el **reto del mes** dentro del mes, 300.
 - **Propuesta de Claude, sin confirmar ni hacer:** puntos por confirmar un precio o avisar de un cierre. Mantiene los datos al día sin trabajo del usuario.
 - **Perfil:** la app te pone un **mote cafetero** y una **categoría** que sube con los puntos. Siempre en positivo desde la primera: nada de «novato». P. ej. «Alma cafetera» → «Leyenda del café».
 - **Histórico de tus cafés** en el perfil, visitados y valorados, con fecha y filtros (ciudad, tipo).

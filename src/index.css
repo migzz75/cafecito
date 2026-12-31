@@ -404,6 +404,16 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .cafetero li { display: grid; padding: 8px 0; border-top: 1px solid var(--line); }
 .cafetero li small { color: var(--muted); }
 
+/* Nivel de cafetero y reto del mes, arriba en la portada */
+.inicio-cafetero { display: grid; gap: 10px; width: 100%; max-width: 520px; }
+.nivel { width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 5px 10px; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  padding: 12px 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
+.nivel b { font: 800 1.15rem/1.2 var(--f-display); letter-spacing: -.01em; }
+.nivel-puntos { font-weight: 700; }
+.nivel progress, .nivel small { grid-column: 1 / -1; }
+.nivel small { color: var(--muted); }
+.nivel progress, .reto-mes progress { width: 100%; height: 8px; accent-color: var(--accion); }
+
 /* Listas para ir tachando */
 .articulos { display: grid; gap: 10px; width: 100%; max-width: 520px; }
 .articulos h2 { font-size: clamp(1.35rem, 6.2vw, 1.65rem); letter-spacing: -.025em; margin: 0; }

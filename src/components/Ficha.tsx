@@ -122,7 +122,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
               {general !== undefined
                 ? <><Nota valor={general} votos={op!.votos} />
                   {otras.map(d => <span key={d.id} className="sub-nota">{d.label} {op!.notas[d.id]!.toFixed(1).replace('.', ',')}</span>)}</>
-                : <span className="nota-gris">Sin valorar en Cafecito</span>}
+                : <span className="nota-gris">Sin valorar: estrénala y suma puntos extra</span>}
             </div>
             <button className="enlace verde" onClick={() => onValorar(false)}>Valorar</button>
             <button className="enlace" onClick={() => onValorar(true)}>Fotos</button>

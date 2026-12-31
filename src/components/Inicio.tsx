@@ -9,6 +9,7 @@ import { Icono } from './Icono';
 import type { Cuenta, OfertaPublica } from '../lib/opiniones';
 import { AvisosOfertas } from './AvisosOfertas';
 import { Articulos } from './Articulos';
+import { Nivel } from './Nivel';
 import { Promos } from './Promos';
 
 interface Props {
@@ -69,6 +70,11 @@ export function Inicio(p: Props) {
           <button className="boton sos-mini" onClick={p.onSos} disabled={p.buscando}><Icono id="rayo" /> Cafeína YA</button>
         </div>
 
+        <div className="inicio-cafetero">
+          <Nivel cuenta={p.cuenta} onCuenta={p.onCuenta} />
+          <Articulos key={ciudad.id} parte="reto" ciudad={ciudad} conCuenta={!!p.cuenta?.google} onAbrir={p.onAbrirSitio} />
+        </div>
+
         <section className="inicio-promos" aria-labelledby="inicio-promos-titulo">
           <h2 id="inicio-promos-titulo">Promos en {ciudad.nombre}</h2>
           <Promos ciudad={ciudad} cuenta={p.cuenta} onCuenta={p.onCuenta} ofertas={p.ofertas} onOfertaVista={p.onOfertaVista} onAbrir={p.onAbrir} />
@@ -98,7 +104,7 @@ export function Inicio(p: Props) {
           <PrecioSlider id="precio-inicio" valor={p.precioMax} onCambio={p.onPrecio} titulo="Precio del café con leche" />
         </div>
 
-        <Articulos key={ciudad.id} ciudad={ciudad} conCuenta={!!p.cuenta?.google} onAbrir={p.onAbrirSitio} />
+        <Articulos key={ciudad.id} parte="resto" ciudad={ciudad} conCuenta={!!p.cuenta?.google} onAbrir={p.onAbrirSitio} />
 
         <p className="datos">
           <strong>{ciudad.cafes.length} sitios en {ciudad.nombre}</strong>

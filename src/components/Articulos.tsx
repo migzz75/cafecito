@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { articulos, conReto, type Articulo } from '../data/articulos';
 import type { Cafe, Ciudad, TagId } from '../data/tipos';
+import { puntosCambiados } from '../hooks/usePuntos';
 import { backend } from '../lib/opiniones';
 import { claveVisita, useVisitas, visitar } from '../lib/visitas';
 import { Icono, type IconoId } from './Icono';
@@ -12,34 +13,48 @@ interface Props {
   /** Con cuenta de Google, las visitas y las listas completadas dan puntos */
   conCuenta: boolean;
   onAbrir: (id: string) => void;
+  /** «reto»: solo el del mes, arriba en la portada. «resto»: el carrusel con las demás */
+  parte: 'reto' | 'resto';
 }
 
-/** Carrusel de listas para ir tachando y, al tocar una, sus cafeterías */
-export function Articulos({ ciudad, conCuenta, onAbrir }: Props) {
+/** Listas para ir tachando y, al tocar una, sus cafeterías */
+export function Articulos({ ciudad, conCuenta, onAbrir, parte }: Props) {
   const { reto, lista } = conReto(articulos(ciudad));
   const mes = new Date().toLocaleDateString('es-ES', { month: 'long' });
   const [abierto, setAbierto] = useState<Articulo | null>(null);
   const visitas = useVisitas();
   const estuve = (id: string) => claveVisita(ciudad.id, id) in visitas;
-  if (!lista.length) return null;
   const hechas = (a: Articulo) => a.cafes.filter(c => estuve(c.id)).length;
+  const resto = lista.filter(a => a !== reto);
+  if (parte === 'reto' ? !reto : !resto.length) return null;
+  const dialogo = abierto && <Lista a={abierto} ciudad={ciudad} esReto={abierto.tema === reto?.tema} conCuenta={conCuenta} estuve={estuve} onCerrar={() => setAbierto(null)}
+    onAbrir={id => { setAbierto(null); onAbrir(id); }} />;
+  if (parte === 'reto' && reto) return (
+    <>
+      <button className="articulo reto-mes" data-reto onClick={() => setAbierto(reto)}>
+        <span className="articulo-reto">Reto de {mes}</span>
+        <b>{reto.titulo}</b>
+        <progress value={hechas(reto)} max={reto.cafes.length} aria-hidden="true" />
+        <small>{hechas(reto)} de {reto.cafes.length} · 300 puntos si lo completas este mes</small>
+      </button>
+      {dialogo}
+    </>
+  );
   return (
     <section className="articulos" aria-labelledby="articulos-titulo">
       <h2 id="articulos-titulo">Para ir tachando</h2>
       <ul>
-        {lista.map(a => (
+        {resto.map(a => (
           <li key={a.tema}>
-            <button className="articulo" data-reto={a === reto || undefined} onClick={() => setAbierto(a)}>
+            <button className="articulo" onClick={() => setAbierto(a)}>
               <Icono id={ICONO[a.tema] ?? 'especialidad'} size={26} />
-              {a === reto && <span className="articulo-reto">Reto de {mes}</span>}
               <b>{a.titulo}</b>
               <small>{hechas(a)} de {a.cafes.length}</small>
             </button>
           </li>
         ))}
       </ul>
-      {abierto && <Lista a={abierto} ciudad={ciudad} esReto={abierto.tema === reto?.tema} conCuenta={conCuenta} estuve={estuve} onCerrar={() => setAbierto(null)}
-        onAbrir={id => { setAbierto(null); onAbrir(id); }} />}
+      {dialogo}
     </section>
   );
 }
@@ -59,6 +74,7 @@ function Lista({ a, ciudad, esReto, conCuenta, estuve, onCerrar, onAbrir }: {
   useEffect(() => {
     if (!completa || !conCuenta) return;
     void backend.completarReto(ciudad.id, a.tema, a.cafes.map(c => c.id), esReto).then(nueva => {
+      if (nueva) puntosCambiados();
       if (nueva) setAviso(esReto ? '¡Reto del mes completado! +300 puntos.' : '¡Lista completada! +150 puntos.');
     });
   }, [completa, conCuenta, ciudad.id, a, esReto]);
