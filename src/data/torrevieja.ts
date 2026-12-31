@@ -1,0 +1,52 @@
+import type { Ciudad } from './tipos';
+
+/*
+ * Torrevieja y Vega Baja: cafeterías elegidas por encaje con la app, no solo por nota.
+ * Descubiertas y contrastadas en Google Maps (nota, dirección, pin, horario y opiniones) con scripts/maps, diciembre de 2026.
+ * google: [nota, número de reseñas]
+ */
+export const torrevieja: Ciudad = {
+  id: "torrevieja",
+  nombre: "Torrevieja y Vega Baja",
+  actualizado: "diciembre de 2026",
+  centro: [38.0302,-0.8049],
+  zoom: 10.1,
+  bbox: { n: 38.096, s: 37.964, w: -0.959, e: -0.651 },
+  cafes: [
+    {
+      id: "mania-torrevieja", nombre: "Manía", zona: "Torrevieja", direccion: "Calle Ramón Gallud, 163",
+      precio: null, fuente: "web", ll: [37.9777995,-0.6736541], google: [4.7,314],
+      horario: ["8:00-19:00", "8:00-19:00", "8:00-19:00", "8:00-19:00", null, "9:00-18:00", "9:00-18:00"],
+      descripcion: "La dueña vive el café y se nota. Pide: unas medialunas o los syrniki, tortitas de queso ucranianas. Para el mejor café de Torrevieja.",
+      tags: ["especialidad", "matcha", "bolleria"],
+    },
+    {
+      id: "blur-torrevieja", nombre: "Blur", zona: "Torrevieja", direccion: "C. Timonel, 9",
+      precio: [4.4], precioVisto: "junio de 2026", fuente: "web", ll: [37.9772182,-0.665663], google: [4.7,487],
+      horario: ["9:00-17:00", "9:00-17:00", null, null, null, "9:00-17:00", "9:00-17:00"],
+      descripcion: "Diseño, brunch y mar cerca. Pide: el sándwich de pastrami con un matcha. Para el domingo largo; no es barato.",
+      tags: ["especialidad", "brunch", "matcha", "insta"],
+    },
+    {
+      id: "vimacchiata", nombre: "La Vimacchiata", zona: "Orihuela", direccion: "C/ Obispo Rocamora, 15",
+      precio: null, fuente: "web", ll: [38.0838797,-0.9440432], google: [4.6,88],
+      horario: ["7:00-16:00", "7:00-16:00", "7:00-16:00", "7:00-16:00", "7:00-23:30", "8:00-23:30", "8:30-21:00"],
+      descripcion: "Bonita, limpia y cerca del río. Pide: el cruasán de pistacho o las tortitas. Para desayunar en Orihuela.",
+      tags: ["bolleria", "matcha"],
+    },
+    {
+      id: "coffee-toffee", nombre: "Coffee and Toffee", zona: "Torrevieja", direccion: "C. Joaquín Chapaprieta, 10",
+      precio: null, fuente: "web", ll: [37.9769303,-0.6809184], google: [4.8,522],
+      horario: ["9:00-14:00,16:30-20:30", "9:00-14:00,16:30-20:30", "9:00-14:00,16:30-20:30", "9:00-14:00,16:30-20:30", "9:00-14:00,16:30-20:30", "9:00-14:00,16:30-20:30", "9:00-14:00,16:30-20:30"],
+      descripcion: "Todo sin gluten y con opciones sin lactosa. Pide: el rollo de canela, un gofre o una empanada. Para que un celíaco elija de todo por fin.",
+      tags: ["singluten", "canela", "bolleria"],
+    },
+    {
+      id: "maito", nombre: "Maíto", zona: "Torrevieja", direccion: "C. Concepción, 3",
+      precio: null, fuente: "web", ll: [37.9764759,-0.6827514], google: [4.8,299],
+      horario: ["9:00-15:00", "9:00-15:00", "9:00-15:00", null, null, "9:30-14:30", "10:00-15:00"],
+      descripcion: "Platos exquisitos y presentados con gusto. Pide: los benedictinos o una tosta con matcha. Para el brunch de Torrevieja.",
+      tags: ["especialidad", "brunch", "matcha", "insta"],
+    },
+  ],
+};

@@ -9,12 +9,14 @@ G = {}
 for f in sys.argv[2:]:
     for l in open(f, encoding="utf-8"):
         x = json.loads(l)
-        if x.get("n") and x.get("ll"): G.setdefault(x["n"], {}).update({k: v for k, v in x.items() if v})
+        if x.get("n") and x.get("ll"): G.setdefault((x["n"], x["ll"]), {}).update({k: v for k, v in x.items() if v})
 usados = {i for f in os.listdir("src/data") if f.endswith(".ts") for i in re.findall(r'^      id: "([^"]+)"', open("src/data/" + f, encoding="utf-8").read(), re.M)}
 for ciudad, fichas in json.load(open(sys.argv[1], encoding="utf-8")).items():
     p = f"src/data/{ciudad}.ts"; s = open(p, encoding="utf-8").read(); lee = []; new = ""
     for i, g, n, z, d, t, tg, ex in fichas:
-        c = [k for k in G if k.startswith(g)]
+        g, _, donde = g.partition("@")  # «Nombre@Marbella»: para locales con el mismo nombre
+        c = [k for k in G if k[0].startswith(g) and donde in (G[k].get("dir") or "")]
+        if len(c) > 1: c = [k for k in c if k[0] == g] or c
         if len(c) != 1: print("!! sin lectura única:", i, c); continue
         if i in usados: print("!! id repetido:", i); continue
         if len(t) > 220: print("!! larga:", i, len(t)); continue

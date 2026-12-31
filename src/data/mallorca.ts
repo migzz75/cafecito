@@ -1,0 +1,77 @@
+import type { Ciudad } from './tipos';
+
+/*
+ * Mallorca (pueblos): cafeterías elegidas por encaje con la app, no solo por nota.
+ * Descubiertas y contrastadas en Google Maps (nota, dirección, pin, horario y opiniones) con scripts/maps, diciembre de 2026.
+ * google: [nota, número de reseñas]
+ */
+export const mallorca: Ciudad = {
+  id: "mallorca",
+  nombre: "Mallorca (pueblos)",
+  actualizado: "diciembre de 2026",
+  centro: [39.7103,2.7990],
+  zoom: 8.6,
+  bbox: { n: 39.887, s: 39.533, w: 2.376, e: 3.222 },
+  cafes: [
+    {
+      id: "alameda-soller", nombre: "Alameda", zona: "Sóller", direccion: "Carrer des Metge A. Maiol, 2",
+      precio: null, fuente: "web", ll: [39.76628,2.716275], google: [4.9,193],
+      horario: ["9:00-14:30", "9:00-14:30", "9:00-14:30", "9:00-14:30", "9:00-14:30", "9:00-14:30", ""],
+      descripcion: "Café con libros, cerámica y postales. Pide: el bowl de chía, un scone salado o un bagel. Para una mañana de calma en Sóller.",
+      tags: ["especialidad", "matcha", "brunch", "insta", "tranquilo"],
+    },
+    {
+      id: "soma-inca", nombre: "Soma", zona: "Inca", direccion: "Plaça d'Orient, 24",
+      precio: null, fuente: "web", ll: [39.7216919,2.9126687], google: [4.8,276],
+      horario: [null, "9:00-15:00", null, "9:00-15:00", null, "9:00-13:00", "9:00-13:00"],
+      descripcion: "Cálido, acogedor y de lo mejor de la isla para desayunar. Pide: un llonguet o un matcha con galleta. Para el jueves de mercado en Inca.",
+      tags: ["especialidad", "matcha", "cookies"],
+    },
+    {
+      id: "corella-fornalutx", nombre: "Corel·la", zona: "Fornalutx", direccion: "Carrer de Jaume Mayol Nadal, 10",
+      precio: null, fuente: "web", ll: [39.7818395,2.740818], google: [4.9,282],
+      horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00"],
+      descripcion: "Preciosa y con café hecho con tiempo y cariño. Pide: una cookie y una limonada o un matcha. Para la parada en el pueblo de piedra.",
+      tags: ["especialidad", "matcha", "cookies", "insta"],
+    },
+    {
+      id: "blend-andratx", nombre: "Blend", zona: "Port d'Andratx", direccion: "Avinguda de Gabriel Roca i Garcías, 1",
+      precio: null, fuente: "web", ll: [39.5452886,2.3905761], google: [4.9,499],
+      horario: ["9:00-16:00", "9:00-16:00", null, null, null, "9:00-16:00", "9:00-16:00"],
+      descripcion: "Comida fresca frente al puerto, con muchas opciones veganas. Pide: un açaí, los pancakes o un llonguet. Para un brunch de barcos y sol.",
+      tags: ["brunch", "vegano", "especialidad"],
+    },
+    {
+      id: "doble-esporles", nombre: "Doble", zona: "Esporles", direccion: "Passeig del Rei, 5",
+      precio: null, fuente: "web", ll: [39.6678732,2.577872], google: [4.7,433],
+      descripcion: "Tranquilo, ciclista y con unos huevos Benedict de escándalo. Pide: los benedictinos y un flat white. Para la excursión a la Tramuntana.",
+      tags: ["especialidad", "brunch", "vegano", "tranquilo"],
+    },
+    {
+      id: "la-mar-dolca", nombre: "La Mar Dolça", zona: "Pollença", direccion: "Carrer de Sant Domingo, 27",
+      precio: null, fuente: "web", ll: [39.8752778,3.0169444], google: [4.7,785],
+      descripcion: "Tranquilo y con hojaldres y empanadas de la isla. Pide: la tosta de sobrasada y queso o un smoothie. Para el brunch de Pollença.",
+      tags: ["brunch", "bolleria", "tranquilo"],
+    },
+    {
+      id: "sa-bakery", nombre: "Sa Bakery", zona: "Manacor", direccion: "Plaça del Convent, 8",
+      precio: null, fuente: "web", ll: [39.5691143,3.2073811], google: [4.7,322],
+      horario: ["8:30-15:00", "8:30-15:00", null, null, null, null, null],
+      descripcion: "Rápidos, amables y con café excelente. Pide: el rollo de canela, el cheesecake o un bagel. Para desayunar en la plaza del Convent.",
+      tags: ["especialidad", "canela", "tartaqueso", "brunch"],
+    },
+    {
+      id: "coccum-soller", nombre: "Coccum", zona: "Sóller", direccion: "Carrer d'Isabel II, 2",
+      precio: null, fuente: "web", ll: [39.765547,2.7146526], google: [4.8,203],
+      descripcion: "Pequeño, acogedor y muy cafetero. Pide: el sándwich de mortadela y una cookie con flat white. Para la parada antes del tranvía.",
+      tags: ["especialidad", "matcha", "cookies", "brunch"],
+    },
+    {
+      id: "tentol-alcudia", nombre: "Tentol", zona: "Alcúdia", direccion: "Av. Pere Mas i Reus, 26",
+      precio: null, fuente: "web", ll: [39.8314189,3.1094768], google: [4.4,108],
+      horario: ["10:00-16:30", "10:00-16:30", "10:00-16:30", "10:00-16:30", "10:00-16:30", "10:00-14:30", "10:00-14:30"],
+      descripcion: "Decoración estupenda y terracita al sol. Pide: las tortitas o la tosta de jamón ibérico. Para el brunch de Alcúdia.",
+      tags: ["brunch", "terraza", "insta"],
+    },
+  ],
+};

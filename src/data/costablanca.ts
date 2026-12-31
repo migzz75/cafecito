@@ -1,0 +1,142 @@
+import type { Ciudad } from './tipos';
+
+/*
+ * Costa Blanca: cafeterías elegidas por encaje con la app, no solo por nota.
+ * Descubiertas y contrastadas en Google Maps (nota, dirección, pin, horario y opiniones) con scripts/maps, diciembre de 2026.
+ * google: [nota, número de reseñas]
+ */
+export const costablanca: Ciudad = {
+  id: "costablanca",
+  nombre: "Costa Blanca",
+  actualizado: "diciembre de 2026",
+  centro: [38.6764,-0.0241],
+  zoom: 9.5,
+  bbox: { n: 38.858, s: 38.495, w: -0.247, e: 0.199 },
+  cafes: [
+    {
+      id: "sorbos-xabia", nombre: "Sorbos", zona: "Xàbia", direccion: "Carrer Príncep d'Astúries, 21",
+      precio: null, fuente: "web", ll: [38.7887738,0.1613715], google: [4.9,114],
+      horario: ["8:30-18:30", "8:30-18:30", "8:30-15:00", "8:30-15:00", "", "8:30-18:30", "9:00-15:00"],
+      descripcion: "Brunch servido con sonrisa y muy buena presentación. Pide: un açaí, una galleta de pistacho o un mokka. Para el desayuno bueno de Xàbia.",
+      tags: ["brunch", "cookies", "especialidad"],
+    },
+    {
+      id: "ohmywhim-denia", nombre: "Oh My Whim", zona: "Dénia", direccion: "Plaça Raset, 13",
+      precio: null, fuente: "web", ll: [38.8458074,0.1081081], google: [4.5,139],
+      instagram: "ohmywhim",
+      horario: ["8:30-21:30", "8:30-21:30", "8:30-21:30", "8:30-21:30", null, "8:30-22:00", "8:30-21:30"],
+      descripcion: "Bonito, tranquilo y a un paso del puerto. Pide: un matcha, una cookie o el cinnamon roll. Para charlar sin prisa en Dénia.",
+      tags: ["especialidad", "matcha", "canela", "cookies", "tranquilo", "insta"],
+    },
+    {
+      id: "bola-albir", nombre: "Bola", zona: "L'Albir", direccion: "Carrer Richard Wagner, 12",
+      precio: null, fuente: "web", ll: [38.57756,-0.0690062], google: [4.9,115],
+      instagram: "bolacoffeehouse",
+      horario: ["8:00-19:00", "8:00-19:00", null, "8:00-19:00", null, "8:30-14:00", "8:30-14:00"],
+      descripcion: "Todo lo que sale de la cocina está buenísimo. Pide: el cinnamon roll, la focaccia o el banana bread. Para la escapada desde Benidorm o Altea.",
+      tags: ["especialidad", "canela", "brunch"],
+    },
+    {
+      id: "kricco-xabia", nombre: "K.Ricco", zona: "Xàbia", direccion: "Carrer Andrés Lambert, 5",
+      precio: null, fuente: "web", ll: [38.7948992,0.1813182], google: [4.8,404],
+      horario: ["8:00-16:00", "8:00-16:00", "8:00-16:00", "9:00-16:00", "8:00-16:00", "8:00-16:00", "8:00-16:00"],
+      descripcion: "Desayunos espectaculares en el puerto. Pide: los benedictinos o una tosta con chai latte. Para empezar el día junto al mar.",
+      tags: ["especialidad", "brunch"],
+    },
+    {
+      id: "nostro-xabia", nombre: "Nostro", zona: "Xàbia", direccion: "Carrer de Joan Fuster, 2",
+      precio: null, fuente: "web", ll: [38.7938203,0.1794115], google: [4.3,510],
+      horario: ["8:00-19:00", "8:00-19:00", "8:00-19:00", null, null, "8:00-19:00", ""],
+      descripcion: "Terraza grande, tostador propio y sitio para el portátil. Pide: un açaí o una tostada con su latte. Para trabajar al sol en Jávea.",
+      tags: ["especialidad", "portatil", "terraza", "brunch"],
+    },
+    {
+      id: "madness-benidorm", nombre: "Madness Benidorm", zona: "Benidorm", direccion: "Av. Vicente Llorca Alós, 8",
+      precio: null, fuente: "web", ll: [38.5346954,-0.1545189], google: [4.3,1766],
+      marca: "Madness",
+      horario: ["8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00"],
+      descripcion: "Cerca de la playa y con terraza. Pide: los benedictinos o la tostada de salmón con flat white. Para el brunch de Benidorm.",
+      tags: ["especialidad", "brunch", "terraza"],
+    },
+    {
+      id: "dorigen-albir", nombre: "D'Origen", zona: "L'Albir", direccion: "Av. de Oscar Esplà, 8",
+      precio: null, fuente: "web", ll: [38.5745524,-0.0658097], google: [4.4,3033],
+      horario: ["8:30-20:00", "8:30-20:00", null, "8:30-20:00", null, "8:30-20:00", "8:30-20:00"],
+      descripcion: "Decoración espectacular y tostador propio. Pide: el rollito de canela, un wrap o un bagel. Para el desayuno largo en terraza.",
+      tags: ["especialidad", "canela", "brunch", "terraza", "insta"],
+    },
+    {
+      id: "axel-benidorm", nombre: "El Café de Axel", zona: "Benidorm", direccion: "Carrer Apolo XI, 8",
+      precio: null, fuente: "web", ll: [38.5393715,-0.1319657], google: [4.8,740],
+      horario: ["8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-13:00", ""],
+      descripcion: "Pequeño, tranquilo y muy acogedor. Pide: una tostada de jamón con café de especialidad. Para huir del ruido de Benidorm.",
+      tags: ["especialidad", "tranquilo"],
+    },
+    {
+      id: "easy-benidorm", nombre: "Easy Coffee & Bakery", zona: "Benidorm", direccion: "Av. de Europa, 12",
+      precio: null, fuente: "web", ll: [38.5393936,-0.1199719], google: [4.6,465],
+      instagram: "easy_coffee_benidorm",
+      horario: ["9:00-17:00", "9:00-17:00", "9:00-17:00", null, null, "9:00-17:00", null],
+      descripcion: "Poco ruido y mesas con enchufe: perfecto para el portátil. Pide: el cinnamon roll, los syrniki o los pancakes. Para teletrabajar en Benidorm.",
+      tags: ["especialidad", "portatil", "canela", "brunch"],
+    },
+    {
+      id: "carmencita-benidorm", nombre: "Carmencita Benidorm", zona: "Benidorm", direccion: "Av. de Emilio Romero, 7",
+      precio: null, fuente: "web", ll: [38.5376551,-0.1216837], google: [4.9,873],
+      marca: "Carmencita",
+      horario: ["9:00-15:30", "9:00-15:30", "9:00-15:30", null, null, "9:00-16:30", "9:00-16:30"],
+      descripcion: "La tarta de zanahoria que te hace volver. Pide: esa, los huevos rancheros o las tortitas. Para un brunch con mimo; hay sin gluten.",
+      tags: ["brunch", "singluten", "bolleria"],
+    },
+    {
+      id: "yummy-benidorm", nombre: "Yummy", zona: "Benidorm", direccion: "Av. de la Armada Española, 15",
+      precio: null, fuente: "web", ll: [38.5373016,-0.145686], google: [4.7,123],
+      horario: ["9:00-19:00", "9:00-19:00", null, null, null, "9:00-19:00", "9:00-19:00"],
+      descripcion: "Delante de la playa, con yogur helado y brunch. Pide: un açaí, una crep o un matcha. Para no alejarte de la toalla.",
+      tags: ["brunch", "matcha"],
+    },
+    {
+      id: "casita-jardin", nombre: "La Casita Jardín", zona: "Altea", direccion: "Carrer de la Filharmònica, 13",
+      precio: null, fuente: "web", ll: [38.599256,-0.0488816], google: [4.8,241],
+      horario: ["9:00-14:30", "9:00-14:30", null, null, null, "9:00-14:30", ""],
+      descripcion: "Rincón lleno de plantas y muy bien decorado. Pide: el banana bread, una kombucha o la tostada de aguacate. Para una mañana vegana y tranquila en Altea.",
+      tags: ["especialidad", "vegano", "singluten", "insta"],
+    },
+    {
+      id: "soul-denia", nombre: "Soul Coffee", zona: "Dénia", direccion: "C/ de Ramón y Cajal, 5",
+      precio: null, fuente: "web", ll: [38.8400928,0.1061236], google: [4.9,54],
+      instagram: "soulcoffee_denia",
+      horario: ["8:00-14:00", "8:00-14:00", "8:00-14:00", "8:00-14:00", "8:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-13:30"],
+      descripcion: "Acogedora y con juegos de mesa. Pide: el roll de canela, un bagel o un matcha. Para pasar la mañana entera en Dénia.",
+      tags: ["especialidad", "canela", "matcha", "brunch"],
+    },
+    {
+      id: "allgood-denia", nombre: "Allgood House", zona: "Dénia", direccion: "Carrer de la Bretxa Oberta a la Muralla per les Tropes de Felip V, 2",
+      precio: [3.2], precioVisto: "2025", fuente: "web", ll: [38.83995,0.1027], google: [4.5,119],
+      horario: ["9:00-15:00,17:00-20:00", "9:00-15:00,17:00-20:00", "9:00-15:00,17:00-20:00", "9:00-15:00,17:00-20:00", "9:00-15:00,17:00-20:00", "9:30-15:00,17:00-20:00", "9:30-14:30"],
+      descripcion: "Muy bonita, con música y en zona peatonal. Pide: el rollo de canela o un açaí. Para charlar en un sitio con estilo.",
+      tags: ["especialidad", "canela", "matcha", "insta"],
+    },
+    {
+      id: "caffemilano-xabia", nombre: "Caffè Milano", zona: "Xàbia", direccion: "Avinguda del Pla",
+      precio: null, fuente: "web", ll: [38.7767342,0.1837227], google: [4.9,381],
+      horario: ["8:30-13:30", "8:30-13:30", "8:30-13:30", "8:30-13:30", "8:30-13:30", "", ""],
+      descripcion: "Italia en Jávea, con una dueña que es un amor. Pide: la focaccia, una bruschetta o un espresso. Para el café de los buenos.",
+      tags: ["especialidad", "bolleria"],
+    },
+    {
+      id: "mimosa-calp", nombre: "Mimosa", zona: "Calp", direccion: "C. Letonia, 3",
+      precio: null, fuente: "web", ll: [38.6437053,0.0592574], google: [4.6,235],
+      horario: ["", "8:00-17:00", "8:00-17:00", "8:00-17:00", "8:00-17:00", "8:00-16:00", "8:00-16:00"],
+      descripcion: "Acogedor y con perros bienvenidos. Pide: las tortitas y un matcha. Para el brunch antes del Peñón.",
+      tags: ["brunch", "matcha"],
+    },
+    {
+      id: "dalt-vila-cafe", nombre: "Dalt Vila", zona: "La Vila Joiosa", direccion: "Carrer Colón, 13",
+      precio: null, fuente: "web", ll: [38.5070487,-0.231977], google: [4.7,131],
+      horario: ["9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-14:00", ""],
+      descripcion: "Decoración natural y muy cuidada. Pide: el New York roll o el cruasán de pistacho. Para rematar el paseo por las casas de colores.",
+      tags: ["bolleria", "insta"],
+    },
+  ],
+};
