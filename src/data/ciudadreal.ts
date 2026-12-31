@@ -34,5 +34,13 @@ export const ciudadreal: Ciudad = {
       descripcion: "Súper acogedor y con ingredientes de primera. Pide: el cinnamon roll o una tostada con matcha. Para escaparse de Ciudad Real un rato.",
       tags: ["especialidad", "canela", "matcha"],
     },
+    {
+      id: "mas-cuqui", nombre: "+Cuqui", zona: "Ciudad Real", direccion: "C. Tinte, 17",
+      precio: null, fuente: "web", ll: [38.9824787,-3.9312829], google: [4.8,239],
+      instagram: "pasteleriamascuqui",
+      horario: ["8:30-13:30,17:30-20:30", "8:30-13:30,17:30-20:30", null, null, null, null, null],
+      descripcion: "Tazas rosas, donuts y todo muy cuqui, como promete. Pide: el tres leches, el rollo de canela o una arepa. Para la merienda con foto.",
+      tags: ["canela", "bolleria", "insta"],
+    },
   ],
 };

@@ -104,5 +104,12 @@ export const tarragona: Ciudad = {
       descripcion: "Muy acogedor y bien decorado. Pide: una tostada con zumo natural o una crep. Para el brunch de Reus.",
       tags: ["brunch", "insta"],
     },
+    {
+      id: "coffee-time-tgn", nombre: "Coffee Time", zona: "Tarragona", direccion: "Carrer Pau Claris, 3",
+      precio: null, fuente: "web", ll: [41.1202429,1.2391194], google: [4.8,120],
+      horario: ["8:00-19:00", "8:00-19:00", null, "8:00-19:00", null, "8:30-14:00", ""],
+      descripcion: "Facturas argentinas de verdad. Pide: las medialunas, el alfajor de maicena o la cremona. Para el desayuno porteño.",
+      tags: ["bolleria"],
+    },
   ],
 };

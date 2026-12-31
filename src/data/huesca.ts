@@ -11,7 +11,7 @@ export const huesca: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [42.3714,-0.0122],
   zoom: 8.5,
-  bbox: { n: 42.617, s: 42.125, w: -0.564, e: 0.539 },
+  bbox: { n: 42.62, s: 42.1, w: -0.6, e: 0.6 },
   cafes: [
     {
       id: "cafecico", nombre: "Cafecico", zona: "Huesca", direccion: "C. Coso Alto, 6",

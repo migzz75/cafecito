@@ -12,7 +12,7 @@ export const toledo: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [39.865, -4.028],
   zoom: 13.6,
-  bbox: { n: 39.91, s: 39.83, w: -4.08, e: -3.97 },
+  bbox: { n: 40.135, s: 39.83, w: -4.08, e: -3.832 },
   cafes: [
     {
       id: "il-cappuccino", nombre: "Il Cappuccino", zona: "Casco histórico", direccion: "Pl. de la Magdalena, 4",
@@ -56,6 +56,13 @@ export const toledo: Ciudad = {
       precio: null, fuente: "web", ll: [39.858035,-4.0238031], google: [4.3,555],
       descripcion: "Helado artesano, gofres y creps junto a la Catedral. Pide: un gofre con toppings, un crep o un helado de Kinder. Abre todos los días hasta las 23:00, ideal para después de cenar.",
       tags: ["iced"],
+    },
+    {
+      id: "lo-nuestro-illescas", nombre: "Lo Nuestro", zona: "Illescas", direccion: "C. Puerta del Sol, 35",
+      precio: null, fuente: "web", ll: [40.1233151,-3.8468811], google: [4.9,102],
+      horario: ["9:00-13:30,16:30-19:30", "9:00-13:30,16:30-19:30", "9:00-13:30,16:30-19:30", "9:00-13:30,16:30-19:30", "9:00-13:30,16:30-19:30", "9:30-14:00,16:30-19:30", ""],
+      descripcion: "Siempre atentos y con repostería hecha con mimo. Pide: una porción de tarta con un matcha. Para la merienda de Illescas.",
+      tags: ["especialidad", "matcha", "bolleria"],
     },
   ],
 };

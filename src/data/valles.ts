@@ -11,7 +11,7 @@ export const valles: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [41.5730,2.2286],
   zoom: 9.5,
-  bbox: { n: 41.942, s: 41.525, w: 1.996, e: 2.461 },
+  bbox: { n: 41.942, s: 41.525, w: 1.881, e: 2.461 },
   cafes: [
     {
       id: "wattios", nombre: "Wattios", zona: "Terrassa", direccion: "Av. de Béjar, 168",
@@ -206,6 +206,13 @@ export const valles: Ciudad = {
       horario: ["10:00-22:00", "", "10:00-22:00", "10:00-22:00", "10:00-23:00", "10:00-22:00", "10:00-22:00"],
       descripcion: "Pastelería con aire marroquí. Pide: el milhojas de pistacho con té de hierbabuena o un matcha. Para la merienda diferente de Vic.",
       tags: ["matcha", "bolleria"],
+    },
+    {
+      id: "caramela-sallent", nombre: "Caramela", zona: "Sallent", direccion: "Carrer Església, 2",
+      precio: null, fuente: "web", ll: [41.8239174,1.895941], google: [5.0,45],
+      horario: ["8:00-13:00,16:30-20:00", "8:00-13:00,16:30-20:00", "8:00-13:00,16:30-20:00", "8:00-13:00,16:30-20:00", "8:00-13:00,16:00-20:00", "8:00-13:00", ""],
+      descripcion: "Casera, con juegos y muchísimo mimo. Pide: una galleta o lo que haya salido del horno. Para una tarde de partida en el Bages.",
+      tags: ["bolleria", "cookies", "insta"],
     },
   ],
 };

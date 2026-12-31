@@ -1246,5 +1246,12 @@ export const madrid: Ciudad = {
       descripcion: "Un sitio tan bonito que dan ganas de entrar. Pide: el donut de Kinder o el de pistacho con un matcha. Para la merienda dulce del sur.",
       tags: ["bolleria", "matcha", "insta", "iced"],
     },
+    {
+      id: "l-coffee-23", nombre: "L'Coffee 23º", zona: "Las Rozas", direccion: "C. Comunidad de Madrid, 41",
+      precio: null, fuente: "web", ll: [40.4902244,-3.8772234], google: [4.9,76],
+      horario: ["10:00-19:30", "10:00-19:30", "10:00-19:30", "10:00-19:30", "10:00-19:30", "10:00-19:30", ""],
+      descripcion: "Una experiencia servida en bandejita. Pide: el matcha con chocolate, el de higo o un frapuchino. Para el café mono de Las Rozas.",
+      tags: ["matcha", "iced", "insta"],
+    },
   ],
 };

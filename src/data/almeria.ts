@@ -12,7 +12,7 @@ export const almeria: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [36.8405, -2.459],
   zoom: 14,
-  bbox: { n: 36.88, s: 36.8, w: -2.51, e: -2.39 },
+  bbox: { n: 37.115, s: 36.763, w: -2.828, e: -1.832 },
   cafes: [
     {
       id: "industrial", nombre: "Industrial Coffee", zona: "Centro", direccion: "Paseo de Almería, 34",
@@ -63,6 +63,20 @@ export const almeria: Ciudad = {
       precio: null, fuente: "web", ll: [36.8378895,-2.4640397], google: [4.2,1881],
       descripcion: "El clásico almeriense de chocolate con churros, con terraza en la plaza. Pide: churros con chocolate o un cherigan, la tostada de aquí. Suele llenarse; domingos cierra a las 16:00.",
       tags: ["clasico","terraza"],
+    },
+    {
+      id: "coffee-house-mojacar", nombre: "Coffee House", zona: "Mojácar", direccion: "P.º del Mediterráneo, 61",
+      precio: null, fuente: "web", ll: [37.1033153,-1.8473586], google: [4.6,109],
+      horario: ["8:30-16:00", "8:30-16:00", "8:30-16:00", "8:30-16:00", "8:30-16:00", "8:30-16:00", ""],
+      descripcion: "Se sale de la tostada de siempre, y con aire acondicionado. Pide: la focaccia o algo de bollería. Para el desayuno de playa.",
+      tags: ["bolleria", "brunch"],
+    },
+    {
+      id: "doriam", nombre: "Doriam", zona: "El Ejido", direccion: "C. Lobero, 34",
+      precio: null, fuente: "web", ll: [36.77463,-2.8133], google: [4.8,368],
+      horario: ["8:30-12:30,16:30-19:30", "8:30-12:30,16:30-19:30", "8:30-12:30,16:30-19:30", "8:30-12:30,16:30-19:30", "8:30-12:30,16:30-19:30", "16:30-19:30", ""],
+      descripcion: "Decoración preciosa que encanta desde que entras. Pide: una crep, un gofre o un batido. Para la merienda de El Ejido.",
+      tags: ["bolleria", "brunch", "insta"],
     },
   ],
 };

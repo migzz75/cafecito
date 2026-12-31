@@ -224,5 +224,12 @@ export const zaragoza: Ciudad = {
       descripcion: "Diseño y estética muy cuidados al lado de la Aljafería. Pide: un flat white con una galleta o algo de repostería. Para una merienda bonita y tranquila.",
       tags: ["especialidad", "cookies", "insta", "tranquilo"],
     },
+    {
+      id: "bean-coffee-zgz", nombre: "Bean Coffee", zona: "Zaragoza", direccion: "Avda Poetisa Maria Zambrano 16 Zaragoza (50.018",
+      precio: null, fuente: "web", ll: [41.6701113,-0.8892384], google: [4.8,230],
+      horario: ["8:30-13:30", "8:30-13:30", null, "8:30-13:30", null, "9:30-13:00,15:30-19:30", "9:30-13:30"],
+      descripcion: "Tranquilo y con baristas que saben. Pide: la red velvet o una tostada con flat white de avena. Para una parada de especialidad.",
+      tags: ["especialidad", "avena", "bolleria", "tranquilo"],
+    },
   ],
 };

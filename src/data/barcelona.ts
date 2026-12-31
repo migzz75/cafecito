@@ -1145,5 +1145,12 @@ export const barcelona: Ciudad = {
       descripcion: "Obrador sin gluten, con terraza y perros bienvenidos. Pide: el lemon pie, una galleta o el brioche. Para celíacos y para quien les acompañe.",
       tags: ["singluten", "brunch", "cookies", "terraza"],
     },
+    {
+      id: "la-llavor", nombre: "La Llavor", zona: "El Clot", direccion: "Carrer d'Aragó, 623",
+      precio: null, fuente: "web", ll: [41.409591,2.1875605], google: [4.8,251],
+      horario: ["8:00-17:00", "8:00-17:00", null, null, null, "9:00-17:00", "9:00-17:00"],
+      descripcion: "De lo mejor del Clot, en un local pequeñito. Pide: un flat white con hojaldre o un matcha con avena. Para el café de camino.",
+      tags: ["especialidad", "matcha", "avena", "bolleria"],
+    },
   ],
 };

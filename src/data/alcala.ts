@@ -11,7 +11,7 @@ export const alcala: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [40.4915,-3.3516],
   zoom: 13.1,
-  bbox: { n: 40.514, s: 40.467, w: -3.386, e: -3.319 },
+  bbox: { n: 40.514, s: 40.467, w: -3.409, e: -3.319 },
   cafes: [
     {
       id: "refuge-alcala", nombre: "Refuge", zona: "Alcalá de Henares", direccion: "Pl. Santos Niños, 5",
@@ -72,6 +72,13 @@ export const alcala: Ciudad = {
       horario: ["8:30-13:30,16:00-20:00", "8:30-13:30,16:00-20:00", null, null, null, "9:00-14:00,16:00-20:00", "9:00-14:00,16:00-20:00"],
       descripcion: "El tercer Bartolo, sitio de confianza de medio Alcalá. Pide: los benedictinos, el pastrami o el bizcocho de zanahoria. Para el brunch del finde.",
       tags: ["especialidad", "brunch"],
+    },
+    {
+      id: "pastry-shop", nombre: "Pastry Shop", zona: "Alcalá de Henares", direccion: "C. de Fausto Elhuyar, 6",
+      precio: null, fuente: "web", ll: [40.4827035,-3.3938355], google: [4.7,384],
+      horario: ["8:00-13:00,16:00-20:00", "8:00-13:00,16:00-20:00", "8:00-13:00,16:00-20:00", "8:00-13:00,16:00-20:00", "8:00-13:00,16:00-20:00", "8:00-13:00,16:00-20:00", "9:00-13:00"],
+      descripcion: "Genial y tranquilo, con New York rolls de escándalo. Pide: el de pistacho, el de Lotus o el golfeado. Para la tarde de azúcar.",
+      tags: ["bolleria", "tranquilo", "insta"],
     },
   ],
 };

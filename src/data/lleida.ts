@@ -11,7 +11,7 @@ export const lleida: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [42.1607,0.7061],
   zoom: 8.5,
-  bbox: { n: 42.715, s: 41.606, w: 0.603, e: 0.809 },
+  bbox: { n: 42.715, s: 41.606, w: 0.603, e: 1.475 },
   cafes: [
     {
       id: "delsams", nombre: "Delsams", zona: "Lleida", direccion: "Carrer del Bisbe Ruano, 4",
@@ -34,6 +34,20 @@ export const lleida: Ciudad = {
       horario: ["", "8:30-13:00,16:00-19:30", "8:30-13:00,16:00-19:30", "8:30-13:00,16:00-19:30", "8:30-13:00,16:00-19:30", "9:00-13:00", "9:00-13:00"],
       descripcion: "Matcha con fresa y sonrisas. Pide: ese, con una galleta. Para la pausa bonita de Lleida.",
       tags: ["especialidad", "matcha", "cookies", "iced"],
+    },
+    {
+      id: "bloom-seu", nombre: "Bloom", zona: "La Seu d'Urgell", direccion: "Carrer Fra Andreu Capella, 4",
+      precio: null, fuente: "web", ll: [42.3560093,1.4604734], google: [4.8,158],
+      horario: ["", "9:30-13:00,17:00-19:30", "9:30-13:00,17:00-19:30", "9:30-13:00,17:00-19:30", "9:30-13:00,17:00-19:30", "9:30-13:00,17:00-19:30", "9:30-13:00,17:00-19:30"],
+      descripcion: "La parada bonita camino de Andorra. Pide: un dulce o un smoothie con café de especialidad. Para estirar las piernas merendando.",
+      tags: ["especialidad", "bolleria"],
+    },
+    {
+      id: "nomad-balaguer", nombre: "Nomad Bike & Coffee", zona: "Balaguer", direccion: "Carrer de Barcelona, 61",
+      precio: null, fuente: "web", ll: [41.7861087,0.8107892], google: [4.7,41],
+      horario: ["8:30-13:00,17:00-20:00", "8:30-13:00,17:00-20:00", "8:30-13:00", "8:30-13:00,17:00-20:00", "8:30-13:00", "", ""],
+      descripcion: "Café y bicis, y un buen sitio para sacar el portátil. Pide: un café y enchúfate. Para trabajar de paso por Balaguer.",
+      tags: ["portatil"],
     },
   ],
 };

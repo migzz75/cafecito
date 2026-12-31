@@ -34,5 +34,12 @@ export const avila: Ciudad = {
       descripcion: "Producto cuidado y un trato que se nota. Pide: una tostada de jamón, el bizcocho o un chai latte. Para entrar en calor cerca de la muralla.",
       tags: ["especialidad", "matcha", "brunch"],
     },
+    {
+      id: "jardin-secreto-avila", nombre: "Jardín Secreto", zona: "Ávila", direccion: "Pl. de la Catedral, 11",
+      precio: null, fuente: "web", ll: [40.6558959,-4.6984027], google: [4.8,41],
+      horario: ["9:00-13:00,17:00-20:30", "9:00-13:00,17:00-20:30", "9:00-13:00,17:00-20:30", "9:00-13:00,17:00-20:30", "9:00-13:00,17:00-20:30", "9:00-13:00,17:00-20:30", "9:00-13:00,17:00-20:30"],
+      descripcion: "Vajilla bonita y rincón junto a la Catedral. Pide: la focaccia, un bowl o un matcha. Para hacerla tu favorita de Ávila.",
+      tags: ["matcha", "brunch", "insta"],
+    },
   ],
 };

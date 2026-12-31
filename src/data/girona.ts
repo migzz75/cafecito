@@ -12,7 +12,7 @@ export const girona: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [41.983, 2.8225],
   zoom: 14.4,
-  bbox: { n: 42.02, s: 41.95, w: 2.77, e: 2.86 },
+  bbox: { n: 42.212, s: 41.95, w: 2.682, e: 2.86 },
   cafes: [
     {
       id: "oniria", nombre: "Oniria Cafè", zona: "Centro", direccion: "C. del Nord, 11",
@@ -127,6 +127,13 @@ export const girona: Ciudad = {
       horario: ["7:30-16:00", "7:30-16:00", "7:30-16:00", "7:30-16:00", "7:30-16:00", "", ""],
       descripcion: "Chiquito y de desayuno tranquilo. Pide: una tostada con un chai latte de avena. Para empezar el día sin turistas alrededor.",
       tags: ["brunch", "matcha", "avena", "tranquilo"],
+    },
+    {
+      id: "coffee-point-besalu", nombre: "Coffee Point", zona: "Besalú", direccion: "Avinguda President Lluís Companys, 16",
+      precio: null, fuente: "web", ll: [42.2003368,2.6974122], google: [4.8,205],
+      horario: ["8:00-13:00,15:00-19:00", null, null, "8:00-13:00,15:00-19:00", null, "9:00-14:00", "9:00-13:00"],
+      descripcion: "Pequeña, con mucho encanto y dibujo en cada café. Pide: el cheesecake, una crep o la tostada de hummus. Para después de cruzar el puente.",
+      tags: ["especialidad", "tartaqueso", "brunch", "insta"],
     },
   ],
 };
