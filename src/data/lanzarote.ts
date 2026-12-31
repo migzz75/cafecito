@@ -86,13 +86,6 @@ export const lanzarote: Ciudad = {
       tags: ["brunch", "matcha", "vegano"],
     },
     {
-      id: "aroma-colombian", nombre: "Aroma Colombian Coffee", zona: "Costa Teguise", direccion: "Av. Arenas Blancas, 33",
-      precio: null, fuente: "web", ll: [28.9991439,-13.488593], google: [4.8,61],
-      horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00"],
-      descripcion: "Trato excepcional y café colombiano. Pide: la tarta de queso o el brioche. Para el desayuno con cariño.",
-      tags: ["especialidad", "tartaqueso"],
-    },
-    {
       id: "aroma-puerto", nombre: "Aroma Puerto del Carmen", zona: "Puerto del Carmen", direccion: "Avenida de la playa, 7",
       precio: [3], precioVisto: "julio de 2026", fuente: "web", ll: [28.9211573,-13.6651031], google: [4.7,351],
       instagram: "aroma_colombian_coffee",
@@ -129,7 +122,7 @@ export const lanzarote: Ciudad = {
       precio: null, fuente: "web", ll: [28.9991439,-13.488593], google: [4.8,122],
       marca: "Kalma",
       horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00"],
-      descripcion: "El segundo Kalma de la isla, con el mismo brunch sano. Pide: un bowl o las tortitas. Para los que se alojan en Costa Teguise.",
+      descripcion: "Precioso, amplio y con vistas al mar. Pide: los benedictinos con pastrami y un capuchino de coco. Para el desayuno más completo de Costa Teguise.",
       tags: ["brunch"],
     },
   ],

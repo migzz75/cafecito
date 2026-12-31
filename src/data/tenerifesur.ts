@@ -106,5 +106,13 @@ export const tenerifesur: Ciudad = {
       descripcion: "Todo sin gluten, acogedor y con juegos. Pide: un dónut, la tarta de zanahoria o la de queso. Para que un celíaco pierda la cabeza.",
       tags: ["singluten", "tartaqueso", "bolleria"],
     },
+    {
+      id: "maka", nombre: "Maka", zona: "Costa Adeje", direccion: "Av. de España",
+      precio: null, fuente: "web", ll: [28.0797743,-16.7344432], google: [4.9,295],
+      instagram: "makacoffeebrunch",
+      horario: ["8:30-16:00", "8:30-16:00", "8:30-16:00", "8:30-14:00", "8:30-16:00", "8:30-16:00", "8:30-16:00"],
+      descripcion: "Muchísimas opciones veganas y platos bonitos. Pide: un wrap, un poke o una limonada. Para el brunch vegano del sur.",
+      tags: ["vegano", "brunch", "iced"],
+    },
   ],
 };
