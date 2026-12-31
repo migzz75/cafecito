@@ -54,3 +54,7 @@ Etiquetas válidas (`src/data/tipos.ts`): especialidad, canela, matcha, avena, i
    - La consola no debe mostrar avisos `[listón]` de la ciudad nueva.
 5. Marcar la ciudad en `docs/ciudades-pendientes.md` y apuntar en `docs/descartados.md` lo que se queda fuera y por qué.
 6. Publicar = push a `main` (GitHub Pages despliega solo). El APK carga la web: no hace falta APK nuevo.
+
+## Control de cobertura (obligatorio, 31 dic 2026)
+
+Una ciudad no se da por terminada hasta que `cobertura.py` (en `Documents/cafecito-datos`) da **0 pendientes**: enseña los locales con más reseñas que Google muestra y dice si están dentro, si se leyeron y no encajan, si se descartaron o si falta mirarlos. En ciudades grandes la búsqueda se hace **barrio por barrio**: una sola búsqueda por ciudad enseña unas pocas decenas.

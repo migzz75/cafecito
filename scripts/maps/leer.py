@@ -39,19 +39,26 @@ async def pulsa(p, patron):
     await t.first.click(); await p.wait_for_timeout(1500); return True
 
 
-async def leer(p, ident, texto):
-    await p.goto("https://www.google.com/maps/search/" + urllib.parse.quote(texto) + "?hl=es", wait_until="domcontentloaded")
+async def leer(p, ident, texto, ll=None):
+    """ll: posición que ya sabemos. Con ella se busca justo ahí y se elige esa sede (cadenas con varias, ciudades homónimas)."""
+    await p.goto("https://www.google.com/maps/search/" + urllib.parse.quote(texto) + (f"/@{ll},18z" if ll else "") + "?hl=es", wait_until="domcontentloaded")
     if "consent." in p.url or await p.get_by_role("button", name="Rechazar todo").count():
         await p.get_by_role("button", name="Rechazar todo").first.click(); await p.wait_for_timeout(1500)
     if "/sorry/" in p.url: raise SystemExit("Google pide comprobar que no es un robot: paro aquí.")
     try: await p.wait_for_selector("h1.DUwDvf, a.hfpxzc", timeout=15000)
     except Exception: return {"id": ident, "error": "no aparece"}
     if not await p.locator("h1.DUwDvf").count():
-        await p.locator("a.hfpxzc").first.click(); await p.wait_for_selector("h1.DUwDvf", timeout=12000)
+        enlace = p.locator("a.hfpxzc").first
+        if ll:
+            i = await p.evaluate("""([a, b]) => { let m = -1, d0 = 0.0008; [...document.querySelectorAll('a.hfpxzc')].forEach((e, i) => { const q = e.href.match(/!3d([-\\d.]+)!4d([-\\d.]+)/); if (!q) return; const d = Math.hypot(q[1] - a, q[2] - b); if (d < d0) { d0 = d; m = i; } }); return m; }""", [float(q) for q in ll.split(",")])
+            if i < 0: return {"id": ident, "error": "no aparece en su sitio"}
+            enlace = p.locator("a.hfpxzc").nth(i)
+        await enlace.click(); await p.wait_for_selector("h1.DUwDvf", timeout=12000)
     await p.wait_for_timeout(1500)
     try: await p.wait_for_url(re.compile("!3d"), timeout=6000)
     except Exception: pass
     r = {"id": ident, **await p.evaluate(FICHA)}
+    if ll and not r.get("ll"): r["ll"] = ll
     if CRIBA:
         g = re.search(r"([\d,]+) \(([\d.]+)\)", r.get("g") or ""); n, v = (float(g[1].replace(",", ".")), int(g[2].replace(".", ""))) if g else (0, 0)
         r["pasa"] = not r["cerrado"] and (n >= 4.3 and v >= 50 or n >= 4.6 and v >= 30 or n >= 3.8 and v >= 1000)  # como src/data/liston.ts
@@ -103,7 +110,7 @@ async def main():
     if OPINIONES and not solo_precios: BUSCAR = ["portátil", "ambiente", "café"]
     hechos = {json.loads(l)["id"] for l in open(o.salida, encoding="utf-8")} if os.path.exists(o.salida) else set()
     cola = [x for x in json.load(open(o.lista, encoding="utf-8")) if x[0] not in hechos]
-    print(len(cola), "por leer", flush=True)
+    print(len(cola), "por leer", flush=True); veces = {}
     async with async_playwright() as pw:
         nav = await (pw.chromium.connect_over_cdp(o.cdp) if o.cdp else pw.chromium.launch(channel="msedge", headless=True, args=["--blink-settings=imagesEnabled=false"]))
         ctx = nav.contexts[0] if o.cdp else await nav.new_context(locale="es-ES", viewport={"width": 1100, "height": 900})
@@ -112,10 +119,14 @@ async def main():
             while cola:
                 n += 1
                 if n % 12 == 0: await p.close(); p = await ctx.new_page(); p.set_default_timeout(9000)  # pestaña nueva: Maps acumula memoria
-                ident, texto = cola.pop(0)
-                try: r = await leer(p, ident, texto)
+                ident, texto, *ll = cola.pop(0)
+                try: r = await leer(p, ident, texto, *ll)
                 except SystemExit as e: print(e, flush=True); cola.clear(); break
                 except Exception as e: r = {"id": ident, "error": str(e).split("\n")[0][:120]}
+                if r.get("error") or r.get("n") and not r.get("temas") and not r.get("cerrado"):  # Google no cargó a tiempo: vuelve a la cola, hasta dos veces
+                    veces[ident] = veces.get(ident, 0) + 1
+                    if veces[ident] <= 2: cola.insert(min(len(cola), 25), [ident, texto, *ll]); await p.close(); p = await ctx.new_page(); p.set_default_timeout(12000); continue
+                    r.setdefault("error", "sin opiniones")
                 open(o.salida, "a", encoding="utf-8").write(json.dumps(r, ensure_ascii=False) + "\n")
                 print(ident, r.get("g"), "precios", len(r.get("precios", [])), r.get("error", ""), flush=True)
             await p.close()
