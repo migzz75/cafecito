@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { articulos, type Articulo } from '../data/articulos';
-import type { Cafe, Ciudad, TagId } from '../data/tipos';
+import { articulos, type Articulo, type Tema } from '../data/articulos';
+import type { Cafe, Ciudad } from '../data/tipos';
 import { puntosCambiados } from '../hooks/usePuntos';
 import { backend } from '../lib/opiniones';
 import { claveVisita, useVisitas, visitar } from '../lib/visitas';
 import { Icono, type IconoId } from './Icono';
 
-const ICONO: Partial<Record<TagId, IconoId>> = { canela: 'canela', matcha: 'matcha', brunch: 'brunch', insta: 'insta', portatil: 'portatil', terraza: 'terraza' };
+const ICONO: Partial<Record<Tema, IconoId>> = { tueste: 'tueste', canela: 'canela', matcha: 'matcha', brunch: 'brunch', insta: 'insta', portatil: 'portatil', terraza: 'terraza' };
 
 interface Props {
   ciudad: Ciudad;

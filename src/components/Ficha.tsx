@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { Cafe, LatLng, TagId } from '../data/tipos';
 import { DESTACADAS, TAGS } from '../data/etiquetas';
 import { DIMENSIONES } from '../lib/opiniones';
+import { tostadorTxt } from '../data/tostadores-locales';
 import { EnElMolino } from './EnElMolino';
 import { Icono } from './Icono';
 import { Nota } from './Estrellas';
@@ -53,6 +54,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
   }, [c.id]);
   const estrellas = c.tags.filter(t => DESTACADAS[t]);
   const resto = c.tags.filter(t => !DESTACADAS[t]);
+  const tostador = tostadorTxt(c);
   const promo = promoActiva(c);
   const ahora = estadoAhora(c);
   const op = c.opinion;
@@ -85,8 +87,9 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
         <span className={`precio${c.precio ? '' : ' nose'}`}>{c.precioGente || c.precioVisto ? '~' : ''}{precioTxt(c.precio)}</span>
       </div>
 
-      {estrellas.length > 0 && (
+      {(estrellas.length > 0 || tostador) && (
         <div className="pegatinas">
+          {tostador && <span className="pegatina p-tostador"><Icono id="tueste" size={16} /> {tostador}</span>}
           {estrellas.map(t => (
             <span key={t} className={`pegatina p-${t}${tagsActivos.has(t) ? ' hit' : ''}`}>
               <Icono id={DESTACADAS[t]!} size={16} /> {ETIQUETAS_CORTAS[t] ?? TAGS[t]}
@@ -101,7 +104,6 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
           {!resumen && promo.oferta && <Recordar oferta={promo.oferta} hasta={promo.hasta} />}
         </div>
       )}
-      {c.tostador && !c.molino?.tostadores.length && (barista || !resumen) && <p className="nota-gris">{c.tostador === 'propio' ? 'Tuestan su propio café' : `Café de ${c.tostador}`}, según su web.</p>}
       {c.molino && (barista || !resumen) && <EnElMolino m={c.molino} abierto={!!barista} />}
       {resumen && c.descripcion && <p className="ficha-gancho">{c.descripcion}</p>}
       {!resumen && (
@@ -155,7 +157,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
               : onDenunciar && <button className="enlace rojo" onClick={onDenunciar}>Denunciar</button>)}
           </div>
         )}
-        <span className="fuente">{fuente}</span>
+        <span className="fuente">{fuente}{tostador && !resumen && ' · Tostador: según su web o las opiniones'}</span>
       </div>
     </article>
   );

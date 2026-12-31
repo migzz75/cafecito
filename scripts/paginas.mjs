@@ -16,7 +16,7 @@ const MINIMO = 4; // con menos sitios, la página de un tema o un barrio no apor
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true, include: [] } });
 const { CIUDADES } = await vite.ssrLoadModule('/src/data/ciudades.ts');
 const { TAGS } = await vite.ssrLoadModule('/src/data/etiquetas.ts');
-const { articulos } = await vite.ssrLoadModule('/src/data/articulos.ts');
+const { articulos, deTema } = await vite.ssrLoadModule('/src/data/articulos.ts');
 await vite.close();
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -40,6 +40,7 @@ const TEMAS = {
   canela: ['cinnamon-rolls', l => `Dónde comer cinnamon rolls en ${l}`],
   brunch: ['brunch', l => `Dónde hacer brunch en ${l}`],
   especialidad: ['cafe-de-especialidad', l => `Cafés de especialidad en ${l}`],
+  tueste: ['tuestan-su-cafe', l => `Cafeterías que tuestan su propio café en ${l}`],
   portatil: ['para-trabajar', l => `Cafeterías para trabajar con portátil en ${l}`],
   insta: ['bonitas', l => `Cafeterías bonitas en ${l}`],
   tartaqueso: ['tarta-de-queso', l => `Dónde comer tarta de queso en ${l}`],
@@ -90,12 +91,12 @@ for (const c of Object.values(CIUDADES)) {
   const rutaCafe = x => `${raiz}sitio/${x.id}/`;
   const orden = [...c.cafes].sort((a, b) => (b.google?.[1] ?? 0) - (a.google?.[1] ?? 0));
   const lista = v => `<ul class="lista">${v.map(x => `<li><h3><a href="${BASE}${rutaCafe(x)}">${esc(x.nombre)}</a></h3><p class="donde">${esc([x.direccion, x.zona].filter(Boolean).join(' · '))}</p><p>${esc(x.descripcion)}</p></li>`).join('')}</ul>`;
-  const temas = Object.entries(TEMAS).map(([id, [s, t]]) => ({ id, s, t, v: orden.filter(x => x.tags.includes(id)) })).filter(t => t.v.length >= MINIMO);
+  const temas = Object.entries(TEMAS).map(([id, [s, t]]) => ({ id, s, t, v: orden.filter(x => deTema(c, x, id)) })).filter(t => t.v.length >= MINIMO);
   const zonas = [...new Set(c.cafes.map(x => x.zona))].map(z => ({ z, s: slug(z), v: orden.filter(x => x.zona === z) }))
     .filter(z => z.v.length >= MINIMO && z.v.length < orden.length && z.z !== c.nombre).sort((a, b) => b.v.length - a.v.length);
   const enZona = z => z === 'Centro' ? `el centro de ${en(c)}` : `${z}, ${c.nombre}`;
   const chips = (tit, v) => v.length ? `<h2>${tit}</h2><ul class="chips">${v.map(([t, r]) => `<li><a href="${BASE}${r}">${esc(t)}</a></li>`).join('')}</ul>` : '';
-  const chipsTema = chips('Por lo que te apetece', temas.map(t => [`${TAGS[t.id]} (${t.v.length})`, `${raiz}${t.s}/`]));
+  const chipsTema = chips('Por lo que te apetece', temas.map(t => [`${TAGS[t.id] ?? 'Tuestan su café'} (${t.v.length})`, `${raiz}${t.s}/`]));
   const chipsZona = chips('Por zona', zonas.map(z => [`${z.z} (${z.v.length})`, `${raiz}zona/${z.s}/`]));
 
   await pagina(raiz, { titulo: `Cafeterías en ${en(c)}`, migas: inicio,

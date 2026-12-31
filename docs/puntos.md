@@ -24,4 +24,4 @@ Sustituyen al reto del mes. **Camino** de 19 retos predefinidos, de fácil a dif
 
 ## Tostador de cada local (31 dic 2026)
 
-`src/data/tostadores-locales.ts`: 98 locales de 34 zonas, leídos en la web de cada uno (de 777 webs) y revisados a mano; sale en la ficha como «según su web». Si alguien apunta uno en una cata, manda la cata. No se ponen los que rotan marcas ni los que solo aparecen en otras guías. No copiar datos de donde.cafe ni de otras guías.
+`src/data/tostadores-locales.ts`: 156 locales: 98 leídos en su propia web (de 777) y 58 que ya lo contaba su ficha, revisados a mano. Sale como etiqueta marrón en la ficha («Tuestan su café» o «Café de Nomad»), con filtro, buscador por marca, lista para ir tachando y página para buscadores donde hay suficientes. Si alguien apunta uno en una cata, manda la cata. No se ponen los que rotan marcas ni los que solo aparecen en otras guías. No copiar datos de donde.cafe ni de otras guías.
