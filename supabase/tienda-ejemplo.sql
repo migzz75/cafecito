@@ -19,5 +19,15 @@ begin
       greatest(1, round(t.peso * (case when h in (9, 10, 17, 18) then 2 else 1 end) * (case when d between 0 and 2 or d between 14 and 20 then 1.6 else 1 end) * (1 + (d * 7 + h * 3) % 5 / 5.0)))::int
     from generate_series(0, 29) d, generate_series(8, 20) h, (values ('vista', 4.0), ('ficha', 1.4), ('llegar', 0.6), ('promo', 0.8)) t(tipo, peso)
     where t.tipo <> 'promo' or d between 0 and 2 or d between 14 and 20;
+  -- La oferta en el carrusel de portada, los días que está en marcha: sin esto, «Ver resultados» sale vacío
+  insert into public.metricas (ciudad, sitio, dia, hora, tipo, distancia, n)
+    select 'ejemplo', 'cafe-luna', public.hoy() - d, h, 'carrusel', x.dist,
+      greatest(1, round(x.peso * (case when h in (9, 10, 17, 18) then 2 else 1 end) * (1 + (d * 5 + h * 3 + x.dist) % 5 / 5.0)))::int
+    from generate_series(0, 20) d, generate_series(8, 20) h, (values (0, 4.0), (1, 7.0), (2, 5.0), (3, 3.0), (4, 1.5)) x(dist, peso)
+    where d <= 2 or d >= 14;
+  -- Vistas de la ficha también sin ubicación y desde lejos
+  insert into public.metricas (ciudad, sitio, dia, hora, tipo, distancia, n)
+    select 'ejemplo', 'cafe-luna', public.hoy() - d, h, 'vista', x.dist, x.base + (d + h) % 3
+    from generate_series(0, 29) d, generate_series(8, 20) h, (values (0, 3), (4, 1)) x(dist, base);
 end $$;
 select nombre, estado, saldo from public.locales where ciudad = 'ejemplo';
