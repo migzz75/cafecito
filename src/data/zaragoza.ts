@@ -210,5 +210,12 @@ export const zaragoza: Ciudad = {
       descripcion: "Brunch saludable con mucho sin gluten y sin lactosa. Pide: un zumo natural, una crepe de tapioca o un bowl de açaí. Para desayunar sano; abre de 9:30 a 16:00 y cierra los lunes.",
       tags: ["brunch","singluten"],
     },
+    {
+      id: "pannitelli", nombre: "Pannitelli", zona: "Centro", direccion: "Cam. de las Torres, 24",
+      precio: [2], precioVisto: "junio de 2026", fuente: "web", ll: [41.6456727,-0.8762569], google: [4.4,141],
+      horario: ["7:00-23:00", "7:00-23:00", "7:00-23:00", "7:00-23:00", "7:00-23:00", "7:30-23:00", "7:30-23:00"],
+      descripcion: "Bakery moderna con una vitrina que no se acaba. Pide: una porción de tarta o los benedictinos. Para merendar tranquilo.",
+      tags: ["brunch", "bolleria", "tranquilo"],
+    },
   ],
 };

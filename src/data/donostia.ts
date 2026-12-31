@@ -13,7 +13,7 @@ export const donostia: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [43.3195,-1.9820],
   zoom: 13.8,
-  bbox: { n: 43.345, s: 43.285, w: -2.04, e: -1.93 },
+  bbox: { n: 43.345, s: 43.254, w: -2.04, e: -1.93 },
   cafes: [
     {
       id: "simona", nombre: "Simona Specialty Coffee Club", zona: "Gros", direccion: "Ramón María Lili Pasealekua, 2",
@@ -191,6 +191,13 @@ export const donostia: Ciudad = {
       precio: null, fuente: "web", ll: [43.3235297,-1.9726763], google: [4.9,524],
       descripcion: "Rinconcito acogedor de Gros, con café espectacular, tostadas hechas al momento y buen precio. Pide: una tostada con su café. Para desayunar tranqui; dog friendly y cierra los domingos.",
       tags: ["brunch","tranquilo"],
+    },
+    {
+      id: "akeita", nombre: "Akeita", zona: "Lasarte-Oria", direccion: "Andapa Kalea, 1",
+      precio: null, fuente: "web", ll: [43.2655218,-2.0198452], google: [4.9,31],
+      horario: ["", "", "8:00-13:00,16:00-19:00", "8:00-13:00,16:00-19:00", "8:00-13:00,16:00-19:00", "9:00-13:30", "9:00-13:30"],
+      descripcion: "Acogedora, atenta y con café del bueno. Pide: una tosta con bollería recién hecha. Para desayunar de especialidad en Lasarte.",
+      tags: ["especialidad", "bolleria", "tranquilo"],
     },
   ],
 };

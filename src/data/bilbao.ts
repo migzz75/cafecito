@@ -12,7 +12,7 @@ export const bilbao: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [43.2630,-2.9350],
   zoom: 13.8,
-  bbox: { n: 43.29, s: 43.235, w: -2.99, e: -2.88 },
+  bbox: { n: 43.372, s: 43.235, w: -3.028, e: -2.88 },
   cafes: [
     {
       id: "arvo", nombre: "ARVO Specialty Coffee", zona: "Abando", direccion: "Barraincúa Kalea, 9",
@@ -188,6 +188,35 @@ export const bilbao: Ciudad = {
       instagram: "cafeirunabilbao",
       descripcion: "El café histórico de Bilbao (1903), con azulejos y mosaicos que flipan. Pide: un café o su famoso pincho moruno. Para enseñarle Bilbao a quien venga; hay mucho turista y el servicio va a rachas.",
       tags: ["clasico","insta"],
+    },
+    {
+      id: "cocoa-getxo", nombre: "Cocoa", zona: "Getxo", direccion: "C. las Mercedes Kalea, 31",
+      precio: null, fuente: "web", ll: [43.3276447,-3.0123735], google: [4.5,126],
+      horario: [null, "8:30-14:00", null, null, null, "9:30-14:00", "9:30-14:00"],
+      descripcion: "Pequeña, bonita y con mucho encanto en Las Arenas. Pide: los huevos turcos o un bowl de açaí. Para el brunch tranquilo antes del paseo por la ría.",
+      tags: ["brunch", "insta", "tranquilo"],
+    },
+    {
+      id: "colors-coffee", nombre: "Colors Coffee", zona: "Getxo", direccion: "Maidagan Kalea, 35",
+      precio: null, fuente: "web", ll: [43.360366,-3.0130209], google: [4.8,165],
+      horario: [null, null, null, "9:00-13:00", null, "9:00-13:00", "9:00-13:00"],
+      descripcion: "Decoración preciosa y desayunos que no son los de siempre. Pide: una tostada de jamón o un bowl. Para empezar el sábado con otro color.",
+      tags: ["brunch", "insta", "tranquilo"],
+    },
+    {
+      id: "granadina-brunch", nombre: "La Granadina", zona: "Getxo", direccion: "Torrene Kalea, 4",
+      precio: null, fuente: "web", ll: [43.3499795,-3.0108555], google: [4.9,288],
+      instagram: "lagranadinabrunch",
+      horario: ["9:30-15:30", "9:30-15:30", null, "9:30-15:30", null, "9:30-16:00", "9:30-16:00"],
+      descripcion: "Decorada con un gusto tremendo y muy vista en Instagram. Pide: la tarta de queso, el brioche o el sándwich de pastrami. Para el brunch de Algorta; es pequeña.",
+      tags: ["brunch", "tartaqueso", "insta"],
+    },
+    {
+      id: "sooi-corner", nombre: "Sooi Corner", zona: "Abando", direccion: "Alameda de Recalde, 45",
+      precio: null, fuente: "web", ll: [43.2603603,-2.9358473], google: [5.0,74],
+      horario: ["9:00-19:00", "9:00-19:00", null, null, null, "9:00-19:00", "9:00-19:00"],
+      descripcion: "Rincón de matcha y cheesecake en Recalde. Pide: un matcha con cookie o el café vienés. Para la merienda bonita del centro.",
+      tags: ["especialidad", "matcha", "tartaqueso", "cookies", "insta"],
     },
   ],
 };

@@ -13,7 +13,7 @@ export const palma: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [39.5725,2.6480],
   zoom: 14.6,
-  bbox: { n: 39.61, s: 39.54, w: 2.60, e: 2.70 },
+  bbox: { n: 39.61, s: 39.538, w: 2.582, e: 2.7 },
   cafes: [
     {
       id: "mistral", nombre: "Mistral Coffee House", marca: "Mistral", zona: "Centro", direccion: "Plaça de Weyler, A2",

@@ -12,7 +12,7 @@ export const vitoria: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [42.8467,-2.6727],
   zoom: 13.8,
-  bbox: { n: 42.875, s: 42.825, w: -2.73, e: -2.63 },
+  bbox: { n: 42.881, s: 42.825, w: -2.73, e: -2.63 },
   cafes: [
     {
       id: "cafetaza", nombre: "Cafetaza Specialty Coffee", zona: "Salburua", direccion: "La Unión Plaza, 2",

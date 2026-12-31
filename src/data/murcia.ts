@@ -13,7 +13,7 @@ export const murcia: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [37.9870,-1.1300],
   zoom: 14.2,
-  bbox: { n: 38.04, s: 37.95, w: -1.20, e: -1.08 },
+  bbox: { n: 38.067, s: 37.95, w: -1.229, e: -1.08 },
   cafes: [
     {
       id: "black-palate", nombre: "Black Palate Coffee", zona: "Ronda Norte", direccion: "Ronda Norte, 18",
@@ -157,6 +157,13 @@ export const murcia: Ciudad = {
       precio: null, fuente: "web", ll: [37.9962747,-1.1329409], google: [4.5,608],
       descripcion: "Desayunos desde 1996 con tostadas de producto italiano. Pide: una tostada con embutido italiano o crema de pistacho. Mira el horario: cierra pronto.",
       tags: ["brunch"],
+    },
+    {
+      id: "gourmet-coffee-molina", nombre: "Gourmet Coffee", zona: "Molina de Segura", direccion: "C. Infanta Elena",
+      precio: null, fuente: "web", ll: [38.0550257,-1.213777], google: [4.3,216],
+      horario: ["9:00-14:00,16:00-21:00", null, "9:00-14:00,16:00-21:00", "9:00-14:00,16:00-21:00", null, "7:00-14:00,16:00-22:00", "9:00-14:00,16:00-22:00"],
+      descripcion: "Detrás del ayuntamiento y con carta para golosos. Pide: una crep o una tostada con un matcha. Para el desayuno de premio en Molina.",
+      tags: ["brunch", "matcha", "bolleria"],
     },
   ],
 };

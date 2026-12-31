@@ -13,7 +13,7 @@ export const granada: Ciudad = {
   actualizado: "diciembre de 2026",
   centro: [37.1765,-3.5995],
   zoom: 14,
-  bbox: { n: 37.21, s: 37.14, w: -3.65, e: -3.56 },
+  bbox: { n: 37.21, s: 37.131, w: -3.65, e: -3.56 },
   cafes: [
     {
       id: "la-finca", nombre: "La Finca Coffee", zona: "Catedral", direccion: "C. Colegio Catalino, 3",
@@ -142,6 +142,20 @@ export const granada: Ciudad = {
       precio: null, fuente: "web", ll: [37.1748124,-3.5998813], google: [4.2,4232],
       descripcion: "Churrería histórica de 1907 en la plaza de Bib-Rambla. Pide: chocolate con churros o un pionono. Para desayunar en la plaza; abre todos los días.",
       tags: ["clasico"],
+    },
+    {
+      id: "vanila-cake", nombre: "Vanila Cake", zona: "Armilla", direccion: "C. Andalucía, 14",
+      precio: null, fuente: "web", ll: [37.1427232,-3.6281435], google: [4.9,409],
+      horario: ["9:00-13:00,17:00-21:00", "9:00-13:00,17:00-21:00", "", "9:00-13:00,17:00-21:00", "9:00-13:00,17:00-21:00", "9:00-13:00,17:00-21:00", "9:00-13:00,17:00-21:00"],
+      descripcion: "Decoración muy bonita y repostería con acento venezolano. Pide: el cinnamon roll, un golfeado o el tres leches. Para la merienda golosa de Armilla.",
+      tags: ["canela", "matcha", "bolleria", "insta", "tranquilo"],
+    },
+    {
+      id: "huerto-san-anton", nombre: "El Huerto San Antón", zona: "Centro", direccion: "C. San Antón, 48-50",
+      precio: null, fuente: "web", ll: [37.1693563,-3.5995406], google: [4.8,1022],
+      horario: ["9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:00", "", ""],
+      descripcion: "Comida fresca y ambiente tranquilo en pleno centro. Pide: un mollete, un gofre o la tarta de queso. Para desayunar sano o todo lo contrario.",
+      tags: ["brunch", "vegano", "tartaqueso", "tranquilo"],
     },
   ],
 };
