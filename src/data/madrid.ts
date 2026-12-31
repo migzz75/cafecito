@@ -511,7 +511,7 @@ export const madrid: Ciudad = {
       tags: ["especialidad", "brunch", "bolleria", "singluten"],
     },
     {
-      id: "tiffany-pastry", nombre: "Tiffany Pastry", zona: "San Sebastián de los Reyes", direccion: "C. de Manuel de Falla, 28100",
+      id: "tiffany-pastry", nombre: "Tiffany Pastry", zona: "Alcobendas", direccion: "C. de Manuel de Falla",
       precio: null, fuente: "web", ll: [40.5506978,-3.6456753], google: [5.0,167],
       instagram: "tiffanypastry",
       horario: ["9:00-20:00", "", "9:00-20:00", "9:00-15:00", "", "10:00-20:00", "10:00-20:00"],
