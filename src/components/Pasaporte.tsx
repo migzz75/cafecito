@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { CIUDADES } from '../data/ciudades';
 import { METODOS, ORIGENES, PAISES, SABORES, type MiCata, type Origen } from '../data/catas';
 import { puntosCambiados } from '../hooks/usePuntos';
-import { backend } from '../lib/opiniones';
+import { backend, type Tostador } from '../lib/opiniones';
 
 /* Las siluetas pesan: se cargan solo al abrir el perfil */
 const MapaCafe = lazy(() => import('./MapaCafe'));
@@ -13,6 +13,8 @@ const fecha = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('es-ES
 export function Pasaporte() {
   const [catas, setCatas] = useState<MiCata[]>([]);
   const [aviso, setAviso] = useState('');
+  const [tostadores, setTostadores] = useState<Tostador[]>([]);
+  useEffect(() => { let vivo = true; void backend.tostadores().then(t => { if (vivo) setTostadores(t); }); return () => { vivo = false; }; }, []);
   useEffect(() => { let vivo = true; void backend.misCatas().then(c => { if (vivo) setCatas(c); }); return () => { vivo = false; }; }, []);
   const cuantos = new Map<Origen, number>();
   for (const c of catas) if (c.origen) cuantos.set(c.origen, (cuantos.get(c.origen) ?? 0) + 1);
@@ -33,7 +35,7 @@ export function Pasaporte() {
           <li key={c.id}>
             <b>{c.origen ? ORIGENES[c.origen] : c.metodo ? METODOS[c.metodo] : 'Cata'}</b>
             <small>{CIUDADES[c.ciudad]?.cafes.find(x => x.id === c.cafe)?.nombre ?? 'Sitio añadido por la gente'} · {fecha(c.dia)}</small>
-            <small>{[c.origen && c.metodo && METODOS[c.metodo], ...c.sabores.map(s => SABORES[s].toLowerCase())].filter(Boolean).join(', ')}</small>
+            <small>{[c.origen && c.metodo && METODOS[c.metodo], tostadores.find(t => t.id === c.tostador)?.nombre, ...c.sabores.map(s => SABORES[s].toLowerCase())].filter(Boolean).join(', ')}</small>
             <button className="enlace" onClick={() => void borrar(c)}>Borrar</button>
           </li>))}</ul>
       </details>}

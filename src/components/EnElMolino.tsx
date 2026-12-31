@@ -10,6 +10,7 @@ export function EnElMolino({ m, abierto }: { m: Molino; abierto: boolean }) {
   const cuerpo = (
     <>
       {m.origenes.length > 0 && <p><b>En el molino:</b> {m.origenes.map(o => `${ORIGENES[o.id]} (${hace(o.dia)})`).join(', ')}</p>}
+      {m.tostadores.length > 0 && <p><b>Tostador:</b> {m.tostadores.map(t => `${t.id === 'propio' ? 'lo tuestan ellos' : t.nombre} (${hace(t.dia)})`).join(', ')}</p>}
       {m.metodos.length > 0 && <p><b>Lo preparan:</b> {m.metodos.map(x => METODOS[x]).join(', ')}</p>}
       {m.sabores.length > 0 && <p><b>Sabe a:</b> {m.sabores.map(x => SABORES[x].toLowerCase()).join(', ')}</p>}
     </>

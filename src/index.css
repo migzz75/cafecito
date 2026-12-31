@@ -408,6 +408,7 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .rangos small { font-size: .78rem; }
 
 /* Catas: lo que hay en el molino, pasaporte y cuaderno */
+.busca-tostador { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); }
 .molino { padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); font-size: .92rem; }
 .molino p { margin: 0; }
 .molino p + p { margin-top: 3px; }

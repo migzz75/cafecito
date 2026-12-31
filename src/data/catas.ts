@@ -14,8 +14,8 @@ export type Sabor = keyof typeof SABORES;
 export const PAISES = (Object.keys(ORIGENES) as Origen[]).filter(o => o !== 'mezcla');
 
 /** Lo que la gente ha probado en una cafetería en los últimos 60 días */
-export interface Molino { origenes: { id: Origen; dia: string }[]; metodos: Metodo[]; sabores: Sabor[] }
+export interface Molino { origenes: { id: Origen; dia: string }[]; metodos: Metodo[]; sabores: Sabor[]; tostadores: { id: string; nombre: string; dia: string }[] }
 
-export interface MiCata { id: string; ciudad: string; cafe: string; dia: string; origen: Origen | null; metodo: Metodo | null; sabores: Sabor[] }
+export interface MiCata { id: string; ciudad: string; cafe: string; dia: string; origen: Origen | null; metodo: Metodo | null; sabores: Sabor[]; tostador: string | null }
 
 export const claves = <K extends string>(o: Record<K, string>) => Object.keys(o) as K[];

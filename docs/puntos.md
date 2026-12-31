@@ -16,7 +16,7 @@ Ideas del usuario, «tipo Waze». Hecho el 31 dic 2026: visitas, puntos, reto de
 
 ## Catas (31 dic 2026)
 
-Para los muy cafeteros, sin estorbar a los demás: pestaña «Cata» al valorar (origen, preparación y sabores, opciones cerradas), varios cafés por visita. En la ficha, «En el molino» abierto para el perfil Barista y plegado para el resto; caduca a los 60 días porque los cafés rotan. Filtros de origen y preparación para el Barista. En el perfil, pasaporte con mapa del mundo que se tuesta con cada café y cuaderno de catas. 15 puntos por cata, +10 si nadie había apuntado ese origen allí ese mes. Base: `supabase/catas.sql`. Más adelante: tostador y proceso.
+Para los muy cafeteros, sin estorbar a los demás: pestaña «Cata» al valorar (origen, preparación y sabores, opciones cerradas), varios cafés por visita. En la ficha, «En el molino» abierto para el perfil Barista y plegado para el resto; caduca a los 60 días porque los cafés rotan. Filtros de origen y preparación para el Barista. En el perfil, pasaporte con mapa del mundo que se tuesta con cada café y cuaderno de catas. 15 puntos por cata, +10 si nadie había apuntado ese origen allí ese mes. Base: `supabase/catas.sql`. **Tostador** (`supabase/tostadores.sql`): buscador sobre una tabla de más de cien, «Lo tuestan ellos» y proponer una marca, que no se ve hasta aprobarla en la Revisión del portal (máximo 3 al día, sin enlaces). `apuntar_cata()` y `catas_ciudad()` viven ahí. Más adelante: proceso, página por tostador y promociones suyas, marcadas como publicidad.
 
 ## Retos (31 dic 2026)
 

@@ -289,6 +289,34 @@ function Revision({ datos, recargar }: { datos: Datos; recargar: () => Promise<v
           <p>{ciudadDe(l.ciudad)} · {rango(o)}, {nAmbito(o.ambito)}{o.primera && ', en primera posición'} · {eur(o.precio)}</p>
           <label className="campo">Motivo, si la rechazas<input type="text" maxLength={200} value={motivo[o.id] ?? ''} onChange={e => setMotivo({ ...motivo, [o.id]: e.target.value })} /></label>
           <div className="botones"><button className="boton" disabled={va} onClick={() => void hacer('revisar_oferta', { p_oferta: o.id, p_si: true, p_motivo: '' })}>Aprobar</button><button className="boton claro" disabled={va || !motivo[o.id]?.trim()} onClick={() => void hacer('revisar_oferta', { p_oferta: o.id, p_si: false, p_motivo: motivo[o.id].trim() })}>Rechazar y devolver el importe</button></div></div>); })}
+      <Tostadores />
+    </>
+  );
+}
+
+/* Marcas que la gente propone en las catas. Nadie las ve hasta aprobarlas aquí */
+type Propuesto = { clave: string; nombre: string; personas: number };
+function Tostadores() {
+  const [lista, setLista] = useState<Propuesto[]>([]), [error, setError] = useState(''), [va, setVa] = useState(false);
+  const [cambios, setCambios] = useState<Record<string, { nombre?: string; lugar?: string }>>({});
+  const cargarlos = useCallback(async () => { try { setLista(await rpc<Propuesto[]>('tostadores_pendientes', {})); } catch (e) { setError(msg(e)); } }, []);
+  useEffect(() => { void cargarlos(); }, [cargarlos]);
+  const revisar = async (p: Propuesto, si: boolean) => {
+    setVa(true); setError('');
+    try { await rpc('revisar_tostador', { p_clave: p.clave, p_si: si, p_nombre: cambios[p.clave]?.nombre ?? p.nombre, p_lugar: cambios[p.clave]?.lugar ?? null }); await cargarlos(); } catch (e) { setError(msg(e)); }
+    setVa(false);
+  };
+  const poner = (k: string, c: { nombre?: string; lugar?: string }) => setCambios(v => ({ ...v, [k]: { ...v[k], ...c } }));
+  return (
+    <>
+      <div className="tit"><h2>Tostadores propuestos ({lista.length})</h2></div>{error && <p className="error" role="alert">{error}</p>}
+      {lista.length === 0 && <p className="vacio">No hay ninguno.</p>}
+      {lista.map(p => (
+        <div className="revisar" key={p.clave}><h3>{p.nombre}</h3>
+          <p>Lo {Number(p.personas) === 1 ? 'propone 1 persona' : `proponen ${p.personas} personas`} · <a href={`https://www.google.com/search?q=${encodeURIComponent(`${p.nombre} tostador café`)}`} target="_blank" rel="noreferrer">Comprobar en Google</a></p>
+          <label className="campo">Nombre<input type="text" maxLength={50} value={cambios[p.clave]?.nombre ?? p.nombre} onChange={e => poner(p.clave, { nombre: e.target.value })} /></label>
+          <label className="campo">Ciudad (opcional)<input type="text" maxLength={50} value={cambios[p.clave]?.lugar ?? ''} onChange={e => poner(p.clave, { lugar: e.target.value })} /></label>
+          <div className="botones"><button className="boton" disabled={va} onClick={() => void revisar(p, true)}>Añadir a la lista</button><button className="boton claro" disabled={va} onClick={() => void revisar(p, false)}>Descartar</button></div></div>))}
     </>
   );
 }

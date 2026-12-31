@@ -71,6 +71,10 @@ export interface Cuenta {
   foto: string | null;
 }
 
+/** `lugar`: la ciudad, para distinguirlos. El id «propio» es «Lo tuestan ellos» */
+export interface Tostador { id: string; nombre: string; lugar: string | null }
+let tostadores: Tostador[] | null = null;
+
 export interface Backend {
   /** true si se comparte con todos (Supabase); false en el modo local de pruebas */
   remoto: boolean;
@@ -117,7 +121,9 @@ export interface Backend {
   borrarVisitas(): Promise<void>;
   /* Catas (supabase/catas.sql) */
   molinos(ciudad: string): Promise<Record<string, Molino>>;
-  apuntarCata(ciudad: string, cafe: string, c: Pick<MiCata, 'origen' | 'metodo' | 'sabores'>): Promise<{ nueva: boolean; primera: boolean }>;
+  apuntarCata(ciudad: string, cafe: string, c: Pick<MiCata, 'origen' | 'metodo' | 'sabores'>, tostador: { id: string } | { propuesta: string } | null): Promise<{ nueva: boolean; primera: boolean; propuesto?: boolean }>;
+  /** La lista de supabase/tostadores.sql; vacía si no se puede leer */
+  tostadores(): Promise<Tostador[]>;
   misCatas(): Promise<MiCata[]>;
   borrarCata(id: string): Promise<void>;
 }
@@ -425,21 +431,27 @@ function backendSupabase(url: string, clave: string): Backend {
     async molinos(ciudad) {
       const { data, error } = await sb.rpc('catas_ciudad', { p_ciudad: ciudad });
       if (error) return {};
-      const filas = data as { sitio: string; origenes: Record<string, string>; metodos: string[]; sabores: string[] }[];
+      const filas = data as { sitio: string; origenes: Record<string, string>; metodos: string[]; sabores: string[]; tostadores?: Molino['tostadores'] }[];
       return Object.fromEntries(filas.map(f => [f.sitio, {
         origenes: Object.entries(f.origenes).filter(([o]) => o in ORIGENES).map(([id, dia]) => ({ id: id as Origen, dia })).sort((a, b) => b.dia.localeCompare(a.dia)),
-        metodos: f.metodos.filter((m): m is Metodo => m in METODOS), sabores: f.sabores.filter((x): x is Sabor => x in SABORES),
+        metodos: f.metodos.filter((m): m is Metodo => m in METODOS), sabores: f.sabores.filter((x): x is Sabor => x in SABORES), tostadores: f.tostadores ?? [],
       }]));
     },
-    async apuntarCata(ciudad, cafe, c) {
+    async apuntarCata(ciudad, cafe, c, t) {
       await conCuenta();
-      const { data, error } = await sb.rpc('apuntar_cata', { p_ciudad: ciudad, p_cafe: cafe, p_origen: c.origen, p_metodo: c.metodo, p_sabores: c.sabores });
+      const { data, error } = await sb.rpc('apuntar_cata', { p_ciudad: ciudad, p_cafe: cafe, p_origen: c.origen, p_metodo: c.metodo, p_sabores: c.sabores,
+        ...(t && ('id' in t ? { p_tostador: t.id } : { p_propuesta: t.propuesta })) });
       if (error) throw new Error(error.code === 'P0001' ? error.message : 'No se pudo guardar la cata. Prueba otra vez.');
-      return data as { nueva: boolean; primera: boolean };
+      return data as { nueva: boolean; primera: boolean; propuesto?: boolean };
+    },
+    async tostadores() {
+      if (tostadores) return tostadores;
+      const { data, error } = await sb.from('tostadores').select('id,nombre,lugar').order('nombre');
+      return error ? [] : (tostadores = data as Tostador[]);
     },
     async misCatas() {
-      const { data, error } = await sb.from('catas').select('id,ciudad,cafe_id,dia,origen,metodo,sabores').order('dia', { ascending: false });
-      return error ? [] : data.map(c => ({ id: c.id, ciudad: c.ciudad, cafe: c.cafe_id, dia: c.dia, origen: c.origen, metodo: c.metodo, sabores: c.sabores }) as MiCata);
+      const { data, error } = await sb.from('catas').select('*').order('dia', { ascending: false });
+      return error ? [] : data.map(c => ({ id: c.id, ciudad: c.ciudad, cafe: c.cafe_id, dia: c.dia, origen: c.origen, metodo: c.metodo, sabores: c.sabores, tostador: c.tostador ?? null }) as MiCata);
     },
     async borrarCata(id) {
       const { error } = await sb.from('catas').delete().eq('id', id);
@@ -533,6 +545,7 @@ function backendLocal(): Backend {
     async borrarVisitas() { /* en local solo están en el móvil */ },
     async molinos() { return {}; },
     async apuntarCata() { throw new Error('En el modo local de pruebas no se guardan catas.'); },
+    async tostadores() { return []; },
     async misCatas() { return []; },
     async borrarCata() { /* en local no hay catas */ },
     async guardarDispositivo() { /* en local no hay avisos */ },
