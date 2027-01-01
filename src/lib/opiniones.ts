@@ -88,7 +88,8 @@ export interface Backend {
   vueltaDeGoogle(enlace?: string): Promise<string | null>;
   salir(): Promise<void>;
   resumen(ciudad: string): Promise<Record<string, Resumen>>;
-  mia(cafeId: string): Promise<{ v: Valoracion | null; tags: TagId[] }>;
+  /** Lo que ya habías puesto. Falla si no se puede leer: dar por hecho que no hay nada haría que guardar lo pisara. `sinCuenta`: aún no se sabe */
+  mia(cafeId: string): Promise<{ v: Valoracion | null; tags: TagId[]; sinCuenta?: boolean }>;
   guardar(cafeId: string, ciudad: string, v: Valoracion, tags: TagId[]): Promise<void>;
   fotos(cafeId: string): Promise<Foto[]>;
   subirFoto(cafeId: string, ciudad: string, imagen: Blob): Promise<void>;
@@ -311,11 +312,12 @@ function backendSupabase(url: string, clave: string): Backend {
     },
     async mia(cafeId) {
       const uid = await uidActual();
-      if (!uid) return { v: null, tags: [] };
-      const [{ data }, { data: etqs }] = await Promise.all([
+      if (!uid) return { v: null, tags: [], sinCuenta: true };
+      const [{ data, error }, { data: etqs, error: e2 }] = await Promise.all([
         sb.from('valoraciones').select('*').eq('cafe_id', cafeId).maybeSingle(),
         sb.from('etiquetas_gente').select('tag').eq('cafe_id', cafeId),
       ]);
+      if (error || e2) throw new Error('No hemos podido ver si ya la habías valorado. Prueba otra vez en un momento.');
       const v = data ? { general: data.general, cafe: data.cafe, trabajar: data.trabajar, trato: data.trato, insta: data.insta,
         roll: data.roll, matcha: data.matcha, precio: data.precio === null ? null : Number(data.precio) } : null;
       return { v, tags: (etqs ?? []).map(e => e.tag).filter(esTag) };
