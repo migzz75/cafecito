@@ -118,6 +118,8 @@ export function Mapa({ ciudad, cafes, sel, onSel, yo, marcando, onMarcar, foco, 
   /* Ciudad a la que se ha cambiado desde el propio mapa: no se reencuadra, el mapa se queda donde lo has dejado */
   const desdeMapa = useRef<string | null>(null);
   const ciudadInicial = useRef(ciudad);
+  /* La última encuadrada; la primera ya se encuadra al crear el mapa */
+  const encuadrada = useRef(ciudad.id);
 
   /* Crear el mapa una vez (es un único mapa libre para todas las ciudades) */
   useEffect(() => {
@@ -198,8 +200,9 @@ export function Mapa({ ciudad, cafes, sel, onSel, yo, marcando, onMarcar, foco, 
   /* Al cambiar de ciudad desde fuera del mapa (selector, ubicación), el mapa va a esa ciudad */
   useEffect(() => {
     const m = mapa.current; if (!m) return;
+    if (encuadrada.current === ciudad.id) return;
+    encuadrada.current = ciudad.id;
     if (desdeMapa.current === ciudad.id) { desdeMapa.current = null; return; }
-    if (ciudadInicial.current.id === ciudad.id && !m.loaded()) return;
     encuadrar(m, ciudad, !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }, [ciudad]);
 
