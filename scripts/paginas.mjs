@@ -36,7 +36,7 @@ const en = c => EN[c.id] ?? c.nombre;
 
 /** Temas que la gente busca. t: título; sin él, la etiqueta no tiene página */
 const TEMAS = {
-  joyitas: ['por-descubrir', l => `Cafeterías por descubrir en ${l}`, 'Por descubrir'],
+  descubrir: ['por-descubrir', l => `Cafeterías por descubrir en ${l}`, 'Por descubrir'],
   matcha: ['matcha', l => `Dónde tomar matcha en ${l}`],
   canela: ['cinnamon-rolls', l => `Dónde comer cinnamon rolls en ${l}`],
   brunch: ['brunch', l => `Dónde hacer brunch en ${l}`],
@@ -110,7 +110,7 @@ for (const c of Object.values(CIUDADES)) {
     const a = listas.find(l => l.tema === t.id), resto = a ? t.v.filter(x => !a.cafes.includes(x)) : [];
     await pagina(`${raiz}${t.s}/`, { titulo: a?.titulo ?? t.t(en(c)), migas: deCiudad,
     desc: `${t.t(en(c))}: ${n(t.v.length, 'sitio', 'sitios')}, como ${t.v.slice(0, 3).map(x => x.nombre).join(', ')}. Qué pedir y dónde están.`,
-    cuerpo: `<p>${n(t.v.length, 'sitio', 'sitios')} de ${esc(c.nombre)} ${t.id === 'joyitas' ? 'muy bien valorados y todavía poco conocidos' : 'donde encontrarlo'}.</p>${AVISO[t.id] ? `<p class="nota">${AVISO[t.id]}</p>` : ''}${abrir('Verlos en el mapa', { ciudad: c.id, tema: t.id }, a && { ciudad: c.id, lista: t.id })}${lista(a?.cafes ?? t.v)}${resto.length ? `<h2>Más sitios</h2>${lista(resto)}` : ''}${chipsTema}` });
+    cuerpo: `<p>${n(t.v.length, 'sitio', 'sitios')} de ${esc(c.nombre)} ${t.id === 'descubrir' ? 'muy bien valorados y todavía poco conocidos' : 'donde encontrarlo'}.</p>${AVISO[t.id] ? `<p class="nota">${AVISO[t.id]}</p>` : ''}${abrir('Verlos en el mapa', { ciudad: c.id, tema: t.id }, a && { ciudad: c.id, lista: t.id })}${lista(a?.cafes ?? t.v)}${resto.length ? `<h2>Más sitios</h2>${lista(resto)}` : ''}${chipsTema}` });
   }
   for (const z of zonas) await pagina(`${raiz}zona/${z.s}/`, { titulo: `Cafeterías en ${enZona(z.z)}`, migas: deCiudad,
     desc: `${n(z.v.length, 'cafetería', 'cafeterías')} en ${enZona(z.z)}: ${z.v.slice(0, 3).map(x => x.nombre).join(', ')} y más. Qué pedir y para qué van bien.`,

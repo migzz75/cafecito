@@ -10,7 +10,7 @@ import { LISTA_ENLAZADA } from '../lib/enlace';
 import { CompartirLista } from './CompartirLista';
 import { Icono, type IconoId } from './Icono';
 
-const ICONO: Partial<Record<Tema, IconoId>> = { joyitas: 'brillo', tueste: 'tueste', canela: 'canela', matcha: 'matcha', brunch: 'brunch', insta: 'insta', portatil: 'portatil', terraza: 'terraza' };
+const ICONO: Partial<Record<Tema, IconoId>> = { descubrir: 'brillo', tueste: 'tueste', canela: 'canela', matcha: 'matcha', brunch: 'brunch', insta: 'insta', portatil: 'portatil', terraza: 'terraza' };
 
 interface Props {
   ciudad: Ciudad;
@@ -89,8 +89,8 @@ function Lista({ a, ciudad, conCuenta, estuve, onCerrar, onAbrir }: {
               aria-label={estuve(c.id) ? `${c.nombre}: ya has estado` : `Estoy en ${c.nombre}`}>{estuve(c.id) ? '✓' : buscando === c.id ? '…' : ''}</button>
             <button className="articulo-sitio" onClick={() => onAbrir(c.id)}>
               <b>{c.nombre}</b><small>{c.zona} · {c.descripcion.match(/Pide: ([^.]+)\./)?.[1] ?? c.direccion}</small>
-              {a.tema === 'joyitas' && c.google && <small className="articulo-datos">★ {c.google[0].toFixed(1).replace('.', ',')} · {c.google[1]} reseñas</small>}
-              {a.tema === 'joyitas' && precioReciente(c) && <small className="articulo-datos">Café con leche <span className="articulo-precio">~{precioTxt(c.precio)}</span>{buenPrecio(c) && <span className="articulo-chollo">Buen precio</span>}</small>}
+              {a.tema === 'descubrir' && c.google && <small className="articulo-datos">★ {c.google[0].toFixed(1).replace('.', ',')} · {c.google[1]} reseñas</small>}
+              {a.tema === 'descubrir' && precioReciente(c) && <small className="articulo-datos">Café con leche <span className="articulo-precio">~{precioTxt(c.precio)}</span>{buenPrecio(c) && <span className="articulo-chollo">Buen precio</span>}</small>}
             </button>
           </li>
         ))}
