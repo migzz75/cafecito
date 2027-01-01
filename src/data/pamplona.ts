@@ -18,7 +18,7 @@ export const pamplona: Ciudad = {
   cafes: [
     {
       id: "durse", nombre: "DURSE", zona: "II Ensanche", direccion: "Av. de la Baja Navarra, 16",
-      precio: null, fuente: "web", ll: [42.8131295,-1.6381822], google: [4.9,208],
+      precio: [2], precioVisto: "agosto de 2026", fuente: "web", ll: [42.8131295,-1.6381822], google: [4.9,208],
       instagram: "durse_pamplona",
       horario: [null, "8:00-14:00,17:00-20:00", "8:00-14:00,17:00-20:00", null, null, "8:30-14:00,17:00-20:00", "9:00-14:00"],
       descripcion: "Lo más top de Pamplona ahora mismo: especialidad y obrador propio. Pide: brunch dulce o salado con su bollería recién horneada. Para quedar con calma o sacar el portátil.",
@@ -33,14 +33,14 @@ export const pamplona: Ciudad = {
     },
     {
       id: "claro", nombre: "CLARO", zona: "Iturrama", direccion: "C. Fuente del Hierro, 21",
-      precio: null, fuente: "web", ll: [42.8075055,-1.6554303], google: [5.0,104],
+      precio: [2.5], precioVisto: "noviembre de 2026", fuente: "web", ll: [42.8075055,-1.6554303], google: [5.0,104],
       horario: [null, null, "9:00-13:30", "9:00-13:30", null, null, null],
       descripcion: "Especialidad y repostería artesana en la misma plazoleta que Kanela, con estética minimalista. Pide: algo de su repostería de temporada. Para un café tranqui y bonito.",
       tags: ["especialidad","bolleria","terraza","insta","tranquilo"],
     },
     {
       id: "cortau", nombre: "Cortau Café", zona: "Casco Antiguo", direccion: "C. Mercaderes, 14",
-      precio: null, fuente: "web", ll: [42.8186128,-1.6427817], google: [4.8,1023],
+      precio: [1.95], precioVisto: "agosto de 2026", fuente: "web", ll: [42.8186128,-1.6427817], google: [4.8,1023],
       instagram: "cortaucafe",
       horario: ["8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", null, "", "10:30-20:00"],
       descripcion: "Súper acogedor en pleno Casco, con especialidad hecha con mimo y wifi. Pide: café y una cookie. Para currar a la hora de la siesta o quedar en el centro.",
@@ -48,7 +48,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "compania", nombre: "Compañía Café", zona: "Casco Antiguo", direccion: "C. de la Compañía, 1",
-      precio: null, fuente: "web", ll: [42.8191777,-1.6418557], google: [4.7,454],
+      precio: [1.9], precioVisto: "diciembre de 2026", fuente: "web", ll: [42.8191777,-1.6418557], google: [4.7,454],
       instagram: "companiacafepamplona",
       horario: ["8:30-13:00,17:00-19:30", "8:30-13:00,17:00-19:30", "8:30-13:00,17:00-19:30", null, null, "", ""],
       descripcion: "Especialidad junto a la catedral, con chocolates, tés, kombucha y smoothies. Pide: un chocolate de especialidad con algo dulce. Para merendar o quedar con calma.",
@@ -56,7 +56,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "blum", nombre: "Blüm", zona: "Casco Antiguo", direccion: "Plaza del Castillo, 6",
-      precio: null, fuente: "web", ll: [42.817374,-1.6423556], google: [4.8,179],
+      precio: [2.2], precioVisto: "noviembre de 2026", fuente: "web", ll: [42.817374,-1.6423556], google: [4.8,179],
       instagram: "cafe_blum",
       horario: ["8:00-13:00,16:00-19:00", "8:00-13:00,16:00-19:00", "8:00-13:00,16:00-19:00", null, null, "8:00-13:00,16:00-19:00", "8:00-13:00,16:00-19:00"],
       descripcion: "Especialidad en plena plaza del Castillo con café de Nomad. Pide: un café con tostada de masa madre. Para el café bonito del centro.",
@@ -64,7 +64,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "jennys", nombre: "Jenny's Bakery & Café", zona: "II Ensanche", direccion: "C. del Monte Monjardín, 8",
-      precio: null, fuente: "web", ll: [42.8089476,-1.632426], google: [4.8,150],
+      precio: [1.95], precioVisto: "octubre de 2026", fuente: "web", ll: [42.8089476,-1.632426], google: [4.8,150],
       instagram: "jennys_pamplona",
       horario: [null, "8:00-13:30,16:30-19:30", "8:00-13:30,16:30-19:30", null, null, "9:00-13:30", null],
       descripcion: "Pastelería americana con obrador a la vista. Pide: una cookie estilo NYC, tarta casera o, si hay, cinnamon roll. Para merendar dulce y para la foto.",
@@ -80,7 +80,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "soren-iturrama", nombre: "Søren Café Iturrama", zona: "Iturrama", direccion: "C. Esquíroz, 28",
-      precio: null, fuente: "web", ll: [42.8036779,-1.6517271], google: [4.8,43],
+      precio: [1.9], precioVisto: "noviembre de 2026", fuente: "web", ll: [42.8036779,-1.6517271], google: [4.8,43],
       marca: "Søren",
       horario: ["8:30-13:30,16:00-20:00", "8:30-13:30,16:00-20:00", "8:30-13:30,16:00-20:00", "8:30-13:30,16:00-20:00", null, "9:00-13:00,16:30-20:00", "9:00-13:00"],
       descripcion: "El Søren de Iturrama: el mismo rollo nórdico y especialidad, en versión barrio. Pide: un matcha. Para un café tranqui entre semana.",
@@ -112,7 +112,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "coffing-aralar", nombre: "Coffing Aralar", zona: "II Ensanche", direccion: "C. de Aralar, 30",
-      precio: null, fuente: "web", ll: [42.8117887,-1.63362], google: [4.6,348],
+      precio: [1.95], precioVisto: "noviembre de 2025", fuente: "web", ll: [42.8117887,-1.63362], google: [4.6,348],
       instagram: "coffingpamplona",
       marca: "Coffing",
       horario: ["7:30-20:00", "7:30-20:00", "7:30-20:00", "7:30-20:00", null, "8:00-14:00", ""],
@@ -129,7 +129,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "samadhi", nombre: "Samadhi Coffee & Tea", zona: "Casco Antiguo", direccion: "C. de la Zapatería, 50",
-      precio: null, fuente: "web", ll: [42.81705,-1.644745], google: [4.6,289],
+      precio: [1.9], precioVisto: "septiembre de 2025", fuente: "web", ll: [42.81705,-1.644745], google: [4.6,289],
       instagram: "samadhi_coffee_tea_pamplona",
       horario: ["9:00-14:00", "9:00-14:00,16:30-20:00", "9:00-14:00,16:30-20:00", "9:00-14:00,16:30-20:00", "9:00-14:00,16:30-20:00", "9:00-14:00,16:00-20:30", "9:00-14:00"],
       descripcion: "Especialidad y tés en la calle Zapatería, en pleno Casco. Pide: un chai. Para una pausa tranqui entre recados.",
@@ -171,7 +171,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "xalba", nombre: "Xalba Café", zona: "II Ensanche", direccion: "C. Francisco Bergamín, 26",
-      precio: null, fuente: "web", ll: [42.8088755,-1.637434], google: [4.6,198],
+      precio: [1.9], precioVisto: "septiembre de 2025", fuente: "web", ll: [42.8088755,-1.637434], google: [4.6,198],
       instagram: "xalbacafe",
       horario: ["8:00-20:00", null, "8:00-20:00", null, null, "8:00-20:00", "8:30-14:00"],
       descripcion: "Especialidad de barrio preparada por baristas, pet friendly y con terraza. Pide: su cinnamon roll, para algunos el mejor de Pamplona. Para currar o tostadas con calma.",
@@ -179,7 +179,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "keiko", nombre: "Cafetería Keiko", zona: "Lezkairu", direccion: "C. Mutilva Alta, 22",
-      precio: null, fuente: "web", ll: [42.8040568,-1.6250584], google: [4.5,120],
+      precio: [1.9], precioVisto: "noviembre de 2026", fuente: "web", ll: [42.8040568,-1.6250584], google: [4.5,120],
       instagram: "keiko_pamplona",
       horario: [null, "8:30-13:30,17:00-20:00", "8:30-13:30,17:00-20:00", null, null, "9:00-13:30", "9:30-13:30"],
       descripcion: "Cafetería y pastelería con obrador propio y tartas por encargo. Pide: cinnamon roll de pistacho o tarta de queso. Para merendar dulce y para la foto; los lunes cierra.",
@@ -187,7 +187,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "amona-iturrama", nombre: "AMONA Iturrama", zona: "Iturrama", direccion: "C. Pedro I",
-      precio: null, fuente: "web", ll: [42.8044847,-1.6543326], google: [4.4,202],
+      precio: [2.2], precioVisto: "septiembre de 2026", fuente: "web", ll: [42.8044847,-1.6543326], google: [4.4,202],
       instagram: "amonabasqueveganfood",
       marca: "AMONA",
       horario: ["9:00-20:00", "9:00-20:00", "9:00-20:00", "9:00-20:00", "9:00-20:00", "10:00-20:00", "10:00-20:00"],
@@ -196,7 +196,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "fika", nombre: "Café Fika", zona: "Casco Antiguo", direccion: "C. del Pozo Blanco, 12",
-      precio: null, fuente: "web", ll: [42.8169672,-1.6440922], google: [4.3,1670],
+      precio: [2.1], precioVisto: "julio de 2026", fuente: "web", ll: [42.8169672,-1.6440922], google: [4.3,1670],
       instagram: "cafefika_pamplona",
       horario: ["8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "9:00-21:00", ""],
       descripcion: "Refugio de especialidad en el Casco con una vitrina de tartas que pide foto. Pide: su cinnamon roll gigante o la tarta de queso. Para la merienda con foto; ojo, el brunch ronda los 20 €.",
@@ -211,7 +211,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "kfecico", nombre: "Cafetería K'fecico", zona: "Burlada", direccion: "Calle Madrid",
-      precio: null, fuente: "web", ll: [42.8164214,-1.6169102], google: [4.3,450],
+      precio: [1.65], precioVisto: "febrero de 2026", fuente: "web", ll: [42.8164214,-1.6169102], google: [4.3,450],
       instagram: "kfecicocafeteria",
       horario: ["", "8:00-14:00,17:00-21:00", "8:00-14:00,17:00-21:00", "8:00-14:00,17:00-21:00", "8:00-14:00,17:00-21:00", "8:00-14:00,17:00-21:00", "8:00-14:00"],
       descripcion: "Brunch abundante en Ripagaina: tostas dulces y saladas, bowls y tartas variadas. Pide: una tosta y un trozo de tarta. Para el brunch largo del finde.",
@@ -219,7 +219,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "gosaria", nombre: "Gosaria", zona: "II Ensanche", direccion: "Plaza Salesianos, 8",
-      precio: null, fuente: "web", ll: [42.8145276,-1.6363488], google: [4.3,319],
+      precio: [2], precioVisto: "agosto de 2026", fuente: "web", ll: [42.8145276,-1.6363488], google: [4.3,319],
       instagram: "gosariapamplona",
       horario: ["9:00-21:00", "9:00-21:00", "9:00-21:00", null, null, "9:00-23:00", "9:00-15:00"],
       descripcion: "Especialidad y brunch todo el día en la plaza Salesianos, con talleres y pet friendly. Pide: un plato de brunch. Para quedar en grupo o el plan de finde.",
@@ -243,7 +243,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "mueca", nombre: "Mueca, all day brunch", zona: "Casco Antiguo", direccion: "C. Mayor, 40",
-      precio: null, fuente: "web", ll: [42.8176623,-1.6474444], google: [4.2,96],
+      precio: [2.2], precioVisto: "diciembre de 2026", fuente: "web", ll: [42.8176623,-1.6474444], google: [4.2,96],
       horario: ["9:00-13:30,17:00-20:00", "9:00-13:30,17:00-20:00", "9:00-13:30,17:00-20:00", null, null, "9:00-13:30,17:00-20:00", "9:00-14:00,17:00-20:00"],
       descripcion: "Brunch todo el día en la calle Mayor: bagels, focaccias, brioches y mucho vegano. Pide: un matcha o un smoothie con algo de brunch. Para quedar con amigos y la foto.",
       tags: ["brunch","especialidad","matcha","vegano","insta","bolleria"],
@@ -278,7 +278,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "coffing-lezkairu", nombre: "Coffing Lezkairu", zona: "Lezkairu", direccion: "Av. Juan Pablo II, 6",
-      precio: null, fuente: "web", ll: [42.8059574,-1.6299995], google: [4.5,115],
+      precio: [1.95], precioVisto: "octubre de 2026", fuente: "web", ll: [42.8059574,-1.6299995], google: [4.5,115],
       instagram: "coffingpamplona",
       marca: "Coffing",
       horario: ["7:30-20:00", "7:30-20:00", "7:30-20:00", "7:30-20:00", null, "8:00-20:00", "8:30-14:00"],
@@ -294,7 +294,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "panakery", nombre: "Panakery", zona: "Sarriguren", direccion: "C. Bardenas Reales, 74",
-      precio: null, fuente: "web", ll: [42.8084932,-1.5903142], google: [4.5,743],
+      precio: [1.5], precioVisto: "septiembre de 2025", fuente: "web", ll: [42.8084932,-1.5903142], google: [4.5,743],
       horario: [null, "9:00-13:30,17:00-20:30", "9:00-13:30,17:00-20:30", null, null, "9:00-14:00,17:00-20:30", "9:00-14:00,17:00-20:30"],
       descripcion: "Local grande y moderno con cookies, tartas y batidos. Pide: el tres leches o la tarta de zanahoria. Para merendar en grupo; se pide y se paga en barra.",
       tags: ["cookies", "bolleria"],
@@ -336,7 +336,7 @@ export const pamplona: Ciudad = {
     },
     {
       id: "frida-iturrama", nombre: "Frida Brunch", zona: "Iturrama", direccion: "C. de Iturrama, 45",
-      precio: null, fuente: "web", ll: [42.8076665,-1.6588676], google: [4.1,828],
+      precio: [1.8], precioVisto: "marzo de 2026", fuente: "web", ll: [42.8076665,-1.6588676], google: [4.1,828],
       marca: "Frida",
       descripcion: "Colorido, con mucha personalidad y de los brunch más conocidos de Pamplona. Pide: huevos benedict, pancakes o un bowl de açaí. Para el plan de finde con foto; no es barato y conviene reservar.",
       tags: ["especialidad","brunch","insta","matcha","singluten"],
