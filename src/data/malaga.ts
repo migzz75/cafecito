@@ -397,7 +397,7 @@ export const malaga: Ciudad = {
     },
     {
       id: "la-hacienda-malaga", nombre: "La Hacienda", zona: "Málaga", direccion: "C. Esperanto, 5",
-      precio: null, fuente: "web", ll: [36.718587,-4.4323159], google: [4.9,127],
+      precio: null, fuente: "web", ll: [36.718587,-4.4323159], google: [4.9,127], marca: "La Hacienda",
       horario: ["8:00-14:00,16:30-19:00", "8:00-14:00,16:30-19:00", null, "8:00-14:00,16:30-19:00", null, "10:00-14:00", ""],
       descripcion: "Microtostador pequeñito con mucho cariño. Pide: el capuchino y llévate un paquete de la casa. Para descubrir café de barrio.",
       tags: ["especialidad"],

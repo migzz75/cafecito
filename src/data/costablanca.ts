@@ -133,7 +133,7 @@ export const costablanca: Ciudad = {
     },
     {
       id: "dalt-vila-cafe", nombre: "Dalt Vila", zona: "La Vila Joiosa", direccion: "Carrer Colón, 13",
-      precio: null, fuente: "web", ll: [38.5070487,-0.231977], google: [4.7,131],
+      precio: null, fuente: "web", ll: [38.5070487,-0.231977], google: [4.7,131], marca: "Dalt Vila",
       horario: ["9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-20:30", "9:00-14:00", ""],
       descripcion: "Decoración natural y muy cuidada. Pide: el New York roll o el cruasán de pistacho. Para rematar el paseo por las casas de colores.",
       tags: ["bolleria", "insta"],

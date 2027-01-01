@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 export type IconoId = 'portatil' | 'insta' | 'especialidad' | 'canela' | 'terraza' | 'tieso' | 'ajustes' | 'brunch' | 'vegano' | 'matcha'
-  | 'tueste' | 'bolsa' | 'filtro' | 'buscar' | 'cerca' | 'mapa' | 'pin' | 'rayo' | 'flecha' | 'persona' | 'compartir';
+  | 'tueste' | 'bolsa' | 'filtro' | 'buscar' | 'cerca' | 'mapa' | 'pin' | 'rayo' | 'flecha' | 'persona' | 'compartir' | 'brillo';
 
 /* Iconos de trazo propios, en currentColor para que tomen el color del contexto */
 const TRAZOS: Record<IconoId, ReactNode> = {
@@ -25,6 +25,7 @@ const TRAZOS: Record<IconoId, ReactNode> = {
   rayo: <path d="m13.5 2.5-8 10h6l-.8 9 8.3-11h-6z" />,
   flecha: <path d="M4.5 12h15m-5.5-5.5 5.5 5.5-5.5 5.5" />,
   compartir: <><path d="M12 14.5v-11M8 7l4-3.5L16 7" /><path d="M7.5 11h-2v9h13v-9h-2" /></>,
+  brillo: <><path d="M11 4c.8 5 2.500 6.700 7.500 7.500-5 .8-6.700 2.500-7.500 7.500-.8-5-2.500-6.700-7.500-7.500 5-.8 6.700-2.500 7.500-7.500z" /><path d="M19 3v4M17 5h4" /></>,
   persona: <><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6" /></>,
 };
 

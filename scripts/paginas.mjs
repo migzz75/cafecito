@@ -36,11 +36,12 @@ const en = c => EN[c.id] ?? c.nombre;
 
 /** Temas que la gente busca. t: título; sin él, la etiqueta no tiene página */
 const TEMAS = {
+  joyitas: ['por-descubrir', l => `Cafeterías por descubrir en ${l}`, 'Por descubrir'],
   matcha: ['matcha', l => `Dónde tomar matcha en ${l}`],
   canela: ['cinnamon-rolls', l => `Dónde comer cinnamon rolls en ${l}`],
   brunch: ['brunch', l => `Dónde hacer brunch en ${l}`],
   especialidad: ['cafe-de-especialidad', l => `Cafés de especialidad en ${l}`],
-  tueste: ['tuestan-su-cafe', l => `Cafeterías que tuestan su propio café en ${l}`],
+  tueste: ['tuestan-su-cafe', l => `Cafeterías que tuestan su propio café en ${l}`, 'Tuestan su café'],
   portatil: ['para-trabajar', l => `Cafeterías para trabajar con portátil en ${l}`],
   insta: ['bonitas', l => `Cafeterías bonitas en ${l}`],
   tartaqueso: ['tarta-de-queso', l => `Dónde comer tarta de queso en ${l}`],
@@ -92,12 +93,12 @@ for (const c of Object.values(CIUDADES)) {
   const rutaCafe = x => `${raiz}sitio/${x.id}/`;
   const orden = [...c.cafes].sort((a, b) => (b.google?.[1] ?? 0) - (a.google?.[1] ?? 0));
   const lista = v => `<ul class="lista">${v.map(x => `<li><h3><a href="${BASE}${rutaCafe(x)}">${esc(x.nombre)}</a></h3><p class="donde">${esc([x.direccion, x.zona].filter(Boolean).join(' · '))}</p><p>${esc(x.descripcion)}</p></li>`).join('')}</ul>`;
-  const temas = Object.entries(TEMAS).map(([id, [s, t]]) => ({ id, s, t, v: orden.filter(x => deTema(c, x, id)) })).filter(t => t.v.length >= MINIMO);
+  const temas = Object.entries(TEMAS).map(([id, [s, t, chip]]) => ({ id, s, t, chip: TAGS[id] ?? chip, v: orden.filter(x => deTema(c, x, id)) })).filter(t => t.v.length >= MINIMO);
   const zonas = [...new Set(c.cafes.map(x => x.zona))].map(z => ({ z, s: slug(z), v: orden.filter(x => x.zona === z) }))
     .filter(z => z.v.length >= MINIMO && z.v.length < orden.length && z.z !== c.nombre).sort((a, b) => b.v.length - a.v.length);
   const enZona = z => z === 'Centro' ? `el centro de ${en(c)}` : `${z}, ${c.nombre}`;
   const chips = (tit, v) => v.length ? `<h2>${tit}</h2><ul class="chips">${v.map(([t, r]) => `<li><a href="${BASE}${r}">${esc(t)}</a></li>`).join('')}</ul>` : '';
-  const chipsTema = chips('Por lo que te apetece', temas.map(t => [`${TAGS[t.id] ?? 'Tuestan su café'} (${t.v.length})`, `${raiz}${t.s}/`]));
+  const chipsTema = chips('Por lo que te apetece', temas.map(t => [`${t.chip} (${t.v.length})`, `${raiz}${t.s}/`]));
   const chipsZona = chips('Por zona', zonas.map(z => [`${z.z} (${z.v.length})`, `${raiz}zona/${z.s}/`]));
 
   await pagina(raiz, { titulo: `Cafeterías en ${en(c)}`, migas: inicio,
@@ -109,7 +110,7 @@ for (const c of Object.values(CIUDADES)) {
     const a = listas.find(l => l.tema === t.id), resto = a ? t.v.filter(x => !a.cafes.includes(x)) : [];
     await pagina(`${raiz}${t.s}/`, { titulo: a?.titulo ?? t.t(en(c)), migas: deCiudad,
     desc: `${t.t(en(c))}: ${n(t.v.length, 'sitio', 'sitios')}, como ${t.v.slice(0, 3).map(x => x.nombre).join(', ')}. Qué pedir y dónde están.`,
-    cuerpo: `<p>${n(t.v.length, 'sitio', 'sitios')} de ${esc(c.nombre)} donde encontrarlo.</p>${AVISO[t.id] ? `<p class="nota">${AVISO[t.id]}</p>` : ''}${abrir('Verlos en el mapa', { ciudad: c.id, tema: t.id }, a && { ciudad: c.id, lista: t.id })}${lista(a?.cafes ?? t.v)}${resto.length ? `<h2>Más sitios</h2>${lista(resto)}` : ''}${chipsTema}` });
+    cuerpo: `<p>${n(t.v.length, 'sitio', 'sitios')} de ${esc(c.nombre)} ${t.id === 'joyitas' ? 'muy bien valorados y todavía poco conocidos' : 'donde encontrarlo'}.</p>${AVISO[t.id] ? `<p class="nota">${AVISO[t.id]}</p>` : ''}${abrir('Verlos en el mapa', { ciudad: c.id, tema: t.id }, a && { ciudad: c.id, lista: t.id })}${lista(a?.cafes ?? t.v)}${resto.length ? `<h2>Más sitios</h2>${lista(resto)}` : ''}${chipsTema}` });
   }
   for (const z of zonas) await pagina(`${raiz}zona/${z.s}/`, { titulo: `Cafeterías en ${enZona(z.z)}`, migas: deCiudad,
     desc: `${n(z.v.length, 'cafetería', 'cafeterías')} en ${enZona(z.z)}: ${z.v.slice(0, 3).map(x => x.nombre).join(', ')} y más. Qué pedir y para qué van bien.`,

@@ -15,7 +15,7 @@ export const cartagena: Ciudad = {
   cafes: [
     {
       id: "madness-cartagena", nombre: "Madness", zona: "Cartagena", direccion: "C. Floridablanca, 57",
-      precio: [3.5], precioVisto: "septiembre de 2026", fuente: "web", ll: [37.6378294,-1.002945], google: [4.8,93],
+      precio: [3.5], precioVisto: "septiembre de 2026", fuente: "web", ll: [37.6378294,-1.002945], google: [4.8,93], marca: "Madness",
       horario: ["8:30-13:00,16:30-20:00", "8:30-13:00,16:30-20:00", "8:30-13:00,16:30-20:00", "8:30-13:00,16:30-20:00", "8:30-13:00,16:30-20:00", "9:00-13:00,16:30-20:00", ""],
       descripcion: "Ambiente maravilloso y vitrina para perder la cabeza. Pide: el cinnamon roll o la tarta de pistacho. Para la merienda del barrio.",
       tags: ["especialidad", "canela", "bolleria"],

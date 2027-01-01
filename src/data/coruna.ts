@@ -140,7 +140,7 @@ export const coruna: Ciudad = {
     },
     {
       id: "the-coffee-juan-florez", nombre: "The Coffee", zona: "Juan Flórez", direccion: "Rúa Juan Flórez, 9",
-      precio: null, fuente: "web", ll: [43.3658891,-8.4083128], google: [4.6,150],
+      precio: null, fuente: "web", ll: [43.3658891,-8.4083128], google: [4.6,150], marca: "The Coffee",
       horario: ["8:30-13:00,16:00-19:00", "8:30-13:00,16:00-19:00", "8:30-13:00,16:00-19:00", "8:30-13:00,16:00-19:00", null, "9:30-13:00,16:00-19:00", ""],
       descripcion: "Local mínimo donde pides en una tablet. Pide: el ichigo matcha, con fresa y vainilla. Para un matcha distinto entre tienda y tienda.",
       tags: ["matcha", "iced", "especialidad"],

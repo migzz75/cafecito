@@ -545,6 +545,9 @@ button.reto { cursor: pointer; }
 [data-hecha] .articulo-check::before { background: var(--matcha); }
 .articulo-sitio { flex: 1; min-width: 0; display: grid; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 10px 0; cursor: pointer; }
 .articulo-sitio small { color: var(--muted); }
+.articulo-frase { margin: 0; font-weight: 700; }
+.articulo-sitio .articulo-datos { color: var(--ink); font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.articulo-chollo { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--butter); color: var(--on-butter); font-weight: 800; }
 .inicio-enlaces { display: flex; gap: 16px; margin: 0; }
 /* En explorar va pegado al mapa: sin título ni raya, para no robarle sitio */
 .promos-explorar { max-width: none; padding-top: 0; border-top: 0; }

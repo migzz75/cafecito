@@ -77,7 +77,7 @@ export const girona: Ciudad = {
     },
     {
       id: "la-maglia", nombre: "La Maglia", zona: "Barri Vell", direccion: "Pujada de Sant Domènec, 6",
-      precio: null, fuente: "web", ll: [41.9849078,2.8263024], google: [4.6,159],
+      precio: null, fuente: "web", ll: [41.9849078,2.8263024], google: [4.6,159], marca: "La Maglia",
       descripcion: "Café y boutique ciclista en una de las cuestas más bonitas de Girona. Pide: un capuchino con leche de avena o un matcha y un trozo de bizcocho. Abre todos los días.",
       tags: ["especialidad","avena","matcha","insta"],
     },

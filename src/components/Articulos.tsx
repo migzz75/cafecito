@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { abrirModal } from '../lib/modal';
-import { articulos, type Articulo, type Tema } from '../data/articulos';
+import { articulos, buenPrecio, precioReciente, type Articulo, type Tema } from '../data/articulos';
 import type { Cafe, Ciudad } from '../data/tipos';
 import { puntosCambiados } from '../hooks/usePuntos';
+import { precioTxt } from '../lib/geo';
 import { backend } from '../lib/opiniones';
 import { claveVisita, useVisitas, visitar } from '../lib/visitas';
 import { LISTA_ENLAZADA } from '../lib/enlace';
 import { CompartirLista } from './CompartirLista';
 import { Icono, type IconoId } from './Icono';
 
-const ICONO: Partial<Record<Tema, IconoId>> = { tueste: 'tueste', canela: 'canela', matcha: 'matcha', brunch: 'brunch', insta: 'insta', portatil: 'portatil', terraza: 'terraza' };
+const ICONO: Partial<Record<Tema, IconoId>> = { joyitas: 'brillo', tueste: 'tueste', canela: 'canela', matcha: 'matcha', brunch: 'brunch', insta: 'insta', portatil: 'portatil', terraza: 'terraza' };
 
 interface Props {
   ciudad: Ciudad;
@@ -77,6 +78,7 @@ function Lista({ a, ciudad, conCuenta, estuve, onCerrar, onAbrir }: {
     <dialog ref={dialogo} className="sos-dialogo articulo-dialogo" onClose={onCerrar} aria-labelledby="articulo-titulo">
       <button className="selector-cerrar" onClick={() => dialogo.current?.close()} aria-label="Cerrar">×</button>
       <h2 id="articulo-titulo">{a.titulo}</h2>
+      {a.frase && <p className="articulo-frase">{a.frase}</p>}
       <p className="nota-gris">{completa ? '¡Lista completa! Te las conoces todas.' : `Llevas ${hechas} de ${a.cafes.length}. Marca cada una cuando estés allí.`}</p>
       <progress value={hechas} max={a.cafes.length} aria-label="Cafeterías tachadas" />
       <p className="articulo-aviso" role="status">{aviso}</p>
@@ -87,6 +89,7 @@ function Lista({ a, ciudad, conCuenta, estuve, onCerrar, onAbrir }: {
               aria-label={estuve(c.id) ? `${c.nombre}: ya has estado` : `Estoy en ${c.nombre}`}>{estuve(c.id) ? '✓' : buscando === c.id ? '…' : ''}</button>
             <button className="articulo-sitio" onClick={() => onAbrir(c.id)}>
               <b>{c.nombre}</b><small>{c.zona} · {c.descripcion.match(/Pide: ([^.]+)\./)?.[1] ?? c.direccion}</small>
+              {a.tema === 'joyitas' && c.google && <small className="articulo-datos">★ {c.google[0].toFixed(1).replace('.', ',')} · {c.google[1]} reseñas{precioReciente(c) && ` · Café con leche ~${precioTxt(c.precio)}`}{buenPrecio(c) && <span className="articulo-chollo">Buen precio</span>}</small>}
             </button>
           </li>
         ))}

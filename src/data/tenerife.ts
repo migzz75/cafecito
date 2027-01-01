@@ -194,7 +194,7 @@ export const tenerife: Ciudad = {
     },
     {
       id: "odreams", nombre: "O'Dreams", zona: "La Laguna", direccion: "C. Núñez de la Peña, 12",
-      precio: null, fuente: "web", ll: [28.489838,-16.3176383], google: [4.8,121],
+      precio: null, fuente: "web", ll: [28.489838,-16.3176383], google: [4.8,121], marca: "O'Dreams",
       descripcion: "Donuts caseros del día, bubble tea y un local hecho para sacar fotos. Pide: el donut que más te llame y un chocolate caliente. Abre todos los días hasta las 21:00.",
       tags: ["insta"],
     },
