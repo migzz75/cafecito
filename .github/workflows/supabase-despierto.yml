@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: '17 6 */3 * *'
   workflow_dispatch:
+    inputs:
+      forzar:
+        description: 'Dejar la señal de vida aunque haya cambios recientes (para probarla)'
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -25,3 +30,16 @@ jobs:
           echo "Respuesta de Supabase: $codigo"
           head -c 200 respuesta.txt; echo
           test "$codigo" = 200
+
+  # Aparte y sin depender de lo anterior: si Supabase falla un día, la señal se deja igual
+  latido:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: bash scripts/latido.sh
+        env:
+          FORZAR: ${{ inputs.forzar }}
