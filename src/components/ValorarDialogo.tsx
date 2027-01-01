@@ -23,6 +23,7 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuar
   const dialogo = useRef<HTMLDialogElement>(null);
   const [pestaña, setPestaña] = useState<'notas' | 'cata' | 'fotos'>(enFotos ? 'fotos' : enCata ? 'cata' : 'notas');
   const [v, setV] = useState<Partial<Valoracion>>({});
+  const [masAbierto, setMasAbierto] = useState(false);
   const [precio, setPrecio] = useState('');
   const [tags, setTags] = useState<Set<TagId>>(new Set());
   const [fotos, setFotos] = useState<Foto[] | null>(null);
@@ -54,6 +55,18 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuar
   const toggleTag = (x: TagId) => setTags(s => { const n = new Set(s); if (n.has(x)) n.delete(x); else n.add(x); return n; });
   const precioNum = precio.trim() ? Number(precio.replace(',', '.')) : null;
   const precioMal = precioNum !== null && (Number.isNaN(precioNum) || precioNum < 0.5 || precioNum > 9.99);
+
+  /* Si ya había contado más cosas, que las vea al corregir */
+  const yaConto = tags.size > 0 || DIMENSIONES.some(d => d.opcional && v[d.id]);
+  useEffect(() => { if (yaConto) setMasAbierto(true); }, [yaConto]);
+
+  const estrellas = (ds: typeof DIMENSIONES) => ds.map(d => (
+    <div key={d.id} className="dim">
+      <span className="etiqueta" id={`dim-${d.id}-et`}>{d.pregunta}{d.opcional ? '' : ' *'}</span>
+      <Estrellas id={`dim-${d.id}`} etiqueta={d.label} opcional={d.opcional} valor={v[d.id as Dimension]}
+        onCambio={n => setV(prev => ({ ...prev, [d.id]: n }))} />
+    </div>
+  ));
 
   const enviar = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -116,25 +129,10 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuar
 
       {pestaña === 'cata' ? <Cata cafe={cafe} ciudad={ciudad} onGuardado={onGuardado} /> : pestaña === 'notas' ? (
         <form className="editor" onSubmit={enviar}>
-          {dims.map(d => (
-            <div key={d.id} className="dim">
-              <span className="etiqueta" id={`dim-${d.id}-et`}>{d.pregunta}{d.opcional ? '' : ' *'}</span>
-              <Estrellas id={`dim-${d.id}`} etiqueta={d.label} opcional={d.opcional} valor={v[d.id as Dimension]}
-                onCambio={n => setV(prev => ({ ...prev, [d.id]: n }))} />
-            </div>
-          ))}
+          {/* Con una nota y el precio ya vale: lo demás, quien quiera contarlo */}
+          {estrellas(dims.filter(d => !d.opcional))}
           <div className="dim">
-            <span className="etiqueta">¿Qué tienen? Marca lo que hayas visto</span>
-            <div className="chips">
-              {(Object.keys(TAGS) as TagId[]).map(x => (
-                <button key={x} type="button" className="chip" aria-pressed={tags.has(x) || fijas.has(x)}
-                  disabled={fijas.has(x)} title={fijas.has(x) ? 'Ya lo sabíamos' : undefined}
-                  onClick={() => toggleTag(x)}>{TAGS[x]}</button>
-              ))}
-            </div>
-          </div>
-          <div className="dim">
-            <label className="etiqueta" htmlFor="precio-pagado">¿Cuánto te costó el café con leche?</label>
+            <label className="etiqueta" htmlFor="precio-pagado">¿Cuánto te costó el café con leche?{!cafe.precio && ' Aún no lo sabe nadie'}</label>
             <div className="precio-input">
               <input id="precio-pagado" inputMode="decimal" placeholder="1,80" value={precio}
                 aria-invalid={precioMal} onChange={e => setPrecio(e.target.value)} />
@@ -142,6 +140,22 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuar
             </div>
             {precioMal && <span className="error">Entre 0,50 € y 9,99 €.</span>}
           </div>
+          <details className="valorar-mas" open={masAbierto} onToggle={e => setMasAbierto(e.currentTarget.open)}>
+            <summary>Cuéntanos más: café, trato, qué tienen…</summary>
+            <div className="editor">
+              {estrellas(dims.filter(d => d.opcional))}
+              <div className="dim">
+                <span className="etiqueta">¿Qué tienen? Marca lo que hayas visto</span>
+                <div className="chips">
+                  {(Object.keys(TAGS) as TagId[]).map(x => (
+                    <button key={x} type="button" className="chip" aria-pressed={tags.has(x) || fijas.has(x)}
+                      disabled={fijas.has(x)} title={fijas.has(x) ? 'Ya lo sabíamos' : undefined}
+                      onClick={() => toggleTag(x)}>{TAGS[x]}</button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </details>
           <p className="nota-gris">Las notas son anónimas. Puedes cambiar tu valoración cuando quieras.</p>
           <div className="sos-botones">
             <button className="boton grande" type="submit" disabled={estado.tipo === 'enviando'}>

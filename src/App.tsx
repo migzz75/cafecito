@@ -139,6 +139,13 @@ export default function App() {
       precio: deGente ? [r.precioMediano!] : c.precio, precioGente: deGente ? r.precios : undefined };
     });
   }, [ciudad, resumen, sitiosGente, molinos, ofertas]);
+  /* Para empezar: los tres mejores para tu perfil, sin los que ya conoces ni los que sabemos cerrados, si hay otros */
+  const empezar = useMemo(() => {
+    const tags = new Set(perfil ? filtrosDePerfil(perfil, ajustes).tags : []);
+    const buenos = filtrar(cafes, { ...filtrosIniciales(), tags, prefs: f.prefs }, favs, yo).lista.filter(c => c.ll);
+    const pega = (c: Cafe) => (claveVisita(ciudad.id, c.id) in visitas ? 2 : 0) + (estadoAhora(c)?.abierto === false ? 1 : 0);
+    return buenos.map((c, i) => ({ c, i, p: pega(c) })).sort((a, b) => a.p - b.p || a.i - b.i).slice(0, 3).map(x => x.c);
+  }, [cafes, perfil, ajustes, f.prefs, favs, yo, visitas, ciudad.id]);
   /* En la portada, las de «tu barrio» solo si sabemos que estás a menos de 1 km */
   const enPortada = useMemo(() => ofertas.flatMap(o => {
     const c = ciudad.cafes.find(x => x.id === o.sitio);
@@ -422,7 +429,7 @@ export default function App() {
           instalar={instalar} onAyudaIOS={() => setAyudaIOS(true)} buscando={estado === 'buscando' && !sos}
           cuenta={cuenta} onCuenta={() => setBienvenida({ modo: 'cuenta' })}
           ofertas={enPortada} onOfertaVista={c => contar('carrusel', c, andando(yo, c))}
-          onAbrir={abrirPromo} onAbrirSitio={abrirSitio} />
+          empezar={empezar} yo={yo} onAbrir={abrirPromo} onAbrirSitio={abrirSitio} />
         {dialogoPerfil && (
           <PerfilDialogo perfil={perfil} ajustes={ajustes} editar={dialogoPerfil === 'editar'}
             onElegir={elegirPerfil} onGuardarAjustes={guardarPerfil} onCerrar={() => setDialogoPerfil(null)} />
@@ -460,7 +467,7 @@ export default function App() {
 
       {avisoArriba}
 
-      <Filtros ciudad={ciudad} cafes={cafes} f={f} set={set} hayUbicacion={tienesUbicacion}
+      <Filtros ciudad={ciudad} cafes={cafes} total={lista.length} f={f} set={set} hayUbicacion={tienesUbicacion}
         perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
         onSos={pedirSos} buscando={estado === 'buscando'}
         onReset={() => set({ ...filtrosIniciales(), orden: f.orden, notaDe: f.notaDe, prefs: f.prefs })} />
@@ -491,7 +498,7 @@ export default function App() {
         <div className="lista">
           {lista.length ? tandas.visibles.map(c => (
             <Ficha key={c.id} cafe={c} ciudad={ciudad.nombre} yo={yo} tagsActivos={resaltar}
-              fav={favs.has(c.id)} onFav={() => toggle(c.id)} sel={c.id === selValido} onVerMapa={() => verEnMapa(c)}
+              fav={favs.has(c.id)} onFav={() => toggle(c.id)} sel={c.id === selValido} abierta={c.id === sel} onVerMapa={() => verEnMapa(c)}
               onValorar={fotos => (fotos ? setValorando({ cafe: c, fotos }) : conCuenta(() => setValorando({ cafe: c, fotos })))}
               barista={perfil === 'barista'} onCata={() => conCuenta(() => setValorando({ cafe: c, fotos: false, cata: true }))} onVisitar={() => void estoyAqui(c)} visitada={claveVisita(ciudad.id, c.id) in visitas} onBorrar={() => void borrarSitio(c)} onDenunciar={() => void denunciarSitio(c)} />
           )) : (

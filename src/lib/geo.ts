@@ -24,7 +24,7 @@ export function distanciaTxt(m: number): string {
 export const eur = (v: number) => v.toFixed(2).replace('.', ',') + ' €';
 
 export function precioTxt(p: number[] | null): string {
-  if (!p) return '¿€?';
+  if (!p) return 'sin precio aún';
   return p.length > 1 ? `${eur(p[0]).replace(' €', '')}–${eur(p[1])}` : eur(p[0]);
 }
 

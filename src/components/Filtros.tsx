@@ -1,18 +1,30 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { claves, ORIGENES, PREPARA, type Origen, type Prepara } from '../data/catas';
 import type { Cafe, Ciudad, TagId } from '../data/tipos';
 import { PRECIO_TIESO, TAGS } from '../data/etiquetas';
 import { PERFILES, type PerfilId } from '../data/perfiles';
-import { conOrigen, marcasDe, prepara, SIN_LIMITE, type Filtros as F } from '../lib/filtrar';
+import { conOrigen, hayPrecios, marcasDe, prepara, SIN_LIMITE, type Filtros as F } from '../lib/filtrar';
 import { eur } from '../lib/geo';
 import { Icono } from './Icono';
 import { Mascota } from './Mascota';
 import { DIMENSIONES, type Dimension } from '../lib/opiniones';
 
+/** Los filtros, por lo que se pregunta uno al elegir; primero lo que más se busca */
+const GRUPOS: { id: string; titulo: string; tags: TagId[] }[] = [
+  { id: 'plan', titulo: 'El plan', tags: ['portatil', 'insta', 'terraza', 'tranquilo', 'clasico'] },
+  { id: 'pides', titulo: 'Qué te apetece', tags: ['canela', 'matcha', 'brunch', 'tartaqueso', 'cookies', 'bolleria', 'iced'] },
+  { id: 'cafe', titulo: 'El café', tags: ['especialidad'] },
+  { id: 'comes', titulo: 'Cómo comes', tags: ['vegano', 'singluten', 'avena'] },
+];
+/** Aquí, bajo su título, sobra repetirlo */
+const CORTAS: Partial<Record<TagId, string>> = { especialidad: 'De especialidad' };
+
 interface Props {
   ciudad: Ciudad;
   /** Los sitios con lo que ha apuntado la gente: de ahí salen los orígenes que hay */
   cafes: Cafe[];
+  /** Cuántos sitios quedan con estos filtros */
+  total: number;
   f: F;
   set: (cambio: Partial<F>) => void;
   hayUbicacion: boolean;
@@ -24,12 +36,16 @@ interface Props {
   buscando: boolean;
 }
 
-export function Filtros({ ciudad, cafes, f, set, hayUbicacion, perfil, onPerfil, onEditarPerfil, onReset, onSos, buscando }: Props) {
+export function Filtros({ ciudad, cafes, total, f, set, hayUbicacion, perfil, onPerfil, onEditarPerfil, onReset, onSos, buscando }: Props) {
   const [abierto, setAbierto] = useState(false);
+  /* Cierra el panel y deja el foco en el botón que lo abre, con los resultados a la vista */
+  const boton = useRef<HTMLButtonElement>(null);
+  const ver = () => { setAbierto(false); boton.current?.focus({ preventScroll: true }); window.scrollTo(0, 0); };
   const zonas = [...new Set(ciudad.cafes.map(c => c.zona))].sort((a, b) => a.localeCompare(b, 'es'));
   const activos = f.tags.size + (f.precioMax < SIN_LIMITE ? 1 : 0) + (f.zona ? 1 : 0) + (f.origen ? 1 : 0) + (f.metodo ? 1 : 0) + (f.marca ? 1 : 0) + (f.soloFavs ? 1 : 0) + (f.tuestan ? 1 : 0) + (f.venden ? 1 : 0) + (f.deFiltro ? 1 : 0) + (f.abierto ? 1 : 0) + (f.minutosMax ? 1 : 0);
   const hayHorarios = ciudad.cafes.some(c => c.horario);
   const tieso = f.precioMax === PRECIO_TIESO;
+  const porPrecio = f.precioMax < SIN_LIMITE || hayPrecios(cafes);
 
   const toggleTag = (t: TagId) => {
     const tags = new Set(f.tags);
@@ -43,15 +59,15 @@ export function Filtros({ ciudad, cafes, f, set, hayUbicacion, perfil, onPerfil,
         <button className="boton sos-mini" onClick={onSos} disabled={buscando}>
           <Icono id="rayo" size={16} /> Cafeína YA
         </button>
-        <button className="chip con-icono" aria-pressed={tieso}
-          onClick={() => set({ precioMax: tieso ? SIN_LIMITE : PRECIO_TIESO })}>
-          <Icono id="tieso" size={16} /> Modo tieso
+        <button ref={boton} className="boton fantasma" aria-expanded={abierto} onClick={() => setAbierto(v => !v)}>
+          <Icono id="ajustes" size={16} />
+          Filtros{activos > 0 && <span className="contador">{activos}</span>}
         </button>
         {hayHorarios && <button className="chip" aria-pressed={f.abierto} onClick={() => set({ abierto: !f.abierto })}>Abierto ahora</button>}
-        <button className="boton fantasma" aria-expanded={abierto} onClick={() => setAbierto(v => !v)}>
-          <Icono id="ajustes" size={16} />
-          {abierto ? 'Cerrar filtros' : 'Más filtros'}{activos > 0 && <span className="contador">{activos}</span>}
-        </button>
+        {porPrecio && <button className="chip con-icono" aria-pressed={tieso}
+          onClick={() => set({ precioMax: tieso ? SIN_LIMITE : PRECIO_TIESO })}>
+          <Icono id="tieso" size={16} /> Modo tieso
+        </button>}
       </div>
       <div className="perfiles fila-perfiles" role="group" aria-label="Tu perfil">
         {PERFILES.map(p => (
@@ -66,23 +82,28 @@ export function Filtros({ ciudad, cafes, f, set, hayUbicacion, perfil, onPerfil,
       {abierto && (
         <div className="filtros-panel">
           {(perfil === 'barista' || f.origen || f.metodo || f.marca) && <Cafeteros cafes={cafes} f={f} set={set} ciudad={ciudad.nombre} />}
-          <PrecioSlider id="precio" valor={f.precioMax} onCambio={v => set({ precioMax: v })} />
-          <div className="chips">
-            <span className="etiqueta">Que tenga sí o sí</span>
-            {(Object.keys(TAGS) as TagId[]).map(t => (
-              <button key={t} className="chip" aria-pressed={f.tags.has(t)} onClick={() => toggleTag(t)}>{TAGS[t]}</button>
-            ))}
-            {(f.tuestan || cafes.some(c => c.tostador === 'propio')) && <button className="chip" aria-pressed={f.tuestan} onClick={() => set({ tuestan: !f.tuestan })}>Tuestan su café</button>}
-            {(f.deFiltro || cafes.some(c => c.filtro)) && <button className="chip" aria-pressed={f.deFiltro} onClick={() => set({ deFiltro: !f.deFiltro })}>V60, Chemex, AeroPress…</button>}
-            {(f.venden || cafes.some(c => c.vende)) && <button className="chip" aria-pressed={f.venden} onClick={() => set({ venden: !f.venden })}>Venden café para casa</button>}
-          </div>
+          {porPrecio && <PrecioSlider id="precio" valor={f.precioMax} onCambio={v => set({ precioMax: v })} />}
+          {GRUPOS.map(g => {
+            /* Solo lo que hay en la ciudad: ningún botón lleva a cero sitios por sí solo */
+            const tags = g.tags.filter(t => f.tags.has(t) || cafes.some(c => c.tags.includes(t)));
+            const cafe = g.id === 'cafe';
+            if (!tags.length && !cafe) return null;
+            return (
+              <div key={g.id} className="chips" role="group" aria-label={g.titulo}>
+                <span className="etiqueta" aria-hidden="true">{g.titulo}</span>
+                {tags.map(t => <button key={t} className="chip" aria-pressed={f.tags.has(t)} onClick={() => toggleTag(t)}>{CORTAS[t] ?? TAGS[t]}</button>)}
+                {cafe && (f.deFiltro || cafes.some(c => c.filtro)) && <button className="chip" aria-pressed={f.deFiltro} onClick={() => set({ deFiltro: !f.deFiltro })}>V60, Chemex, AeroPress…</button>}
+                {cafe && (f.tuestan || cafes.some(c => c.tostador === 'propio')) && <button className="chip" aria-pressed={f.tuestan} onClick={() => set({ tuestan: !f.tuestan })}>Tuestan su café</button>}
+                {cafe && (f.venden || cafes.some(c => c.vende)) && <button className="chip" aria-pressed={f.venden} onClick={() => set({ venden: !f.venden })}>Café para casa</button>}
+              </div>
+            );
+          })}
           <div className="fila">
             <select aria-label="Barrio" value={f.zona} onChange={e => set({ zona: e.target.value })}>
               <option value="">Todos los barrios</option>
               {zonas.map(z => <option key={z}>{z}</option>)}
             </select>
             <button className="chip" aria-pressed={f.soloFavs} onClick={() => set({ soloFavs: !f.soloFavs })}>Solo mis favs</button>
-            {activos > 0 && <button className="boton fantasma" onClick={onReset}>Limpiar filtros</button>}
           </div>
           {(hayUbicacion || f.orden === 'nota') && (
             <div className="fila">
@@ -99,6 +120,10 @@ export function Filtros({ ciudad, cafes, f, set, hayUbicacion, perfil, onPerfil,
               )}
             </div>
           )}
+          <div className="filtros-fin">
+            {activos > 0 && <button className="boton fantasma" onClick={onReset}>Limpiar</button>}
+            <button className="boton boton-verde" onClick={ver}>{total === 0 ? 'Ninguno con todo eso' : total === 1 ? 'Ver 1 sitio' : `Ver ${total} sitios`}</button>
+          </div>
         </div>
       )}
     </section>
@@ -143,9 +168,9 @@ function Cafeteros({ cafes, f, set, ciudad }: Pick<Props, 'cafes' | 'f' | 'set'>
 
 export function Orden({ f, set, hayUbicacion }: Pick<Props, 'f' | 'set' | 'hayUbicacion'>) {
   return (
-    <select className="orden" aria-label="Orden" value={f.orden === 'cerca' && !hayUbicacion ? 'precio' : f.orden}
+    <select className="orden" aria-label="Orden" value={f.orden === 'cerca' && !hayUbicacion ? 'parati' : f.orden}
       onChange={e => set({ orden: e.target.value as F['orden'] })}>
-      <option value="parati" disabled={!f.prefs}>Para ti{f.prefs ? '' : ' (elige perfil)'}</option>
+      <option value="parati">{f.prefs ? 'Para ti' : 'Recomendados'}</option>
       <option value="nota">Mejor valorados</option>
       <option value="cerca" disabled={!hayUbicacion}>Más cerca</option>
       <option value="precio">Precio más bajo</option>
