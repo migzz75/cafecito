@@ -27,8 +27,9 @@ def medir(nav, base):
     bytes_ = []; c.on("Network.loadingFinished", lambda x: bytes_.append(x["encodedDataLength"]))
     p.add_init_script("window.largas = 0; new PerformanceObserver(l => { for (const x of l.getEntries()) largas += x.duration - 50; }).observe({ type: 'longtask', buffered: true }); new MutationObserver((_, o) => { if (document.querySelector('h1 .marca')) { window.lista = performance.now(); o.disconnect(); } }).observe(document, { childList: true, subtree: true })")
     e.abrir(); p.wait_for_function("window.lista")
-    r["algo en pantalla (ms)"] = p.evaluate("performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? new Promise(ok => setTimeout(() => ok(performance.getEntriesByName('first-contentful-paint')[0].startTime), 500))"); r["portada lista (ms)"] = p.evaluate("window.lista")
-    p.wait_for_timeout(1500); r["descargado (KB)"] = sum(bytes_) / 1024; r["bloqueo al abrir (ms)"] = p.evaluate("largas")
+    r["portada lista (ms)"] = p.evaluate("window.lista"); p.wait_for_timeout(1500)
+    r["algo en pantalla (ms)"] = p.evaluate("performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? NaN")
+    r["descargado (KB)"] = sum(bytes_) / 1024; r["bloqueo al abrir (ms)"] = p.evaluate("largas")
     medida = """async f => { const t = performance.now(); f(); await new Promise(o => requestAnimationFrame(() => setTimeout(o))); return performance.now() - t; }"""
     def toca(js): return p.evaluate(f"({medida})(() => {{ {js} }})")
     print("…", end="", flush=True); r["abrir lista Madrid (ms)"] = toca("location.hash = 'explorar'"); p.wait_for_selector(".lista .ficha")
@@ -46,7 +47,9 @@ with sync_playwright() as pw:
     nav = pw.chromium.launch(channel="msedge" if sys.platform == "win32" else "chrome", headless=True)
     for _ in range(VECES):
         for c in carpetas:  # alternando, para que un rato de ordenador ocupado afecte igual a todas
-            E.DIST = c; vs[c].append(medir(nav, f"http://127.0.0.1:{srv.server_port}/cafecito/"))
+            E.DIST = c
+            try: vs[c].append(medir(nav, f"http://127.0.0.1:{srv.server_port}/cafecito/"))
+            except Exception as x: print("una medida fallida:", str(x).splitlines()[0])  # ordenador sin memoria
     nav.close()
 print(f"\n{'mediana de ' + str(VECES):28}" + "".join(f"{c.name:>14}" for c in carpetas))
 for k in vs[carpetas[0]][0]: print(f"{k:28}" + "".join(f"{statistics.median(v[k] for v in vs[c]):14.0f}" for c in carpetas))

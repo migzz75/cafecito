@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { abrirModal } from '../lib/modal';
 import { articulos, type Articulo, type Tema } from '../data/articulos';
 import type { Cafe, Ciudad } from '../data/tipos';
 import { puntosCambiados } from '../hooks/usePuntos';
@@ -50,7 +51,7 @@ function Lista({ a, ciudad, conCuenta, estuve, onCerrar, onAbrir }: {
   const dialogo = useRef<HTMLDialogElement>(null);
   const [aviso, setAviso] = useState('');
   const [buscando, setBuscando] = useState<string | null>(null);
-  useEffect(() => { dialogo.current?.showModal(); }, []);
+  useEffect(() => abrirModal(dialogo.current), []);
   const hechas = a.cafes.filter(c => estuve(c.id)).length;
 
   /* Lista completa: se apunta en la cuenta. Si ya estaba, el servidor no la cuenta dos veces */

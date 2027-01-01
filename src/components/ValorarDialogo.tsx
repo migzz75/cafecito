@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { abrirModal } from '../lib/modal';
 import type { Cafe, TagId } from '../data/tipos';
 import { TAGS } from '../data/etiquetas';
 import { DIMENSIONES, backend, comprimir, type Dimension, type Foto, type Valoracion } from '../lib/opiniones';
@@ -34,7 +35,7 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuar
   /** ¿Sabemos ya lo que habías puesto antes? Sin saberlo no se guarda encima */
   const leida = useRef(false);
 
-  useEffect(() => { dialogo.current?.showModal(); }, []);
+  useEffect(() => abrirModal(dialogo.current), []);
   useEffect(() => {
     let vivo = true;
     backend.mia(cafe.id).then(m => {

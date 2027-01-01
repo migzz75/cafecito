@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { abrirModal } from '../lib/modal';
 import type { Cafe, LatLng } from '../data/tipos';
 import { estadoAhora } from '../lib/horario';
 import { andando, comoLlegarUrl, distanciaTxt, precioTxt } from '../lib/geo';
@@ -20,7 +21,7 @@ interface Props {
 
 export function Sos({ estado, ciudad, onCerrar, onOtro, onVerMapa, onMarcarMapa }: Props) {
   const dialogo = useRef<HTMLDialogElement>(null);
-  useEffect(() => { dialogo.current?.showModal(); }, []);
+  useEffect(() => abrirModal(dialogo.current), []);
 
   let cuerpo;
   if (estado.tipo === 'buscando') {

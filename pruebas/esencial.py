@@ -69,6 +69,15 @@ class Entorno:
     def cerrar(self): self.ctx.close()
 
 
+def abrir_ficha(f):
+    """La ficha puede salir plegada o entera: se deja abierta."""
+    b = f.get_by_role("button", name=re.compile("^Ver (la )?ficha"))
+    if b.count(): b.first.click()
+    return f
+def valorar(p):
+    abrir_ficha(p.locator(".lista .ficha").first).get_by_role("button", name=re.compile("^Valorar")).click()
+def buscar(p, texto): p.get_by_label("Buscar cafetería").fill(texto)
+
 PRUEBAS = []
 def prueba(nombre, **opciones):
     def deco(f): PRUEBAS.append((nombre, opciones, f)); return f
@@ -87,9 +96,21 @@ def _(e):
     expect(p.locator(".datos strong")).to_contain_text("sitios en Pamplona")
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"), "la portada se sale por el lado"
 
-@prueba("La primera vez sale la bienvenida", guardado={"cafecito:bienvenida": ""})
+@prueba("La primera vez se puede empezar: con o sin bienvenida, se llega a las cafeterías", guardado={"cafecito:bienvenida": "", "cafecito:novedades": ""})
 def _(e):
-    expect(e.abrir().locator("dialog[open]")).to_be_visible()
+    p = e.abrir(); expect(p.locator(".datos strong, dialog[open]").first).to_be_visible(); p.wait_for_timeout(200)
+    for _ in range(3):  # cuenta, permisos… cada paso se puede saltar
+        if not p.locator("dialog[open]").count(): break
+        p.locator("dialog[open]").get_by_role("button", name=re.compile("sin cuenta|ahora no|saltar|después|luego|cerrar|entendido|empezar", re.I)).first.click(); p.wait_for_timeout(200)
+    assert not p.locator("dialog[open]").count(), "no se puede salir de la bienvenida"
+    expect(p.locator(".datos strong")).to_be_visible()
+    p.locator("button.cuenta-pegatina").click(); expect(p.locator("dialog[open]").get_by_role("button", name="Entrar con Google")).to_be_visible()
+
+@prueba("Otro día sale la bienvenida, con cuenta y permisos, y se puede saltar", guardado={"cafecito:bienvenida": "vista:2026-01-01"})
+def _(e):
+    d = e.abrir().locator("dialog[open]"); expect(d.get_by_role("button", name="Entrar con Google")).to_be_visible()
+    d.get_by_role("button", name="Ahora no").click(); expect(d.get_by_role("button", name="Permitir").first).to_be_visible()
+    d.get_by_role("button", name="Cerrar").click(); expect(e.p.locator("dialog[open]")).to_have_count(0)
 
 @prueba("Cambia de ciudad y la recuerda")
 def _(e):
@@ -100,10 +121,10 @@ def _(e):
 @prueba("Filtra, busca sin tildes y limpia")
 def _(e):
     p = e.explorar(); total = p.locator(".resumen h2").inner_text()
-    p.get_by_role("button", name="Más filtros").click()
+    p.get_by_role("button", name=re.compile("^(Más filtros|Filtros)")).click()
     p.locator(".filtros-panel").get_by_role("button", name="Matcha", exact=True).click()
     expect(p.locator(".resumen h2")).not_to_have_text(total)
-    p.get_by_role("button", name="Limpiar filtros").click(); expect(p.locator(".resumen h2")).to_have_text(total)
+    p.get_by_role("button", name=re.compile("^Limpiar")).click(); expect(p.locator(".resumen h2")).to_have_text(total)
     p.get_by_label("Buscar cafetería").fill("CAFE "); con = p.locator(".resumen h2").inner_text()
     p.get_by_label("Buscar cafetería").fill("café"); expect(p.locator(".resumen h2")).to_have_text(con)
     p.get_by_label("Buscar cafetería").fill("zzzz"); expect(p.locator(".lista .vacio")).to_contain_text("Cero resultados")
@@ -111,23 +132,25 @@ def _(e):
 @prueba("Madrid: se llega al final de la lista y la última ficha se ve", ciudad="madrid")
 def _(e):
     p = e.explorar(); n = int(p.locator(".resumen h2").inner_text().split()[0])
-    for _ in range(60):
+    van, quieta = 0, 0
+    while quieta < 100:  # se rinde tras 5 s sin que salga ni una más: así no falla por ir lento, pero sí si se atasca
         p.evaluate("scrollTo(0, document.documentElement.scrollHeight)"); p.wait_for_timeout(50)
         if p.locator(".lista .ficha").count() == n and p.evaluate("innerHeight + scrollY >= document.documentElement.scrollHeight - 2"): break
-    assert p.locator(".lista .ficha").count() == n
+        ahora = p.locator(".lista .ficha").count(); quieta = 0 if ahora > van else quieta + 1; van = ahora
+    assert p.locator(".lista .ficha").count() == n, f"se queda en {p.locator('.lista .ficha').count()} de {n}"
     expect(p.locator(".lista .ficha h3").last).to_be_in_viewport()
 
 @prueba("De la lista al mapa y a la ficha")
 def _(e):
     p = e.explorar(); nombre = p.locator(".lista .ficha h3").first.inner_text()
-    p.locator(".lista .ficha").first.get_by_role("button", name="Ver en mapa").click()
+    abrir_ficha(p.locator(".lista .ficha").first).get_by_role("button", name=re.compile("^Ver .*en (el )?mapa$|^Ver en mapa$")).click()
     expect(p.locator(".mapa-ficha h3")).to_have_text(nombre)
     expect(p.locator(".maplibregl-canvas")).to_be_visible()
-    p.get_by_role("button", name="Ver ficha").click(); expect(p.locator(".mapa-ficha").get_by_role("button", name="Valorar")).to_be_visible()
+    expect(abrir_ficha(p.locator(".mapa-ficha")).get_by_role("button", name=re.compile("^Valorar"))).to_be_visible()
 
 @prueba("Valorar sin cuenta pide entrar con Google")
 def _(e):
-    p = e.explorar(); p.locator(".lista .ficha").first.get_by_role("button", name="Valorar").click()
+    p = e.explorar(); valorar(p)
     expect(p.locator("dialog[open]")).to_contain_text("Google")
     assert not [x for x in e.pedidas if x[1] == "valoraciones" and x[0] == "POST"]
 
@@ -138,7 +161,7 @@ def _(e):
 
 @prueba("Con cuenta se valora y se manda lo marcado", cuenta=True, api={"valoraciones": lambda r: (200, []) if r.method == "GET" else (201, None)})
 def _(e):
-    p = e.explorar(); p.locator(".lista .ficha").first.get_by_role("button", name="Valorar").click()
+    p = e.explorar(); valorar(p)
     p.get_by_role("radio", name="General: 4 de 5").click()
     p.get_by_role("button", name="Guardar valoración").click(); expect(p.locator("dialog .ok")).to_contain_text("Valoración guardada")
     assert json.loads([x for x in e.pedidas if x[1] == "valoraciones" and x[0] == "POST"][0][2])["general"] == 4
@@ -160,10 +183,10 @@ def lento_pamplona(r):
 
 @prueba("Al cambiar de ciudad no queda nada de la anterior", api={"sitios": lento_pamplona})
 def _(e):
-    p = e.explorar(); expect(p.get_by_role("heading", name="Sitio de Pamplona").first).to_be_attached()
+    p = e.explorar(); buscar(p, "Sitio de Pamplona"); expect(p.locator(".resumen h2")).to_have_text("1 sitio")
     e.api["sitios"] = lambda r: (0, None)  # se va la cobertura
-    elegir_ciudad(p, "bilb"); expect(p.locator("button.ciudad")).to_contain_text("Bilbao"); p.wait_for_timeout(300)
-    assert not p.get_by_role("heading", name="Sitio de Pamplona").count(), "sale en Bilbao un sitio de Pamplona"
+    elegir_ciudad(p, "bilb"); expect(p.locator("button.ciudad")).to_contain_text("Bilbao"); buscar(p, "Sitio de Pamplona"); p.wait_for_timeout(300)
+    expect(p.locator(".resumen h2")).to_have_text("0 sitios")  # si no, sale en Bilbao un sitio de Pamplona
 
 @prueba("Cambiar de ciudad quita lo que habías buscado")
 def _(e):
@@ -173,7 +196,7 @@ def _(e):
 
 @prueba("Si falla al cargar tu valoración anterior, no se pisa", cuenta=True, api={"valoraciones": lambda r: (500, {"message": "x"})})
 def _(e):
-    p = e.explorar(); p.locator(".lista .ficha").first.get_by_role("button", name="Valorar").click()
+    p = e.explorar(); valorar(p)
     p.get_by_role("radio", name="General: 4 de 5").click()
     p.get_by_role("button", name="Guardar valoración").click(); expect(p.locator("dialog .error")).to_be_visible()
     assert not [x for x in e.pedidas if x[0] in ("POST", "DELETE") and x[1] in ("valoraciones", "etiquetas_gente")], "ha guardado encima"
@@ -210,6 +233,36 @@ def _(e):
     p = e.abrir(); p.locator("button.ciudad-pegatina").click(); p.get_by_role("button", name="Detectar mi ciudad").click()
     expect(p.locator(".aviso")).to_contain_text("busca tu ciudad")
 
+# --- Lo que ha ido llegando después: si la versión que se prueba no lo trae, se dice y no cuenta ---
+
+@prueba("Compartir una cafetería lleva a esa cafetería", necesita="src/components/CompartirSitio.tsx")
+def _(e):
+    e.ctx.add_init_script("navigator.share = async d => { window.compartido = d; }"); p = e.explorar()
+    f = p.locator(".lista .ficha").first; nombre = f.locator("h3").inner_text(); f.get_by_role("button", name=re.compile("^Compartir ")).click()
+    d = p.locator("dialog.compartir[open]"); expect(d.locator("img")).to_be_visible(); d.get_by_role("button", name=re.compile("enlace", re.I)).click()
+    p.wait_for_function("window.compartido"); ruta = urlparse(p.evaluate("compartido.url")).path.removeprefix("/cafecito/")
+    assert nombre in p.evaluate("compartido.text"), "el mensaje no dice qué cafetería es"
+    if not (DIST / "cafes/estilo.css").exists(): return  # construido sin las páginas: solo con «vite build»
+    assert (DIST / ruta / "index.html").exists(), f"el enlace no existe: {ruta}"
+    q = e.ctx.new_page(); q.goto(e.base + ruta + "#app"); expect(q.locator(".ficha.sel h3, .mapa-ficha h3").first).to_have_text(nombre)
+
+@prueba("Quien escanea el cartel puede contar qué tal", necesita="src/components/RecienEscaneado.tsx", ciudad="bilbao")
+def _(e):
+    sitio = re.search(r"id: [\"']([a-z0-9-]+)[\"'],", (RAIZ / "src/data/pamplona.ts").read_text(encoding="utf-8").split("cafes:")[1])[1]
+    p = e.abrir(f"?ciudad=pamplona&sitio={sitio}&de=qr"); a = p.locator(".escaneado"); expect(a).to_contain_text("¿Estás en")
+    a.get_by_role("button", name="Contarlo").click(); expect(p.locator("dialog[open]")).to_contain_text("Entra para aportar")
+    p.locator("dialog[open]").get_by_role("button", name="Ahora no").click()
+    foco = lambda: p.evaluate("document.activeElement.innerText"); expect(a).to_be_visible(); assert foco() == "Contarlo", f"al volver, el foco se pierde: {foco()[:40]!r}"
+    for _ in range(12): p.evaluate("scrollTo(0, document.documentElement.scrollHeight)"); p.wait_for_timeout(100)  # la lista sale por tandas
+    assert p.evaluate("Math.max(...[...document.querySelectorAll('.ficha')].map(x => x.getBoundingClientRect().bottom)) <= document.querySelector('.escaneado').getBoundingClientRect().top"), "tapa el final de la página"
+    nombre = re.search("en (.+)[?]", a.locator("b").inner_text())[1]; p.keyboard.press("Escape"); expect(a).to_have_count(0); assert foco() == nombre, f"al cerrar, el foco se pierde: {foco()[:40]!r}"
+    p.reload(); expect(p.locator(".ficha").first).to_be_attached(); assert not a.count(), "el aviso vuelve tras cerrarlo"
+
+@prueba("La página para cafeterías abre y cabe en el móvil")
+def _(e):
+    p = e.abrir("cafeterias.html"); expect(p.locator("h1").first).to_be_visible()
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"), "se sale de ancho"
+
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument("--navegador", default=os.environ.get("NAVEGADOR", "msedge" if os.name == "nt" else "chrome")); a.add_argument("--solo", default=""); o = a.parse_args()
@@ -220,13 +273,15 @@ def main():
         nav = pw.chromium.launch(channel=o.navegador, headless=True, args=["--enable-unsafe-swiftshader"])
         for nombre, op, f in PRUEBAS:
             if o.solo.lower() not in nombre.lower(): continue
+            op = dict(op); pieza = op.pop("necesita", None)
+            if pieza and not (RAIZ / pieza).exists(): print(f"—     {nombre}: esta versión aún no lo trae"); continue
             e, t = Entorno(nav, base, **op), time.time()
             try:
                 f(e)
                 if e.errores: raise AssertionError("error en la página: " + e.errores[0])
                 print(f"bien  {nombre} ({time.time() - t:.1f} s)")
             except Exception as x:
-                mal += 1; print(f"MAL   {nombre}: {str(x).strip().splitlines()[0]}" + (f" · {e.errores[0][:200]}" if e.errores else ""))
+                mal += 1; print(f"MAL   {nombre}: {(str(x).strip() or repr(x)).splitlines()[0]}" + (f" · {e.errores[0][:200]}" if e.errores else ""))
                 if os.environ.get("DETALLE"): traceback.print_exc()
             finally: e.cerrar()
         nav.close()

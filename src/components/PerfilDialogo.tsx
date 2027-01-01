@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { abrirModal } from '../lib/modal';
 import type { TagId } from '../data/tipos';
 import { TAGS } from '../data/etiquetas';
 import { PERFILES, type Ajustes, type PerfilId } from '../data/perfiles';
@@ -24,7 +25,7 @@ export function PerfilDialogo({ perfil, ajustes, editar, onElegir, onGuardarAjus
   const dialogo = useRef<HTMLDialogElement>(null);
   const [editando, setEditando] = useState(!!editar);
   const [a, setA] = useState<Ajustes>(ajustes);
-  useEffect(() => { dialogo.current?.showModal(); }, []);
+  useEffect(() => abrirModal(dialogo.current), []);
 
   const toggleTag = (t: TagId) =>
     setA(prev => ({ ...prev, tags: prev.tags.includes(t) ? prev.tags.filter(x => x !== t) : [...prev.tags, t] }));

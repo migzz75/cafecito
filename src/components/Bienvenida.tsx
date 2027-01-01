@@ -1,4 +1,5 @@
 import { PerfilCafetero } from './PerfilCafetero';
+import { abrirModal } from '../lib/modal';
 import { olvidarVisitas } from '../lib/visitas';
 import { useEffect, useRef, useState } from 'react';
 import { useCuenta, puedeEntrarConGoogle } from '../hooks/useCuenta';
@@ -56,7 +57,7 @@ export function Bienvenida({ modo, paso: pasoInicial = 'cuenta', onCerrar }: Pro
   const [avisos, setAvisos] = useState<Permiso>('nohay');
   const dialogo = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => { dialogo.current?.showModal(); }, []);
+  useEffect(() => abrirModal(dialogo.current), []);
   useEffect(() => {
     void estadoUbicacion().then(setUbicacion);
     if (puedeAvisar()) void Promise.all([hayEnvio(), avisosActivados()]).then(([hay, ok]) => { if (hay) setAvisos(ok ? 'si' : 'no'); });
