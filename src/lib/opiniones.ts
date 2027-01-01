@@ -6,6 +6,7 @@ import { hayGoogleNativo, tokenGoogleNativo } from './googleNativo';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config';
 import type { TagId } from '../data/tipos';
 import { TAGS } from '../data/etiquetas';
+import type { QueAviso } from './avisar';
 
 /* ---------- Qué se puntúa ---------- */
 export type Dimension = 'general' | 'cafe' | 'trabajar' | 'trato' | 'insta' | 'roll' | 'matcha';
@@ -100,6 +101,8 @@ export interface Backend {
   proponerSitio(ciudad: string, s: NuevoSitio): Promise<void>;
   borrarSitio(id: string): Promise<void>;
   denunciarSitio(id: string): Promise<void>;
+  /** «Ha cerrado», «el horario no es ese»… (supabase/propuestas/avisos-sitio.sql) */
+  avisarSitio(ciudad: string, sitio: string, que: QueAviso): Promise<void>;
   /** Guarda el token de notificaciones de este móvil (FCM) para poder avisarle */
   /** «ciudad»: de cuál quiere ofertas; null deja la que hubiera */
   guardarDispositivo(token: string, plataforma: 'android' | 'web', ciudad: string | null, claves?: { p256dh: string; auth: string }): Promise<void>;
@@ -402,6 +405,11 @@ function backendSupabase(url: string, clave: string): Backend {
       const { error } = await sb.from('denuncias_sitios').insert({ sitio_id: id });
       if (error && error.code !== '23505') throw new Error('No se pudo enviar la denuncia.');
     },
+    async avisarSitio(ciudad, sitio, que) {
+      await conCuenta();
+      const { error } = await sb.rpc('avisar_sitio', { p_ciudad: ciudad, p_sitio: sitio, p_que: que });
+      if (error) throw new Error(error.code === 'P0001' ? error.message : 'No se pudo enviar. Prueba otra vez.');
+    },
     async ofertas(ciudad) {
       const { data, error } = await sb.rpc('ofertas_activas', { p_ciudad: ciudad });
       if (error) return [];
@@ -544,6 +552,7 @@ function backendLocal(): Backend {
     async proponerSitio(ciudad, s) { const d = leer(); (d.sitios ??= []).push({ ...s, id: crypto.randomUUID(), mio: true, ciudad }); escribir(d); },
     async borrarSitio(id) { const d = leer(); d.sitios = (d.sitios ?? []).filter(s => s.id !== id); escribir(d); },
     async denunciarSitio() { /* en local no hay a quién avisar */ },
+    async avisarSitio() { /* en local no hay a quién avisar */ },
     async ofertas() { return []; },
     async misVisitas() { return null; },
     async apuntarVisitas() { return 0; },

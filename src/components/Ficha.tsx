@@ -11,6 +11,8 @@ import { DIAS, diaTxt, esFestivo, estadoAhora } from '../lib/horario';
 import { Recordar } from './AvisosOfertas';
 import { hastaTxt, promoActiva } from '../lib/promos';
 import { contar } from '../lib/metricas';
+import { AVISAR } from '../lib/avisar';
+import { AvisarCambio } from './AvisarCambio';
 
 interface Props {
   cafe: Cafe;
@@ -159,6 +161,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
               : onDenunciar && <button className="enlace rojo" onClick={onDenunciar}>Denunciar</button>)}
           </div>
         )}
+        {AVISAR && !resumen && !c.gente && <AvisarCambio sitio={c.id} />}
         <span className="fuente">{fuente}{!resumen && c.vende && ' · Venden café para casa, en el local o en su web'}{!resumen && tostador && ' · Tostador: según su web o las opiniones'}</span>
       </div>
     </article>
