@@ -25,6 +25,9 @@ dist-ssr
 
 .claude
 
+# Informe de la revisión del mes
+/revision/
+
 # APK generada
 *.apk
 
