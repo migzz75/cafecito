@@ -71,7 +71,8 @@ export default function App() {
   const [pantalla, setPantalla] = useState<Pantalla>(leerPantalla);
   const [ciudadId, setCiudadIdRaw] = useState(() => {
     if (ENLACE) return ENLACE.ciudad;
-    const g = localStorage.getItem('cafecito:ciudad');
+    let g: string | null = null;
+    try { g = localStorage.getItem('cafecito:ciudad'); } catch { /* sin almacenamiento */ }
     return g && CIUDADES[g] ? g : 'pamplona';
   });
   const ciudad = CIUDADES[ciudadId];
@@ -261,7 +262,7 @@ export default function App() {
     if (!CIUDADES[id] || id === ciudadId) return;
     ciudadElegida.current = true;
     anclaLista.current = null;
-    localStorage.setItem('cafecito:ciudad', id);
+    try { localStorage.setItem('cafecito:ciudad', id); } catch { /* sin almacenamiento */ }
     setCiudadIdRaw(id); setSel(null); setFichaMapaAbierta(null); set({ q: '', zona: '', origen: '', metodo: '', marca: '', minutosMax: 0 });
   };
   const cambiarCiudadRef = useRef(cambiarCiudad);
