@@ -17,10 +17,10 @@ const vite = await createServer({ server: { middlewareMode: true }, appType: 'cu
 const { CIUDADES } = await vite.ssrLoadModule('/src/data/ciudades.ts');
 const { TAGS } = await vite.ssrLoadModule('/src/data/etiquetas.ts');
 const { articulos, deTema } = await vite.ssrLoadModule('/src/data/articulos.ts');
+const { slug, rutaCiudad } = await vite.ssrLoadModule('/src/lib/rutas.ts');
 await vite.close();
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const slug = s => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const corta = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…';
 const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 
@@ -83,11 +83,12 @@ ${cuerpo}</main>
 
 const nombres = new Map(Object.values(CIUDADES).map(c => [c.id, slug(c.nombre)]));
 if (new Set(nombres.values()).size !== nombres.size) throw new Error('Dos ciudades con la misma dirección');
-const abrir = (texto, q) => `<p><a class="boton" href="${BASE}?${new URLSearchParams(q)}">${texto}</a></p>`;
+/* Con «#app», que es como se comparten desde la app, la página pasa sola al sitio exacto (o a la lista); quien llega de un buscador se queda leyendo */
+const abrir = (texto, q, qApp = q) => `<p><a class="boton" href="${BASE}?${new URLSearchParams({ ...q, de: 'buscador' })}">${texto}</a></p><script>if(location.hash==='#app')location.replace(${JSON.stringify(`${BASE}?${new URLSearchParams({ ...qApp, de: 'compartir' })}`)})</script>`;
 const n = (k, uno, varios) => `${k} ${k === 1 ? uno : varios}`;
 
 for (const c of Object.values(CIUDADES)) {
-  const raiz = `cafes/${nombres.get(c.id)}/`, inicio = [['Ciudades', 'cafes/']], deCiudad = [...inicio, [c.nombre, raiz]];
+  const raiz = rutaCiudad(c), inicio = [['Ciudades', 'cafes/']], deCiudad = [...inicio, [c.nombre, raiz]];
   const rutaCafe = x => `${raiz}sitio/${x.id}/`;
   const orden = [...c.cafes].sort((a, b) => (b.google?.[1] ?? 0) - (a.google?.[1] ?? 0));
   const lista = v => `<ul class="lista">${v.map(x => `<li><h3><a href="${BASE}${rutaCafe(x)}">${esc(x.nombre)}</a></h3><p class="donde">${esc([x.direccion, x.zona].filter(Boolean).join(' · '))}</p><p>${esc(x.descripcion)}</p></li>`).join('')}</ul>`;
@@ -108,7 +109,7 @@ for (const c of Object.values(CIUDADES)) {
     const a = listas.find(l => l.tema === t.id), resto = a ? t.v.filter(x => !a.cafes.includes(x)) : [];
     await pagina(`${raiz}${t.s}/`, { titulo: a?.titulo ?? t.t(en(c)), migas: deCiudad,
     desc: `${t.t(en(c))}: ${n(t.v.length, 'sitio', 'sitios')}, como ${t.v.slice(0, 3).map(x => x.nombre).join(', ')}. Qué pedir y dónde están.`,
-    cuerpo: `<p>${n(t.v.length, 'sitio', 'sitios')} de ${esc(c.nombre)} donde encontrarlo.</p>${AVISO[t.id] ? `<p class="nota">${AVISO[t.id]}</p>` : ''}${abrir('Verlos en el mapa', { ciudad: c.id, tema: t.id })}${lista(a?.cafes ?? t.v)}${resto.length ? `<h2>Más sitios</h2>${lista(resto)}` : ''}${chipsTema}` });
+    cuerpo: `<p>${n(t.v.length, 'sitio', 'sitios')} de ${esc(c.nombre)} donde encontrarlo.</p>${AVISO[t.id] ? `<p class="nota">${AVISO[t.id]}</p>` : ''}${abrir('Verlos en el mapa', { ciudad: c.id, tema: t.id }, a && { ciudad: c.id, lista: t.id })}${lista(a?.cafes ?? t.v)}${resto.length ? `<h2>Más sitios</h2>${lista(resto)}` : ''}${chipsTema}` });
   }
   for (const z of zonas) await pagina(`${raiz}zona/${z.s}/`, { titulo: `Cafeterías en ${enZona(z.z)}`, migas: deCiudad,
     desc: `${n(z.v.length, 'cafetería', 'cafeterías')} en ${enZona(z.z)}: ${z.v.slice(0, 3).map(x => x.nombre).join(', ')} y más. Qué pedir y para qué van bien.`,

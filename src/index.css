@@ -594,3 +594,22 @@ button.promo-tarjeta { cursor: pointer; }
 .horario small { color: var(--muted); }
 /* Al abrir una ficha, la de al lado no se estira */
 .lista:has(.ficha:not(.ficha-resumen)) { align-items: start; }
+
+/* Compartir: imagen para historias y enlace */
+.fav.compartir-sitio { color: var(--accion); }
+.fav.compartir-sitio svg { width: 20px; height: 20px; stroke: currentColor; }
+.compartir { width: min(440px, calc(100vw - 24px)); max-height: calc(100svh - 24px); overflow-y: auto; padding: 18px; }
+.compartir h2 { font-size: 1.45rem; line-height: 1.12; padding-right: 44px; overflow-wrap: anywhere; }
+.compartir h2 svg { vertical-align: -.12em; }
+.compartir .selector-cerrar { position: absolute; top: 12px; right: 12px; }
+.compartir-vista { display: grid; place-items: center; height: min(52svh, 480px); margin: 12px 0; }
+.compartir-vista img { width: auto; max-width: 100%; height: 100%; min-height: 0; border-radius: 14px; border: 1px solid var(--line); }
+.compartir-opciones { display: grid; gap: 10px; }
+.compartir-opciones label { display: flex; align-items: center; gap: 8px; min-height: 32px; font-weight: 600; }
+.compartir-opciones input { width: 20px; height: 20px; accent-color: var(--accion); }
+.compartir-opciones summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.compartir .sos-botones { position: sticky; bottom: -18px; margin-top: 12px; padding: 8px 0; background: var(--surface); }
+.compartir:has(.compartir-opciones) .compartir-vista { height: min(44svh, 440px); }
+.compartir .sos-botones .boton { flex: 1 1 150px; min-height: 48px; padding-inline: 10px; box-shadow: none; }
+.compartir .compartir-aviso { min-height: 1.5em; margin: 8px 0 0; font-weight: 700; }
+.compartir-mapa { justify-self: start; min-height: 44px; }

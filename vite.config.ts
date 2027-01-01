@@ -42,7 +42,7 @@ export default defineConfig(({ mode }) => ({
         globIgnores: ['cafeterias.html', 'assets/cafeterias*', 'compartir.png', 'cafes/**'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         // La política de privacidad es una página aparte: que no la sustituya la app
-        navigateFallbackDenylist: [/privacidad\.html/, /cafeterias\.html/, /\/cafes\//, /sitemap\.xml/],
+        navigateFallbackDenylist: [/privacidad\.html/, /cafeterias\.html/, /\/cafes\//, /\/c\//, /sitemap\.xml/],
         runtimeCaching: [
           {
             // Teselas y estilos del mapa: se guardan para que vaya rápido y aguante sin cobertura

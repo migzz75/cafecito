@@ -222,8 +222,12 @@ def _(e):
 def _(e):
     e.estilo = {"version": 8, "sources": {"r": {"type": "raster", "tiles": ["https://tiles.openfreemap.org/cuelga/{z}/{x}/{y}.png"], "tileSize": 256}}, "layers": [{"id": "r", "type": "raster", "source": "r"}]}
     p = e.explorar(); p.get_by_role("button", name="Mapa", exact=True).click(); expect(p.locator(".pin:visible").first).to_be_in_viewport()
-    elegir_ciudad(p, "bilb"); p.wait_for_timeout(600); elegir_ciudad(p, "pampl"); p.wait_for_timeout(1800)
-    assert p.evaluate("""() => { const c = document.querySelector('.maplibregl-canvas').getBoundingClientRect(); return [...document.querySelectorAll('.pin')].filter(x => { const r = x.getBoundingClientRect(); return r.width && r.x > c.x && r.right < c.right && r.y > c.y && r.bottom < c.bottom; }).length > 2; }"""), "el mapa se ha quedado en la otra ciudad"
+    elegir_ciudad(p, "bilb"); p.wait_for_timeout(600); elegir_ciudad(p, "pampl")
+    bien = """() => { const c = document.querySelector('.maplibregl-canvas').getBoundingClientRect(); return [...document.querySelectorAll('.pin')].filter(x => { const r = x.getBoundingClientRect(); return r.width && r.x > c.x && r.right < c.right && r.y > c.y && r.bottom < c.bottom; }).length > 2; }"""
+    for _ in range(40):  # hasta 10 s en un ordenador ocupado; en cuanto vuelve, sale
+        p.wait_for_timeout(250)
+        if p.evaluate(bien): break
+    assert p.evaluate(bien), "el mapa se ha quedado en la otra ciudad"
 
 @prueba("Abre con el almacenamiento bloqueado", bloqueado=True)
 def _(e): expect(e.abrir().locator(".datos strong")).to_contain_text("sitios en")
@@ -242,9 +246,10 @@ def _(e):
     d = p.locator("dialog.compartir[open]"); expect(d.locator("img")).to_be_visible(); d.get_by_role("button", name=re.compile("enlace", re.I)).click()
     p.wait_for_function("window.compartido"); ruta = urlparse(p.evaluate("compartido.url")).path.removeprefix("/cafecito/")
     assert nombre in p.evaluate("compartido.text"), "el mensaje no dice qué cafetería es"
-    if not (DIST / "cafes/estilo.css").exists(): return  # construido sin las páginas: solo con «vite build»
+    if not (DIST / "c").exists(): return  # construido sin las tarjetas: solo con «vite build»
     assert (DIST / ruta / "index.html").exists(), f"el enlace no existe: {ruta}"
-    q = e.ctx.new_page(); q.goto(e.base + ruta + "#app"); expect(q.locator(".ficha.sel h3, .mapa-ficha h3").first).to_have_text(nombre)
+    html = (DIST / ruta / "index.html").read_text(encoding="utf-8"); assert ruta + "tarjeta.jpg" in html and (DIST / ruta / "tarjeta.jpg").stat().st_size < 300_000, "la tarjeta de WhatsApp falta o pesa demasiado"
+    q = e.ctx.new_page(); q.goto(e.base + ruta); expect(q.locator(".ficha.sel h3, .mapa-ficha h3").first).to_have_text(nombre)
 
 @prueba("Quien escanea el cartel puede contar qué tal", necesita="src/components/RecienEscaneado.tsx", ciudad="bilbao")
 def _(e):

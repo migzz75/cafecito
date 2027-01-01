@@ -5,6 +5,8 @@ import type { Cafe, Ciudad } from '../data/tipos';
 import { puntosCambiados } from '../hooks/usePuntos';
 import { backend } from '../lib/opiniones';
 import { claveVisita, useVisitas, visitar } from '../lib/visitas';
+import { LISTA_ENLAZADA } from '../lib/enlace';
+import { CompartirLista } from './CompartirLista';
 import { Icono, type IconoId } from './Icono';
 
 const ICONO: Partial<Record<Tema, IconoId>> = { tueste: 'tueste', canela: 'canela', matcha: 'matcha', brunch: 'brunch', insta: 'insta', portatil: 'portatil', terraza: 'terraza' };
@@ -19,7 +21,7 @@ interface Props {
 /** Listas para ir tachando y, al tocar una, sus cafeterías */
 export function Articulos({ ciudad, conCuenta, onAbrir }: Props) {
   const lista = articulos(ciudad);
-  const [abierto, setAbierto] = useState<Articulo | null>(null);
+  const [abierto, setAbierto] = useState<Articulo | null>(() => lista.find(a => `${ciudad.id}/${a.tema}` === LISTA_ENLAZADA.cual) ?? null);
   const visitas = useVisitas();
   const estuve = (id: string) => claveVisita(ciudad.id, id) in visitas;
   const hechas = (a: Articulo) => a.cafes.filter(c => estuve(c.id)).length;
@@ -38,7 +40,7 @@ export function Articulos({ ciudad, conCuenta, onAbrir }: Props) {
           </li>
         ))}
       </ul>
-      {abierto && <Lista a={abierto} ciudad={ciudad} conCuenta={conCuenta} estuve={estuve} onCerrar={() => setAbierto(null)}
+      {abierto && <Lista a={abierto} ciudad={ciudad} conCuenta={conCuenta} estuve={estuve} onCerrar={() => { LISTA_ENLAZADA.cual = ''; setAbierto(null); }}
         onAbrir={id => { setAbierto(null); onAbrir(id); }} />}
     </section>
   );
@@ -89,6 +91,7 @@ function Lista({ a, ciudad, conCuenta, estuve, onCerrar, onAbrir }: {
           </li>
         ))}
       </ol>
+      <CompartirLista a={a} ciudad={ciudad} hechas={a.cafes.filter(c => estuve(c.id)).map(c => c.id)} />
     </dialog>
   );
 }
