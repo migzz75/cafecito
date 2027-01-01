@@ -22,7 +22,7 @@ export const costadelaluz: Ciudad = {
     },
     {
       id: "singular-canos", nombre: "The Singular Coffee", zona: "Los Caños de Meca", direccion: "Av. Trafalgar, 80",
-      precio: null, fuente: "web", ll: [36.1858731,-6.0112099], google: [4.4,877],
+      precio: [2.6], precioVisto: "diciembre de 2025", fuente: "web", ll: [36.1858731,-6.0112099], google: [4.4,877],
       horario: ["9:00-14:00", "", "9:00-14:00", "9:00-14:00", "10:00-14:00", "9:00-13:30,16:00-19:30", "9:00-13:30,16:00-19:30"],
       descripcion: "Desayunos brutales a un paso de Trafalgar. Pide: el cinnamon roll o una tosta campera. Para arrancar el día de playa.",
       tags: ["especialidad", "canela", "brunch"],

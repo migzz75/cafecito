@@ -351,7 +351,7 @@ export const sevilla: Ciudad = {
     },
     {
       id: "billy-sevilla", nombre: "Billy Brunch Terrace", zona: "Centro", direccion: "Av. de Menéndez Pelayo, 28",
-      precio: null, fuente: "web", ll: [37.3845263,-5.986347], google: [4.9,3033],
+      precio: [2.1], precioVisto: "octubre de 2026", fuente: "web", ll: [37.3845263,-5.986347], google: [4.9,3033],
       marca: "Billy Brunch",
       horario: ["9:30-17:00", "9:30-17:00", "9:30-17:00", "9:30-17:00", null, "9:30-17:00", "9:30-17:00"],
       descripcion: "Terraza y atención exquisita. Pide: la shakshuka, los pancakes o los benedictinos. Para desayunar al sol junto a los Jardines.",
@@ -431,7 +431,7 @@ export const sevilla: Ciudad = {
     },
     {
       id: "billy-pedro-toro", nombre: "Billy Brunch", zona: "Centro", direccion: "C. Pedro del Toro, 12",
-      precio: null, fuente: "web", ll: [37.391857,-6.000568], google: [4.8,4041],
+      precio: [2.1], precioVisto: "octubre de 2026", fuente: "web", ll: [37.391857,-6.000568], google: [4.8,4041],
       marca: "Billy Brunch",
       horario: ["9:30-17:00", "9:30-17:00", "9:30-17:00", "9:30-17:00", null, "9:30-17:00", "9:30-17:00"],
       descripcion: "Personal increíble y pegatinas de regalo. Pide: los benedictinos, la shakshuka o el açaí; hay vegano. Para una mañana maravillosa.",

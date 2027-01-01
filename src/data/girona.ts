@@ -115,7 +115,7 @@ export const girona: Ciudad = {
     },
     {
       id: "shots-girona", nombre: "Shots", zona: "Eixample", direccion: "Carrer Bisbe Lorenzana, 47",
-      precio: null, fuente: "web", ll: [41.9787176,2.8188447], google: [4.6,618],
+      precio: [2], precioVisto: "diciembre de 2026", fuente: "web", ll: [41.9787176,2.8188447], google: [4.6,618],
       horario: [null, "8:00-17:00", null, "8:00-17:00", null, "8:00-14:00", null],
       descripcion: "Bonito, limpio y cerca de la estación. Pide: una crep, un açaí o una tostada con matcha. Para un brunch antes del tren.",
       tags: ["brunch", "matcha", "vegano", "insta"],

@@ -145,7 +145,7 @@ export const granada: Ciudad = {
     },
     {
       id: "vanila-cake", nombre: "Vanila Cake", zona: "Armilla", direccion: "C. Andalucía, 14",
-      precio: null, fuente: "web", ll: [37.1427232,-3.6281435], google: [4.9,409],
+      precio: [1.6], precioVisto: "enero de 2027", fuente: "web", ll: [37.1427232,-3.6281435], google: [4.9,409],
       horario: ["9:00-13:00,17:00-21:00", "9:00-13:00,17:00-21:00", "", "9:00-13:00,17:00-21:00", "9:00-13:00,17:00-21:00", "9:00-13:00,17:00-21:00", "9:00-13:00,17:00-21:00"],
       descripcion: "Decoración muy bonita y repostería con acento venezolano. Pide: el cinnamon roll, un golfeado o el tres leches. Para la merienda golosa de Armilla.",
       tags: ["canela", "matcha", "bolleria", "insta", "tranquilo"],

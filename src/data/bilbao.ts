@@ -37,7 +37,7 @@ export const bilbao: Ciudad = {
     },
     {
       id: "originale", nombre: "Café Originale", zona: "Abando", direccion: "Ercilla Kalea, 19",
-      precio: null, fuente: "web", ll: [43.2633259,-2.9336322], google: [4.6,1360],
+      precio: [2.9], precioVisto: "diciembre de 2026", fuente: "web", ll: [43.2633259,-2.9336322], google: [4.6,1360],
       descripcion: "Especialidad en Ercilla con mesas al fondo para currar. Pide: huevos revueltos, un bikini o su bizcocho, con matcha o flat white. Para trabajar o desayunar; los cafés son pequeños para lo que cuestan.",
       tags: ["especialidad","portatil","matcha","brunch","cookies"],
     },

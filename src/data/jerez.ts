@@ -50,7 +50,7 @@ export const jerez: Ciudad = {
     },
     {
       id: "menta-jerez", nombre: "Menta", zona: "Jerez", direccion: "C. de Guatemala, 2",
-      precio: null, fuente: "web", ll: [36.7063626,-6.1237222], google: [4.7,2379],
+      precio: [1.8], precioVisto: "julio de 2026", fuente: "web", ll: [36.7063626,-6.1237222], google: [4.7,2379],
       horario: ["8:00-20:00", "8:00-20:00", "8:00-20:00", null, null, "8:30-20:30", "8:30-20:00"],
       descripcion: "Saludable, rápido y con ambiente muy acogedor. Pide: una crep, un gofre o el poke. Para comer sano sin renunciar al dulce.",
       tags: ["brunch", "vegano"],

@@ -216,7 +216,7 @@ export const malaga: Ciudad = {
     },
     {
       id: "todos-santos", nombre: "Todos Santos", zona: "Rincón de la Victoria", direccion: "C. Victoria, 4",
-      precio: null, fuente: "web", ll: [36.7152149,-4.2897508], google: [4.9,126],
+      precio: [3.5], precioVisto: "febrero de 2026", fuente: "web", ll: [36.7152149,-4.2897508], google: [4.9,126],
       horario: ["10:00-15:00", "10:00-15:00", "10:00-15:00", "10:00-15:00", "10:00-15:00", "10:00-15:00", "10:00-15:00"],
       descripcion: "Café de especialidad junto al paseo, con vistas al mar. Pide: un matcha, un açaí o una tostada. Para desayunar mirando las olas.",
       tags: ["especialidad", "matcha", "terraza", "insta"],

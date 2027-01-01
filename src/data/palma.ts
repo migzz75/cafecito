@@ -83,7 +83,7 @@ export const palma: Ciudad = {
     },
     {
       id: "menut", nombre: "Menut Cafè", zona: "Centro", direccion: "Pg. de Mallorca, 14",
-      precio: null, fuente: "web", ll: [39.5727266,2.6424533], google: [4.5,264],
+      precio: [3.2], precioVisto: "marzo de 2026", fuente: "web", ll: [39.5727266,2.6424533], google: [4.5,264],
       descripcion: "Especialidad y brunch de día; por la noche, hamburguesas y vino. Pide: un matcha, un latte o un smoothie. Cierra los domingos.",
       tags: ["especialidad","matcha"],
     },
@@ -248,7 +248,7 @@ export const palma: Ciudad = {
     },
     {
       id: "federal-palma", nombre: "Federal", zona: "Llevant", direccion: "Plaça Francesc García i Orell, 3",
-      precio: null, fuente: "web", ll: [39.5736295,2.6605798], google: [4.6,1423],
+      precio: [2.8], precioVisto: "enero de 2027", fuente: "web", ll: [39.5736295,2.6605798], google: [4.6,1423],
       horario: ["8:30-20:00", "8:30-20:00", null, null, null, "9:00-20:00", "9:00-20:00"],
       descripcion: "Moderno, con mucho estilo y espacio para trabajar. Pide: la shakshuka, los benedictinos o el pastrami. Para currar con brunch al lado.",
       tags: ["especialidad", "brunch", "portatil", "insta"],

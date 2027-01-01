@@ -947,7 +947,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "kruda", nombre: "Kruda", zona: "Les Corts", direccion: "Carrer de Berlín, 103",
-      precio: null, fuente: "web", ll: [41.3851285,2.1414165], google: [4.7,199],
+      precio: [2.7], precioVisto: "enero de 2027", fuente: "web", ll: [41.3851285,2.1414165], google: [4.7,199],
       horario: ["8:00-18:00", "8:00-18:00", "8:00-18:00", null, null, "9:00-17:30", "9:00-17:30"],
       descripcion: "Ambiente cuidado y café de los que crean afición en Les Corts. Pide: medialunas o pan de queso con un flat white. Para quedarte en sus mesas un buen rato.",
       tags: ["especialidad", "bolleria", "tranquilo"],
@@ -1384,7 +1384,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "can-dende", nombre: "Can Dende", zona: "Poblenou", direccion: "Carrer de la Ciutat de Granada, 44",
-      precio: null, fuente: "web", ll: [41.3983549,2.1984355], google: [4.7,2793],
+      precio: [3.1], precioVisto: "junio de 2026", fuente: "web", ll: [41.3983549,2.1984355], google: [4.7,2793],
       descripcion: "Te dan lápices para dibujar mientras sale el brunch. Pide: los tomates verdes fritos, el pan de queso o los pancakes. Para alucinar en Poblenou; hay cola.",
       tags: ["brunch", "insta"],
     },
@@ -1762,7 +1762,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "famatina", nombre: "Famatina", zona: "Sant Cugat", direccion: "Av. Lluís Companys i Jover, 30",
-      precio: null, fuente: "web", ll: [41.4708868,2.0789457], google: [4.7,203],
+      precio: [1.8], precioVisto: "marzo de 2025", fuente: "web", ll: [41.4708868,2.0789457], google: [4.7,203],
       horario: ["8:00-21:00", "8:00-21:00", "8:00-21:00", "8:00-21:00", null, "8:00-15:00", ""],
       descripcion: "Panadería argentina con servicio excelente. Pide: el alfajor, los sándwiches de miga o el cruasán de pistacho. Para el desayuno del domingo.",
       tags: ["bolleria"],
@@ -2131,7 +2131,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "obaia", nombre: "Obaia", zona: "Eixample", direccion: "Carrer de Casanova, 96",
-      precio: null, fuente: "web", ll: [41.3870842,2.1568109], google: [4.8,609],
+      precio: [2.8], precioVisto: "diciembre de 2026", fuente: "web", ll: [41.3870842,2.1568109], google: [4.8,609],
       horario: ["9:00-16:30", null, null, "9:00-16:30", null, "9:00-16:30", "9:00-16:30"],
       descripcion: "Descubrimiento con música y buen ambiente. Pide: los pancakes, el croque monsieur o los churros. Para el brunch de Casanova.",
       tags: ["especialidad", "brunch"],
@@ -2386,7 +2386,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "federal-gotic", nombre: "Federal Gòtic", zona: "Gòtic", direccion: "Ptge. de la Pau, 11",
-      precio: null, fuente: "web", ll: [41.3780022,2.1777241], google: [4.2,3224],
+      precio: [2.8], precioVisto: "enero de 2027", fuente: "web", ll: [41.3780022,2.1777241], google: [4.2,3224],
       marca: "Federal",
       horario: ["9:00-16:30", "9:00-16:30", "9:00-16:30", "9:00-16:30", null, "9:00-16:30", "9:00-16:30"],
       descripcion: "Escondido en un pasaje y con sitio para el portátil. Pide: los benedictinos o la shakshuka. Para una pausa larga en el centro.",

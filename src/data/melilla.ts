@@ -22,7 +22,7 @@ export const melilla: Ciudad = {
     },
     {
       id: "matilda-melilla", nombre: "It's Matilda", zona: "Melilla", direccion: "C. Gral. Prim, 7",
-      precio: null, fuente: "web", ll: [35.2934362,-2.9409443], google: [4.3,210],
+      precio: [1.6], precioVisto: "enero de 2027", fuente: "web", ll: [35.2934362,-2.9409443], google: [4.3,210],
       horario: ["8:00-13:00,16:30-21:00", "8:00-13:00,16:30-21:00", "8:00-13:00,16:30-21:00", null, null, "8:30-13:30,16:30-21:30", ""],
       descripcion: "Grande, acogedora y casi siempre llena. Pide: una tarta o algo de pistacho. Para la merienda de Melilla.",
       tags: ["bolleria"],

@@ -205,7 +205,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "clima-cafecito", nombre: "Clima Cafecito", zona: "Chamberí", direccion: "C. de Alonso Cano, 51",
-      precio: null, fuente: "web", ll: [40.4398789,-3.6978697], google: [4.6,1832],
+      precio: [3.3], precioVisto: "marzo de 2026", fuente: "web", ll: [40.4398789,-3.6978697], google: [4.6,1832],
       descripcion: "Especialidad y brunch en Chamberí. Pide: banana bread, tostada de aguacate o de mortadela, la tarta de limón o un chai. Para desayunar o currar con ordenador; abre todos los días.",
       tags: ["especialidad","brunch","portatil"],
     },
@@ -562,7 +562,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "chamsae", nombre: "Chamsae", zona: "Pozuelo de Alarcón", direccion: "C. de la Guía",
-      precio: null, fuente: "web", ll: [40.4425685,-3.8136926], google: [4.9,87],
+      precio: [3.8], precioVisto: "octubre de 2026", fuente: "web", ll: [40.4425685,-3.8136926], google: [4.9,87],
       horario: [null, null, "9:30-16:00", "9:30-16:00", null, "10:00-14:00,16:00-18:30", "10:00-14:00,16:00-18:30"],
       descripcion: "Relajante y con toques asiáticos: aquí el sésamo negro y el wasabi van en serio. Pide: un matcha o el sándwich de pastrami. Para salir de lo de siempre.",
       tags: ["especialidad", "matcha", "cookies", "tranquilo", "insta"],
@@ -639,7 +639,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "onlycafe", nombre: "Onlycafé", zona: "Getafe", direccion: "C. Jacinto Benavente, 10",
-      precio: null, fuente: "web", ll: [40.3107637,-3.7318068], google: [4.9,176],
+      precio: [2.1], precioVisto: "enero de 2027", fuente: "web", ll: [40.3107637,-3.7318068], google: [4.9,176],
       horario: ["12:00-19:30", "12:00-19:30", null, null, null, "14:00-16:00", null],
       descripcion: "Pequeña, superrelajada y atendida por su dueña. Pide: la tarta de queso, algo de pistacho o un café con calabaza. Para una tarde sin prisas en Getafe.",
       tags: ["especialidad", "matcha", "tartaqueso", "avena", "tranquilo"],
@@ -1350,7 +1350,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "urbano-madrid", nombre: "Urbano", zona: "Chueca", direccion: "C. de Sta. Bárbara, 8",
-      precio: null, fuente: "web", ll: [40.424352,-3.7014771], google: [4.5,1472],
+      precio: [3.1], precioVisto: "diciembre de 2026", fuente: "web", ll: [40.424352,-3.7014771], google: [4.5,1472],
       horario: ["8:30-14:00", "8:30-14:00", null, null, null, "8:30-18:00", "8:30-18:00"],
       descripcion: "Café riquísimo y tostas para todos los gustos. Pide: el cinnamon roll, un açaí o algo de pistacho; hay vegano. Para la pausa del centro.",
       tags: ["especialidad", "canela", "brunch", "vegano"],
@@ -1538,14 +1538,14 @@ export const madrid: Ciudad = {
     },
     {
       id: "billy-fuencarral", nombre: "Billy Brunch", zona: "Malasaña", direccion: "Calle de Fuencarral, 82",
-      precio: null, fuente: "web", ll: [40.4266612,-3.7012815], google: [4.9,6214],
+      precio: [2.1], precioVisto: "septiembre de 2026", fuente: "web", ll: [40.4266612,-3.7012815], google: [4.9,6214],
       marca: "Billy Brunch",
       descripcion: "De los brunch más populares de Madrid. Pide: los benedictinos, los pancakes o un açaí. Para ir en grupo por Fuencarral.",
       tags: ["brunch", "insta"],
     },
     {
       id: "billy-toledo", nombre: "Billy Brunch La Latina", zona: "La Latina", direccion: "C. de Toledo, 82",
-      precio: null, fuente: "web", ll: [40.4089639,-3.7103954], google: [4.9,1837],
+      precio: [2.1], precioVisto: "septiembre de 2026", fuente: "web", ll: [40.4089639,-3.7103954], google: [4.9,1837],
       marca: "Billy Brunch",
       descripcion: "La versión de La Latina, igual de querida. Pide: las tortitas o los benedictinos. Para el brunch de domingo con amigos.",
       tags: ["brunch", "insta"],
@@ -1796,7 +1796,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "coffee-time-madrid", nombre: "Coffee Time", zona: "Chamberí", direccion: "C. de Galileo, 51",
-      precio: null, fuente: "web", ll: [40.4350641,-3.7103627], google: [4.8,467],
+      precio: [2.8], precioVisto: "junio de 2026", fuente: "web", ll: [40.4350641,-3.7103627], google: [4.8,467],
       horario: [null, "9:00-20:00", "9:00-20:00", null, null, "9:30-20:00", "10:00-18:00"],
       descripcion: "Sitio de café y portátil en Galileo. Pide: la galleta de pistacho, el cinnamon roll o un matcha. Para una mañana productiva.",
       tags: ["especialidad", "matcha", "canela", "cookies", "portatil"],
@@ -2479,7 +2479,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "federal-comendadoras", nombre: "Federal Comendadoras", zona: "Conde Duque", direccion: "Pl. de las Comendadoras, 9",
-      precio: null, fuente: "web", ll: [40.427076,-3.7091597], google: [4.0,4958],
+      precio: [2.8], precioVisto: "enero de 2027", fuente: "web", ll: [40.427076,-3.7091597], google: [4.0,4958],
       marca: "Federal",
       horario: ["9:00-21:00", "9:00-21:00", "9:00-21:00", "9:00-21:00", "9:00-21:00", "9:00-21:00", "9:00-19:00"],
       descripcion: "Ventanales, wifi y una de las plazas más bonitas de Madrid. Pide: los benedictinos o la shakshuka. Para trabajar y quedarte en la terraza.",
@@ -2487,7 +2487,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "federal-barajas", nombre: "Federal Conde de Barajas", zona: "La Latina", direccion: "Pl. del Conde de Barajas, 3",
-      precio: null, fuente: "web", ll: [40.4143381,-3.7087647], google: [4.2,4737],
+      precio: [2.8], precioVisto: "enero de 2027", fuente: "web", ll: [40.4143381,-3.7087647], google: [4.2,4737],
       marca: "Federal",
       horario: ["9:00-21:00", "9:00-21:00", "9:00-21:00", "9:00-21:00", null, "9:00-21:00", "9:00-20:00"],
       descripcion: "Placita tranquila, portátil y brunch. Pide: las tortitas de plátano, la shakshuka o un batido. Para una mañana larga cerca de la Plaza Mayor.",
