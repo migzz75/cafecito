@@ -33,7 +33,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "citizen-cafe", nombre: "Citizen Café", zona: "Eixample", direccion: "Pl. d'Urquinaona, 4",
-      precio: null, fuente: "web", ll: [41.3894258,2.1727998], google: [4.4,5964],
+      precio: [2.1], precioVisto: "octubre de 2025", fuente: "web", ll: [41.3894258,2.1727998], google: [4.4,5964],
       descripcion: "Brunch potente junto a Urquinaona, muy de trabajar. Pide: huevos benedictinos, un bagel, huevos rancheros o patacones, con un zumo. Para el brunch o currar; cierra a las 16:30.",
       tags: ["especialidad","brunch","portatil"],
     },
@@ -76,7 +76,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "ripa-coffee", nombre: "Ripa Coffee", zona: "Eixample", direccion: "C/ del Consell de Cent, 291",
-      precio: null, fuente: "web", ll: [41.3884941,2.1620439], google: [4.9,2714],
+      precio: [2.9], precioVisto: "septiembre de 2026", fuente: "web", ll: [41.3884941,2.1620439], google: [4.9,2714],
       descripcion: "Especialidad en el Eixample con mucha opción vegana. Pide: un flat white, un té de jazmín o el pastel de naranja; también pan de queso. Para el café de cada día; abre todos los días de 8:00 a 20:00.",
       tags: ["especialidad","vegano"],
     },
@@ -213,7 +213,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "coffee-casa", nombre: "Coffee Casa", zona: "Born", direccion: "C/ dels Carders, 25",
-      precio: null, fuente: "web", ll: [41.3868096,2.1801767], google: [4.8,2311],
+      precio: [2.95], precioVisto: "diciembre de 2025", fuente: "web", ll: [41.3868096,2.1801767], google: [4.8,2311],
       descripcion: "Café de barrio en el Born con mucha opción vegana. Pide: el chai latte, banana bread o un latte de tiramisú; hay leche de avena. Abre todos los días hasta las 21:00.",
       tags: ["especialidad","vegano","avena"],
     },
@@ -356,7 +356,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "hidden-les-corts", nombre: "Hidden Coffee Roasters", zona: "Les Corts", direccion: "C/ Constança con Déu i Mata",
-      precio: null, fuente: "web", ll: [41.3883431,2.1358581], google: [4.5,2750], marca: "Hidden Coffee",
+      precio: [2.5], precioVisto: "enero de 2026", fuente: "web", ll: [41.3883431,2.1358581], google: [4.5,2750], marca: "Hidden Coffee",
       descripcion: "El local grande de los tostadores Hidden, cerca de L'Illa Diagonal. Pide: un flat white con carrot cake. Mucha gente con ordenador; abre todos los días.",
       tags: ["especialidad","portatil"],
     },
@@ -580,7 +580,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "kurios", nombre: "Kurios", zona: "Sant Cugat del Vallès", direccion: "Avinguda de Cerdanyola, 62",
-      precio: null, fuente: "web", ll: [41.473758,2.0914784], google: [5.0,151],
+      precio: [2.6], precioVisto: "marzo de 2026", fuente: "web", ll: [41.473758,2.0914784], google: [5.0,151],
       horario: ["8:30-13:30,17:00-19:00", "8:30-13:30,17:00-19:00", "8:30-13:30,17:00-19:00", "8:30-13:30,17:00-19:00", "8:30-13:30,17:00-19:00", "9:00-14:00", ""],
       descripcion: "Puro amor por el café: te explican cada grano. Pide: lo que tengan recién tostado y pregunta. Para cafeteros de Sant Cugat; también es muy de llevarse el café.",
       tags: ["especialidad"],
@@ -1553,7 +1553,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "my-friend", nombre: "My Friend", zona: "Les Corts", direccion: "Carrer del Comte Borrell, 290",
-      precio: null, fuente: "web", ll: [41.3894347,2.146962], google: [5.0,10569],
+      precio: [2.5], precioVisto: "julio de 2026", fuente: "web", ll: [41.3894347,2.146962], google: [5.0,10569],
       horario: ["", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:30", "9:00-16:30"],
       descripcion: "Te tratan como a un amigo, y más si es tu cumple. Pide: el desayuno turco con simit y té, o el bagel. Para el brunch de cinco estrellas de verdad.",
       tags: ["brunch", "especialidad"],

@@ -140,7 +140,7 @@ export const santiago: Ciudad = {
     },
     {
       id: "viruxe", nombre: "Viruxe Café", zona: "Ensanche", direccion: "Av. de Romero Donallo, 7",
-      precio: null, fuente: "web", ll: [42.8727834,-8.5527042], google: [5.0,97],
+      precio: [1.8], precioVisto: "diciembre de 2026", fuente: "web", ll: [42.8727834,-8.5527042], google: [5.0,97],
       descripcion: "Especialidad con opciones sin gluten. Pide: un matcha, un açaí bowl, un bagel o un muffin. Abre desde las 7:30 hasta las 16:30; el sábado solo hasta las 13:00 y cierra el domingo.",
       tags: ["especialidad","matcha","singluten","brunch"],
     },

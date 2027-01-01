@@ -38,7 +38,7 @@ export const cordoba: Ciudad = {
     },
     {
       id: "957-coffee", nombre: "957 Coffee", zona: "Centro", direccion: "Pl. Antonio Fernández Grilo",
-      precio: null, fuente: "web", ll: [37.885102,-4.7841358], google: [5.0,109],
+      precio: [3], precioVisto: "enero de 2027", fuente: "web", ll: [37.885102,-4.7841358], google: [5.0,109],
       instagram: "957.coffee",
       descripcion: "Especialidad de la buena en una plaza del centro, para llevar o para quedarte un rato. Pide: lo que te recomiende el barista, un chai latte o un matcha. Sin parón a mediodía.",
       tags: ["especialidad","matcha"],

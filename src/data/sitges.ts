@@ -51,7 +51,7 @@ export const sitges: Ciudad = {
     },
     {
       id: "gallo-sitges", nombre: "Gallo Coffee", zona: "Sitges", direccion: "Carrer de Sant Pere, 28",
-      precio: null, fuente: "web", ll: [41.2353915,1.8086634], google: [5.0,245],
+      precio: [4], precioVisto: "marzo de 2026", fuente: "web", ll: [41.2353915,1.8086634], google: [5.0,245],
       horario: [null, null, null, "9:30-18:30", null, "9:30-18:30", "10:00-17:00"],
       descripcion: "De lo mejor de Sitges, con alma hondureña. Pide: la cheesecake y el latte de horchata. Para un café que no olvidas.",
       tags: ["especialidad", "matcha", "tartaqueso"],

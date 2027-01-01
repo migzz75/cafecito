@@ -104,7 +104,7 @@ export const bilbao: Ciudad = {
     },
     {
       id: "espiral", nombre: "Espiral Bakery & Specialty Coffee", zona: "Castaños", direccion: "Funikularreko Plaza, 2",
-      precio: null, fuente: "web", ll: [43.2684128,-2.9261429], google: [5.0,295],
+      precio: [2.4], precioVisto: "octubre de 2026", fuente: "web", ll: [43.2684128,-2.9261429], google: [5.0,295],
       descripcion: "Panadería de especialidad junto al funicular de Artxanda. Pide: tostada de berenjena y burrata, tarta de queso o tres leches. Para desayunar antes de subir a Artxanda; cierra los lunes y a las 15:00.",
       tags: ["especialidad","brunch","tartaqueso","bolleria"],
     },

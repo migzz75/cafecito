@@ -16,7 +16,7 @@ export const tenerife: Ciudad = {
   cafes: [
     {
       id: "truco", nombre: "Truco!", zona: "Santa Cruz", direccion: "C. Imeldo Serís, 53",
-      precio: null, fuente: "web", ll: [28.4668693,-16.2528285], google: [5.0,101],
+      precio: [2.6], precioVisto: "enero de 2027", fuente: "web", ll: [28.4668693,-16.2528285], google: [5.0,101],
       instagram: "truco.coffee",
       descripcion: "Especialidad con baristas que controlan y nota perfecta en Google. Pide: un cold brew o un espresso con una galleta o un alfajor. Entre semana cierra a las 16:30; domingos no abre.",
       tags: ["especialidad","cookies","iced"],

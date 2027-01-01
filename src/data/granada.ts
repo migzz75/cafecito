@@ -109,7 +109,7 @@ export const granada: Ciudad = {
     },
     {
       id: "amarela", nombre: "Amarela", zona: "Centro", direccion: "C. Buensuceso, 13",
-      precio: null, fuente: "web", ll: [37.1751147,-3.602756], google: [5.0,195],
+      precio: [2.2], precioVisto: "mayo de 2026", fuente: "web", ll: [37.1751147,-3.602756], google: [5.0,195],
       descripcion: "Especialidad y obrador pequeño en el centro. Pide: focaccia o algo dulce con un matcha, un chai o un flat white. Ojo: casi siempre abre solo por la mañana y cierra los domingos.",
       tags: ["especialidad","matcha","bolleria"],
     },

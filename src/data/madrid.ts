@@ -19,7 +19,7 @@ export const madrid: Ciudad = {
   cafes: [
     {
       id: "toma-cafe", nombre: "Toma Café", zona: "Malasaña", direccion: "C. de la Palma, 49",
-      precio: null, fuente: "web", ll: [40.4264615,-3.7059434], google: [4.4,3574],
+      precio: [3], precioVisto: "abril de 2026", fuente: "web", ll: [40.4264615,-3.7059434], google: [4.4,3574],
       descripcion: "Pionera de la especialidad en Malasaña: tuestan su propio café. Pide: tostada de aguacate, grilled cheese o banana bread. Para currar con portátil; abre todos los días desde las 8:00.",
       tags: ["especialidad","portatil","brunch"],
     },
@@ -49,7 +49,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "hanso", nombre: "HanSo Café", zona: "Malasaña", direccion: "Corredera Baja de San Pablo, 51",
-      precio: null, fuente: "web", ll: [40.4235109,-3.7026311], google: [4.3,4962],
+      precio: [3.2], precioVisto: "julio de 2026", fuente: "web", ll: [40.4235109,-3.7026311], google: [4.3,4962],
       descripcion: "Café con toque asiático en Malasaña. Pide: el waffle, un bagel o la french toast; también okonomiyaki y latte red velvet. Para un brunch distinto o currar con ordenador; abre todos los días.",
       tags: ["especialidad","brunch","portatil"],
     },
@@ -136,7 +136,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "osom-cantine", nombre: "Osom Cantine", zona: "Las Letras", direccion: "C. de Moratín, 38",
-      precio: null, fuente: "web", ll: [40.4125596,-3.695297], google: [4.5,2351],
+      precio: [2.9], precioVisto: "diciembre de 2025", fuente: "web", ll: [40.4125596,-3.695297], google: [4.5,2351],
       descripcion: "Especialidad minimalista cerca de Antón Martín. Pide: banana bread, alfajores, carrot cake o la tostada de mascarpone. Para desayunar bien; abre todos los días de 8:00 a 20:00.",
       tags: ["especialidad","brunch"],
     },
@@ -266,7 +266,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "naji", nombre: "NAJI Specialty Coffee", zona: "Chamberí", direccion: "C. del Cardenal Cisneros, 39",
-      precio: null, fuente: "web", ll: [40.4316574,-3.7021703], google: [4.8,3130],
+      precio: [3], precioVisto: "octubre de 2026", fuente: "web", ll: [40.4316574,-3.7021703], google: [4.8,3130],
       descripcion: "Especialidad con repostería que arrasa. Pide: el lemon pie, la tarta de queso con pistacho o un café de pistacho; también financier. Para merendar; cierra los martes.",
       tags: ["especialidad","tartaqueso","bolleria"],
     },
@@ -1343,7 +1343,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "pan-pepinillos", nombre: "Pan y Pepinillos", zona: "Malasaña", direccion: "C. de El Escorial, 2",
-      precio: null, fuente: "web", ll: [40.4236996,-3.7026001], google: [4.8,3073],
+      precio: [3], precioVisto: "noviembre de 2026", fuente: "web", ll: [40.4236996,-3.7026001], google: [4.8,3073],
       horario: ["8:00-20:00", "8:00-20:00", "8:00-20:00", null, null, "8:00-20:00", "8:00-20:00"],
       descripcion: "Coqueta, vistosa y con un nombre que no se olvida. Pide: el cinnamon roll, el banana bread o la granola. Para el desayuno mono de Malasaña.",
       tags: ["especialidad", "canela", "brunch", "insta"],
@@ -1522,7 +1522,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "osom-atelier", nombre: "Osom Atelier", zona: "Chueca", direccion: "Calle de Sta. Teresa, 2",
-      precio: null, fuente: "web", ll: [40.4262329,-3.6965183], google: [4.5,2324],
+      precio: [2.9], precioVisto: "diciembre de 2025", fuente: "web", ll: [40.4262329,-3.6965183], google: [4.5,2324],
       marca: "Osom",
       horario: ["8:00-20:00", "8:00-20:00", null, null, null, "8:00-20:00", "8:00-20:00"],
       descripcion: "Vegano, bonito y con sitio para el portátil. Pide: la cookie con sal, la carrot cake o el banana bread. Para trabajar comiendo rico.",
@@ -2236,7 +2236,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "la-perla-alcala", nombre: "La Perla", zona: "Ciudad Lineal", direccion: "C. Alcalá, 414",
-      precio: null, fuente: "web", ll: [40.437417,-3.6385966], google: [5.0,109],
+      precio: [2.3], precioVisto: "agosto de 2025", fuente: "web", ll: [40.437417,-3.6385966], google: [5.0,109],
       horario: ["8:30-20:00", "8:30-20:00", "8:30-20:00", null, null, "10:00-20:00", ""],
       descripcion: "Una joya para llevar en la calle Alcalá. Pide: el frapuchino de dulce de leche o el bizcocho de zanahoria. Para el café de camino.",
       tags: ["especialidad", "iced"],

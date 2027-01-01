@@ -35,7 +35,7 @@ export const coruna: Ciudad = {
     },
     {
       id: "noto", nombre: "Nöto Café", zona: "Centro", direccion: "Rúa Franja, 59",
-      precio: null, fuente: "web", ll: [43.3707944,-8.3987582], google: [5.0,168],
+      precio: [2.4], precioVisto: "agosto de 2026", fuente: "web", ll: [43.3707944,-8.3987582], google: [5.0,168],
       descripcion: "Especialidad con repostería casera. Pide: bizcocho de limón, brownie o un golfeado con un flat white. Abre todos los días.",
       tags: ["especialidad","bolleria"],
     },

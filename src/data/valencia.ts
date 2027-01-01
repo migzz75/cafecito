@@ -803,7 +803,7 @@ export const valencia: Ciudad = {
     },
     {
       id: "calmaeta", nombre: "Calmaeta", zona: "Picanya", direccion: "Av. l'Horta, 27",
-      precio: null, fuente: "web", ll: [39.4349407,-0.4399951], google: [5.0,123],
+      precio: [2.5], precioVisto: "noviembre de 2026", fuente: "web", ll: [39.4349407,-0.4399951], google: [5.0,123],
       horario: [null, null, "8:30-13:30,15:30-19:30", null, null, null, null],
       descripcion: "Hermoso y con muy buen gusto. Pide: el alfajor, la tosta de crema de cacahuete o la focaccia. Para tomarse Picanya con calma.",
       tags: ["especialidad", "cookies", "brunch", "insta", "iced"],

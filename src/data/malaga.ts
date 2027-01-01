@@ -257,7 +257,7 @@ export const malaga: Ciudad = {
     },
     {
       id: "tantan-torremolinos", nombre: "Tan Tan", zona: "Torremolinos", direccion: "Av. Benalmádena",
-      precio: null, fuente: "web", ll: [36.6058313,-4.5181464], google: [5.0,252],
+      precio: [2], precioVisto: "julio de 2025", fuente: "web", ll: [36.6058313,-4.5181464], google: [5.0,252],
       horario: ["9:30-14:00", "9:30-14:00", null, "9:30-14:00", null, "9:30-16:00", "9:30-16:00"],
       descripcion: "Brunch con terraza y platos que salen bonitos. Pide: los pancakes o un batido con café de especialidad. Para el desayuno largo del finde.",
       tags: ["brunch", "terraza", "especialidad", "matcha"],

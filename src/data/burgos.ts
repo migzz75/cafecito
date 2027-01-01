@@ -57,7 +57,7 @@ export const burgos: Ciudad = {
     },
     {
       id: "la-pesada", nombre: "La Pesada", zona: "Gamonal", direccion: "C. de la Igualdad, 3",
-      precio: null, fuente: "web", ll: [42.3506375,-3.6693012], google: [5.0,104],
+      precio: [2.2], precioVisto: "junio de 2026", fuente: "web", ll: [42.3506375,-3.6693012], google: [5.0,104],
       descripcion: "Nota perfecta en Gamonal, con café de especialidad y mucha alegría. Pide: el sándwich del día, una galleta, un matcha o una kombucha. No publica el horario en Maps: míralo antes de ir.",
       tags: ["especialidad","cookies","matcha"],
     },
