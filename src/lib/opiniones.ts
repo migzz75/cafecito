@@ -34,7 +34,8 @@ export interface Resumen {
   etiquetas: Partial<Record<TagId, number>>;
 }
 
-export interface Foto { id: string; url: string; mia: boolean; votos: number; votada: boolean }
+/** `mini`: la misma foto en pequeño, para listas y galerías (en las antiguas, la grande) */
+export interface Foto { id: string; url: string; mini: string; mia: boolean; votos: number; votada: boolean }
 
 /** Sitio que añade la gente (en la app se convierte en Cafe). */
 export interface SitioGente {
@@ -170,6 +171,12 @@ export async function comprimir(archivo: File, lado = 1280, calidad = 0.72, maxB
     bmp.close();
   }
 }
+
+/* Cada foto se sube dos veces: grande (…-m.jpg) y pequeña (…-mini.jpg). La terminación «-m» dice que tiene pequeña:
+ * las fotos de antes no la tienen y se siguen viendo en grande. Las listas solo bajan la pequeña. */
+export const rutaMini = (ruta: string) => ruta.replace(/-m\.jpg$/, '-mini.jpg');
+/** Una foto nunca cambia: una semana sin volver a pedirla. No más, para que una foto borrada no siga guardada meses por ahí */
+const GUARDAR_FOTO = String(7 * 24 * 3600);
 
 /* ---------- Supabase ---------- */
 /** Si el servidor no contesta, se corta y se avisa, en vez de quedarse en «Guardando…». Las fotos tienen más margen */
@@ -313,7 +320,7 @@ function backendSupabase(url: string, clave: string): Backend {
         r.precioMediano = f.precio_mediano === null ? null : Number(f.precio_mediano);
         for (const d of DIMS) if (f[d] !== null && f[d] !== undefined) r.notas[d] = Number(f[d]);
       }
-      for (const f of fotos ?? []) (out[f.cafe_id] ??= vacio()).portada ??= urlFoto(f.ruta);
+      for (const f of fotos ?? []) (out[f.cafe_id] ??= vacio()).portada ??= urlFoto(rutaMini(f.ruta));
       for (const e of etqs ?? []) {
         const tag: string = e.tag;
         if (esTag(tag)) (out[e.cafe_id] ??= vacio()).etiquetas[tag] = e.votos;
@@ -355,7 +362,7 @@ function backendSupabase(url: string, clave: string): Backend {
       ]);
       if (error) throw error;
       const votadas = new Set((mios.data ?? []).map(v => v.foto_id));
-      return (data ?? []).map(f => ({ id: f.id, url: urlFoto(f.ruta), mia: f.user_id === uid, votos: f.votos, votada: votadas.has(f.id) }));
+      return (data ?? []).map(f => ({ id: f.id, url: urlFoto(f.ruta), mini: urlFoto(rutaMini(f.ruta)), mia: f.user_id === uid, votos: f.votos, votada: votadas.has(f.id) }));
     },
     async votarFoto(fotoId, votar) {
       await conCuenta();
@@ -366,8 +373,13 @@ function backendSupabase(url: string, clave: string): Backend {
     },
     async subirFoto(cafeId, ciudad, imagen) {
       const uid = await conCuenta();
-      const ruta = `${uid}/${cafeId}-${Date.now()}.jpg`;
-      const up = await sb.storage.from('fotos').upload(ruta, imagen, { contentType: 'image/jpeg', upsert: false });
+      const base = `${uid}/${cafeId}-${Date.now()}`;
+      const subir = (ruta: string, foto: Blob) =>
+        sb.storage.from('fotos').upload(ruta, foto, { contentType: 'image/jpeg', upsert: false, cacheControl: GUARDAR_FOTO });
+      // Si la pequeña falla, la foto se sube igual, sin ella
+      const mini = await comprimir(new File([imagen], 'f.jpg', { type: 'image/jpeg' }), 720, 0.7, 70_000).then(m => subir(`${base}-mini.jpg`, m)).catch(() => null);
+      const ruta = mini && !mini.error ? `${base}-m.jpg` : `${base}.jpg`;
+      const up = await subir(ruta, imagen);
       if (up.error) throw new Error('No se pudo subir la foto. Prueba con otra o más tarde.');
       const { error } = await sb.from('fotos').insert({ cafe_id: cafeId, ciudad, ruta });
       if (error) throw new Error('La foto se subió pero no se pudo guardar. Prueba otra vez.');
@@ -532,7 +544,7 @@ function backendLocal(): Backend {
     async fotos(cafeId) {
       const d = leer(); const votadas = new Set(d.votadas ?? []);
       return d.fotos.filter(f => f.cafeId === cafeId).reverse()
-        .map(f => ({ id: f.id, url: f.url, mia: true, votos: votadas.has(f.id) ? 1 : 0, votada: votadas.has(f.id) }))
+        .map(f => ({ id: f.id, url: f.url, mini: f.url, mia: true, votos: votadas.has(f.id) ? 1 : 0, votada: votadas.has(f.id) }))
         .sort((a, b) => b.votos - a.votos);
     },
     async votarFoto(fotoId, votar) {

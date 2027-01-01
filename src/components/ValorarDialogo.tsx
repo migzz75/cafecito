@@ -165,7 +165,7 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuar
                     {fotos.map((f, i) => (
                       <div key={f.id} className={`miniatura${i === 0 && f.votos > 0 ? ' top' : ''}`}>
                         <button className="ver" onClick={() => setAmpliada(f)} aria-label="Ver foto en grande">
-                          <img src={f.url} alt={`Foto de ${cafe.nombre}`} loading="lazy" />
+                          <img src={f.mini} alt={`Foto de ${cafe.nombre}`} loading="lazy" />
                         </button>
                         <button className="voto" aria-pressed={f.votada} onClick={() => void votar(f)}
                           aria-label={f.votada ? 'Quitar mi voto a esta foto' : 'Votar esta foto como la mejor'}>
