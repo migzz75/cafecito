@@ -1,5 +1,6 @@
 import { estadoAhora } from './lib/horario';
 import { useOfertas } from './hooks/useOfertas';
+import { useTandas } from './hooks/useTandas';
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { App as AppNativa } from '@capacitor/app';
@@ -229,6 +230,7 @@ export default function App() {
     setF(prev => ({ ...prev, tags: tagsSinPerfil(prev.tags, perfil), ...filtrosDePerfil('personalizado', a) }));
   };
   const { lista, sinPrecio } = useMemo(() => filtrar(cafes, f, favs, yo), [cafes, f, favs, yo]);
+  const tandas = useTandas(lista, `${ciudad.id} ${pantalla}`);
   useLayoutEffect(() => {
     const ancla = anclaLista.current;
     anclaLista.current = null;
@@ -487,7 +489,7 @@ export default function App() {
 
       <div className="explorar" data-vista={vista}>
         <div className="lista">
-          {lista.length ? lista.map(c => (
+          {lista.length ? tandas.visibles.map(c => (
             <Ficha key={c.id} cafe={c} ciudad={ciudad.nombre} yo={yo} tagsActivos={resaltar}
               fav={favs.has(c.id)} onFav={() => toggle(c.id)} sel={c.id === selValido} onVerMapa={() => verEnMapa(c)}
               onValorar={fotos => (fotos ? setValorando({ cafe: c, fotos }) : conCuenta(() => setValorando({ cafe: c, fotos })))}
@@ -495,6 +497,7 @@ export default function App() {
           )) : (
             <div className="vacio"><b>Cero resultados, literal.</b>Afloja algún filtro y vuelve a probar.</div>
           )}
+          {tandas.faltan && <div ref={tandas.final} aria-hidden="true" />}
         </div>
         <div className="mapa-col">
           {marcando && (
