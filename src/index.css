@@ -403,6 +403,8 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .precio-input input[aria-invalid="true"] { border-color: var(--cherry); }
 .valorar .error { color: var(--cherry); font-weight: 700; font-size: .9rem; margin: 8px 0 0; }
 .valorar .ok { color: var(--matcha); font-weight: 700; font-size: .9rem; margin: 8px 0 0; }
+.valorar-mas summary { cursor: pointer; font-weight: 700; min-height: 44px; padding: 10px 0; border-top: 1px solid var(--line); }
+.valorar-mas .editor { padding-top: 6px; }
 .aviso-local { margin-top: 10px !important; }
 .subir-foto { cursor: pointer; justify-self: start; }
 .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
