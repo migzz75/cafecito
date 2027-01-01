@@ -3,7 +3,7 @@ import { claves, ORIGENES, PREPARA, type Origen, type Prepara } from '../data/ca
 import type { Cafe, Ciudad, TagId } from '../data/tipos';
 import { PRECIO_TIESO, TAGS } from '../data/etiquetas';
 import { PERFILES, type PerfilId } from '../data/perfiles';
-import { conOrigen, marcasDe, prepara, SIN_LIMITE, type Filtros as F } from '../lib/filtrar';
+import { conOrigen, hayPrecios, marcasDe, prepara, SIN_LIMITE, type Filtros as F } from '../lib/filtrar';
 import { eur } from '../lib/geo';
 import { Icono } from './Icono';
 import { Mascota } from './Mascota';
@@ -30,6 +30,7 @@ export function Filtros({ ciudad, cafes, f, set, hayUbicacion, perfil, onPerfil,
   const activos = f.tags.size + (f.precioMax < SIN_LIMITE ? 1 : 0) + (f.zona ? 1 : 0) + (f.origen ? 1 : 0) + (f.metodo ? 1 : 0) + (f.marca ? 1 : 0) + (f.soloFavs ? 1 : 0) + (f.tuestan ? 1 : 0) + (f.venden ? 1 : 0) + (f.deFiltro ? 1 : 0) + (f.abierto ? 1 : 0) + (f.minutosMax ? 1 : 0);
   const hayHorarios = ciudad.cafes.some(c => c.horario);
   const tieso = f.precioMax === PRECIO_TIESO;
+  const porPrecio = f.precioMax < SIN_LIMITE || hayPrecios(cafes);
 
   const toggleTag = (t: TagId) => {
     const tags = new Set(f.tags);
@@ -43,15 +44,15 @@ export function Filtros({ ciudad, cafes, f, set, hayUbicacion, perfil, onPerfil,
         <button className="boton sos-mini" onClick={onSos} disabled={buscando}>
           <Icono id="rayo" size={16} /> Cafeína YA
         </button>
-        <button className="chip con-icono" aria-pressed={tieso}
-          onClick={() => set({ precioMax: tieso ? SIN_LIMITE : PRECIO_TIESO })}>
-          <Icono id="tieso" size={16} /> Modo tieso
-        </button>
-        {hayHorarios && <button className="chip" aria-pressed={f.abierto} onClick={() => set({ abierto: !f.abierto })}>Abierto ahora</button>}
         <button className="boton fantasma" aria-expanded={abierto} onClick={() => setAbierto(v => !v)}>
           <Icono id="ajustes" size={16} />
-          {abierto ? 'Cerrar filtros' : 'Más filtros'}{activos > 0 && <span className="contador">{activos}</span>}
+          Filtros{activos > 0 && <span className="contador">{activos}</span>}
         </button>
+        {hayHorarios && <button className="chip" aria-pressed={f.abierto} onClick={() => set({ abierto: !f.abierto })}>Abierto ahora</button>}
+        {porPrecio && <button className="chip con-icono" aria-pressed={tieso}
+          onClick={() => set({ precioMax: tieso ? SIN_LIMITE : PRECIO_TIESO })}>
+          <Icono id="tieso" size={16} /> Modo tieso
+        </button>}
       </div>
       <div className="perfiles fila-perfiles" role="group" aria-label="Tu perfil">
         {PERFILES.map(p => (
@@ -66,7 +67,7 @@ export function Filtros({ ciudad, cafes, f, set, hayUbicacion, perfil, onPerfil,
       {abierto && (
         <div className="filtros-panel">
           {(perfil === 'barista' || f.origen || f.metodo || f.marca) && <Cafeteros cafes={cafes} f={f} set={set} ciudad={ciudad.nombre} />}
-          <PrecioSlider id="precio" valor={f.precioMax} onCambio={v => set({ precioMax: v })} />
+          {porPrecio && <PrecioSlider id="precio" valor={f.precioMax} onCambio={v => set({ precioMax: v })} />}
           <div className="chips">
             <span className="etiqueta">Que tenga sí o sí</span>
             {(Object.keys(TAGS) as TagId[]).map(t => (

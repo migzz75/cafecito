@@ -6,6 +6,9 @@ import { estadoAhora } from './horario';
 
 export const SIN_LIMITE = 3;
 
+/** ¿Se sabe el precio de bastantes sitios (4 o más, y 1 de cada 5) como para buscar por precio? Si no, filtrar los escondería casi todos */
+export const hayPrecios = (cafes: Cafe[]) => cafes.filter(c => c.precio).length >= Math.max(4, cafes.length / 5);
+
 /** Lo que te gusta (viene del perfil): NO quita sitios, solo los ordena. */
 export interface Preferencias {
   tags: TagId[];

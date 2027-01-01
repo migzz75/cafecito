@@ -5,6 +5,7 @@ import { PERFILES, type PerfilId } from '../data/perfiles';
 import { eur } from '../lib/geo';
 import { Mascota } from './Mascota';
 import { PrecioSlider } from './Filtros';
+import { hayPrecios, SIN_LIMITE } from '../lib/filtrar';
 import { Icono } from './Icono';
 import type { Cuenta, OfertaPublica } from '../lib/opiniones';
 import { AvisosOfertas } from './AvisosOfertas';
@@ -52,6 +53,8 @@ export function Inicio(p: Props) {
   const rango = !cuentaId ? 0 : puntos ? categoria(puntos.puntos).rango : null;
   const conPrecio = ciudad.cafes.filter(c => c.precio).map(c => c.precio![0]);
   const desde = conPrecio.length ? Math.min(...conPrecio) : null;
+  /* Solo se promete precio donde lo sabemos */
+  const porPrecio = hayPrecios(ciudad.cafes);
   const cuenta = (tag: TagId) => ciudad.cafes.filter(c => c.tags.includes(tag)).length;
 
   return (
@@ -68,7 +71,7 @@ export function Inicio(p: Props) {
           </button>
         </div>
         <h1>¿<span className="marca">Cafecito</span>?</h1>
-        <p className="lema">Encuentra café cerca de ti sin dejarte el sueldo. Con portátil, con foto, de especialidad o con cinnamon roll.</p>
+        <p className="lema">Encuentra café cerca de ti{porPrecio && ' sin dejarte el sueldo'}. Con portátil, con foto, de especialidad o con cinnamon roll.</p>
 
         <div className="inicio-botones">
           <button className="boton boton-verde inicio-cerca" onClick={p.onCerca} disabled={p.buscando}>
@@ -110,9 +113,9 @@ export function Inicio(p: Props) {
           </div>
         </section>
 
-        <div className="inicio-precio">
+        {(porPrecio || p.precioMax < SIN_LIMITE) && <div className="inicio-precio">
           <PrecioSlider id="precio-inicio" valor={p.precioMax} onCambio={p.onPrecio} titulo="Precio del café con leche" />
-        </div>
+        </div>}
 
         <Articulos key={ciudad.id} ciudad={ciudad} conCuenta={!!p.cuenta?.google} onAbrir={p.onAbrirSitio} />
 
