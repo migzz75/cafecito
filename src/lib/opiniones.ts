@@ -147,7 +147,7 @@ const vacio = (): Resumen => ({ votos: 0, notas: {}, precios: 0, precioMediano: 
  * Objetivo: unos 150-250 KB por foto, para que el almacenamiento y el tráfico gratis de Supabase duren.
  * Si con el tamaño y la calidad pedidos pasa de `maxBytes`, prueba con menos calidad y luego con menos lado. */
 export async function comprimir(archivo: File, lado = 1280, calidad = 0.72, maxBytes = 250_000): Promise<Blob> {
-  const bmp = await createImageBitmap(archivo);
+  const bmp = await createImageBitmap(archivo).catch(() => { throw new Error('Tu móvil no puede leer esa foto. Prueba con otra o con una captura de pantalla.'); });
   const codificar = (l: number, q: number) => {
     const k = Math.min(1, l / Math.max(bmp.width, bmp.height));
     const canvas = document.createElement('canvas');
@@ -169,9 +169,16 @@ export async function comprimir(archivo: File, lado = 1280, calidad = 0.72, maxB
 }
 
 /* ---------- Supabase ---------- */
+/** Si el servidor no contesta, se corta y se avisa, en vez de quedarse en «Guardando…». Las fotos tienen más margen */
+const conLimite: typeof fetch = (dir, op) => {
+  if (!AbortSignal.timeout) return fetch(dir, op);
+  const fin = AbortSignal.timeout(String(dir).includes('/storage/') ? 60_000 : 15_000);
+  return fetch(dir, { ...op, signal: op?.signal && AbortSignal.any ? AbortSignal.any([op.signal, fin]) : op?.signal ?? fin });
+};
+
 function backendSupabase(url: string, clave: string): Backend {
   // PKCE: Google vuelve con ?code= y no pisa el #explorar de la navegación de la app
-  const sb: SupabaseClient = createClient(url, clave, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' } });
+  const sb: SupabaseClient = createClient(url, clave, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' }, global: { fetch: conLimite } });
   /** Google devuelve aquí: la misma página en la que se estaba (web publicada o localhost) */
   const volver = () => location.origin + location.pathname;
 
