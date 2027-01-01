@@ -114,6 +114,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
         <>
           <p>{c.descripcion}</p>
           {c.nota && <p className="nota">{c.nota}</p>}
+          {AVISAR && !c.gente && <AvisarCambio sitio={c.id} />}
           {c.horario && (
             <details className="horario"><summary>Horario</summary>
               <dl>{DIAS.map((d, i) => <div key={d}><dt>{d}</dt><dd>{diaTxt(c.horario![i])}</dd></div>)}</dl>
@@ -161,7 +162,6 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
               : onDenunciar && <button className="enlace rojo" onClick={onDenunciar}>Denunciar</button>)}
           </div>
         )}
-        {AVISAR && !resumen && !c.gente && <AvisarCambio sitio={c.id} />}
         <span className="fuente">{fuente}{!resumen && c.vende && ' · Venden café para casa, en el local o en su web'}{!resumen && tostador && ' · Tostador: según su web o las opiniones'}</span>
       </div>
     </article>
