@@ -143,9 +143,9 @@ function Cafeteros({ cafes, f, set, ciudad }: Pick<Props, 'cafes' | 'f' | 'set'>
 
 export function Orden({ f, set, hayUbicacion }: Pick<Props, 'f' | 'set' | 'hayUbicacion'>) {
   return (
-    <select className="orden" aria-label="Orden" value={f.orden === 'cerca' && !hayUbicacion ? 'precio' : f.orden}
+    <select className="orden" aria-label="Orden" value={f.orden === 'cerca' && !hayUbicacion ? 'parati' : f.orden}
       onChange={e => set({ orden: e.target.value as F['orden'] })}>
-      <option value="parati" disabled={!f.prefs}>Para ti{f.prefs ? '' : ' (elige perfil)'}</option>
+      <option value="parati">{f.prefs ? 'Para ti' : 'Recomendados'}</option>
       <option value="nota">Mejor valorados</option>
       <option value="cerca" disabled={!hayUbicacion}>Más cerca</option>
       <option value="precio">Precio más bajo</option>
