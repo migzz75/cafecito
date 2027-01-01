@@ -167,7 +167,7 @@ export const granada: Ciudad = {
     },
     {
       id: "kubik-darro", nombre: "Kubik Darro", zona: "Albaicín", direccion: "Carrera del Darro, 25",
-      precio: [3.5], precioVisto: "agosto de 2026", fuente: "web", ll: [37.178181,-3.5932661], google: [4.5,438],
+      precio: [2.5], precioVisto: "enero de 2027", fuente: "web", ll: [37.178181,-3.5932661], google: [4.5,438],
       marca: "Kubik",
       horario: ["8:00-20:00", "8:00-20:00", null, null, null, "8:00-20:00", "8:00-20:00"],
       descripcion: "Patio interior precioso en la Carrera del Darro. Pide: un rollo de canela o la tarta de queso. Para un café a los pies de la Alhambra; la calle más bonita se paga.",
@@ -175,7 +175,7 @@ export const granada: Ciudad = {
     },
     {
       id: "kubik-ogijares", nombre: "Kubik Ogíjares", zona: "Ogíjares", direccion: "C. Leon, 9",
-      precio: null, fuente: "web", ll: [37.1309757,-3.619269], google: [4.8,229],
+      precio: [2.5], precioVisto: "enero de 2027", fuente: "web", ll: [37.1309757,-3.619269], google: [4.8,229],
       marca: "Kubik",
       horario: ["8:00-14:00", "8:00-14:00", "8:00-14:00", "8:00-14:00", "8:00-14:00", "8:00-14:00", ""],
       descripcion: "Aquí tuestan su propio café. Pide: una tostada y lo que te recomienden de la casa. Para el café serio fuera de Granada capital.",

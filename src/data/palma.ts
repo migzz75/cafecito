@@ -17,7 +17,7 @@ export const palma: Ciudad = {
   cafes: [
     {
       id: "mistral", nombre: "Mistral Coffee House", marca: "Mistral", zona: "Centro", direccion: "Plaça de Weyler, A2",
-      precio: [4.4], precioVisto: "abril de 2026", fuente: "web", ll: [39.5717407,2.6498593], google: [4.5,1033],
+      precio: [3.5], precioVisto: "enero de 2027", fuente: "web", ll: [39.5717407,2.6498593], google: [4.5,1033],
       descripcion: "Los primeros tostadores de especialidad de Mallorca. Pide: tostadas en masa madre, la de halloumi, banana bread o un cold brew; hay leche de avena y sin gluten. Abre todos los días.",
       tags: ["especialidad","brunch","iced","avena","singluten"],
     },
@@ -137,7 +137,7 @@ export const palma: Ciudad = {
     },
     {
       id: "mistral-ponent", nombre: "Mistral Ponent", zona: "Ponent", direccion: "Av. de Joan Miró, 326",
-      precio: null, fuente: "web", ll: [39.5519344,2.6011467], google: [4.6,121],
+      precio: [3.5], precioVisto: "enero de 2027", fuente: "web", ll: [39.5519344,2.6011467], google: [4.6,121],
       marca: "Mistral",
       horario: ["8:00-15:00", "8:00-15:00", "8:00-15:00", "8:00-15:00", "8:00-15:00", "8:00-15:00", "8:00-15:00"],
       descripcion: "El Mistral de Sant Agustí, fuera del lío del centro. Pide: una de sus tostadas con un flat white. Para desayunar con calma o abrir el portátil; el café no es barato.",

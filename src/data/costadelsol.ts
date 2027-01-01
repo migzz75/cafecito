@@ -305,7 +305,7 @@ export const costadelsol: Ciudad = {
     },
     {
       id: "blackcoffee-ronda", nombre: "BlackCoffee", zona: "Ronda", direccion: "Pl. España, 9",
-      precio: null, fuente: "web", ll: [36.7415365,-5.1663034], google: [4.7,1532],
+      precio: [2.6], precioVisto: "enero de 2027", fuente: "web", ll: [36.7415365,-5.1663034], google: [4.7,1532],
       horario: ["8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00"],
       descripcion: "Café, helados y tartas a un paso del puente. Pide: la tarta de queso con pistacho o un gelato. Para la parada en Ronda.",
       tags: ["tartaqueso", "avena"],
