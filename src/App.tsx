@@ -136,6 +136,13 @@ export default function App() {
       precio: deGente ? [r.precioMediano!] : c.precio, precioGente: deGente ? r.precios : undefined };
     });
   }, [ciudad, resumen, sitiosGente, molinos, ofertas]);
+  /* Para empezar: los tres mejores para tu perfil, sin los que ya conoces ni los que sabemos cerrados, si hay otros */
+  const empezar = useMemo(() => {
+    const tags = new Set(perfil ? filtrosDePerfil(perfil, ajustes).tags : []);
+    const buenos = filtrar(cafes, { ...filtrosIniciales(), tags, prefs: f.prefs }, favs, yo).lista.filter(c => c.ll);
+    const pega = (c: Cafe) => (claveVisita(ciudad.id, c.id) in visitas ? 2 : 0) + (estadoAhora(c)?.abierto === false ? 1 : 0);
+    return buenos.map((c, i) => ({ c, i, p: pega(c) })).sort((a, b) => a.p - b.p || a.i - b.i).slice(0, 3).map(x => x.c);
+  }, [cafes, perfil, ajustes, f.prefs, favs, yo, visitas, ciudad.id]);
   /* En la portada, las de «tu barrio» solo si sabemos que estás a menos de 1 km */
   const enPortada = useMemo(() => ofertas.flatMap(o => {
     const c = ciudad.cafes.find(x => x.id === o.sitio);
@@ -412,7 +419,7 @@ export default function App() {
           instalar={instalar} onAyudaIOS={() => setAyudaIOS(true)} buscando={estado === 'buscando' && !sos}
           cuenta={cuenta} onCuenta={() => setBienvenida({ modo: 'cuenta' })}
           ofertas={enPortada} onOfertaVista={c => contar('carrusel', c, andando(yo, c))}
-          onAbrir={abrirPromo} onAbrirSitio={abrirSitio} />
+          empezar={empezar} yo={yo} onAbrir={abrirPromo} onAbrirSitio={abrirSitio} />
         {dialogoPerfil && (
           <PerfilDialogo perfil={perfil} ajustes={ajustes} editar={dialogoPerfil === 'editar'}
             onElegir={elegirPerfil} onGuardarAjustes={guardarPerfil} onCerrar={() => setDialogoPerfil(null)} />
