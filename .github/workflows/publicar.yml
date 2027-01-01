@@ -29,6 +29,15 @@ jobs:
           BASE_PATH: /cafecito/
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+      # Si algo esencial no funciona, se para aquí y sigue en la web la versión de antes. GitHub avisa por correo
+      - run: node --test pruebas/revision.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install playwright==1.66.1
+      - name: Probar lo esencial
+        run: python pruebas/esencial.py --navegador chrome
+        timeout-minutes: 5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

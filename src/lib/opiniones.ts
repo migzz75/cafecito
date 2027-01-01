@@ -6,6 +6,7 @@ import { hayGoogleNativo, tokenGoogleNativo } from './googleNativo';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config';
 import type { TagId } from '../data/tipos';
 import { TAGS } from '../data/etiquetas';
+import type { QueAviso } from './avisar';
 
 /* ---------- Qué se puntúa ---------- */
 export type Dimension = 'general' | 'cafe' | 'trabajar' | 'trato' | 'insta' | 'roll' | 'matcha';
@@ -88,7 +89,8 @@ export interface Backend {
   vueltaDeGoogle(enlace?: string): Promise<string | null>;
   salir(): Promise<void>;
   resumen(ciudad: string): Promise<Record<string, Resumen>>;
-  mia(cafeId: string): Promise<{ v: Valoracion | null; tags: TagId[] }>;
+  /** Lo que ya habías puesto. Falla si no se puede leer: dar por hecho que no hay nada haría que guardar lo pisara. `sinCuenta`: aún no se sabe */
+  mia(cafeId: string): Promise<{ v: Valoracion | null; tags: TagId[]; sinCuenta?: boolean }>;
   guardar(cafeId: string, ciudad: string, v: Valoracion, tags: TagId[]): Promise<void>;
   fotos(cafeId: string): Promise<Foto[]>;
   subirFoto(cafeId: string, ciudad: string, imagen: Blob): Promise<void>;
@@ -99,6 +101,8 @@ export interface Backend {
   proponerSitio(ciudad: string, s: NuevoSitio): Promise<void>;
   borrarSitio(id: string): Promise<void>;
   denunciarSitio(id: string): Promise<void>;
+  /** «Ha cerrado», «el horario no es ese»… (supabase/propuestas/avisos-sitio.sql) */
+  avisarSitio(ciudad: string, sitio: string, que: QueAviso): Promise<void>;
   /** Guarda el token de notificaciones de este móvil (FCM) para poder avisarle */
   /** «ciudad»: de cuál quiere ofertas; null deja la que hubiera */
   guardarDispositivo(token: string, plataforma: 'android' | 'web', ciudad: string | null, claves?: { p256dh: string; auth: string }): Promise<void>;
@@ -146,7 +150,7 @@ const vacio = (): Resumen => ({ votos: 0, notas: {}, precios: 0, precioMediano: 
  * Objetivo: unos 150-250 KB por foto, para que el almacenamiento y el tráfico gratis de Supabase duren.
  * Si con el tamaño y la calidad pedidos pasa de `maxBytes`, prueba con menos calidad y luego con menos lado. */
 export async function comprimir(archivo: File, lado = 1280, calidad = 0.72, maxBytes = 250_000): Promise<Blob> {
-  const bmp = await createImageBitmap(archivo);
+  const bmp = await createImageBitmap(archivo).catch(() => { throw new Error('Tu móvil no puede leer esa foto. Prueba con otra o con una captura de pantalla.'); });
   const codificar = (l: number, q: number) => {
     const k = Math.min(1, l / Math.max(bmp.width, bmp.height));
     const canvas = document.createElement('canvas');
@@ -168,9 +172,16 @@ export async function comprimir(archivo: File, lado = 1280, calidad = 0.72, maxB
 }
 
 /* ---------- Supabase ---------- */
+/** Si el servidor no contesta, se corta y se avisa, en vez de quedarse en «Guardando…». Las fotos tienen más margen */
+const conLimite: typeof fetch = (dir, op) => {
+  if (!AbortSignal.timeout) return fetch(dir, op);
+  const fin = AbortSignal.timeout(String(dir).includes('/storage/') ? 60_000 : 15_000);
+  return fetch(dir, { ...op, signal: op?.signal && AbortSignal.any ? AbortSignal.any([op.signal, fin]) : op?.signal ?? fin });
+};
+
 function backendSupabase(url: string, clave: string): Backend {
   // PKCE: Google vuelve con ?code= y no pisa el #explorar de la navegación de la app
-  const sb: SupabaseClient = createClient(url, clave, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' } });
+  const sb: SupabaseClient = createClient(url, clave, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' }, global: { fetch: conLimite } });
   /** Google devuelve aquí: la misma página en la que se estaba (web publicada o localhost) */
   const volver = () => location.origin + location.pathname;
 
@@ -311,11 +322,12 @@ function backendSupabase(url: string, clave: string): Backend {
     },
     async mia(cafeId) {
       const uid = await uidActual();
-      if (!uid) return { v: null, tags: [] };
-      const [{ data }, { data: etqs }] = await Promise.all([
+      if (!uid) return { v: null, tags: [], sinCuenta: true };
+      const [{ data, error }, { data: etqs, error: e2 }] = await Promise.all([
         sb.from('valoraciones').select('*').eq('cafe_id', cafeId).maybeSingle(),
         sb.from('etiquetas_gente').select('tag').eq('cafe_id', cafeId),
       ]);
+      if (error || e2) throw new Error('No hemos podido ver si ya la habías valorado. Prueba otra vez en un momento.');
       const v = data ? { general: data.general, cafe: data.cafe, trabajar: data.trabajar, trato: data.trato, insta: data.insta,
         roll: data.roll, matcha: data.matcha, precio: data.precio === null ? null : Number(data.precio) } : null;
       return { v, tags: (etqs ?? []).map(e => e.tag).filter(esTag) };
@@ -392,6 +404,11 @@ function backendSupabase(url: string, clave: string): Backend {
       await conCuenta();
       const { error } = await sb.from('denuncias_sitios').insert({ sitio_id: id });
       if (error && error.code !== '23505') throw new Error('No se pudo enviar la denuncia.');
+    },
+    async avisarSitio(ciudad, sitio, que) {
+      await conCuenta();
+      const { error } = await sb.rpc('avisar_sitio', { p_ciudad: ciudad, p_sitio: sitio, p_que: que });
+      if (error) throw new Error(error.code === 'P0001' ? error.message : 'No se pudo enviar. Prueba otra vez.');
     },
     async ofertas(ciudad) {
       const { data, error } = await sb.rpc('ofertas_activas', { p_ciudad: ciudad });
@@ -535,6 +552,7 @@ function backendLocal(): Backend {
     async proponerSitio(ciudad, s) { const d = leer(); (d.sitios ??= []).push({ ...s, id: crypto.randomUUID(), mio: true, ciudad }); escribir(d); },
     async borrarSitio(id) { const d = leer(); d.sitios = (d.sitios ?? []).filter(s => s.id !== id); escribir(d); },
     async denunciarSitio() { /* en local no hay a quién avisar */ },
+    async avisarSitio() { /* en local no hay a quién avisar */ },
     async ofertas() { return []; },
     async misVisitas() { return null; },
     async apuntarVisitas() { return 0; },

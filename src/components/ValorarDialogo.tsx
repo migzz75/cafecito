@@ -16,6 +16,8 @@ interface Props {
   onGuardado: () => void;
 }
 
+const aTexto = (precio: number) => precio.toFixed(2).replace('.', ',');
+
 /** Valorar una cafetería (varias notas + precio) y ver/subir fotos. */
 export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuardado }: Props) {
   const dialogo = useRef<HTMLDialogElement>(null);
@@ -28,15 +30,22 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuar
   const [ampliada, setAmpliada] = useState<Foto | null>(null);
   const [denunciadas, setDenunciadas] = useState<Set<string>>(new Set());
 
+  /** ¿Sabemos ya lo que habías puesto antes? Sin saberlo no se guarda encima */
+  const leida = useRef(false);
+
   useEffect(() => { dialogo.current?.showModal(); }, []);
   useEffect(() => {
-    backend.mia(cafe.id).then(({ v: m, tags: t }) => {
-      setTags(new Set(t));
-      if (!m) return;
-      setV(m);
-      if (m.precio) setPrecio(m.precio.toFixed(2).replace('.', ','));
-    }).catch(() => {});
+    let vivo = true;
+    backend.mia(cafe.id).then(m => {
+      if (!vivo) return;
+      leida.current = !m.sinCuenta;
+      /* Lo que hayas tocado mientras cargaba manda sobre lo de antes */
+      setTags(s => new Set([...m.tags, ...s]));
+      setV(prev => ({ ...m.v, ...prev }));
+      if (m.v?.precio) { const antes = aTexto(m.v.precio); setPrecio(p => p || antes); }
+    }).catch(() => { /* se vuelve a intentar al guardar */ });
     backend.fotos(cafe.id).then(setFotos).catch(() => setFotos([]));
+    return () => { vivo = false; };
   }, [cafe.id]);
 
   const dims = DIMENSIONES.filter(d => !d.soloSi || cafe.tags.includes(d.soloSi) || tags.has(d.soloSi));
@@ -52,9 +61,12 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuar
     if (precioMal) { setEstado({ tipo: 'error', msg: 'El precio tiene que estar entre 0,50 € y 9,99 €.' }); return; }
     setEstado({ tipo: 'enviando' });
     try {
-      const val: Valoracion = { general: v.general, cafe: v.cafe ?? null, trabajar: v.trabajar ?? null, trato: v.trato ?? null,
-        insta: v.insta ?? null, roll: v.roll ?? null, matcha: v.matcha ?? null, precio: precioNum };
-      await backend.guardar(cafe.id, ciudad, val, [...tags]);
+      const antes = leida.current ? null : await backend.mia(cafe.id), x = { ...antes?.v, ...v };
+      const val: Valoracion = { general: v.general, cafe: x.cafe ?? null, trabajar: x.trabajar ?? null, trato: x.trato ?? null,
+        insta: x.insta ?? null, roll: x.roll ?? null, matcha: x.matcha ?? null, precio: precioNum ?? antes?.v?.precio ?? null };
+      const todas = [...new Set([...(antes?.tags ?? []), ...tags])];
+      await backend.guardar(cafe.id, ciudad, val, todas);
+      leida.current = true; setV(val); setTags(new Set(todas)); if (val.precio) setPrecio(aTexto(val.precio));
       setEstado({ tipo: 'ok', msg: 'Valoración guardada. ¡Gracias!' });
       onGuardado();
     } catch (err) {

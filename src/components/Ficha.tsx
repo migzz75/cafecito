@@ -11,6 +11,8 @@ import { DIAS, diaTxt, esFestivo, estadoAhora } from '../lib/horario';
 import { Recordar } from './AvisosOfertas';
 import { hastaTxt, promoActiva } from '../lib/promos';
 import { contar } from '../lib/metricas';
+import { AVISAR } from '../lib/avisar';
+import { AvisarCambio } from './AvisarCambio';
 
 interface Props {
   cafe: Cafe;
@@ -112,6 +114,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
         <>
           <p>{c.descripcion}</p>
           {c.nota && <p className="nota">{c.nota}</p>}
+          {AVISAR && !c.gente && <AvisarCambio sitio={c.id} />}
           {c.horario && (
             <details className="horario"><summary>Horario</summary>
               <dl>{DIAS.map((d, i) => <div key={d}><dt>{d}</dt><dd>{diaTxt(c.horario![i])}</dd></div>)}</dl>

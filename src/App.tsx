@@ -1,5 +1,6 @@
 import { estadoAhora } from './lib/horario';
 import { useOfertas } from './hooks/useOfertas';
+import { useTandas } from './hooks/useTandas';
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { App as AppNativa } from '@capacitor/app';
@@ -23,6 +24,7 @@ import { Promos } from './components/Promos';
 import { Filtros, Orden } from './components/Filtros';
 import { Ficha } from './components/Ficha';
 import { Icono } from './components/Icono';
+import { Red, volverAlMapa } from './components/Red';
 import type { Foco } from './components/Mapa';
 import { Sos, type EstadoSos } from './components/Sos';
 import { ValorarDialogo } from './components/ValorarDialogo';
@@ -70,7 +72,8 @@ export default function App() {
   const [pantalla, setPantalla] = useState<Pantalla>(leerPantalla);
   const [ciudadId, setCiudadIdRaw] = useState(() => {
     if (ENLACE) return ENLACE.ciudad;
-    const g = localStorage.getItem('cafecito:ciudad');
+    let g: string | null = null;
+    try { g = localStorage.getItem('cafecito:ciudad'); } catch { /* sin almacenamiento */ }
     return g && CIUDADES[g] ? g : 'pamplona';
   });
   const ciudad = CIUDADES[ciudadId];
@@ -85,7 +88,7 @@ export default function App() {
   const { yo, estado, localizar, ponerManual } = useUbicacion(guardarAnclaLista);
   const instalar = useInstalar();
   const [sel, setSel] = useState<string | null>(ENLACE?.sitio?.id ?? null);
-  const [vista, setVista] = useState<'lista' | 'mapa'>(ENLACE ? 'mapa' : 'lista');
+  const [vista, setVista] = useState<'lista' | 'mapa'>(ENLACE || volverAlMapa() ? 'mapa' : 'lista');
   const escritorio = useSyncExternalStore(escucharEscritorio, esEscritorio);
   const [fichaMapaAbierta, setFichaMapaAbierta] = useState<string | null>(null);
   const [foco, setFoco] = useState<Foco | null>(ENLACE?.sitio?.ll ? { ll: ENLACE.sitio.ll, zoom: 16, n: 1 } : null);
@@ -227,6 +230,7 @@ export default function App() {
     setF(prev => ({ ...prev, tags: tagsSinPerfil(prev.tags, perfil), ...filtrosDePerfil('personalizado', a) }));
   };
   const { lista, sinPrecio } = useMemo(() => filtrar(cafes, f, favs, yo), [cafes, f, favs, yo]);
+  const tandas = useTandas(lista, `${ciudad.id} ${pantalla}`);
   useLayoutEffect(() => {
     const ancla = anclaLista.current;
     anclaLista.current = null;
@@ -253,12 +257,15 @@ export default function App() {
     if (!escritorio) requestAnimationFrame(() => document.querySelector('.mapa-col')?.scrollIntoView({ block: 'start' }));
   };
 
-  /* Cambiar de ciudad: se recuerda y se quita el barrio, que era de la otra */
+  /* Quien llega con un enlace, o ya ha elegido ciudad, se queda en ella aunque el GPS conteste después */
+  const ciudadElegida = useRef(!!ENLACE);
+  /* Cambiar de ciudad: se recuerda y se quita lo que era de la otra: el barrio, lo buscado y la distancia a ti */
   const cambiarCiudad = (id: string) => {
     if (!CIUDADES[id] || id === ciudadId) return;
+    ciudadElegida.current = true;
     anclaLista.current = null;
-    localStorage.setItem('cafecito:ciudad', id);
-    setCiudadIdRaw(id); setSel(null); setFichaMapaAbierta(null); set({ zona: '', origen: '', metodo: '', marca: '' });
+    try { localStorage.setItem('cafecito:ciudad', id); } catch { /* sin almacenamiento */ }
+    setCiudadIdRaw(id); setSel(null); setFichaMapaAbierta(null); set({ q: '', zona: '', origen: '', metodo: '', marca: '', minutosMax: 0 });
   };
   const cambiarCiudadRef = useRef(cambiarCiudad);
   cambiarCiudadRef.current = cambiarCiudad;
@@ -275,7 +282,7 @@ export default function App() {
         const aqui = ciudadDe([pos.coords.latitude, pos.coords.longitude]);
         if (!vivo || !aqui) return;
         setCiudadDetectada(aqui.id);
-        cambiarCiudadRef.current(aqui.id);
+        if (!ciudadElegida.current && !document.querySelector('dialog[open]')) cambiarCiudadRef.current(aqui.id);
       }, () => {}, { maximumAge: 10 * 60_000, timeout: 10_000 });
     }).catch(() => {});
     return () => { vivo = false; };
@@ -403,9 +410,12 @@ export default function App() {
     irA('explorar'); verEnMapa(c);
   };
 
+  const avisoArriba = aviso && <p className="aviso" role="status">{aviso} <button onClick={() => setAviso('')} aria-label="Cerrar aviso">×</button></p>;
+
   if (pantalla === 'inicio') {
     return (
       <>
+        {avisoArriba}
         <Inicio ciudad={ciudad} onCiudad={cambiarCiudad} onDetectar={detectarCiudad} cercana={cercana} perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
           precioMax={f.precioMax} onPrecio={v => set({ precioMax: v })}
           onCerca={cercaDeMi} onSos={pedirSos} onExplorar={() => { setVista('mapa'); irA('explorar'); }} onLista={() => { setVista('lista'); irA('explorar'); }}
@@ -448,7 +458,7 @@ export default function App() {
         </button>
       </header>
 
-      {aviso && <p className="aviso" role="status">{aviso} <button onClick={() => setAviso('')} aria-label="Cerrar aviso">×</button></p>}
+      {avisoArriba}
 
       <Filtros ciudad={ciudad} cafes={cafes} f={f} set={set} hayUbicacion={tienesUbicacion}
         perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
@@ -479,7 +489,7 @@ export default function App() {
 
       <div className="explorar" data-vista={vista}>
         <div className="lista">
-          {lista.length ? lista.map(c => (
+          {lista.length ? tandas.visibles.map(c => (
             <Ficha key={c.id} cafe={c} ciudad={ciudad.nombre} yo={yo} tagsActivos={resaltar}
               fav={favs.has(c.id)} onFav={() => toggle(c.id)} sel={c.id === selValido} onVerMapa={() => verEnMapa(c)}
               onValorar={fotos => (fotos ? setValorando({ cafe: c, fotos }) : conCuenta(() => setValorando({ cafe: c, fotos })))}
@@ -487,13 +497,14 @@ export default function App() {
           )) : (
             <div className="vacio"><b>Cero resultados, literal.</b>Afloja algún filtro y vuelve a probar.</div>
           )}
+          {tandas.faltan && <div ref={tandas.final} aria-hidden="true" />}
         </div>
         <div className="mapa-col">
           {marcando && (
             <p className="marcando-aviso">{marcando === 'sitio' ? 'Toca en el mapa dónde está el sitio' : 'Toca en el mapa dónde estás'}
               <button onClick={cancelarMarcado}>Cancelar</button></p>
           )}
-          {(escritorio || vista === 'mapa') && <Suspense fallback={<div className="mapa cargando">Cargando mapa…</div>}>
+          {(escritorio || vista === 'mapa') && <Red mapa><Suspense fallback={<div className="mapa cargando">Cargando mapa…</div>}>
             <Mapa ciudad={ciudad} cafes={lista} sel={selValido} onSel={id => { setSel(id); setFichaMapaAbierta(null); }} yo={yo}
               marcando={!!marcando} onMarcar={marcar} foco={foco}
               onCiudad={(id, cafeId) => {
@@ -501,7 +512,7 @@ export default function App() {
                 const c = cafeId ? CIUDADES[id].cafes.find(x => x.id === cafeId) : undefined;
                 if (c?.ll) { setSel(c.id); setFoco({ ll: c.ll, zoom: 15, n: Date.now() }); }
               }} />
-          </Suspense>}
+          </Suspense></Red>}
           <div className="mapa-ficha">
             {cafeSel
               ? <Ficha cafe={cafeSel} ciudad={ciudad.nombre} yo={yo} tagsActivos={resaltar} fav={favs.has(cafeSel.id)} onFav={() => toggle(cafeSel.id)}

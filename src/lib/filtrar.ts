@@ -3,6 +3,7 @@ import type { Cafe, LatLng, TagId } from '../data/tipos';
 import { andando, minutos } from './geo';
 import type { Dimension } from './opiniones';
 import { estadoAhora } from './horario';
+import { normal } from './texto';
 
 export const SIN_LIMITE = 3;
 
@@ -89,15 +90,23 @@ export function puntuacion(c: Cafe, p: Preferencias | null, yo: LatLng | null): 
 /** Cuántas de tus preferencias cumple (para resaltarlo en la ficha). */
 export const encaja = (c: Cafe, p: Preferencias | null) => (p ? p.tags.filter(t => c.tags.includes(t)) : []);
 
+/** Lo que se mira al buscar, preparado una vez por sitio */
+const textos = new WeakMap<Cafe, string>();
+function buscable(c: Cafe) {
+  let t = textos.get(c);
+  if (t === undefined) textos.set(c, t = normal(`${c.nombre} ${c.direccion} ${c.zona} ${c.tostador ?? ''} ${c.filtro ?? ''}`));
+  return t;
+}
+
 export function filtrar(cafes: Cafe[], f: Filtros, favs: Set<string>, yo: LatLng | null) {
   const limite = f.precioMax < SIN_LIMITE ? f.precioMax : null;
-  const q = f.q.trim().toLowerCase();
+  const q = normal(f.q).split(/\s+/).filter(Boolean);
   let sinPrecio = 0;
 
   const lista = cafes.filter(c => {
     /* Calidad: un sitio añadido por la gente que la gente puntúa mal (menos de 2,5 con 3 votos o más) no se muestra */
     if (c.fuente === 'gente' && (c.opinion?.votos ?? 0) >= 3 && (c.opinion?.notas.general ?? 5) < 2.5) return false;
-    if (q && !`${c.nombre} ${c.direccion} ${c.zona} ${c.tostador ?? ''} ${c.filtro ?? ''}`.toLowerCase().includes(q)) return false;
+    if (q.length && !q.every(p => buscable(c).includes(p))) return false;
     if (f.zona && c.zona !== f.zona) return false;
     if (f.origen && !conOrigen(c, f.origen)) return false;
     if (f.metodo && !prepara(c, f.metodo)) return false;
