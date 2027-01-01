@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright, expect
 
 RAIZ = Path(__file__).resolve().parent.parent
-DIST = RAIZ / "dist"
+DIST = Path(os.environ.get("DIST", RAIZ / "dist"))
 NOVEDADES = re.search(r"id: '([^']+)'", (RAIZ / "src/data/novedades.ts").read_text(encoding="utf-8"))[1]  # ya vistas, para que no tapen
 PAMPLONA, MADRID = {"latitude": 42.8167, "longitude": -1.6432}, {"latitude": 40.4168, "longitude": -3.7038}
 RETOS = [{"id": "valora-3", "orden": 10, "titulo": "Valora 3 cafeterías", "pista": "Empieza por las que ya conoces", "medida": "valorar", "meta": 3, "premio": 50, "desde": None, "hasta": None}]
@@ -33,8 +33,8 @@ class Web(http.server.SimpleHTTPRequestHandler):
 
 class Entorno:
     """Una ventana limpia con el servidor de mentira. `api[ruta]` cambia una respuesta: un valor, o función(petición) -> (código, json)."""
-    def __init__(self, nav, base, cuenta=False, ciudad="pamplona", guardado=None, api=None, **opciones):
-        self.base, self.errores, self.pedidas = base, [], []
+    def __init__(self, nav, base, cuenta=False, ciudad="pamplona", guardado=None, api=None, bloqueado=False, **opciones):
+        self.base, self.errores, self.pedidas, self.estilo = base, [], [], None
         self.api = {"retos_defs": RETOS, "rpc/mis_puntos": {"puntos": 0, "valoraciones": 0, "visitas": 0, "retos": 0, "avances": {}}, "rpc/contar": None, **(api or {})}
         opciones.setdefault("service_workers", "block")
         self.ctx = nav.new_context(viewport={"width": 390, "height": 844}, locale="es-ES", timezone_id="Europe/Madrid", **opciones)
@@ -42,6 +42,7 @@ class Entorno:
         if cuenta:
             ls["sb-dxckjpdjbdjkaklvbnad-auth-token"] = json.dumps({"access_token": "a.b.c", "refresh_token": "r", "token_type": "bearer", "expires_in": 36000, "expires_at": int(time.time()) + 36000, "user": CUENTA})
         self.ctx.add_init_script("if (!sessionStorage.puesto) { sessionStorage.puesto = 1; for (const [k, v] of Object.entries(%s)) localStorage.setItem(k, v); }" % json.dumps(ls))
+        if bloqueado: self.ctx.add_init_script("Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('bloqueado', 'SecurityError'); } })")
         self.ctx.route(lambda u: not u.startswith(base), self.fuera)
         self.p = self.ctx.new_page(); self.p.set_default_timeout(6000)
         self.p.on("pageerror", lambda e: self.errores.append(str(e)))
@@ -57,7 +58,8 @@ class Entorno:
             if codigo == 0: return r.abort("internetdisconnected")
             try: return r.fulfill(status=codigo, headers=cab, content_type="application/json", body=json.dumps(cuerpo))
             except Exception: return  # la página ya se había ido
-        if u.hostname == "tiles.openfreemap.org": return r.fulfill(headers=cab, content_type="application/json", body='{"version":8,"glyphs":"https://tiles.openfreemap.org/f/{fontstack}/{range}.pbf","sources":{},"layers":[{"id":"f","type":"background","paint":{"background-color":"#eee"}}]}')
+        if "/cuelga/" in u.path: return  # teselas que no llegan nunca
+        if u.hostname == "tiles.openfreemap.org": return r.fulfill(headers=cab, content_type="application/json", body=json.dumps(self.estilo) if self.estilo else '{"version":8,"glyphs":"https://tiles.openfreemap.org/f/{fontstack}/{range}.pbf","sources":{},"layers":[{"id":"f","type":"background","paint":{"background-color":"#eee"}}]}')
         r.abort()
 
     def abrir(self, resto=""):
@@ -104,7 +106,7 @@ def _(e):
     p.get_by_role("button", name="Limpiar filtros").click(); expect(p.locator(".resumen h2")).to_have_text(total)
     p.get_by_label("Buscar cafetería").fill("CAFE "); con = p.locator(".resumen h2").inner_text()
     p.get_by_label("Buscar cafetería").fill("café"); expect(p.locator(".resumen h2")).to_have_text(con)
-    p.get_by_label("Buscar cafetería").fill("zzzz"); expect(p.locator(".vacio")).to_contain_text("Cero resultados")
+    p.get_by_label("Buscar cafetería").fill("zzzz"); expect(p.locator(".lista .vacio")).to_contain_text("Cero resultados")
 
 @prueba("Madrid: se llega al final de la lista y la última ficha se ve", ciudad="madrid")
 def _(e):
@@ -146,7 +148,7 @@ def _(e): e.explorar()
 
 @prueba("El enlace compartido manda, aunque estés en otra ciudad", ciudad=None, permissions=["geolocation"], geolocation=PAMPLONA)
 def _(e):
-    p = e.abrir("?ciudad=madrid&sitio=hey-my-sol"); p.wait_for_timeout(2000)
+    p = e.abrir("?ciudad=madrid&sitio=hey-my-sol"); p.wait_for_timeout(1200)
     expect(p.locator("button.ciudad")).to_contain_text("Madrid"); expect(p.locator(".mapa-ficha h3")).to_contain_text("Hey My")
 
 @prueba("Al abrir, detecta dónde estás", permissions=["geolocation"], geolocation=MADRID)
@@ -179,9 +181,29 @@ def _(e):
 @prueba("Si el mapa no se puede descargar, la lista sigue")
 def _(e):
     e.ctx.route("**/assets/Mapa-*.js", lambda r: r.fulfill(status=404, body="no")); p = e.explorar()
-    p.get_by_role("button", name="Mapa", exact=True).click(); p.wait_for_timeout(1200)
-    expect(p.locator(".barra")).to_be_visible(); expect(p.locator(".mapa.cargando")).to_contain_text("mapa")
+    p.get_by_role("button", name="Mapa", exact=True).click(); expect(p.get_by_role("button", name="Volver a cargar")).to_be_visible()  # tras recargarse sola una vez
+    p.get_by_role("button", name="Lista", exact=True).click(); expect(p.locator(".lista .ficha").first).to_be_visible()
     e.errores.clear()
+
+@prueba("Tras publicar una versión nueva, el mapa se recupera solo")
+def _(e):
+    veces = []
+    def antigua(r):
+        veces.append(1)
+        return r.fulfill(status=404, body="no") if len(veces) == 1 else r.continue_()
+    e.ctx.route("**/assets/Mapa-*.js", antigua); p = e.explorar()
+    p.get_by_role("button", name="Mapa", exact=True).click(); expect(p.locator(".maplibregl-canvas")).to_be_visible()
+    e.errores.clear()
+
+@prueba("El mapa vuelve a la primera ciudad aunque siga cargando")
+def _(e):
+    e.estilo = {"version": 8, "sources": {"r": {"type": "raster", "tiles": ["https://tiles.openfreemap.org/cuelga/{z}/{x}/{y}.png"], "tileSize": 256}}, "layers": [{"id": "r", "type": "raster", "source": "r"}]}
+    p = e.explorar(); p.get_by_role("button", name="Mapa", exact=True).click(); expect(p.locator(".pin:visible").first).to_be_in_viewport()
+    elegir_ciudad(p, "bilb"); p.wait_for_timeout(600); elegir_ciudad(p, "pampl"); p.wait_for_timeout(1800)
+    assert p.evaluate("""() => { const c = document.querySelector('.maplibregl-canvas').getBoundingClientRect(); return [...document.querySelectorAll('.pin')].filter(x => { const r = x.getBoundingClientRect(); return r.width && r.x > c.x && r.right < c.right && r.y > c.y && r.bottom < c.bottom; }).length > 2; }"""), "el mapa se ha quedado en la otra ciudad"
+
+@prueba("Abre con el almacenamiento bloqueado", bloqueado=True)
+def _(e): expect(e.abrir().locator(".datos strong")).to_contain_text("sitios en")
 
 @prueba("Avisos de la portada: si no te encuentra, lo dice", permissions=[])
 def _(e):

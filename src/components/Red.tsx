@@ -2,7 +2,9 @@ import { Component, type ReactNode } from 'react';
 
 const RECARGADA = 'cafecito:recargada';
 /** Al recargar sola por el mapa se vuelve al mapa, no a la lista */
-export const volverAlMapa = () => { try { return sessionStorage.getItem(RECARGADA) === 'mapa'; } catch { return false; } };
+export const volverAlMapa = () => hace() < 10_000;
+/** Milisegundos desde la última vez que se recargó sola */
+function hace() { try { return Date.now() - Number(sessionStorage.getItem(RECARGADA) ?? 0); } catch { return Infinity; } }
 
 interface Props {
   children: ReactNode;
@@ -18,8 +20,8 @@ export class Red extends Component<Props, { mal: boolean }> {
     if (!this.props.mapa || !navigator.onLine) return;
     try {
       /* Una sola vez: si tras recargar sigue sin ir, se queda el aviso */
-      if (sessionStorage.getItem(RECARGADA)) return;
-      sessionStorage.setItem(RECARGADA, 'mapa');
+      if (hace() < 60_000) return;
+      sessionStorage.setItem(RECARGADA, String(Date.now()));
       location.reload();
     } catch { /* sin almacenamiento no se recarga sola, para no entrar en bucle */ }
   }
