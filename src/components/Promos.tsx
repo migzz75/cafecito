@@ -37,7 +37,7 @@ export function Promos(p: Props) {
       ))}
       {total === 0 && !p.cuenta?.google && (
         <li>
-          <button className="promo-tarjeta" onClick={p.onCuenta}>
+          <button className="promo-tarjeta promo-invita" onClick={p.onCuenta}>
             <span className="promo-etiqueta">Promos</span>
             <span className="promo-texto"><b>Suscríbete para ver ofertas</b><small>Descuentos y 2x1 de cafeterías de {ciudad.nombre}. Gratis, con tu cuenta de Google</small></span>
             <Icono id="flecha" size={18} />

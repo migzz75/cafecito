@@ -65,8 +65,8 @@ export function filtrosDePerfil(id: PerfilId, ajustes: Ajustes): Partial<Filtros
 /** Filtros que puso un perfil de producto (para quitarlos al cambiar de perfil). */
 export const tagsQueFiltra = (id: PerfilId | null): TagId[] => PERFILES.find(x => x.id === id && x.filtra)?.tags ?? [];
 
-/** Al quitar el perfil: sin preferencias y, si estabas en «Para ti», vuelta al orden por precio. */
-export const sinPerfil = (f: Filtros): Partial<Filtros> => ({ prefs: null, orden: f.orden === 'parati' ? 'precio' : f.orden });
+/** Al quitar el perfil: sin preferencias. El orden se queda: «Para ti» sin perfil son los recomendados. */
+export const sinPerfil = (f: Filtros): Partial<Filtros> => ({ prefs: null, orden: f.orden });
 
 /** Etiquetas de filtro quitando las que había puesto el perfil anterior. */
 export function tagsSinPerfil(tags: Set<TagId>, anterior: PerfilId | null): Set<TagId> {

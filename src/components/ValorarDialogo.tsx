@@ -16,11 +16,14 @@ interface Props {
   onGuardado: () => void;
 }
 
+const aTexto = (precio: number) => precio.toFixed(2).replace('.', ',');
+
 /** Valorar una cafetería (varias notas + precio) y ver/subir fotos. */
 export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuardado }: Props) {
   const dialogo = useRef<HTMLDialogElement>(null);
   const [pestaña, setPestaña] = useState<'notas' | 'cata' | 'fotos'>(enFotos ? 'fotos' : enCata ? 'cata' : 'notas');
   const [v, setV] = useState<Partial<Valoracion>>({});
+  const [masAbierto, setMasAbierto] = useState(false);
   const [precio, setPrecio] = useState('');
   const [tags, setTags] = useState<Set<TagId>>(new Set());
   const [fotos, setFotos] = useState<Foto[] | null>(null);
@@ -28,15 +31,22 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuar
   const [ampliada, setAmpliada] = useState<Foto | null>(null);
   const [denunciadas, setDenunciadas] = useState<Set<string>>(new Set());
 
+  /** ¿Sabemos ya lo que habías puesto antes? Sin saberlo no se guarda encima */
+  const leida = useRef(false);
+
   useEffect(() => { dialogo.current?.showModal(); }, []);
   useEffect(() => {
-    backend.mia(cafe.id).then(({ v: m, tags: t }) => {
-      setTags(new Set(t));
-      if (!m) return;
-      setV(m);
-      if (m.precio) setPrecio(m.precio.toFixed(2).replace('.', ','));
-    }).catch(() => {});
+    let vivo = true;
+    backend.mia(cafe.id).then(m => {
+      if (!vivo) return;
+      leida.current = !m.sinCuenta;
+      /* Lo que hayas tocado mientras cargaba manda sobre lo de antes */
+      setTags(s => new Set([...m.tags, ...s]));
+      setV(prev => ({ ...m.v, ...prev }));
+      if (m.v?.precio) { const antes = aTexto(m.v.precio); setPrecio(p => p || antes); }
+    }).catch(() => { /* se vuelve a intentar al guardar */ });
     backend.fotos(cafe.id).then(setFotos).catch(() => setFotos([]));
+    return () => { vivo = false; };
   }, [cafe.id]);
 
   const dims = DIMENSIONES.filter(d => !d.soloSi || cafe.tags.includes(d.soloSi) || tags.has(d.soloSi));
@@ -46,15 +56,30 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuar
   const precioNum = precio.trim() ? Number(precio.replace(',', '.')) : null;
   const precioMal = precioNum !== null && (Number.isNaN(precioNum) || precioNum < 0.5 || precioNum > 9.99);
 
+  /* Si ya había contado más cosas, que las vea al corregir */
+  const yaConto = tags.size > 0 || DIMENSIONES.some(d => d.opcional && v[d.id]);
+  useEffect(() => { if (yaConto) setMasAbierto(true); }, [yaConto]);
+
+  const estrellas = (ds: typeof DIMENSIONES) => ds.map(d => (
+    <div key={d.id} className="dim">
+      <span className="etiqueta" id={`dim-${d.id}-et`}>{d.pregunta}{d.opcional ? '' : ' *'}</span>
+      <Estrellas id={`dim-${d.id}`} etiqueta={d.label} opcional={d.opcional} valor={v[d.id as Dimension]}
+        onCambio={n => setV(prev => ({ ...prev, [d.id]: n }))} />
+    </div>
+  ));
+
   const enviar = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!v.general) { setEstado({ tipo: 'error', msg: 'Pon al menos la nota general.' }); return; }
     if (precioMal) { setEstado({ tipo: 'error', msg: 'El precio tiene que estar entre 0,50 € y 9,99 €.' }); return; }
     setEstado({ tipo: 'enviando' });
     try {
-      const val: Valoracion = { general: v.general, cafe: v.cafe ?? null, trabajar: v.trabajar ?? null, trato: v.trato ?? null,
-        insta: v.insta ?? null, roll: v.roll ?? null, matcha: v.matcha ?? null, precio: precioNum };
-      await backend.guardar(cafe.id, ciudad, val, [...tags]);
+      const antes = leida.current ? null : await backend.mia(cafe.id), x = { ...antes?.v, ...v };
+      const val: Valoracion = { general: v.general, cafe: x.cafe ?? null, trabajar: x.trabajar ?? null, trato: x.trato ?? null,
+        insta: x.insta ?? null, roll: x.roll ?? null, matcha: x.matcha ?? null, precio: precioNum ?? antes?.v?.precio ?? null };
+      const todas = [...new Set([...(antes?.tags ?? []), ...tags])];
+      await backend.guardar(cafe.id, ciudad, val, todas);
+      leida.current = true; setV(val); setTags(new Set(todas)); if (val.precio) setPrecio(aTexto(val.precio));
       setEstado({ tipo: 'ok', msg: 'Valoración guardada. ¡Gracias!' });
       onGuardado();
     } catch (err) {
@@ -104,25 +129,10 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuar
 
       {pestaña === 'cata' ? <Cata cafe={cafe} ciudad={ciudad} onGuardado={onGuardado} /> : pestaña === 'notas' ? (
         <form className="editor" onSubmit={enviar}>
-          {dims.map(d => (
-            <div key={d.id} className="dim">
-              <span className="etiqueta" id={`dim-${d.id}-et`}>{d.pregunta}{d.opcional ? '' : ' *'}</span>
-              <Estrellas id={`dim-${d.id}`} etiqueta={d.label} opcional={d.opcional} valor={v[d.id as Dimension]}
-                onCambio={n => setV(prev => ({ ...prev, [d.id]: n }))} />
-            </div>
-          ))}
+          {/* Con una nota y el precio ya vale: lo demás, quien quiera contarlo */}
+          {estrellas(dims.filter(d => !d.opcional))}
           <div className="dim">
-            <span className="etiqueta">¿Qué tienen? Marca lo que hayas visto</span>
-            <div className="chips">
-              {(Object.keys(TAGS) as TagId[]).map(x => (
-                <button key={x} type="button" className="chip" aria-pressed={tags.has(x) || fijas.has(x)}
-                  disabled={fijas.has(x)} title={fijas.has(x) ? 'Ya lo sabíamos' : undefined}
-                  onClick={() => toggleTag(x)}>{TAGS[x]}</button>
-              ))}
-            </div>
-          </div>
-          <div className="dim">
-            <label className="etiqueta" htmlFor="precio-pagado">¿Cuánto te costó el café con leche?</label>
+            <label className="etiqueta" htmlFor="precio-pagado">¿Cuánto te costó el café con leche?{!cafe.precio && ' Aún no lo sabe nadie'}</label>
             <div className="precio-input">
               <input id="precio-pagado" inputMode="decimal" placeholder="1,80" value={precio}
                 aria-invalid={precioMal} onChange={e => setPrecio(e.target.value)} />
@@ -130,6 +140,22 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuar
             </div>
             {precioMal && <span className="error">Entre 0,50 € y 9,99 €.</span>}
           </div>
+          <details className="valorar-mas" open={masAbierto} onToggle={e => setMasAbierto(e.currentTarget.open)}>
+            <summary>Cuéntanos más: café, trato, qué tienen…</summary>
+            <div className="editor">
+              {estrellas(dims.filter(d => d.opcional))}
+              <div className="dim">
+                <span className="etiqueta">¿Qué tienen? Marca lo que hayas visto</span>
+                <div className="chips">
+                  {(Object.keys(TAGS) as TagId[]).map(x => (
+                    <button key={x} type="button" className="chip" aria-pressed={tags.has(x) || fijas.has(x)}
+                      disabled={fijas.has(x)} title={fijas.has(x) ? 'Ya lo sabíamos' : undefined}
+                      onClick={() => toggleTag(x)}>{TAGS[x]}</button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </details>
           <p className="nota-gris">Las notas son anónimas. Puedes cambiar tu valoración cuando quieras.</p>
           <div className="sos-botones">
             <button className="boton grande" type="submit" disabled={estado.tipo === 'enviando'}>
@@ -153,7 +179,7 @@ export function ValorarDialogo({ cafe, ciudad, enFotos, enCata, onCerrar, onGuar
                     {fotos.map((f, i) => (
                       <div key={f.id} className={`miniatura${i === 0 && f.votos > 0 ? ' top' : ''}`}>
                         <button className="ver" onClick={() => setAmpliada(f)} aria-label="Ver foto en grande">
-                          <img src={f.url} alt={`Foto de ${cafe.nombre}`} loading="lazy" />
+                          <img src={f.mini} alt={`Foto de ${cafe.nombre}`} loading="lazy" />
                         </button>
                         <button className="voto" aria-pressed={f.votada} onClick={() => void votar(f)}
                           aria-label={f.votada ? 'Quitar mi voto a esta foto' : 'Votar esta foto como la mejor'}>

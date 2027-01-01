@@ -6,6 +6,7 @@ import { hayGoogleNativo, tokenGoogleNativo } from './googleNativo';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config';
 import type { TagId } from '../data/tipos';
 import { TAGS } from '../data/etiquetas';
+import type { QueAviso } from './avisar';
 
 /* ---------- Qué se puntúa ---------- */
 export type Dimension = 'general' | 'cafe' | 'trabajar' | 'trato' | 'insta' | 'roll' | 'matcha';
@@ -33,7 +34,8 @@ export interface Resumen {
   etiquetas: Partial<Record<TagId, number>>;
 }
 
-export interface Foto { id: string; url: string; mia: boolean; votos: number; votada: boolean }
+/** `mini`: la misma foto en pequeño, para listas y galerías (en las antiguas, la grande) */
+export interface Foto { id: string; url: string; mini: string; mia: boolean; votos: number; votada: boolean }
 
 /** Sitio que añade la gente (en la app se convierte en Cafe). */
 export interface SitioGente {
@@ -88,7 +90,8 @@ export interface Backend {
   vueltaDeGoogle(enlace?: string): Promise<string | null>;
   salir(): Promise<void>;
   resumen(ciudad: string): Promise<Record<string, Resumen>>;
-  mia(cafeId: string): Promise<{ v: Valoracion | null; tags: TagId[] }>;
+  /** Lo que ya habías puesto. Falla si no se puede leer: dar por hecho que no hay nada haría que guardar lo pisara. `sinCuenta`: aún no se sabe */
+  mia(cafeId: string): Promise<{ v: Valoracion | null; tags: TagId[]; sinCuenta?: boolean }>;
   guardar(cafeId: string, ciudad: string, v: Valoracion, tags: TagId[]): Promise<void>;
   fotos(cafeId: string): Promise<Foto[]>;
   subirFoto(cafeId: string, ciudad: string, imagen: Blob): Promise<void>;
@@ -99,6 +102,8 @@ export interface Backend {
   proponerSitio(ciudad: string, s: NuevoSitio): Promise<void>;
   borrarSitio(id: string): Promise<void>;
   denunciarSitio(id: string): Promise<void>;
+  /** «Ha cerrado», «el horario no es ese»… (supabase/propuestas/avisos-sitio.sql) */
+  avisarSitio(ciudad: string, sitio: string, que: QueAviso): Promise<void>;
   /** Guarda el token de notificaciones de este móvil (FCM) para poder avisarle */
   /** «ciudad»: de cuál quiere ofertas; null deja la que hubiera */
   guardarDispositivo(token: string, plataforma: 'android' | 'web', ciudad: string | null, claves?: { p256dh: string; auth: string }): Promise<void>;
@@ -146,7 +151,7 @@ const vacio = (): Resumen => ({ votos: 0, notas: {}, precios: 0, precioMediano: 
  * Objetivo: unos 150-250 KB por foto, para que el almacenamiento y el tráfico gratis de Supabase duren.
  * Si con el tamaño y la calidad pedidos pasa de `maxBytes`, prueba con menos calidad y luego con menos lado. */
 export async function comprimir(archivo: File, lado = 1280, calidad = 0.72, maxBytes = 250_000): Promise<Blob> {
-  const bmp = await createImageBitmap(archivo);
+  const bmp = await createImageBitmap(archivo).catch(() => { throw new Error('Tu móvil no puede leer esa foto. Prueba con otra o con una captura de pantalla.'); });
   const codificar = (l: number, q: number) => {
     const k = Math.min(1, l / Math.max(bmp.width, bmp.height));
     const canvas = document.createElement('canvas');
@@ -167,10 +172,23 @@ export async function comprimir(archivo: File, lado = 1280, calidad = 0.72, maxB
   }
 }
 
+/* Cada foto se sube dos veces: grande (…-m.jpg) y pequeña (…-mini.jpg). La terminación «-m» dice que tiene pequeña:
+ * las fotos de antes no la tienen y se siguen viendo en grande. Las listas solo bajan la pequeña. */
+export const rutaMini = (ruta: string) => ruta.replace(/-m\.jpg$/, '-mini.jpg');
+/** Una foto nunca cambia: una semana sin volver a pedirla. No más, para que una foto borrada no siga guardada meses por ahí */
+const GUARDAR_FOTO = String(7 * 24 * 3600);
+
 /* ---------- Supabase ---------- */
+/** Si el servidor no contesta, se corta y se avisa, en vez de quedarse en «Guardando…». Las fotos tienen más margen */
+const conLimite: typeof fetch = (dir, op) => {
+  if (!AbortSignal.timeout) return fetch(dir, op);
+  const fin = AbortSignal.timeout(String(dir).includes('/storage/') ? 60_000 : 15_000);
+  return fetch(dir, { ...op, signal: op?.signal && AbortSignal.any ? AbortSignal.any([op.signal, fin]) : op?.signal ?? fin });
+};
+
 function backendSupabase(url: string, clave: string): Backend {
   // PKCE: Google vuelve con ?code= y no pisa el #explorar de la navegación de la app
-  const sb: SupabaseClient = createClient(url, clave, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' } });
+  const sb: SupabaseClient = createClient(url, clave, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' }, global: { fetch: conLimite } });
   /** Google devuelve aquí: la misma página en la que se estaba (web publicada o localhost) */
   const volver = () => location.origin + location.pathname;
 
@@ -302,7 +320,7 @@ function backendSupabase(url: string, clave: string): Backend {
         r.precioMediano = f.precio_mediano === null ? null : Number(f.precio_mediano);
         for (const d of DIMS) if (f[d] !== null && f[d] !== undefined) r.notas[d] = Number(f[d]);
       }
-      for (const f of fotos ?? []) (out[f.cafe_id] ??= vacio()).portada ??= urlFoto(f.ruta);
+      for (const f of fotos ?? []) (out[f.cafe_id] ??= vacio()).portada ??= urlFoto(rutaMini(f.ruta));
       for (const e of etqs ?? []) {
         const tag: string = e.tag;
         if (esTag(tag)) (out[e.cafe_id] ??= vacio()).etiquetas[tag] = e.votos;
@@ -311,11 +329,12 @@ function backendSupabase(url: string, clave: string): Backend {
     },
     async mia(cafeId) {
       const uid = await uidActual();
-      if (!uid) return { v: null, tags: [] };
-      const [{ data }, { data: etqs }] = await Promise.all([
+      if (!uid) return { v: null, tags: [], sinCuenta: true };
+      const [{ data, error }, { data: etqs, error: e2 }] = await Promise.all([
         sb.from('valoraciones').select('*').eq('cafe_id', cafeId).maybeSingle(),
         sb.from('etiquetas_gente').select('tag').eq('cafe_id', cafeId),
       ]);
+      if (error || e2) throw new Error('No hemos podido ver si ya la habías valorado. Prueba otra vez en un momento.');
       const v = data ? { general: data.general, cafe: data.cafe, trabajar: data.trabajar, trato: data.trato, insta: data.insta,
         roll: data.roll, matcha: data.matcha, precio: data.precio === null ? null : Number(data.precio) } : null;
       return { v, tags: (etqs ?? []).map(e => e.tag).filter(esTag) };
@@ -343,7 +362,7 @@ function backendSupabase(url: string, clave: string): Backend {
       ]);
       if (error) throw error;
       const votadas = new Set((mios.data ?? []).map(v => v.foto_id));
-      return (data ?? []).map(f => ({ id: f.id, url: urlFoto(f.ruta), mia: f.user_id === uid, votos: f.votos, votada: votadas.has(f.id) }));
+      return (data ?? []).map(f => ({ id: f.id, url: urlFoto(f.ruta), mini: urlFoto(rutaMini(f.ruta)), mia: f.user_id === uid, votos: f.votos, votada: votadas.has(f.id) }));
     },
     async votarFoto(fotoId, votar) {
       await conCuenta();
@@ -354,8 +373,13 @@ function backendSupabase(url: string, clave: string): Backend {
     },
     async subirFoto(cafeId, ciudad, imagen) {
       const uid = await conCuenta();
-      const ruta = `${uid}/${cafeId}-${Date.now()}.jpg`;
-      const up = await sb.storage.from('fotos').upload(ruta, imagen, { contentType: 'image/jpeg', upsert: false });
+      const base = `${uid}/${cafeId}-${Date.now()}`;
+      const subir = (ruta: string, foto: Blob) =>
+        sb.storage.from('fotos').upload(ruta, foto, { contentType: 'image/jpeg', upsert: false, cacheControl: GUARDAR_FOTO });
+      // Si la pequeña falla, la foto se sube igual, sin ella
+      const mini = await comprimir(new File([imagen], 'f.jpg', { type: 'image/jpeg' }), 720, 0.7, 70_000).then(m => subir(`${base}-mini.jpg`, m)).catch(() => null);
+      const ruta = mini && !mini.error ? `${base}-m.jpg` : `${base}.jpg`;
+      const up = await subir(ruta, imagen);
       if (up.error) throw new Error('No se pudo subir la foto. Prueba con otra o más tarde.');
       const { error } = await sb.from('fotos').insert({ cafe_id: cafeId, ciudad, ruta });
       if (error) throw new Error('La foto se subió pero no se pudo guardar. Prueba otra vez.');
@@ -392,6 +416,11 @@ function backendSupabase(url: string, clave: string): Backend {
       await conCuenta();
       const { error } = await sb.from('denuncias_sitios').insert({ sitio_id: id });
       if (error && error.code !== '23505') throw new Error('No se pudo enviar la denuncia.');
+    },
+    async avisarSitio(ciudad, sitio, que) {
+      await conCuenta();
+      const { error } = await sb.rpc('avisar_sitio', { p_ciudad: ciudad, p_sitio: sitio, p_que: que });
+      if (error) throw new Error(error.code === 'P0001' ? error.message : 'No se pudo enviar. Prueba otra vez.');
     },
     async ofertas(ciudad) {
       const { data, error } = await sb.rpc('ofertas_activas', { p_ciudad: ciudad });
@@ -515,7 +544,7 @@ function backendLocal(): Backend {
     async fotos(cafeId) {
       const d = leer(); const votadas = new Set(d.votadas ?? []);
       return d.fotos.filter(f => f.cafeId === cafeId).reverse()
-        .map(f => ({ id: f.id, url: f.url, mia: true, votos: votadas.has(f.id) ? 1 : 0, votada: votadas.has(f.id) }))
+        .map(f => ({ id: f.id, url: f.url, mini: f.url, mia: true, votos: votadas.has(f.id) ? 1 : 0, votada: votadas.has(f.id) }))
         .sort((a, b) => b.votos - a.votos);
     },
     async votarFoto(fotoId, votar) {
@@ -535,6 +564,7 @@ function backendLocal(): Backend {
     async proponerSitio(ciudad, s) { const d = leer(); (d.sitios ??= []).push({ ...s, id: crypto.randomUUID(), mio: true, ciudad }); escribir(d); },
     async borrarSitio(id) { const d = leer(); d.sitios = (d.sitios ?? []).filter(s => s.id !== id); escribir(d); },
     async denunciarSitio() { /* en local no hay a quién avisar */ },
+    async avisarSitio() { /* en local no hay a quién avisar */ },
     async ofertas() { return []; },
     async misVisitas() { return null; },
     async apuntarVisitas() { return 0; },

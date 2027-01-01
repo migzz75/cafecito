@@ -89,9 +89,15 @@ import { formentera } from './formentera';
 import { melilla } from './melilla';
 import { lapalma } from './lapalma';
 import { pasaListon } from './liston';
+import cerradas from './cerradas.json';
 
 /** Ciudades activas. Para abrir una nueva: crear su archivo de datos y añadirla aquí. */
 export const CIUDADES: Record<string, Ciudad> = { pamplona, donostia, bilbao, vitoria, logrono, zaragoza, valencia, madrid, barcelona, granada, salamanca, sevilla, malaga, santiago, oviedo, gijon, santander, coruna, vigo, valladolid, alicante, palma, murcia, laspalmas, cordoba, cadiz, tenerife, leon, burgos, girona, tarragona, castellon, almeria, caceres, toledo, costadelsol, elche, ibiza, valles, costablanca, costabrava, mallorca, torrevieja, sitges, lanzarote, jerez, fuerteventura, tenerifesur, costadaurada, gandia, riasbaixas, alcala, huelva, jaen, grancanariasur, guadalajara, costavasca, asturias, lugo, ciudadreal, cartagena, ourense, cuenca, costadelaluz, albacete, ferrol, avila, huesca, menorca, zamora, sierramadrid, costatropical, lleida, antequera, teruel, haro, urdaibai, cantabria, tudela, segovia, aranjuez, badajoz, campinasevilla, penedes, costadamorte, formentera, melilla, lapalma, estella };
+
+/* Las que han cerrado (cerradas.json) no salen en ningún sitio. Ahí se apuntan con un toque en la revisión del mes; su ficha se borra cuando convenga */
+for (const [id, sitios] of Object.entries(cerradas as Record<string, string[]>)) {
+  if (CIUDADES[id]) CIUDADES[id] = { ...CIUDADES[id], cafes: CIUDADES[id].cafes.filter(c => !sitios.includes(c.id)) };
+}
 
 /* En desarrollo: avisa si algún sitio de los datos no pasa el listón de calidad */
 if (import.meta.env.DEV) {

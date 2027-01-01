@@ -2,12 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Ciudad } from '../data/tipos';
 import { CIUDADES, PROXIMAMENTE } from '../data/ciudades';
 import { Icono } from './Icono';
+import { normal } from '../lib/texto';
 
 /** Una ciudad que no sale en la lista (p. ej. Estella), de ejemplo para la pista del buscador */
 const unPueblo = Object.values(CIUDADES).find(c => c.pueblo);
-
-/** Quita tildes y mayúsculas para buscar «malaga» o «GRACIA» igual que «Málaga». */
-const normal = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
 
 /** Pueblos y barrios de cada ciudad, para encontrar «Getxo» o «Altea» aunque no sean ciudad propia */
 const ZONAS = Object.fromEntries(Object.values(CIUDADES).map(c => [c.id, [...new Set(c.cafes.map(x => x.zona))]]));

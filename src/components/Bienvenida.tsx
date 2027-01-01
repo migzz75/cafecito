@@ -6,7 +6,7 @@ import { activarAvisos, avisosActivados, hayEnvio, puedeAvisar } from '../lib/av
 
 /**
  * Bienvenida (la primera vez), «tu cuenta» y aviso de «entra para aportar», todo en el mismo diálogo.
- * - inicio: cuenta de Google y luego permisos (ubicación y avisos), cada uno con su «Ahora no».
+ * - inicio (desde el segundo día: el primero se entra directo a ver cafés): cuenta de Google y luego permisos (ubicación y avisos), cada uno con su «Ahora no».
  * - aportar: alguien ha intentado valorar, subir una foto… sin cuenta.
  * - cuenta: la pegatina de arriba; si ya has entrado, tu cuenta, avisos y salir.
  */
@@ -18,7 +18,11 @@ export function bienvenidaPendiente(): 'cuenta' | 'permisos' | null {
   try {
     const v = localStorage.getItem(CLAVE);
     if (v === 'hecha') return null;
-    return v === 'permisos' ? 'permisos' : 'cuenta';
+    if (v === 'permisos') return 'permisos';
+    /* El primer día no se pide nada: la ubicación se pide al pulsar «Cerca de mí» y la cuenta, al ir a aportar */
+    const hoy = new Date().toLocaleDateString('sv-SE');
+    if (!v) localStorage.setItem(CLAVE, `vista:${hoy}`);
+    return !v || v === `vista:${hoy}` ? null : 'cuenta';
   } catch { return null; }
 }
 const marcar = (v: 'permisos' | 'hecha') => { try { localStorage.setItem(CLAVE, v); } catch { /* sin almacenamiento */ } };
@@ -83,7 +87,7 @@ export function Bienvenida({ modo, paso: pasoInicial = 'cuenta', onCerrar }: Pro
 
       {verCuenta && (
         <>
-          <p className="sos-titulo">{modo === 'aportar' ? 'Entra para aportar' : modo === 'inicio' ? '¡Bienvenido a Cafecito!' : 'Tu cuenta'}</p>
+          <p className="sos-titulo">{modo === 'aportar' ? 'Entra para aportar' : modo === 'inicio' ? '¡Otra vez por aquí!' : 'Tu cuenta'}</p>
           <p>
             {modo === 'aportar'
               ? 'Para valorar, subir fotos o proponer sitios hace falta entrar con Google. Así cada persona cuenta una vez y las notas son de fiar.'
@@ -141,8 +145,8 @@ export function Bienvenida({ modo, paso: pasoInicial = 'cuenta', onCerrar }: Pro
             )}
           </ul>
           <div className="sos-botones">
-            <button className="boton grande" onClick={cerrar}>
-              {ubicacion === 'si' && (avisos === 'si' || avisos === 'nohay') ? '¡A por café!' : 'Ahora no'}
+            <button className={ubicacion === 'si' ? 'boton grande' : 'boton fantasma'} onClick={cerrar}>
+              {ubicacion === 'si' ? '¡A por café!' : 'Ahora no'}
             </button>
           </div>
         </>

@@ -3,8 +3,12 @@ import type { Cafe, LatLng, TagId } from '../data/tipos';
 import { andando, minutos } from './geo';
 import type { Dimension } from './opiniones';
 import { estadoAhora } from './horario';
+import { normal } from './texto';
 
 export const SIN_LIMITE = 3;
+
+/** ¿Se sabe el precio de bastantes sitios (4 o más, y 1 de cada 5) como para buscar por precio? Si no, filtrar los escondería casi todos */
+export const hayPrecios = (cafes: Cafe[]) => cafes.filter(c => c.precio).length >= Math.max(4, cafes.length / 5);
 
 /** Lo que te gusta (viene del perfil): NO quita sitios, solo los ordena. */
 export interface Preferencias {
@@ -58,8 +62,11 @@ export interface Filtros {
 }
 
 export const filtrosIniciales = (): Filtros => ({
-  q: '', tags: new Set(), precioMax: SIN_LIMITE, zona: '', origen: '', metodo: '', marca: '', orden: 'precio', notaDe: 'general', soloFavs: false, tuestan: false, venden: false, deFiltro: false, abierto: false, minutosMax: 0, prefs: null,
+  q: '', tags: new Set(), precioMax: SIN_LIMITE, zona: '', origen: '', metodo: '', marca: '', orden: 'parati', notaDe: 'general', soloFavs: false, tuestan: false, venden: false, deFiltro: false, abierto: false, minutosMax: 0, prefs: null,
 });
+
+/** Nota de Google para ordenar: con pocas reseñas se acerca a lo normal (4,4), para que un 5,0 de 20 personas no gane a un 4,8 de 900 */
+const fiable = ([nota, resenas]: [number, number]) => (nota * resenas + 4.4 * 150) / (resenas + 150);
 
 /**
  * Puntuación «Para ti»: cuanto más alta, más arriba.
@@ -75,7 +82,7 @@ export function puntuacion(c: Cafe, p: Preferencias | null, yo: LatLng | null): 
     if (p.precioIdeal < SIN_LIMITE && c.precio) s += c.precio[0] <= p.precioIdeal + 1e-9 ? 1.5 : -1.5;
   }
   /* Nota general de la gente; si aún no hay votos, la de Google */
-  const g = c.opinion?.notas.general ?? c.google?.[0];
+  const g = c.opinion?.notas.general ?? (c.google && fiable(c.google));
   if (g !== undefined) s += (g - 3) * 1.5;
   const m = andando(yo, c);
   if (m !== null) {
@@ -89,15 +96,23 @@ export function puntuacion(c: Cafe, p: Preferencias | null, yo: LatLng | null): 
 /** Cuántas de tus preferencias cumple (para resaltarlo en la ficha). */
 export const encaja = (c: Cafe, p: Preferencias | null) => (p ? p.tags.filter(t => c.tags.includes(t)) : []);
 
+/** Lo que se mira al buscar, preparado una vez por sitio */
+const textos = new WeakMap<Cafe, string>();
+function buscable(c: Cafe) {
+  let t = textos.get(c);
+  if (t === undefined) textos.set(c, t = normal(`${c.nombre} ${c.direccion} ${c.zona} ${c.tostador ?? ''} ${c.filtro ?? ''}`));
+  return t;
+}
+
 export function filtrar(cafes: Cafe[], f: Filtros, favs: Set<string>, yo: LatLng | null) {
   const limite = f.precioMax < SIN_LIMITE ? f.precioMax : null;
-  const q = f.q.trim().toLowerCase();
+  const q = normal(f.q).split(/\s+/).filter(Boolean);
   let sinPrecio = 0;
 
   const lista = cafes.filter(c => {
     /* Calidad: un sitio añadido por la gente que la gente puntúa mal (menos de 2,5 con 3 votos o más) no se muestra */
     if (c.fuente === 'gente' && (c.opinion?.votos ?? 0) >= 3 && (c.opinion?.notas.general ?? 5) < 2.5) return false;
-    if (q && !`${c.nombre} ${c.direccion} ${c.zona} ${c.tostador ?? ''} ${c.filtro ?? ''}`.toLowerCase().includes(q)) return false;
+    if (q.length && !q.every(p => buscable(c).includes(p))) return false;
     if (f.zona && c.zona !== f.zona) return false;
     if (f.origen && !conOrigen(c, f.origen)) return false;
     if (f.metodo && !prepara(c, f.metodo)) return false;
@@ -135,8 +150,9 @@ export function filtrar(cafes: Cafe[], f: Filtros, favs: Set<string>, yo: LatLng
     f.orden === 'parati' ? paraTi
       : f.orden === 'nota' ? porNota
         : f.orden === 'az' ? (a, b) => a.nombre.localeCompare(b.nombre, 'es')
-          : f.orden === 'cerca' && yo ? porDistancia
-            : porPrecio,
+          : f.orden === 'cerca' ? (yo ? porDistancia : paraTi)
+            /* De casi ningún sitio se sabe el precio: los que no lo tienen, por lo recomendados que son y no por orden alfabético */
+            : (a, b) => (a.precio?.[0] ?? 99) - (b.precio?.[0] ?? 99) || paraTi(a, b),
   );
   return { lista, sinPrecio };
 }
