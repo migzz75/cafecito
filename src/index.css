@@ -592,3 +592,5 @@ button.promo-tarjeta { cursor: pointer; }
 .horario dl div { display: grid; grid-template-columns: 6.5rem 1fr; }
 .horario dt { color: var(--muted); } .horario dd { margin: 0; font-variant-numeric: tabular-nums; }
 .horario small { color: var(--muted); }
+/* Al abrir una ficha, la de al lado no se estira */
+.lista:has(.ficha:not(.ficha-resumen)) { align-items: start; }

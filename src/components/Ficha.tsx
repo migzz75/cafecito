@@ -142,7 +142,7 @@ export function Ficha({ cafe: c, ciudad, yo, tagsActivos, fav, onFav, sel, onVer
         <a className="boton boton-verde" href={comoLlegarUrl(c, ciudad)} target="_blank" rel="noopener" onClick={() => contar('llegar', c, m)}>Cómo llegar ↗</a>
         {resumen
           ? <button className="boton fantasma" aria-label={`Ver la ficha de ${c.nombre}`} onClick={alternar}>Ver ficha</button>
-          : onVerMapa && c.ll && <button className="boton fantasma" onClick={onVerMapa}><Icono id="mapa" size={18} /> Ver en mapa</button>}
+          : onVerMapa && c.ll && <button className="boton fantasma" aria-label={`Ver ${c.nombre} en el mapa`} onClick={onVerMapa}><Icono id="mapa" size={18} /> Mapa</button>}
         <button className="fav" aria-pressed={fav} aria-label={fav ? 'Quitar de favs' : 'Guardar en favs'} onClick={onFav}>
           <svg viewBox="0 0 24 24" strokeLinejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
         </button>
