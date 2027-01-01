@@ -40,13 +40,13 @@ def medir(nav, base):
     p.wait_for_timeout(800); r["guardar un fav (ms)"] = toca("document.querySelector('.lista .fav').click()")
     e.cerrar(); return r
 
-sys.stdout.reconfigure(encoding="utf-8"); tablas = {}
+sys.stdout.reconfigure(encoding="utf-8"); carpetas = [Path(x) for x in sys.argv[1:]] or [E.DIST]; vs = {c: [] for c in carpetas}
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Comprimida); threading.Thread(target=srv.serve_forever, daemon=True).start()
 with sync_playwright() as pw:
     nav = pw.chromium.launch(channel="msedge" if sys.platform == "win32" else "chrome", headless=True)
-    for carpeta in sys.argv[1:] or [str(E.DIST)]:
-        E.DIST = Path(carpeta); srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Comprimida); threading.Thread(target=srv.serve_forever, daemon=True).start()
-        vs = [medir(nav, f"http://127.0.0.1:{srv.server_port}/cafecito/") for _ in range(VECES)]; srv.shutdown()
-        tablas[Path(carpeta).name] = {k: statistics.median(v[k] for v in vs) for k in vs[0]}
+    for _ in range(VECES):
+        for c in carpetas:  # alternando, para que un rato de ordenador ocupado afecte igual a todas
+            E.DIST = c; vs[c].append(medir(nav, f"http://127.0.0.1:{srv.server_port}/cafecito/"))
     nav.close()
-print(f"{'mediana de ' + str(VECES):28}" + "".join(f"{n:>14}" for n in tablas))
-for k in next(iter(tablas.values())): print(f"{k:28}" + "".join(f"{t[k]:14.0f}" for t in tablas.values()))
+print(f"\n{'mediana de ' + str(VECES):28}" + "".join(f"{c.name:>14}" for c in carpetas))
+for k in vs[carpetas[0]][0]: print(f"{k:28}" + "".join(f"{statistics.median(v[k] for v in vs[c]):14.0f}" for c in carpetas))
