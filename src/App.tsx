@@ -255,13 +255,13 @@ export default function App() {
 
   /* Quien llega con un enlace, o ya ha elegido ciudad, se queda en ella aunque el GPS conteste después */
   const ciudadElegida = useRef(!!ENLACE);
-  /* Cambiar de ciudad: se recuerda y se quita el barrio, que era de la otra */
+  /* Cambiar de ciudad: se recuerda y se quita lo que era de la otra: el barrio, lo buscado y la distancia a ti */
   const cambiarCiudad = (id: string) => {
     if (!CIUDADES[id] || id === ciudadId) return;
     ciudadElegida.current = true;
     anclaLista.current = null;
     localStorage.setItem('cafecito:ciudad', id);
-    setCiudadIdRaw(id); setSel(null); setFichaMapaAbierta(null); set({ zona: '', origen: '', metodo: '', marca: '' });
+    setCiudadIdRaw(id); setSel(null); setFichaMapaAbierta(null); set({ q: '', zona: '', origen: '', metodo: '', marca: '', minutosMax: 0 });
   };
   const cambiarCiudadRef = useRef(cambiarCiudad);
   cambiarCiudadRef.current = cambiarCiudad;
