@@ -23,6 +23,7 @@ import { Promos } from './components/Promos';
 import { Filtros, Orden } from './components/Filtros';
 import { Ficha } from './components/Ficha';
 import { Icono } from './components/Icono';
+import { Red, volverAlMapa } from './components/Red';
 import type { Foco } from './components/Mapa';
 import { Sos, type EstadoSos } from './components/Sos';
 import { ValorarDialogo } from './components/ValorarDialogo';
@@ -85,7 +86,7 @@ export default function App() {
   const { yo, estado, localizar, ponerManual } = useUbicacion(guardarAnclaLista);
   const instalar = useInstalar();
   const [sel, setSel] = useState<string | null>(ENLACE?.sitio?.id ?? null);
-  const [vista, setVista] = useState<'lista' | 'mapa'>(ENLACE ? 'mapa' : 'lista');
+  const [vista, setVista] = useState<'lista' | 'mapa'>(ENLACE || volverAlMapa() ? 'mapa' : 'lista');
   const escritorio = useSyncExternalStore(escucharEscritorio, esEscritorio);
   const [fichaMapaAbierta, setFichaMapaAbierta] = useState<string | null>(null);
   const [foco, setFoco] = useState<Foco | null>(ENLACE?.sitio?.ll ? { ll: ENLACE.sitio.ll, zoom: 16, n: 1 } : null);
@@ -496,7 +497,7 @@ export default function App() {
             <p className="marcando-aviso">{marcando === 'sitio' ? 'Toca en el mapa dónde está el sitio' : 'Toca en el mapa dónde estás'}
               <button onClick={cancelarMarcado}>Cancelar</button></p>
           )}
-          {(escritorio || vista === 'mapa') && <Suspense fallback={<div className="mapa cargando">Cargando mapa…</div>}>
+          {(escritorio || vista === 'mapa') && <Red mapa><Suspense fallback={<div className="mapa cargando">Cargando mapa…</div>}>
             <Mapa ciudad={ciudad} cafes={lista} sel={selValido} onSel={id => { setSel(id); setFichaMapaAbierta(null); }} yo={yo}
               marcando={!!marcando} onMarcar={marcar} foco={foco}
               onCiudad={(id, cafeId) => {
@@ -504,7 +505,7 @@ export default function App() {
                 const c = cafeId ? CIUDADES[id].cafes.find(x => x.id === cafeId) : undefined;
                 if (c?.ll) { setSel(c.id); setFoco({ ll: c.ll, zoom: 15, n: Date.now() }); }
               }} />
-          </Suspense>}
+          </Suspense></Red>}
           <div className="mapa-ficha">
             {cafeSel
               ? <Ficha cafe={cafeSel} ciudad={ciudad.nombre} yo={yo} tagsActivos={resaltar} fav={favs.has(cafeSel.id)} onFav={() => toggle(cafeSel.id)}
