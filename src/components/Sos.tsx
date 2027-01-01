@@ -52,7 +52,7 @@ export function Sos({ estado, ciudad, onCerrar, onOtro, onVerMapa, onMarcarMapa 
         <p className="sos-titulo">{c.nombre}</p>
         <p className="sos-dist">A ~{distanciaTxt(m)}</p>
         <p>{estadoAhora(c)?.txt ?? 'Horario sin confirmar: míralo antes de ir'}</p>
-        <p>{c.zona}{c.direccion ? ` · ${c.direccion}` : ''} · café {precioTxt(c.precio)}</p>
+        <p>{c.zona}{c.direccion ? ` · ${c.direccion}` : ''}{c.precio && ` · café ${precioTxt(c.precio)}`}</p>
         <div className="sos-botones">
           <a className="boton grande" href={comoLlegarUrl(c, ciudad)} target="_blank" rel="noopener">Llévame ↗</a>
           {estado.lista.length > 1 && <button className="boton fantasma" onClick={onOtro}>Otro</button>}

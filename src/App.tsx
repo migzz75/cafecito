@@ -481,7 +481,7 @@ export default function App() {
         <div className="lista">
           {lista.length ? lista.map(c => (
             <Ficha key={c.id} cafe={c} ciudad={ciudad.nombre} yo={yo} tagsActivos={resaltar}
-              fav={favs.has(c.id)} onFav={() => toggle(c.id)} sel={c.id === selValido} onVerMapa={() => verEnMapa(c)}
+              fav={favs.has(c.id)} onFav={() => toggle(c.id)} sel={c.id === selValido} abierta={c.id === sel} onVerMapa={() => verEnMapa(c)}
               onValorar={fotos => (fotos ? setValorando({ cafe: c, fotos }) : conCuenta(() => setValorando({ cafe: c, fotos })))}
               barista={perfil === 'barista'} onCata={() => conCuenta(() => setValorando({ cafe: c, fotos: false, cata: true }))} onVisitar={() => void estoyAqui(c)} visitada={claveVisita(ciudad.id, c.id) in visitas} onBorrar={() => void borrarSitio(c)} onDenunciar={() => void denunciarSitio(c)} />
           )) : (
