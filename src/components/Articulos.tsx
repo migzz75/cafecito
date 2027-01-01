@@ -89,7 +89,8 @@ function Lista({ a, ciudad, conCuenta, estuve, onCerrar, onAbrir }: {
               aria-label={estuve(c.id) ? `${c.nombre}: ya has estado` : `Estoy en ${c.nombre}`}>{estuve(c.id) ? '✓' : buscando === c.id ? '…' : ''}</button>
             <button className="articulo-sitio" onClick={() => onAbrir(c.id)}>
               <b>{c.nombre}</b><small>{c.zona} · {c.descripcion.match(/Pide: ([^.]+)\./)?.[1] ?? c.direccion}</small>
-              {a.tema === 'joyitas' && c.google && <small className="articulo-datos">★ {c.google[0].toFixed(1).replace('.', ',')} · {c.google[1]} reseñas{precioReciente(c) && ` · Café con leche ~${precioTxt(c.precio)}`}{buenPrecio(c) && <span className="articulo-chollo">Buen precio</span>}</small>}
+              {a.tema === 'joyitas' && c.google && <small className="articulo-datos">★ {c.google[0].toFixed(1).replace('.', ',')} · {c.google[1]} reseñas</small>}
+              {a.tema === 'joyitas' && precioReciente(c) && <small className="articulo-datos">Café con leche <span className="articulo-precio">~{precioTxt(c.precio)}</span>{buenPrecio(c) && <span className="articulo-chollo">Buen precio</span>}</small>}
             </button>
           </li>
         ))}
