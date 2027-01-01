@@ -153,6 +153,10 @@ select { padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line)
 .precio-rango input { width: 100%; accent-color: var(--matcha); }
 .precio-rango output { font-family: var(--f-display); font-weight: 800; font-size: 1.3rem; font-variant-numeric: tabular-nums; min-width: 7ch; text-align: right; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Siempre a mano, sin tener que bajar hasta el final del panel */
+.filtros-fin { position: sticky; bottom: 0; display: flex; gap: 8px; margin: 0 -16px -16px; padding: 10px 16px max(12px, env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); border-radius: 0 0 18px 18px; }
+.filtros-fin .boton { min-height: 46px; box-shadow: none; }
+.filtros-fin .boton-verde { flex: 1; }
 
 .resumen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .resumen h2 { font-size: 1.5rem; letter-spacing: -.02em; }

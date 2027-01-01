@@ -450,7 +450,7 @@ export default function App() {
 
       {aviso && <p className="aviso" role="status">{aviso} <button onClick={() => setAviso('')} aria-label="Cerrar aviso">×</button></p>}
 
-      <Filtros ciudad={ciudad} cafes={cafes} f={f} set={set} hayUbicacion={tienesUbicacion}
+      <Filtros ciudad={ciudad} cafes={cafes} total={lista.length} f={f} set={set} hayUbicacion={tienesUbicacion}
         perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
         onSos={pedirSos} buscando={estado === 'buscando'}
         onReset={() => set({ ...filtrosIniciales(), orden: f.orden, notaDe: f.notaDe, prefs: f.prefs })} />
