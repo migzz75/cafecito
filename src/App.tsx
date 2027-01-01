@@ -253,9 +253,12 @@ export default function App() {
     if (!escritorio) requestAnimationFrame(() => document.querySelector('.mapa-col')?.scrollIntoView({ block: 'start' }));
   };
 
+  /* Quien llega con un enlace, o ya ha elegido ciudad, se queda en ella aunque el GPS conteste después */
+  const ciudadElegida = useRef(!!ENLACE);
   /* Cambiar de ciudad: se recuerda y se quita el barrio, que era de la otra */
   const cambiarCiudad = (id: string) => {
     if (!CIUDADES[id] || id === ciudadId) return;
+    ciudadElegida.current = true;
     anclaLista.current = null;
     localStorage.setItem('cafecito:ciudad', id);
     setCiudadIdRaw(id); setSel(null); setFichaMapaAbierta(null); set({ zona: '', origen: '', metodo: '', marca: '' });
@@ -275,7 +278,7 @@ export default function App() {
         const aqui = ciudadDe([pos.coords.latitude, pos.coords.longitude]);
         if (!vivo || !aqui) return;
         setCiudadDetectada(aqui.id);
-        cambiarCiudadRef.current(aqui.id);
+        if (!ciudadElegida.current && !document.querySelector('dialog[open]')) cambiarCiudadRef.current(aqui.id);
       }, () => {}, { maximumAge: 10 * 60_000, timeout: 10_000 });
     }).catch(() => {});
     return () => { vivo = false; };
