@@ -31,7 +31,7 @@ def medir(nav, base):
     p.wait_for_timeout(1500); r["descargado (KB)"] = sum(bytes_) / 1024; r["bloqueo al abrir (ms)"] = p.evaluate("largas")
     medida = """async f => { const t = performance.now(); f(); await new Promise(o => requestAnimationFrame(() => setTimeout(o))); return performance.now() - t; }"""
     def toca(js): return p.evaluate(f"({medida})(() => {{ {js} }})")
-    r["abrir lista Madrid (ms)"] = toca("location.hash = 'explorar'"); p.wait_for_selector(".lista .ficha")
+    print("…", end="", flush=True); r["abrir lista Madrid (ms)"] = toca("location.hash = 'explorar'"); p.wait_for_selector(".lista .ficha")
     r["nodos en la lista"] = p.evaluate("document.querySelectorAll('.lista *').length")
     pon = "const i = document.querySelector('input.buscar'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, '%s'); i.dispatchEvent(new Event('input', { bubbles: true }));"
     r["escribir una letra (ms)"] = toca(pon % "c"); r["borrar lo escrito (ms)"] = toca(pon % "")
