@@ -22,7 +22,7 @@ export const guadalajara: Ciudad = {
     },
     {
       id: "beecoffee", nombre: "beecoffee", zona: "Guadalajara", direccion: "C. Mayor, 14",
-      precio: null, fuente: "web", ll: [40.6331555,-3.1665193], google: [4.8,478],
+      precio: [2.2], precioVisto: "enero de 2027", fuente: "web", ll: [40.6331555,-3.1665193], google: [4.8,478],
       horario: ["8:30-13:30,17:00-20:00", "8:30-13:30,17:00-20:00", null, null, null, "9:00-13:30,17:00-20:00", "9:00-13:30,17:00-20:00"],
       descripcion: "Café con sabor a Colombia y Venezuela en la calle Mayor. Pide: la tosta de salmón o la tarta de queso. Para el brunch del centro; no es barato.",
       tags: ["especialidad", "tartaqueso", "brunch", "singluten"],

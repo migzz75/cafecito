@@ -113,7 +113,7 @@ export const leon: Ciudad = {
     },
     {
       id: "pangea-leon", nombre: "Pangea", zona: "Centro", direccion: "Pl. de S. Marcelo, 15",
-      precio: null, fuente: "web", ll: [42.5972506,-5.570459], google: [4.7,771],
+      precio: [3.2], precioVisto: "enero de 2027", fuente: "web", ll: [42.5972506,-5.570459], google: [4.7,771],
       horario: ["9:30-16:00", "9:30-16:00", "9:30-16:00", "9:30-16:00", "9:30-16:00", "9:30-16:00", "9:30-16:00"],
       descripcion: "Brunch espectacular en plena plaza de San Marcelo. Pide: los benedictinos con cecina o algo de pistacho. Para el desayuno leonés del siglo XXI.",
       tags: ["brunch", "bolleria", "insta"],

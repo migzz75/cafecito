@@ -30,7 +30,7 @@ export const costadelsol: Ciudad = {
     },
     {
       id: "moca-marbella", nombre: "Moca", zona: "Marbella", direccion: "C. Quevedo",
-      precio: null, fuente: "web", ll: [36.4986848,-4.9786015], google: [5.0,189],
+      precio: [4.5], precioVisto: "agosto de 2026", fuente: "web", ll: [36.4986848,-4.9786015], google: [5.0,189],
       horario: ["8:00-17:00", "8:00-17:00", "8:00-17:00", "8:00-17:00", "9:00-0:30", "8:00-17:00", "8:00-17:00"],
       descripcion: "Café y bienestar en Nueva Andalucía, y perros bienvenidos. Pide: el matcha con lichi o un batido de proteína. Para después de entrenar.",
       tags: ["especialidad", "matcha", "vegano"],
@@ -103,21 +103,21 @@ export const costadelsol: Ciudad = {
     },
     {
       id: "mi-casa-tu-casa", nombre: "Mi Casa Tu Casa", zona: "Marbella", direccion: "Av. Antonio Belón, 26",
-      precio: null, fuente: "web", ll: [36.5077719,-4.889569], google: [4.8,735],
+      precio: [3.9], precioVisto: "octubre de 2026", fuente: "web", ll: [36.5077719,-4.889569], google: [4.8,735],
       horario: ["9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-15:30", ""],
       descripcion: "Desayuno mexicano con café de especialidad. Pide: los chilaquiles, el burrito de desayuno o el banana bread. Para salir de la tostada de siempre.",
       tags: ["especialidad", "brunch"],
     },
     {
       id: "amarillo-guadalmansa", nombre: "Amarillo", zona: "Estepona", direccion: "C. Sefardi, 4",
-      precio: null, fuente: "web", ll: [36.4534157,-5.0661853], google: [4.8,941],
+      precio: [3.5], precioVisto: "enero de 2027", fuente: "web", ll: [36.4534157,-5.0661853], google: [4.8,941],
       horario: ["8:30-18:00", "8:30-18:00", "8:30-18:00", "8:30-18:00", "8:30-18:00", "8:30-18:00", "8:30-18:00"],
       descripcion: "Buenas tartas y atención excelente en Guadalmansa. Pide: la tarta de zanahoria o los benedictinos; hay platos veganos. Para un brunch sin prisa.",
       tags: ["brunch", "vegano", "bolleria"],
     },
     {
       id: "freddos", nombre: "Freddo's", zona: "Fuengirola", direccion: "C. España, 23",
-      precio: null, fuente: "web", ll: [36.5375765,-4.6221419], google: [4.9,371],
+      precio: [3.2], precioVisto: "enero de 2027", fuente: "web", ll: [36.5375765,-4.6221419], google: [4.9,371],
       horario: ["9:30-14:00,15:00-19:00", "9:30-14:00,15:00-19:00", "9:30-14:00,15:00-19:00", "9:30-14:00,15:00-19:00", "9:30-14:00", "9:30-19:00", "9:30-19:00"],
       descripcion: "El sitio de confianza para el matcha en Fuengirola. Pide: un matcha helado, un frappé o el tiramisú. Para refrescarte de camino a la playa.",
       tags: ["especialidad", "matcha", "iced"],
@@ -185,7 +185,7 @@ export const costadelsol: Ciudad = {
     },
     {
       id: "berries-estepona", nombre: "Berries", zona: "Estepona", direccion: "Av. España, 114",
-      precio: null, fuente: "web", ll: [36.4253266,-5.1443923], google: [4.6,259],
+      precio: [3.5], precioVisto: "enero de 2027", fuente: "web", ll: [36.4253266,-5.1443923], google: [4.6,259],
       horario: ["8:30-17:00", "8:30-17:00", "8:30-17:00", "8:30-17:00", "8:30-17:00", "8:30-17:00", "8:30-17:00"],
       descripcion: "Desayunos riquísimos cerca de la playa; se llena rápido. Pide: los benedictinos, las tortitas o un freddo. Para madrugar un poco y pillar mesa.",
       tags: ["especialidad", "brunch", "matcha"],
@@ -206,7 +206,7 @@ export const costadelsol: Ciudad = {
     },
     {
       id: "easy-beans", nombre: "Easy Beans", zona: "San Pedro Alcántara", direccion: "C. Pizarro, 8",
-      precio: null, fuente: "web", ll: [36.4862132,-4.9892894], google: [4.6,34],
+      precio: [4], precioVisto: "enero de 2027", fuente: "web", ll: [36.4862132,-4.9892894], google: [4.6,34],
       horario: ["9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", null, "9:00-14:00,17:00-20:00", null, "10:00-14:00,17:00-20:00", "10:00-14:00"],
       descripcion: "Muy tranquilo en pleno San Pedro. Pide: un matcha o un smoothie con cruasán. Para el desayuno con calma.",
       tags: ["especialidad", "matcha", "tranquilo"],
@@ -319,7 +319,7 @@ export const costadelsol: Ciudad = {
     },
     {
       id: "low-tide-mijas", nombre: "Low Tide", zona: "Mijas", direccion: "Av. del Compás, 18",
-      precio: null, fuente: "web", ll: [36.5951039,-4.6375267], google: [4.9,126],
+      precio: [2.5], precioVisto: "julio de 2026", fuente: "web", ll: [36.5951039,-4.6375267], google: [4.9,126],
       horario: ["10:00-15:00", "10:00-15:00", "10:00-15:00", "10:00-15:00", "10:00-15:00", "10:00-15:00", ""],
       descripcion: "Café excelente en un ambiente que baja revoluciones. Pide: la shakshuka o los benedictinos. Para un brunch relajado en la costa.",
       tags: ["especialidad", "brunch", "matcha", "tranquilo"],
@@ -355,7 +355,7 @@ export const costadelsol: Ciudad = {
     },
     {
       id: "nomad-fuengirola", nombre: "Nomad", zona: "Fuengirola", direccion: "P.º Marítimo Rey de España, 3",
-      precio: null, fuente: "web", ll: [36.5299519,-4.6253336], google: [4.6,1718],
+      precio: [3.5], precioVisto: "enero de 2027", fuente: "web", ll: [36.5299519,-4.6253336], google: [4.6,1718],
       horario: ["9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:00", null, "9:00-15:00", "9:00-15:00"],
       descripcion: "Comida sana cerca de la playa, con mucho vegano y sin gluten. Pide: un smoothie bowl o una tostada. Para empezar el día con salud.",
       tags: ["vegano", "singluten", "brunch"],

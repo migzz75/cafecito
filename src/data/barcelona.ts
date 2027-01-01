@@ -509,7 +509,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "pruna-brunch", nombre: "La Pruna", zona: "Sant Andreu", direccion: "Plaça del Dr. Modrego, 4",
-      precio: null, fuente: "web", ll: [41.4254,2.1797796], google: [4.8,291],
+      precio: [2.1], precioVisto: "enero de 2027", fuente: "web", ll: [41.4254,2.1797796], google: [4.8,291],
       horario: ["", "9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00", "9:00-14:00"],
       descripcion: "Local pequeño con terraza y una carta que da para muchos domingos. Pide: los huevos benedictinos, los pancakes o algo de ube. Para el brunch de barrio en Sant Andreu.",
       tags: ["brunch", "especialidad", "terraza", "tranquilo"],
@@ -746,7 +746,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "saga-casp", nombre: "Saga", zona: "Eixample", direccion: "Carrer de Casp, 70",
-      precio: [3], precioVisto: "septiembre de 2026", fuente: "web", ll: [41.3922598,2.1749557], google: [4.3,1020],
+      precio: [2.9], precioVisto: "enero de 2027", fuente: "web", ll: [41.3922598,2.1749557], google: [4.3,1020],
       horario: ["7:00-20:00", "7:00-20:00", "7:00-20:00", "7:00-20:00", "7:00-20:00", "8:00-20:00", "8:00-20:00"],
       descripcion: "Tranquila y con mucho diseño para leer o trabajar. Pide: una quiche o un smoothie. Para currar en Casp: pregunta antes en qué mesas dejan el portátil.",
       tags: ["portatil", "insta", "tranquilo", "especialidad"],
@@ -877,7 +877,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "kaapeh", nombre: "Kaapeh", zona: "Poblenou", direccion: "Rambla del Poblenou, 121",
-      precio: null, fuente: "web", ll: [41.403781,2.1974561], google: [4.9,342],
+      precio: [3], precioVisto: "enero de 2027", fuente: "web", ll: [41.403781,2.1974561], google: [4.9,342],
       descripcion: "Pequeñita y con muchísimo encanto en la Rambla del Poblenou. Pide: la cheesecake o la tostada de berenjena con un matcha. Para la merienda con foto.",
       tags: ["especialidad", "matcha", "tartaqueso", "insta", "bolleria"],
     },
@@ -941,7 +941,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "dates-avocados", nombre: "Dates & Avocados", zona: "Poblenou", direccion: "Carrer de Pere IV, 240",
-      precio: null, fuente: "web", ll: [41.4049675,2.1996441], google: [4.9,232],
+      precio: [3], precioVisto: "enero de 2027", fuente: "web", ll: [41.4049675,2.1996441], google: [4.9,232],
       descripcion: "Todo vegetal, ecológico y sin gluten, y aun así apetece todo. Pide: su versión del snickers o una tostada. Para desayunar sano sin ser vegano.",
       tags: ["vegano", "singluten", "matcha", "brunch"],
     },
@@ -1363,7 +1363,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "caravelle", nombre: "Caravelle", zona: "Raval", direccion: "Carrer del Pintor Fortuny, 31",
-      precio: null, fuente: "web", ll: [41.3822758,2.1688169], google: [4.7,3804],
+      precio: [2.75], precioVisto: "enero de 2027", fuente: "web", ll: [41.3822758,2.1688169], google: [4.7,3804],
       horario: ["9:30-17:00", "9:30-17:00", "9:30-17:00", "9:30-17:00", "9:30-17:00", "9:30-17:00", "9:30-17:00"],
       descripcion: "De los que empezaron con el brunch en Barcelona. Pide: el french toast, el croffle o los huevos turcos. Para ir sobre seguro en el Raval.",
       tags: ["brunch", "especialidad"],
@@ -1377,7 +1377,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "brunch-and-city", nombre: "Brunch and the City", zona: "Eixample", direccion: "Carrer d'Aragó, 103",
-      precio: null, fuente: "web", ll: [41.3824978,2.151851], google: [4.7,2869],
+      precio: [3.5], precioVisto: "enero de 2027", fuente: "web", ll: [41.3824978,2.151851], google: [4.7,2869],
       horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-17:00", "9:00-17:00"],
       descripcion: "Para fans de la serie, con frases por las paredes. Pide: los syrniki, el khachapuri o la shakshuka. Para un cumple con las amigas.",
       tags: ["brunch", "insta"],
@@ -1405,7 +1405,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "tartela", nombre: "Tartela", zona: "Eixample", direccion: "Carrer de Llança, 32",
-      precio: null, fuente: "web", ll: [41.3770856,2.1496986], google: [4.6,2174],
+      precio: [1.95], precioVisto: "octubre de 2026", fuente: "web", ll: [41.3770856,2.1496986], google: [4.6,2174],
       horario: [null, "8:30-20:30", "8:30-20:30", null, null, null, null],
       descripcion: "El favorito de quien prefiere tarta. Pide: la que esté recién hecha o la quiche. Para una tarde dulce cerca de Sants.",
       tags: ["bolleria", "insta"],
@@ -1502,7 +1502,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "la-impressio", nombre: "La Impressió", zona: "Eixample", direccion: "Carrer de Vilamarí, 90",
-      precio: null, fuente: "web", ll: [41.3795196,2.1487889], google: [4.5,1078],
+      precio: [1.85], precioVisto: "octubre de 2025", fuente: "web", ll: [41.3795196,2.1487889], google: [4.5,1078],
       horario: ["", "8:30-16:00", null, "8:30-16:00", null, "", ""],
       descripcion: "Terraza justo delante del parque. Pide: una galleta, un pastelito o un chai. Para la merienda al sol en Joan Miró.",
       tags: ["terraza", "cookies", "bolleria"],
@@ -1539,7 +1539,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "afecte", nombre: "Afecte", zona: "Eixample", direccion: "Carrer de Pau Claris, 141",
-      precio: null, fuente: "web", ll: [41.3937126,2.1656363], google: [4.7,1038],
+      precio: [2.2], precioVisto: "enero de 2027", fuente: "web", ll: [41.3937126,2.1656363], google: [4.7,1038],
       horario: ["8:00-16:30", "8:00-16:30", null, "8:00-16:30", null, "9:00-16:00", "9:00-16:00"],
       descripcion: "Brunch sano con capricho final. Pide: el cheesecake, el brownie o algo de pistacho. Para cuidarse hasta el postre.",
       tags: ["brunch", "tartaqueso", "bolleria"],
@@ -1705,7 +1705,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "la-veredita", nombre: "La Veredita", zona: "Sant Cugat", direccion: "Rambla del Celler, 27",
-      precio: null, fuente: "web", ll: [41.4712331,2.0848946], google: [4.5,372],
+      precio: [1.95], precioVisto: "marzo de 2025", fuente: "web", ll: [41.4712331,2.0848946], google: [4.5,372],
       horario: ["7:30-20:00", "7:30-20:00", null, "7:30-20:00", null, "8:00-20:00", "8:00-20:00"],
       descripcion: "Repostería argentina en la Rambla del Celler. Pide: el alfajor de maicena, las medialunas o una cookie. Para una tarde dulce con amigos.",
       tags: ["bolleria", "cookies"],
@@ -1847,7 +1847,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "sec-brunch", nombre: "Sec Brunch", zona: "Poble-sec", direccion: "Carrer de Lleida, 21",
-      precio: null, fuente: "web", ll: [41.3731202,2.1552886], google: [4.5,493],
+      precio: [2.2], precioVisto: "enero de 2027", fuente: "web", ll: [41.3731202,2.1552886], google: [4.5,493],
       horario: ["9:00-16:30", "9:00-16:30", null, "9:00-16:30", null, "9:00-16:30", "9:00-16:30"],
       descripcion: "Bonito y con carta amplia. Pide: el bagel, la burrata o los benedictinos. Para el brunch de Poble-sec; precio alto.",
       tags: ["brunch", "insta"],
@@ -1869,7 +1869,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "brunch-out", nombre: "Brunch Out", zona: "Sagrada Família", direccion: "Carrer del Rosselló, 378",
-      precio: null, fuente: "web", ll: [41.4044478,2.1724454], google: [4.7,441],
+      precio: [3.5], precioVisto: "enero de 2027", fuente: "web", ll: [41.4044478,2.1724454], google: [4.7,441],
       horario: ["8:30-16:00", "8:30-16:00", "8:30-16:00", "8:30-16:00", "8:30-16:00", "8:30-16:30", "8:30-16:30"],
       descripcion: "De los mejores de la zona, con opciones keto. Pide: la tostada francesa, los benedictinos o el salmón. Para fans de la proteína.",
       tags: ["brunch", "avena"],
@@ -2094,7 +2094,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "wake", nombre: "Wake", zona: "Sagrada Família", direccion: "Carrer de Mallorca, 495",
-      precio: null, fuente: "web", ll: [41.4074887,2.1805383], google: [4.6,707],
+      precio: [3], precioVisto: "enero de 2027", fuente: "web", ll: [41.4074887,2.1805383], google: [4.6,707],
       horario: ["9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:00", "9:00-15:30", "9:00-15:30"],
       descripcion: "Un lujo de descubrimiento, con portátil y perritos. Pide: el roll de canela, los cachitos o un bagel. Para trabajar desayunando.",
       tags: ["especialidad", "canela", "matcha", "portatil", "brunch"],
@@ -2175,7 +2175,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "divuit", nombre: "Divuit", zona: "Vila Olímpica", direccion: "Carrer de l'Arquitecte Sert, 18",
-      precio: null, fuente: "web", ll: [41.3916223,2.1985537], google: [4.5,473],
+      precio: [1.9], precioVisto: "enero de 2027", fuente: "web", ll: [41.3916223,2.1985537], google: [4.5,473],
       horario: ["7:30-20:30", "7:30-20:30", null, null, null, "8:30-19:30", "8:30-19:30"],
       descripcion: "Un alto en el camino hacia el mar. Pide: el bagel, la focaccia o un cruasán; hay vegano. Para leer junto a la playa.",
       tags: ["brunch", "vegano"],
@@ -2432,7 +2432,7 @@ export const barcelona: Ciudad = {
     },
     {
       id: "suis-bowls", nombre: "Suís & Bowls", zona: "Gràcia", direccion: "Travessera de Gràcia, 151",
-      precio: null, fuente: "web", ll: [41.4009233,2.1570984], google: [4.0,1767],
+      precio: [1.8], precioVisto: "noviembre de 2025", fuente: "web", ll: [41.4009233,2.1570984], google: [4.0,1767],
       horario: ["8:00-20:00", "8:00-20:00", null, null, null, "8:00-20:00", "8:00-20:00"],
       descripcion: "Sano y dulce a partes iguales. Pide: un bowl, la crep o la red velvet. Para merendar con tu perro en Gràcia.",
       tags: ["brunch", "bolleria"],

@@ -15,7 +15,7 @@ export const mallorca: Ciudad = {
   cafes: [
     {
       id: "alameda-soller", nombre: "Alameda", zona: "Sóller", direccion: "Carrer des Metge A. Maiol, 2",
-      precio: null, fuente: "web", ll: [39.76628,2.716275], google: [4.9,193],
+      precio: [3.5], precioVisto: "enero de 2027", fuente: "web", ll: [39.76628,2.716275], google: [4.9,193],
       horario: ["9:00-14:30", "9:00-14:30", "9:00-14:30", "9:00-14:30", "9:00-14:30", "9:00-14:30", ""],
       descripcion: "Café con libros, cerámica y postales. Pide: el bowl de chía, un scone salado o un bagel. Para una mañana de calma en Sóller.",
       tags: ["especialidad", "matcha", "brunch", "insta", "tranquilo"],
@@ -29,7 +29,7 @@ export const mallorca: Ciudad = {
     },
     {
       id: "corella-fornalutx", nombre: "Corel·la", zona: "Fornalutx", direccion: "Carrer de Jaume Mayol Nadal, 10",
-      precio: null, fuente: "web", ll: [39.7818395,2.740818], google: [4.9,282],
+      precio: [3.2], precioVisto: "abril de 2026", fuente: "web", ll: [39.7818395,2.740818], google: [4.9,282],
       horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00"],
       descripcion: "Preciosa y con café hecho con tiempo y cariño. Pide: una cookie y una limonada o un matcha. Para la parada en el pueblo de piedra.",
       tags: ["especialidad", "matcha", "cookies", "insta"],

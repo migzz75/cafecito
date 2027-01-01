@@ -65,7 +65,7 @@ export const malaga: Ciudad = {
     },
     {
       id: "sagrado", nombre: "Sagrado Specialty Coffee", zona: "Centro", direccion: "C. Muro de Puerta Nueva, 8",
-      precio: null, fuente: "web", ll: [36.7209177,-4.4248], google: [5.0,1327],
+      precio: [3.3], precioVisto: "enero de 2027", fuente: "web", ll: [36.7209177,-4.4248], google: [5.0,1327],
       instagram: "cafe__sagrado",
       descripcion: "Especialidad y brunch con buen latte art. Pide: pancakes, huevos benedict, sándwich de pastrami o un açaí bowl. Para el brunch; cierra a las 18:00.",
       tags: ["especialidad","brunch"],
@@ -84,7 +84,7 @@ export const malaga: Ciudad = {
     },
     {
       id: "sentir-cafe", nombre: "Sentir Café", zona: "Soho", direccion: "C. Trinidad Grund, 10",
-      precio: null, fuente: "web", ll: [36.7172665,-4.4218817], google: [4.8,1216],
+      precio: [3], precioVisto: "abril de 2026", fuente: "web", ll: [36.7172665,-4.4218817], google: [4.8,1216],
       descripcion: "Café con buen ambiente y wifi, muy de portátil. Pide: un cappuccino, un matcha o un smoothie; opciones veganas. Para currar; por la noche se pasa a los cócteles.",
       tags: ["especialidad","portatil","vegano","matcha"],
     },
@@ -138,14 +138,14 @@ export const malaga: Ciudad = {
     },
     {
       id: "nina-malaga", nombre: "Nina Café", zona: "Carretera de Cádiz", direccion: "Pl. Murillo Carrera, 3",
-      precio: null, fuente: "web", ll: [36.7057582,-4.4353876], google: [4.9,656],
+      precio: [2.6], precioVisto: "enero de 2027", fuente: "web", ll: [36.7057582,-4.4353876], google: [4.9,656],
       horario: ["9:00-15:30", "9:00-15:30", "9:00-15:30", "9:00-14:00,17:00-22:30", "9:00-14:00,17:00-22:30", "9:30-18:30", "9:30-18:30"],
       descripcion: "Un trocito de Argentina en una plaza de barrio, con vinilos y mucho mimo. Pide: el pitufo hecho con chipá (pan de queso) o un alfajor. Para currar con el portátil o ir con tu perro; el local es pequeñito.",
       tags: ["especialidad","bolleria","matcha","portatil","tranquilo","insta"],
     },
     {
       id: "bloom-malaga", nombre: "Bloom", zona: "Centro", direccion: "Pl. de la Aduana (Museo de Málaga)",
-      precio: null, fuente: "web", ll: [36.719735,-4.4173763], google: [4.7,111],
+      precio: [4], precioVisto: "enero de 2027", fuente: "web", ll: [36.719735,-4.4173763], google: [4.7,111],
       horario: [null, "10:00-20:00", null, null, null, "10:00-20:00", "10:00-15:00"],
       descripcion: "Un oasis con estilo dentro del Museo de Málaga, con restos arqueológicos bajo el cristal. Pide: el crumble de manzana o una cookie. Para una pausa tranquila después del museo.",
       tags: ["cookies", "bolleria", "tranquilo", "insta"],
@@ -188,7 +188,7 @@ export const malaga: Ciudad = {
     },
     {
       id: "lagalga", nombre: "La Galga", zona: "Málaga Este", direccion: "C. Pintor Casilari Roldán, 12",
-      precio: [3.6], precioVisto: "2025", fuente: "web", ll: [36.717223,-4.411428], google: [4.5,745],
+      precio: [3.9], precioVisto: "enero de 2027", fuente: "web", ll: [36.717223,-4.411428], google: [4.5,745],
       horario: ["8:30-16:30", "8:30-16:30", "8:30-16:30", "8:30-16:30", "8:30-16:30", "9:00-16:00", "9:00-16:00"],
       descripcion: "Café de especialidad casi en primera línea de playa, y bienvenidos los perros. Pide: la tortilla con cebolla o una tosta. Para el desayuno del domingo con olor a mar.",
       tags: ["especialidad", "brunch", "vegano", "singluten"],
@@ -223,7 +223,7 @@ export const malaga: Ciudad = {
     },
     {
       id: "michy-coffee", nombre: "Michy Coffee", zona: "Torremolinos", direccion: "Cam. del Sanatorio Marítimo, 3",
-      precio: null, fuente: "web", ll: [36.6387369,-4.4893177], google: [4.9,312],
+      precio: [2.5], precioVisto: "enero de 2027", fuente: "web", ll: [36.6387369,-4.4893177], google: [4.9,312],
       horario: ["8:30-15:30", "", "8:30-15:30", "8:30-15:30", "8:30-15:30", "8:30-18:00", "8:30-18:00"],
       descripcion: "Bonito, tranquilo y con brunch de nivel. Pide: la tosta de hummus, los pancakes o un matcha. Para el desayuno especial de las vacaciones; se paga.",
       tags: ["especialidad", "brunch", "matcha", "insta", "tranquilo"],
@@ -316,7 +316,7 @@ export const malaga: Ciudad = {
     },
     {
       id: "desayuneria-atarazanas", nombre: "La Desayunería", zona: "Centro", direccion: "C. Atarazanas, 10",
-      precio: null, fuente: "web", ll: [36.7180919,-4.4245995], google: [4.5,2487],
+      precio: [2.8], precioVisto: "enero de 2027", fuente: "web", ll: [36.7180919,-4.4245995], google: [4.5,2487],
       horario: ["9:00-20:00", "9:00-20:00", null, null, null, "9:00-20:00", "9:00-20:00"],
       descripcion: "Desayunos americanos y manteles para dibujar. Pide: los pancakes, con opción vegana o sin gluten. Para jugar mientras esperas.",
       tags: ["brunch", "vegano", "singluten", "insta"],

@@ -15,7 +15,7 @@ export const jerez: Ciudad = {
   cafes: [
     {
       id: "vitamina-t", nombre: "Vitamina T", zona: "Jerez", direccion: "Av. Tío Pepe, 45",
-      precio: null, fuente: "web", ll: [36.7148926,-6.1079705], google: [4.5,287],
+      precio: [2.1], precioVisto: "octubre de 2026", fuente: "web", ll: [36.7148926,-6.1079705], google: [4.5,287],
       horario: ["8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-13:00", "8:00-20:00", "8:00-20:00", "8:00-20:00"],
       descripcion: "Decoración espectacular y música que relaja. Pide: los pancakes o algo dulce para merendar. Para la cita bonita de Jerez.",
       tags: ["especialidad", "brunch", "insta", "tranquilo"],
@@ -36,14 +36,14 @@ export const jerez: Ciudad = {
     },
     {
       id: "la-roca-jerez", nombre: "La Roca", zona: "Jerez", direccion: "Av. del Ejército, 10",
-      precio: null, fuente: "web", ll: [36.6975156,-6.1244429], google: [4.6,230],
+      precio: [2.4], precioVisto: "enero de 2027", fuente: "web", ll: [36.6975156,-6.1244429], google: [4.6,230],
       horario: ["9:00-20:00", "9:00-20:00", "9:00-20:00", "9:00-20:00", "9:00-20:00", "9:00-20:00", "9:00-20:00"],
       descripcion: "Muy bonito y con café que va rotando. Pide: el rollo de canela, las tortitas o un matcha. Para el brunch de Jerez.",
       tags: ["especialidad", "brunch", "canela", "matcha", "insta"],
     },
     {
       id: "nura-jerez", nombre: "Nüra", zona: "Jerez", direccion: "C/ Ventura Núñez Venturita, 15",
-      precio: null, fuente: "web", ll: [36.6904848,-6.1303895], google: [4.7,271],
+      precio: [3.2], precioVisto: "enero de 2027", fuente: "web", ll: [36.6904848,-6.1303895], google: [4.7,271],
       horario: [null, "8:30-13:00,16:00-20:00", null, null, null, "9:00-13:00,16:00-20:30", "9:00-13:00,16:00-20:00"],
       descripcion: "Tranquilo y con gente encantadora. Pide: un matcha de lujo, un gofre o la tarta de queso. Para una tarde sin ruido.",
       tags: ["matcha", "tartaqueso", "brunch", "tranquilo"],

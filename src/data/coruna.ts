@@ -147,7 +147,7 @@ export const coruna: Ciudad = {
     },
     {
       id: "mos-moris", nombre: "Mos Moris", zona: "A Gaiteira", direccion: "Rúa Gaiteira, 47",
-      precio: null, fuente: "web", ll: [43.3544921,-8.3987944], google: [4.9,124],
+      precio: [1.8], precioVisto: "enero de 2027", fuente: "web", ll: [43.3544921,-8.3987944], google: [4.9,124],
       horario: ["9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00,17:00-20:00", "9:00-14:00", ""],
       descripcion: "Acogedor, bonito y de lo mejor de su zona. Pide: un café de especialidad con galleta o una tosta. Para desayunar cerca de la estación.",
       tags: ["especialidad", "matcha", "cookies", "brunch"],

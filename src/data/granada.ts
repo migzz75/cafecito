@@ -212,7 +212,7 @@ export const granada: Ciudad = {
     },
     {
       id: "epicureum", nombre: "Epicureum", zona: "Centro", direccion: "C. Buensuceso, 9",
-      precio: null, fuente: "web", ll: [37.1753982,-3.6024075], google: [4.5,1043],
+      precio: [2.2], precioVisto: "enero de 2027", fuente: "web", ll: [37.1753982,-3.6024075], google: [4.5,1043],
       horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", null, "9:00-16:00", "9:00-16:00"],
       descripcion: "Muy bonito y tranquilo, con aire mediterráneo y platos veganos. Pide: los benedictinos, una crep o la tarta de queso. Para desayunar antes de la Alhambra.",
       tags: ["brunch", "vegano", "tartaqueso", "tranquilo", "insta"],

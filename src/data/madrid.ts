@@ -460,7 +460,7 @@ export const madrid: Ciudad = {
     /* ---- Repaso: Chamberí, Argüelles y Centro ---- */
     {
       id: "punto-kafe", nombre: "punto Kafé", zona: "Argüelles", direccion: "C. de Ventura Rodríguez, 3",
-      precio: null, fuente: "web", ll: [40.4258178,-3.713413], google: [4.8,883],
+      precio: [3], precioVisto: "enero de 2027", fuente: "web", ll: [40.4258178,-3.713413], google: [4.8,883],
       descripcion: "Especialidad y brunch junto a Plaza de España. Pide: la tarta de queso, el tiramisú o un capuchino de lavanda; hay opciones sin gluten. Para merendar con buen rollo.",
       tags: ["especialidad","tartaqueso","brunch","singluten"],
     },
@@ -497,7 +497,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "bunbun-sanse", nombre: "BunBun", zona: "San Sebastián de los Reyes", direccion: "Pl. de Concha Espina, 3",
-      precio: null, fuente: "web", ll: [40.5615194,-3.6139731], google: [4.4,176],
+      precio: [1.9], precioVisto: "enero de 2027", fuente: "web", ll: [40.5615194,-3.6139731], google: [4.4,176],
       horario: ["10:00-21:00", "10:00-21:00", "10:00-21:00", null, null, "10:00-21:00", "10:00-21:00"],
       descripcion: "Bowls de açaí a tope de toppings, matcha y hojicha en un local muy cuidado. Pide: un bowl grande para compartir. Para merendar fresco, y tu perro también puede entrar.",
       tags: ["matcha", "insta", "singluten"],
@@ -520,7 +520,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "cgourmand", nombre: "CGourmand", zona: "Alcobendas", direccion: "Calle del Camino del Cura",
-      precio: null, fuente: "web", ll: [40.5084698,-3.6453166], google: [4.8,127],
+      precio: [2.6], precioVisto: "noviembre de 2026", fuente: "web", ll: [40.5084698,-3.6453166], google: [4.8,127],
       horario: ["8:30-19:00", "8:30-19:00", null, null, null, "9:30-18:00", "9:30-14:00"],
       descripcion: "Especialidad en El Encinar, con mesas donde abrir el portátil un rato. Pide: un croque, una cookie o un matcha. Para currar o merendar sin prisa; es pequeñito.",
       tags: ["especialidad", "matcha", "cookies", "portatil", "brunch"],
@@ -576,7 +576,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "ricolatto", nombre: "Ricolatto", zona: "Boadilla del Monte", direccion: "Av. Infante Don Luis, 8",
-      precio: null, fuente: "web", ll: [40.4076707,-3.8958506], google: [4.7,289],
+      precio: [3], precioVisto: "enero de 2027", fuente: "web", ll: [40.4076707,-3.8958506], google: [4.7,289],
       horario: ["8:00-14:00,16:00-20:00", "8:00-14:00,16:00-20:00", "8:00-14:00,16:00-20:00", "8:00-15:00", "8:00-14:00,16:00-21:00", "9:00-14:00,17:00-20:00", "9:00-14:00,16:00-20:00"],
       descripcion: "Para muchos, el mejor desayuno de Boadilla. Pide: una napolitana artesana o un gofre con café de especialidad. Para empezar el domingo como toca.",
       tags: ["especialidad", "bolleria"],
@@ -769,7 +769,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "junta-cafe", nombre: "Junta Café", zona: "Salamanca", direccion: "C. de Padilla, 68",
-      precio: null, fuente: "web", ll: [40.4310338,-3.6741956], google: [4.9,163],
+      precio: [3.5], precioVisto: "enero de 2027", fuente: "web", ll: [40.4310338,-3.6741956], google: [4.9,163],
       horario: ["9:00-18:30", "9:00-18:30", null, null, null, null, "10:00-15:00"],
       descripcion: "Cálida y familiar, con repostería de acento argentino. Pide: un alfajor, un scon o el cinnamon roll. Para quedar tranquilo en el barrio de Salamanca.",
       tags: ["especialidad", "matcha", "canela", "bolleria", "tranquilo"],
@@ -783,7 +783,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "cheka", nombre: "Che-ka", zona: "Chamberí", direccion: "C. de Ríos Rosas, 36",
-      precio: null, fuente: "web", ll: [40.4415569,-3.6982425], google: [5.0,198],
+      precio: [2.4], precioVisto: "enero de 2027", fuente: "web", ll: [40.4415569,-3.6982425], google: [5.0,198],
       horario: ["7:45-18:30", "7:45-18:30", "7:45-18:30", "7:45-18:30", "7:45-18:00", "9:00-14:00", "9:00-14:00"],
       descripcion: "Medialunas, libros y hasta poke, todo con un trato de diez. Pide: un chai latte con alfajor. Para leer un rato en Ríos Rosas.",
       tags: ["bolleria", "tranquilo", "especialidad"],
@@ -854,7 +854,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "licensed", nombre: "Licensed", zona: "Prosperidad", direccion: "Calle del Cardenal Silíceo, 33",
-      precio: null, fuente: "web", ll: [40.4431576,-3.6695695], google: [4.9,347],
+      precio: [3.7], precioVisto: "enero de 2027", fuente: "web", ll: [40.4431576,-3.6695695], google: [4.9,347],
       horario: ["8:00-19:00", "8:30-19:00", "8:45-19:00", "8:00-19:00", "9:00-15:00", "9:00-19:00", ""],
       descripcion: "Vinilos sonando y un café muy bien ejecutado. Pide: un matcha o un flat white. Para quedarte otra cara del disco en La Prospe.",
       tags: ["especialidad", "matcha", "insta", "tranquilo"],
@@ -875,7 +875,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "sippers", nombre: "The Sippers", zona: "San Blas", direccion: "C. de San Romualdo, 51",
-      precio: null, fuente: "web", ll: [40.4351087,-3.6198332], google: [4.7,466],
+      precio: [3], precioVisto: "enero de 2027", fuente: "web", ll: [40.4351087,-3.6198332], google: [4.7,466],
       horario: [null, "9:00-19:00", "9:00-19:00", null, null, null, null],
       descripcion: "Moderno, todo casero y con brunch a cualquier hora. Pide: el cruasán de pistacho o la tarta de zanahoria. Para ir en plan familiar o con tu perro.",
       tags: ["brunch", "especialidad", "matcha", "singluten", "bolleria"],
@@ -920,7 +920,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "blu-coffee", nombre: "Blu", zona: "Chamberí", direccion: "C. de Ríos Rosas, 16",
-      precio: null, fuente: "web", ll: [40.4419085,-3.7023391], google: [4.7,219],
+      precio: [3.2], precioVisto: "febrero de 2026", fuente: "web", ll: [40.4419085,-3.7023391], google: [4.7,219],
       horario: ["9:00-13:15", "9:00-13:15", null, "9:00-13:15", null, "", ""],
       descripcion: "Acogedor, silencioso y con terraza agradable. Pide: un flat white, una tosta o, si se tercia, un vino. Para el café que se alarga en Ríos Rosas.",
       tags: ["especialidad", "matcha", "terraza", "tranquilo"],
@@ -1029,7 +1029,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "cuatro-cafecito", nombre: "Cuatro Cafecito", zona: "Chueca", direccion: "C. de la Libertad, 37",
-      precio: null, fuente: "web", ll: [40.4225935,-3.6970933], google: [4.7,353],
+      precio: [3.5], precioVisto: "enero de 2027", fuente: "web", ll: [40.4225935,-3.6970933], google: [4.7,353],
       horario: [null, "10:00-19:00", null, null, null, "10:00-19:00", "10:00-19:00"],
       descripcion: "Con ese nombre tenía que estar aquí. Pide: la babka, un alfajor o el brownie. Para un café precioso en Chueca; la bollería sube la cuenta.",
       tags: ["especialidad", "bolleria", "insta"],
@@ -1056,7 +1056,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "juniors-madrid", nombre: "Junior's", zona: "Ciudad Lineal", direccion: "C. de Arturo Soria, 44",
-      precio: null, fuente: "web", ll: [40.4423161,-3.6408383], google: [4.9,311],
+      precio: [2.5], precioVisto: "enero de 2027", fuente: "web", ll: [40.4423161,-3.6408383], google: [4.9,311],
       horario: [null, null, null, "9:00-14:00", null, null, null],
       descripcion: "Paninis y grilled cheese brutales con café a la altura. Pide: el de berenjena o el banana bread. Para comer bien en Arturo Soria sin mantel.",
       tags: ["especialidad", "brunch", "bolleria"],
@@ -1099,7 +1099,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "dopa", nombre: "Dopa", zona: "Carabanchel", direccion: "C. de Saldaña, 1",
-      precio: [3], precioVisto: "julio de 2026", fuente: "web", ll: [40.3908086,-3.7279608], google: [4.8,293],
+      precio: [3], precioVisto: "enero de 2027", fuente: "web", ll: [40.3908086,-3.7279608], google: [4.8,293],
       horario: ["8:30-18:00", "8:30-18:00", "8:30-18:00", null, null, "", ""],
       descripcion: "Pequeña, con encanto y la especialidad de cabecera de Oporto. Pide: un alfajor, el bizcocho de limón o un chai. Para el café bueno al sur del río.",
       tags: ["especialidad", "cookies", "bolleria", "avena"],
@@ -1120,7 +1120,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "space-atocha", nombre: "Space", zona: "Atocha", direccion: "C. de Tortosa, 6",
-      precio: null, fuente: "web", ll: [40.4060807,-3.6926605], google: [4.6,575],
+      precio: [3.2], precioVisto: "enero de 2027", fuente: "web", ll: [40.4060807,-3.6926605], google: [4.6,575],
       horario: ["8:00-19:00", "8:00-19:00", "8:30-19:00", "8:00-19:00", "8:00-19:00", "9:00-19:00", "9:00-20:00"],
       descripcion: "Un espacio tierno y tranquilo a un paso de la estación. Pide: el cinnamon roll o una galleta de pistacho. Para antes de coger el tren.",
       tags: ["especialidad", "canela", "tartaqueso", "cookies", "tranquilo"],
@@ -1141,7 +1141,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "subrosa", nombre: "Subrosa", zona: "Pacífico", direccion: "Av. del Mediterráneo, 24",
-      precio: null, fuente: "web", ll: [40.4069343,-3.6745748], google: [4.6,901],
+      precio: [3], precioVisto: "julio de 2026", fuente: "web", ll: [40.4069343,-3.6745748], google: [4.6,901],
       horario: ["8:30-20:30", "8:30-20:30", "8:30-20:30", "8:30-13:00", "8:30-20:30", "9:00-19:30", ""],
       descripcion: "Decoración cuidada y zumos, tortitas y tostadas de foto. Pide: los benedictinos o las palmeritas. Para empezar bien el día en el Mediterráneo (la avenida).",
       tags: ["brunch", "bolleria", "insta"],
@@ -1292,7 +1292,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "cofi", nombre: "Cofi", zona: "Salamanca", direccion: "Calle del Gral. Pardiñas, 30",
-      precio: null, fuente: "web", ll: [40.4262543,-3.6784328], google: [4.4,38],
+      precio: [3], precioVisto: "enero de 2027", fuente: "web", ll: [40.4262543,-3.6784328], google: [4.4,38],
       horario: ["7:30-20:30", "7:30-20:30", "7:30-20:30", null, null, "8:30-20:30", "8:30-20:30"],
       descripcion: "Leche cremosa perfecta y sitio para el ordenador. Pide: el banana bread con un filtro. Para trabajar un rato en Goya.",
       tags: ["especialidad", "portatil"],
@@ -1306,7 +1306,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "loca-obsesion", nombre: "Loca Obsesión", zona: "Malasaña", direccion: "C. del Molino de Viento, 4",
-      precio: null, fuente: "web", ll: [40.4232529,-3.703689], google: [4.9,3541],
+      precio: [3], precioVisto: "enero de 2027", fuente: "web", ll: [40.4232529,-3.703689], google: [4.9,3541],
       horario: ["8:00-16:00", "8:00-16:00", "8:00-16:00", "8:00-16:00", null, "9:00-17:00", "9:00-17:00"],
       descripcion: "Platos que no verás en otro brunch y muy buen ambiente. Pide: el gofre de patata, la tostada gilgeori o la shakshuka. Para ir con hambre y curiosidad.",
       tags: ["brunch", "insta"],
@@ -1364,7 +1364,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "nolita-monteleon", nombre: "Nolita", zona: "Chamberí", direccion: "Calle de Monteleón, 27",
-      precio: null, fuente: "web", ll: [40.4301948,-3.7046232], google: [4.5,366],
+      precio: [2], precioVisto: "enero de 2027", fuente: "web", ll: [40.4301948,-3.7046232], google: [4.5,366],
       horario: ["9:00-19:00", "9:00-19:00", "9:00-19:00", null, null, "10:00-19:00", "10:00-19:00"],
       descripcion: "Pastrami, brioche y buenos matchas fríos. Pide: los benedictinos o el cruasán de pistacho. Para un brunch a cualquier hora.",
       tags: ["especialidad", "brunch", "matcha", "iced"],
@@ -1461,7 +1461,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "atelier-house", nombre: "Atelier House", zona: "Salamanca", direccion: "Calle de Castelló, 70B",
-      precio: null, fuente: "web", ll: [40.429927,-3.6809041], google: [4.7,194],
+      precio: [3.8], precioVisto: "enero de 2027", fuente: "web", ll: [40.429927,-3.6809041], google: [4.7,194],
       horario: ["9:00-18:30", null, null, null, null, "10:00-16:30", "10:00-16:30"],
       descripcion: "Diseño simple, bonito y acogedor. Pide: el banana bread, la carrot cake o un chai latte. Para un rato bonito en Castelló.",
       tags: ["especialidad", "insta", "brunch"],
@@ -1483,7 +1483,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "loca-obsesion-sol", nombre: "Loca Obsesión Sol", zona: "Sol", direccion: "C. de Bordadores, 2",
-      precio: null, fuente: "web", ll: [40.4164457,-3.7076236], google: [4.9,10484],
+      precio: [3], precioVisto: "enero de 2027", fuente: "web", ll: [40.4164457,-3.7076236], google: [4.9,10484],
       marca: "Loca Obsesión",
       horario: ["8:00-16:00", "8:00-16:00", "8:00-16:00", null, null, "9:00-17:00", "9:00-17:00"],
       descripcion: "A un paso de la Plaza Mayor y con sótano. Pide: las tortitas de pistacho, el gofre de patata o los huevos turcos. Para el brunch más pedido del centro.",
@@ -1610,7 +1610,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "brunch-club-mal", nombre: "Brunch Club Café", zona: "Malasaña", direccion: "C. del Barco, 15",
-      precio: null, fuente: "web", ll: [40.4216,-3.7028222], google: [4.6,2793],
+      precio: [2.5], precioVisto: "enero de 2027", fuente: "web", ll: [40.4216,-3.7028222], google: [4.6,2793],
       horario: ["9:00-16:30", "9:00-16:30", "9:00-16:30", "9:00-16:30", "9:00-16:30", "9:00-16:30", "9:00-16:30"],
       descripcion: "Acogedor y bonito, de brunch clásico. Pide: los huevos poché, el yogur o un mini crumble con mimosa. Para empezar el sábado tarde.",
       tags: ["brunch", "insta"],
@@ -1624,7 +1624,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "bunbun", nombre: "Bunbun", zona: "Fuenlabrada", direccion: "C. de Portugal, 33",
-      precio: null, fuente: "web", ll: [40.2823858,-3.8093413], google: [4.5,862],
+      precio: [1.9], precioVisto: "enero de 2027", fuente: "web", ll: [40.2823858,-3.8093413], google: [4.5,862],
       horario: ["10:00-21:00", "10:00-21:00", "10:00-21:00", null, null, "10:00-21:00", "10:00-21:00"],
       descripcion: "Precioso, con ambiente chulo y corazón japonés. Pide: el brunch o un ramen con gyozas. Para un plan distinto en Fuenlabrada.",
       tags: ["brunch", "insta"],
@@ -1648,21 +1648,21 @@ export const madrid: Ciudad = {
     },
     {
       id: "luchy", nombre: "Luchy Bakery", zona: "Chueca", direccion: "C. de Pelayo, 44",
-      precio: null, fuente: "web", ll: [40.423603,-3.6978643], google: [4.7,518],
+      precio: [3], precioVisto: "enero de 2027", fuente: "web", ll: [40.423603,-3.6978643], google: [4.7,518],
       horario: ["11:00-14:00,15:15-19:00", "11:00-14:00,15:15-19:00", "11:00-14:00,15:15-19:00", "", "", "11:00-14:00,15:00-19:00", "11:00-14:00,15:00-19:00"],
       descripcion: "Sitio de diez para ir con tu perro, que sale con collar nuevo. Pide: una cookie, el scone o el pan de muerto. Para pasear por Chueca con parada.",
       tags: ["bolleria", "cookies", "portatil", "insta"],
     },
     {
       id: "natif", nombre: "Natif", zona: "Chueca", direccion: "Calle de Sta. Teresa, 2",
-      precio: null, fuente: "web", ll: [40.4261424,-3.6964425], google: [4.4,1630],
+      precio: [3.3], precioVisto: "octubre de 2026", fuente: "web", ll: [40.4261424,-3.6964425], google: [4.4,1630],
       horario: ["8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-20:00", "8:00-20:00"],
       descripcion: "Café delicioso y cocina con nivel. Pide: los benedictinos carbonara, la shakshuka o una tartaleta de pistacho. Para un brunch con ganas.",
       tags: ["especialidad", "brunch", "bolleria"],
     },
     {
       id: "infinito", nombre: "Infinito", zona: "Tetuán", direccion: "C. de la Reina Mercedes, 12",
-      precio: null, fuente: "web", ll: [40.4509274,-3.6987996], google: [4.5,1559],
+      precio: [3.7], precioVisto: "diciembre de 2026", fuente: "web", ll: [40.4509274,-3.6987996], google: [4.5,1559],
       horario: ["9:00-19:00", "9:00-19:00", "9:00-19:00", "9:00-19:00", "9:00-19:00", "9:00-20:00", "9:00-20:00"],
       descripcion: "Brunch serio al lado de Cuatro Caminos. Pide: el french toast, el brioche con beicon o los benedictinos. Para salir del centro sin bajar el nivel.",
       tags: ["especialidad", "brunch"],
@@ -1676,7 +1676,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "mafrens", nombre: "Mafrens", zona: "La Latina", direccion: "Pl. de Cascorro, 12",
-      precio: null, fuente: "web", ll: [40.4099958,-3.7074432], google: [4.6,1298],
+      precio: [2.7], precioVisto: "julio de 2025", fuente: "web", ll: [40.4099958,-3.7074432], google: [4.6,1298],
       horario: ["10:00-17:00", "10:00-17:00", "10:00-17:00", "10:00-17:00", null, "10:00-20:00", "9:30-20:00"],
       descripcion: "Bueno, bonito y rápido en la plaza de Cascorro. Pide: el sándwich de pastrami, los benedictinos o la tarta de queso. Para el día de Rastro.",
       tags: ["especialidad", "brunch", "tartaqueso", "insta"],
@@ -1705,7 +1705,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "zurch", nombre: "Zurch", zona: "Malasaña", direccion: "C. de la Ballesta, 10",
-      precio: null, fuente: "web", ll: [40.4215705,-3.7033263], google: [4.8,1069],
+      precio: [3.2], precioVisto: "enero de 2027", fuente: "web", ll: [40.4215705,-3.7033263], google: [4.8,1069],
       horario: [null, "9:00-17:00", "9:00-17:00", null, null, "9:00-17:00", "9:00-17:00"],
       descripcion: "Desayunos mexicanos de los buenos. Pide: los chilaquiles, los molletes o las enchiladas suizas. Para curar una noche larga.",
       tags: ["brunch"],
@@ -1766,7 +1766,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "galia", nombre: "Galia", zona: "Salamanca", direccion: "Calle del General Díaz Porlier, 3",
-      precio: null, fuente: "web", ll: [40.4244562,-3.6773688], google: [4.5,568],
+      precio: [3], precioVisto: "enero de 2027", fuente: "web", ll: [40.4244562,-3.6773688], google: [4.5,568],
       horario: ["9:00-20:00", "9:00-20:00", "9:00-20:00", "9:00-20:00", null, "9:30-20:00", "9:30-20:00"],
       descripcion: "Pastelería con aires de Francia. Pide: el éclair de frambuesa, el pain au chocolat o un matcha. Para la merienda fina de Goya.",
       tags: ["bolleria", "matcha", "brunch"],
@@ -1854,7 +1854,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "kafeinnato", nombre: "Kafeinnato", zona: "Salamanca", direccion: "C. de Hermosilla, 65",
-      precio: null, fuente: "web", ll: [40.4262289,-3.6795195], google: [4.8,398],
+      precio: [3.5], precioVisto: "enero de 2027", fuente: "web", ll: [40.4262289,-3.6795195], google: [4.8,398],
       horario: ["8:30-19:30", "8:30-19:30", "8:30-19:30", null, null, "9:00-19:30", "9:00-19:30"],
       descripcion: "Café colombiano directo de la finca. Pide: un matcha, un flat white o una tostada. Para probar el origen de verdad.",
       tags: ["especialidad", "matcha"],
@@ -1914,7 +1914,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "pora", nombre: "Porā", zona: "Arturo Soria", direccion: "C. de Arturo Soria, 243",
-      precio: null, fuente: "web", ll: [40.4643908,-3.6656413], google: [4.4,333],
+      precio: [3.5], precioVisto: "enero de 2027", fuente: "web", ll: [40.4643908,-3.6656413], google: [4.4,333],
       horario: ["8:00-19:00", "8:00-19:00", "8:00-19:00", "8:00-19:00", "8:00-19:00", "9:00-17:00", "9:00-17:00"],
       descripcion: "Ambiente ideal para estudiar o trabajar. Pide: la tosta de salmón, la de aguacate o un batido. Para el brunch tranquilo de Arturo Soria.",
       tags: ["brunch", "portatil"],
@@ -1964,7 +1964,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "veda-organic", nombre: "Veda Organic", zona: "Hortaleza", direccion: "C. Torrecilla del Puerto, 3",
-      precio: null, fuente: "web", ll: [40.4510623,-3.6501407], google: [4.8,245],
+      precio: [2.8], precioVisto: "febrero de 2026", fuente: "web", ll: [40.4510623,-3.6501407], google: [4.8,245],
       horario: ["", "8:00-15:00", "8:00-15:00", "8:00-14:00", "", "8:00-15:00", "8:00-15:00"],
       descripcion: "Todo ecológico, con mucho vegano y sin gluten. Pide: el açaí, un zumo o una tostada. Para comer limpio en Conde de Orgaz.",
       tags: ["especialidad", "vegano", "singluten", "brunch"],
@@ -2022,7 +2022,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "freemom", nombre: "Freemom", zona: "San Sebastián de los Reyes", direccion: "C. de Beatriz Galindo, 7",
-      precio: null, fuente: "web", ll: [40.561588,-3.6223244], google: [4.6,195],
+      precio: [2.6], precioVisto: "enero de 2027", fuente: "web", ll: [40.561588,-3.6223244], google: [4.6,195],
       descripcion: "Café de especialidad con monitores para los peques. Pide: tu café, y tómatelo caliente por una vez. Para padres y madres jóvenes.",
       tags: ["especialidad"],
     },
@@ -2081,7 +2081,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "bonanza-almagro", nombre: "Bonanza", zona: "Chamberí", direccion: "C. de Almagro, 27",
-      precio: null, fuente: "web", ll: [40.4319368,-3.6920668], google: [4.5,94],
+      precio: [2.9], precioVisto: "enero de 2026", fuente: "web", ll: [40.4319368,-3.6920668], google: [4.5,94],
       horario: ["8:00-17:00", "8:00-17:00", "8:00-17:00", "8:00-17:00", "8:00-14:00", "", ""],
       descripcion: "Pequeñito, acogedor y con coworking. Pide: el sándwich de pastrami, un batido de proteína o un matcha. Para mañanas productivas.",
       tags: ["especialidad", "matcha", "portatil"],
@@ -2123,7 +2123,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "calido", nombre: "Càlido", zona: "Chamberí", direccion: "C/ de Donoso Cortés, 68",
-      precio: null, fuente: "web", ll: [40.4365143,-3.713206], google: [4.8,604],
+      precio: [2.7], precioVisto: "julio de 2026", fuente: "web", ll: [40.4365143,-3.713206], google: [4.8,604],
       horario: ["9:00-17:00", "9:00-14:00", "", "9:00-14:00", "", "9:00-19:00", "9:00-19:00"],
       descripcion: "Hace honor a su nombre. Pide: el roll de canela, la arepa de pulled pork o la tosta de ricotta. Para quedar con una amiga.",
       tags: ["canela", "brunch"],
@@ -2146,7 +2146,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "bunbun-moratalaz", nombre: "BunBun Moratalaz", zona: "Moratalaz", direccion: "C. de la Fuente Carrantona, 57",
-      precio: null, fuente: "web", ll: [40.4103091,-3.6301827], google: [4.8,443],
+      precio: [1.9], precioVisto: "enero de 2027", fuente: "web", ll: [40.4103091,-3.6301827], google: [4.8,443],
       marca: "BunBun Açaí",
       horario: ["10:00-21:45", "10:00-21:45", "10:00-21:45", "10:00-21:45", "10:00-22:00", "10:00-22:00", "10:00-22:00"],
       descripcion: "El açaí del barrio, con todos los toppings. Pide: el bowl, una cookie o la tosta caprese. Para la tarde sana de Moratalaz.",
@@ -2154,7 +2154,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "bunbun-metro", nombre: "BunBun Metropolitano", zona: "San Blas", direccion: "Av. de Niza, 67",
-      precio: null, fuente: "web", ll: [40.4340333,-3.6081404], google: [4.8,146],
+      precio: [1.9], precioVisto: "enero de 2027", fuente: "web", ll: [40.4340333,-3.6081404], google: [4.8,146],
       marca: "BunBun Açaí",
       horario: ["10:00-22:00", "10:00-22:00", "10:00-22:00", null, null, "10:00-22:00", "10:00-22:00"],
       descripcion: "Pequeñito y cerca del estadio. Pide: el bowl de açaí o la galleta. Para antes del partido o del concierto.",
@@ -2502,7 +2502,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "nolita-penalver", nombre: "Nolita Peñalver", zona: "Salamanca", direccion: "C. del Conde de Peñalver, 64",
-      precio: null, fuente: "web", ll: [40.431318,-3.6749717], google: [4.2,3075],
+      precio: [2], precioVisto: "enero de 2027", fuente: "web", ll: [40.431318,-3.6749717], google: [4.2,3075],
       marca: "Nolita",
       horario: ["9:00-19:00", "9:00-19:00", "9:00-19:00", null, null, "10:00-19:00", "10:00-19:00"],
       descripcion: "Brunch a cualquier hora con cochinita y pastrami. Pide: el brioche de Nutella y pistacho o los benedictinos. Para ir con hambre de verdad.",
@@ -2532,7 +2532,7 @@ export const madrid: Ciudad = {
     },
     {
       id: "monkee-koffee", nombre: "Monkee Koffee", zona: "Chamberí", direccion: "C. de Vallehermoso, 112",
-      precio: null, fuente: "web", ll: [40.4404436,-3.7079974], google: [4.2,2136],
+      precio: [3.3], precioVisto: "enero de 2027", fuente: "web", ll: [40.4404436,-3.7079974], google: [4.2,2136],
       horario: ["8:30-19:30", "8:30-19:30", null, null, null, "9:00-19:30", "9:00-19:30"],
       descripcion: "Hipster, con perros y ordenadores por todas partes. Pide: la tosta de feta, un bizcocho o un zumo. Para una mañana en Vallehermoso.",
       tags: ["portatil", "brunch", "bolleria"],

@@ -153,7 +153,7 @@ export const alicante: Ciudad = {
     },
     {
       id: "socium", nombre: "Socium", zona: "Centro", direccion: "C/ Pintor Lorenzo Casanova, 19",
-      precio: null, fuente: "web", ll: [38.3417645,-0.4899853], google: [4.8,266],
+      precio: [3.5], precioVisto: "enero de 2027", fuente: "web", ll: [38.3417645,-0.4899853], google: [4.8,266],
       horario: ["8:00-20:00", "8:00-20:00", null, null, null, "9:00-17:00", "9:00-17:00"],
       descripcion: "Muy pequeño, con buena música y barista que controla. Pide: un flat white con cruasán. Para cafeteros; no es de los baratos.",
       tags: ["especialidad", "matcha", "bolleria"],
@@ -174,7 +174,7 @@ export const alicante: Ciudad = {
     },
     {
       id: "hnas-martinez", nombre: "Hnas. Martínez", zona: "Centro", direccion: "Carrer del Cid, 20",
-      precio: null, fuente: "web", ll: [38.3432519,-0.4869106], google: [4.7,602],
+      precio: [2.8], precioVisto: "enero de 2027", fuente: "web", ll: [38.3432519,-0.4869106], google: [4.7,602],
       horario: ["9:00-16:00", "9:00-16:00", null, null, null, null, null],
       descripcion: "Desayunos sanos, con opciones keto y pan sin gluten. Pide: el cinnamon roll o el sándwich de pastrami. Para un brunch con muy buen ambiente.",
       tags: ["especialidad", "canela", "brunch", "singluten"],
@@ -311,7 +311,7 @@ export const alicante: Ciudad = {
     },
     {
       id: "madness-designer", nombre: "Madness", zona: "Centro", direccion: "C. de San Nicolás",
-      precio: null, fuente: "web", ll: [38.3453747,-0.4820064], google: [4.4,5703],
+      precio: [3.5], precioVisto: "septiembre de 2026", fuente: "web", ll: [38.3453747,-0.4820064], google: [4.4,5703],
       marca: "Madness",
       horario: ["8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-21:00", "8:30-21:00", "8:30-21:00"],
       descripcion: "Tostador y brunch con diseño en el casco antiguo. Pide: la red velvet, los benedictinos o un café colombiano. Para probar café de autor.",

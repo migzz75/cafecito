@@ -30,7 +30,7 @@ export const albacete: Ciudad = {
     },
     {
       id: "la-noguera", nombre: "La Noguera", zona: "Albacete", direccion: "C. Zapateros, 8",
-      precio: null, fuente: "web", ll: [38.9952837,-1.8575263], google: [4.9,225],
+      precio: [2.2], precioVisto: "enero de 2027", fuente: "web", ll: [38.9952837,-1.8575263], google: [4.9,225],
       horario: ["10:00-14:00,16:00-21:00", "10:00-14:00,16:00-21:00", "10:00-14:00,16:00-21:00", "10:00-14:00", "", "10:00-14:00,16:00-21:00", "10:00-14:00,16:00-21:00"],
       descripcion: "Obrador de tartas de queso con ideas propias. Pide: la de parmesano o la de pistacho. Para volver a por la que te faltó; se agotan.",
       tags: ["tartaqueso", "especialidad", "matcha"],

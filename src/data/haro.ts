@@ -16,7 +16,7 @@ export const haro: Ciudad = {
   cafes: [
     {
       id: "aqui-calahorra", nombre: "Aquí Café", zona: "Calahorra", direccion: "C. Gral. Gallarza, 25",
-      precio: null, fuente: "web", ll: [42.3052021,-1.9667427], google: [5.0,72],
+      precio: [1.8], precioVisto: "enero de 2027", fuente: "web", ll: [42.3052021,-1.9667427], google: [5.0,72],
       horario: ["8:30-13:00,16:30-20:00", "8:30-13:00,16:30-20:00", null, null, null, "8:30-13:00", ""],
       descripcion: "El mejor café de Calahorra y además barato. Pide: un latte de coco con cookie. Para hacer parada en la Rioja Baja.",
       tags: ["especialidad", "matcha", "cookies"],

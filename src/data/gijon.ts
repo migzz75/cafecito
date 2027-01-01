@@ -99,7 +99,7 @@ export const gijon: Ciudad = {
     },
     {
       id: "ambrosia-gijon", nombre: "Ambrosía", zona: "Centro", direccion: "C. Jovellanos, 1",
-      precio: null, fuente: "web", ll: [43.5421224,-5.6595482], google: [4.3,795],
+      precio: [2], precioVisto: "enero de 2027", fuente: "web", ll: [43.5421224,-5.6595482], google: [4.3,795],
       horario: ["9:00-20:30", null, "9:00-20:30", null, null, "9:00-20:30", "9:00-20:30"],
       descripcion: "A pie de playa y con perros bienvenidos. Pide: el cinnamon roll, un bowl o el alfajor. Para merendar con olor a mar.",
       tags: ["canela", "brunch", "bolleria"],

@@ -43,7 +43,7 @@ export const bilbao: Ciudad = {
     },
     {
       id: "dupla", nombre: "Dupla Specialty Coffee", zona: "Casco Viejo", direccion: "Epaltzaren Alargunaren Kalea, 13",
-      precio: null, fuente: "web", ll: [43.2620631,-2.9228495], google: [4.6,906],
+      precio: [2.4], precioVisto: "enero de 2027", fuente: "web", ll: [43.2620631,-2.9228495], google: [4.6,906],
       instagram: "duplabilbao",
       descripcion: "Los bagels de Bilbao, con café de especialidad. Pide: bagel de salmón o de pastrami y la galleta de pistacho. Para un brunch rápido; hay poco sitio y de lunes a jueves cierra a las 14:00.",
       tags: ["especialidad","brunch","cookies"],
@@ -70,7 +70,7 @@ export const bilbao: Ciudad = {
     },
     {
       id: "bramar-urkijo", nombre: "Bramar Urkijo", zona: "Abando", direccion: "Urkixo Zumarkalea, 30",
-      precio: null, fuente: "web", ll: [43.2600053,-2.9354857], google: [4.8,454],
+      precio: [2.4], precioVisto: "enero de 2027", fuente: "web", ll: [43.2600053,-2.9354857], google: [4.8,454],
       instagram: "bramarbilbao", marca: "Bramar",
       descripcion: "El Bramar del centro, abierto todos los días de 9:00 a 21:00. Pide: tortitas o la tostada italiana, y tarta de queso; tienen pan sin gluten. Para desayunar o merendar; si va lleno, mejor reservar.",
       tags: ["brunch","tartaqueso","singluten"],
@@ -98,7 +98,7 @@ export const bilbao: Ciudad = {
     },
     {
       id: "bizi", nombre: "Bizi Café", zona: "Abando", direccion: "Cosme Echevarrieta Kalea, 1",
-      precio: null, fuente: "web", ll: [43.2662663,-2.9305244], google: [4.8,231],
+      precio: [2.6], precioVisto: "enero de 2027", fuente: "web", ll: [43.2662663,-2.9305244], google: [4.8,231],
       descripcion: "Brunch tranquilo con rollo ciclista. Pide: una tosta o syrniki, con café de especialidad. Para desayunar sin agobios o ir en grupo; cierra los lunes.",
       tags: ["especialidad","brunch","tranquilo"],
     },
@@ -191,7 +191,7 @@ export const bilbao: Ciudad = {
     },
     {
       id: "cocoa-getxo", nombre: "Cocoa", zona: "Getxo", direccion: "C. las Mercedes Kalea, 31",
-      precio: null, fuente: "web", ll: [43.3276447,-3.0123735], google: [4.5,126],
+      precio: [2.4], precioVisto: "enero de 2027", fuente: "web", ll: [43.3276447,-3.0123735], google: [4.5,126],
       horario: [null, "8:30-14:00", null, null, null, "9:30-14:00", "9:30-14:00"],
       descripcion: "Pequeña, bonita y con mucho encanto en Las Arenas. Pide: los huevos turcos o un bowl de açaí. Para el brunch tranquilo antes del paseo por la ría.",
       tags: ["brunch", "insta", "tranquilo"],
@@ -220,7 +220,7 @@ export const bilbao: Ciudad = {
     },
     {
       id: "mafe-coffee", nombre: "Mafé Coffee", zona: "Deusto", direccion: "Agirre Lehendakariaren Etorb Deusto",
-      precio: null, fuente: "web", ll: [43.2717377,-2.9461906], google: [4.9,171],
+      precio: [2.2], precioVisto: "marzo de 2026", fuente: "web", ll: [43.2717377,-2.9461906], google: [4.9,171],
       horario: ["8:30-16:00", "8:30-16:00", "8:30-16:00", null, null, "8:30-14:00", "9:00-14:00"],
       descripcion: "Café con acento argentino en Deusto. Pide: las medialunas, un alfajor o una tostada, que también hay sin gluten. Para desayunar antes de la uni.",
       tags: ["especialidad", "bolleria", "singluten"],

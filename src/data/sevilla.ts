@@ -439,7 +439,7 @@ export const sevilla: Ciudad = {
     },
     {
       id: "gelato-roma", nombre: "Gelato Roma", zona: "Mairena del Aljarafe", direccion: "C. Campo Alegre, 72",
-      precio: null, fuente: "web", ll: [37.3477259,-6.0584182], google: [4.3,416],
+      precio: [1.6], precioVisto: "enero de 2027", fuente: "web", ll: [37.3477259,-6.0584182], google: [4.3,416],
       horario: [null, "10:00-14:00,17:00-20:00", null, "10:00-14:00,17:00-20:00", null, "9:00-13:00,16:00-20:30", "9:00-13:00,16:00-20:30"],
       descripcion: "Heladería italiana con brunch en Mairena. Pide: la crep de Kinder Bueno, un gofre o un bowl. Para ir en familia o en pandilla.",
       tags: ["brunch", "bolleria"],

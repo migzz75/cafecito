@@ -58,7 +58,7 @@ export const elche: Ciudad = {
     },
     {
       id: "kalu-santapola", nombre: "Kalu", zona: "Santa Pola", direccion: "Carrer Castaños, 32",
-      precio: null, fuente: "web", ll: [38.1907962,-0.5538967], google: [4.9,234],
+      precio: [1.7], precioVisto: "enero de 2027", fuente: "web", ll: [38.1907962,-0.5538967], google: [4.9,234],
       horario: [null, "8:30-12:30,16:00-19:30", "8:30-12:30,16:00-19:30", null, null, "8:30-12:30,16:00-19:30", "8:30-12:30,16:00-19:30"],
       descripcion: "Pastelería tranquila con toque argentino. Pide: el alfajor, el roll de canela o un batido de taro. Para merendar en Santa Pola.",
       tags: ["especialidad", "canela", "bolleria", "matcha", "tranquilo"],
@@ -79,7 +79,7 @@ export const elche: Ciudad = {
     },
     {
       id: "la-saca-vintage", nombre: "La Saca Vintage", zona: "Elche", direccion: "C. Pere Joan Perpinyà, 120",
-      precio: null, fuente: "web", ll: [38.2599686,-0.7131873], google: [4.8,307],
+      precio: [2], precioVisto: "enero de 2027", fuente: "web", ll: [38.2599686,-0.7131873], google: [4.8,307],
       horario: [null, null, null, null, null, "9:00-13:00,16:30-20:30", "9:00-13:00,16:30-20:30"],
       descripcion: "Decoración vintage con muchísimo encanto. Pide: una cookie de Lotus o de Nutella con matcha. Para una tarde tranquila.",
       tags: ["cookies", "matcha", "insta", "tranquilo"],
@@ -100,7 +100,7 @@ export const elche: Ciudad = {
     },
     {
       id: "daily-santapola", nombre: "Daily Coffee", zona: "Santa Pola", direccion: "Carrer de la Victoria, 41",
-      precio: null, fuente: "web", ll: [38.1934543,-0.5575995], google: [4.9,202],
+      precio: [1.6], precioVisto: "enero de 2027", fuente: "web", ll: [38.1934543,-0.5575995], google: [4.9,202],
       horario: [null, "7:00-20:00", null, "7:00-20:00", null, "7:00-20:00", "7:00-14:00"],
       descripcion: "Tiene algo especial y apetece volver. Pide: una empanada o un dulce del día. Para el desayuno con sonrisa.",
       tags: ["bolleria"],
@@ -121,7 +121,7 @@ export const elche: Ciudad = {
     },
     {
       id: "dalua", nombre: "Dalúa", zona: "Santa Pola", direccion: "Calle Muelle, 2",
-      precio: null, fuente: "web", ll: [38.1918545,-0.5555619], google: [4.8,2964],
+      precio: [2.6], precioVisto: "julio de 2026", fuente: "web", ll: [38.1918545,-0.5555619], google: [4.8,2964],
       horario: ["8:00-21:30", "8:00-21:30", "8:00-21:30", "8:00-21:30", "8:00-23:00", "8:00-23:00", "8:00-22:00"],
       descripcion: "La pastelería famosa de Santa Pola. Pide: el milhojas o la ensaimada. Para el dulce que hay que probar una vez.",
       tags: ["bolleria"],
@@ -135,7 +135,7 @@ export const elche: Ciudad = {
     },
     {
       id: "isla-elche", nombre: "Isla", zona: "Elche", direccion: "Carrer Mare de Déu del Carme, 11",
-      precio: null, fuente: "web", ll: [38.2646195,-0.6989327], google: [4.9,149],
+      precio: [2.1], precioVisto: "enero de 2027", fuente: "web", ll: [38.2646195,-0.6989327], google: [4.9,149],
       horario: [null, null, "9:40-14:40,17:50-23:30", null, null, "9:45-1:00", "10:00-15:00"],
       descripcion: "Brunch de palmera y agua de coco. Pide: el brioche, las tortitas o un matcha. Para vuestra tradición de domingo.",
       tags: ["especialidad", "matcha", "brunch", "insta"],

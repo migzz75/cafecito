@@ -219,7 +219,7 @@ export const palma: Ciudad = {
     },
     {
       id: "molienda-arxiduc", nombre: "La Molienda Arxiduc", zona: "Norte", direccion: "C. Arxiduc Lluís Salvador, 9a",
-      precio: null, fuente: "web", ll: [39.578315,2.6533548], google: [4.3,871],
+      precio: [3.6], precioVisto: "octubre de 2026", fuente: "web", ll: [39.578315,2.6533548], google: [4.3,871],
       marca: "La Molienda",
       horario: ["8:00-16:00", "8:00-16:00", "8:00-16:00", "8:00-16:00", "8:00-16:00", "8:30-14:00", "8:30-14:00"],
       descripcion: "Bonita y tranquila, de las mejores de Palma para abrir el portátil. Pide: una tostada y el rollo de canela. Para currar o estudiar; tienen bastantes opciones veganas.",

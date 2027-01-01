@@ -15,7 +15,7 @@ export const cantabria: Ciudad = {
   cafes: [
     {
       id: "kira-saron", nombre: "Kira", zona: "Sarón", direccion: "Travesía San Lázaro, 36",
-      precio: null, fuente: "web", ll: [43.3221104,-3.8563443], google: [4.5,525],
+      precio: [1.9], precioVisto: "noviembre de 2026", fuente: "web", ll: [43.3221104,-3.8563443], google: [4.5,525],
       horario: [null, "9:00-21:00", null, null, null, "9:00-23:00", "9:00-21:00"],
       descripcion: "Rápidos, con terraza y muchas cosas sin gluten. Pide: una tosta; el café trae mini cruasán. Para la parada en los valles pasiegos.",
       tags: ["especialidad", "brunch", "singluten", "terraza"],

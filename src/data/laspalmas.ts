@@ -256,7 +256,7 @@ export const laspalmas: Ciudad = {
     },
     {
       id: "makai-lpgc", nombre: "Makai", zona: "Ciudad Jardín", direccion: "Av. Juan XXIII, 23",
-      precio: null, fuente: "web", ll: [28.118935,-15.4267734], google: [4.7,43],
+      precio: [1.6], precioVisto: "enero de 2027", fuente: "web", ll: [28.118935,-15.4267734], google: [4.7,43],
       horario: ["7:30-13:30", "7:30-13:30", "7:30-13:30", "7:30-13:30", "7:30-13:30", "", ""],
       descripcion: "Local y terraza muy agradables. Pide: la tosta de cebolla caramelizada y jamón, o una tarta. Para desayunar o merendar al fresco.",
       tags: ["brunch", "terraza", "bolleria"],

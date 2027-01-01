@@ -111,7 +111,7 @@ export const lanzarote: Ciudad = {
     },
     {
       id: "kalma", nombre: "Kalma Avenida", zona: "Puerto del Carmen", direccion: "Av. de las Playas, 45",
-      precio: null, fuente: "web", ll: [28.9207709,-13.6478067], google: [4.8,635],
+      precio: [2.4], precioVisto: "enero de 2027", fuente: "web", ll: [28.9207709,-13.6478067], google: [4.8,635],
       marca: "Kalma",
       horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00"],
       descripcion: "Comida sana con una pinta deliciosa en plena avenida. Pide: los benedictinos, un açaí o las tortitas. Para el brunch de vacaciones.",
@@ -119,7 +119,7 @@ export const lanzarote: Ciudad = {
     },
     {
       id: "kalma-teguise", nombre: "Kalma Costa Teguise", zona: "Costa Teguise", direccion: "Av. Arenas Blancas, 33",
-      precio: null, fuente: "web", ll: [28.9991439,-13.488593], google: [4.8,122],
+      precio: [2.4], precioVisto: "enero de 2027", fuente: "web", ll: [28.9991439,-13.488593], google: [4.8,122],
       marca: "Kalma",
       horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00"],
       descripcion: "Precioso, amplio y con vistas al mar. Pide: los benedictinos con pastrami y un capuchino de coco. Para el desayuno más completo de Costa Teguise.",
@@ -141,7 +141,7 @@ export const lanzarote: Ciudad = {
     },
     {
       id: "maruka", nombre: "Maruka", zona: "Costa Teguise", direccion: "Av. de las Islas Canarias",
-      precio: null, fuente: "web", ll: [28.9977209,-13.4920733], google: [4.5,151],
+      precio: [2.5], precioVisto: "enero de 2027", fuente: "web", ll: [28.9977209,-13.4920733], google: [4.5,151],
       horario: ["8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00", "8:30-20:00"],
       descripcion: "Encantador y con toque canario. Pide: el açaí con gofio o un matcha. Para dar diez estrellas, dicen.",
       tags: ["matcha", "brunch"],
@@ -155,7 +155,7 @@ export const lanzarote: Ciudad = {
     },
     {
       id: "bella-mia", nombre: "Bella Mia", zona: "Tías", direccion: "Av. Central, 83",
-      precio: null, fuente: "web", ll: [28.9549492,-13.6556764], google: [4.9,354],
+      precio: [1.6], precioVisto: "enero de 2027", fuente: "web", ll: [28.9549492,-13.6556764], google: [4.9,354],
       horario: [null, "9:00-19:00", null, null, null, "9:00-19:00", "9:00-19:00"],
       descripcion: "Heladería italiana que también da desayunos. Pide: el helado de pistacho, el cannolo o la focaccia vegana. Para la tarde de calor.",
       tags: ["vegano", "bolleria"],
@@ -200,7 +200,7 @@ export const lanzarote: Ciudad = {
     },
     {
       id: "kalma-reina", nombre: "Kalma Reina", zona: "Puerto del Carmen", direccion: "C. Reina Sofía, 42",
-      precio: null, fuente: "web", ll: [28.9239315,-13.6723855], google: [4.7,1691],
+      precio: [2.4], precioVisto: "enero de 2027", fuente: "web", ll: [28.9239315,-13.6723855], google: [4.7,1691],
       marca: "Kalma",
       horario: ["9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00"],
       descripcion: "No para de llegar gente, y se entiende. Pide: los benedictinos con pastrami, las tortitas o el açaí; hay vegano. Para el brunch de la isla.",

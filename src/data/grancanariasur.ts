@@ -15,14 +15,14 @@ export const grancanariasur: Ciudad = {
   cafes: [
     {
       id: "anfitrion-coffee", nombre: "Anfitrión Coffee Corner", zona: "Arguineguín", direccion: "Al lado de Recepción Club Monte",
-      precio: null, fuente: "web", ll: [27.7728086,-15.6981151], google: [4.7,159],
+      precio: [3.5], precioVisto: "enero de 2027", fuente: "web", ll: [27.7728086,-15.6981151], google: [4.7,159],
       horario: ["8:00-17:00", "8:00-17:00", null, "8:00-17:00", null, "8:00-17:00", "8:00-17:00"],
       descripcion: "Esquinita con de los mejores cafés del sur de la isla. Pide: el carrot cake o la tarta de queso con flat white. Para después de la playa.",
       tags: ["especialidad", "tartaqueso"],
     },
     {
       id: "qahwa-vecindario", nombre: "Qahwa", zona: "Vecindario", direccion: "Av. de Canarias, 338",
-      precio: null, fuente: "web", ll: [27.8449437,-15.4451144], google: [4.6,196],
+      precio: [1.7], precioVisto: "enero de 2027", fuente: "web", ll: [27.8449437,-15.4451144], google: [4.6,196],
       horario: ["7:00-21:00", "7:00-21:00", "7:00-21:00", "7:00-21:00", null, "8:00-21:00", "8:00-21:00"],
       descripcion: "Pequeñito, con terraza y servicio impecable. Pide: la tosta brunch o un matcha. Para la especialidad del sureste de la isla.",
       tags: ["especialidad", "brunch", "matcha", "terraza"],

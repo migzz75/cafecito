@@ -22,7 +22,7 @@ export const ciudadreal: Ciudad = {
     },
     {
       id: "onza-cr", nombre: "Onza", zona: "Ciudad Real", direccion: "C. Borja, 4",
-      precio: null, fuente: "web", ll: [38.9855165,-3.9306518], google: [4.7,371],
+      precio: [2.2], precioVisto: "enero de 2027", fuente: "web", ll: [38.9855165,-3.9306518], google: [4.7,371],
       horario: ["9:00-13:30,16:39-19:00", null, null, null, null, "9:00-13:30,16:30-19:00", "9:00-13:30,16:30-19:00"],
       descripcion: "Preciosa, con iluminación cuidada y repostería casera. Pide: el cinnamon roll o la tarta de queso. Para la merienda top de Ciudad Real.",
       tags: ["especialidad", "canela", "tartaqueso", "insta"],

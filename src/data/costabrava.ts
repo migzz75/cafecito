@@ -29,7 +29,7 @@ export const costabrava: Ciudad = {
     },
     {
       id: "dirty-rabbit", nombre: "Dirty Rabbit", zona: "S'Agaró", direccion: "Avinguda de Platja d'Aro, 275",
-      precio: null, fuente: "web", ll: [41.7955142,3.048278], google: [4.5,245],
+      precio: [2.6], precioVisto: "enero de 2027", fuente: "web", ll: [41.7955142,3.048278], google: [4.5,245],
       descripcion: "Un sitio realmente bonito y con platos veganos. Pide: la tostada de aguacate o una cookie. Para el brunch de la Costa Brava.",
       tags: ["especialidad", "brunch", "vegano", "cookies", "insta"],
     },
@@ -43,14 +43,14 @@ export const costabrava: Ciudad = {
     },
     {
       id: "nonna-figueres", nombre: "La Nonna", zona: "Figueres", direccion: "Carrer Vilafant, 35",
-      precio: null, fuente: "web", ll: [42.2648083,2.9595027], google: [4.6,344],
+      precio: [2.1], precioVisto: "enero de 2027", fuente: "web", ll: [42.2648083,2.9595027], google: [4.6,344],
       horario: ["9:00-19:00", "9:00-19:00", null, "9:00-19:00", null, "9:00-19:00", "9:00-15:00"],
       descripcion: "Brunch completo antes o después de Dalí. Pide: los pancakes, los benedictinos o los rancheros. Para ir con hambre; hay sin gluten.",
       tags: ["brunch", "singluten"],
     },
     {
       id: "savage-figueres", nombre: "Savage", zona: "Figueres", direccion: "Carrer de la Moreria, 5",
-      precio: null, fuente: "web", ll: [42.2672011,2.9625662], google: [4.4,370],
+      precio: [2.2], precioVisto: "agosto de 2026", fuente: "web", ll: [42.2672011,2.9625662], google: [4.4,370],
       horario: ["9:00-19:00", "9:00-19:00", "9:00-19:00", "9:00-19:00", "9:00-19:00", "9:00-14:00", ""],
       descripcion: "Bonito y en pleno centro comercial de Figueres. Pide: un açaí, un bagel o un matcha; hay platos veganos. Para el brunch colorido.",
       tags: ["brunch", "matcha", "vegano"],

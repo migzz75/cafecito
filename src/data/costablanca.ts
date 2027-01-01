@@ -15,7 +15,7 @@ export const costablanca: Ciudad = {
   cafes: [
     {
       id: "sorbos-xabia", nombre: "Sorbos", zona: "Xàbia", direccion: "Carrer Príncep d'Astúries, 21",
-      precio: null, fuente: "web", ll: [38.7887738,0.1613715], google: [4.9,114],
+      precio: [2.1], precioVisto: "enero de 2027", fuente: "web", ll: [38.7887738,0.1613715], google: [4.9,114],
       horario: ["8:30-18:30", "8:30-18:30", "8:30-15:00", "8:30-15:00", "", "8:30-18:30", "9:00-15:00"],
       descripcion: "Brunch servido con sonrisa y muy buena presentación. Pide: un açaí, una galleta de pistacho o un mokka. Para el desayuno bueno de Xàbia.",
       tags: ["brunch", "cookies", "especialidad"],
@@ -52,7 +52,7 @@ export const costablanca: Ciudad = {
     },
     {
       id: "madness-benidorm", nombre: "Madness Benidorm", zona: "Benidorm", direccion: "Av. Vicente Llorca Alós, 8",
-      precio: null, fuente: "web", ll: [38.5346954,-0.1545189], google: [4.3,1766],
+      precio: [3.5], precioVisto: "septiembre de 2026", fuente: "web", ll: [38.5346954,-0.1545189], google: [4.3,1766],
       marca: "Madness",
       horario: ["8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00"],
       descripcion: "Cerca de la playa y con terraza. Pide: los benedictinos o la tostada de salmón con flat white. Para el brunch de Benidorm.",
@@ -222,7 +222,7 @@ export const costablanca: Ciudad = {
     },
     {
       id: "monte-vila", nombre: "Monte", zona: "La Vila Joiosa", direccion: "Carrer Major, 15",
-      precio: null, fuente: "web", ll: [38.5056384,-0.2330152], google: [4.8,380],
+      precio: [2], precioVisto: "junio de 2025", fuente: "web", ll: [38.5056384,-0.2330152], google: [4.8,380],
       horario: ["9:00-21:30", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-16:00", "9:00-21:30", "9:00-21:30"],
       descripcion: "Música, ambiente y platos vegetarianos. Pide: el banana bread, una bruschetta o la tortilla. Para el brunch de La Vila; mejor con reserva en festivo.",
       tags: ["brunch", "vegano"],

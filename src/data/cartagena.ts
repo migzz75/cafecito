@@ -15,14 +15,14 @@ export const cartagena: Ciudad = {
   cafes: [
     {
       id: "madness-cartagena", nombre: "Madness", zona: "Cartagena", direccion: "C. Floridablanca, 57",
-      precio: null, fuente: "web", ll: [37.6378294,-1.002945], google: [4.8,93],
+      precio: [3.5], precioVisto: "septiembre de 2026", fuente: "web", ll: [37.6378294,-1.002945], google: [4.8,93],
       horario: ["8:30-13:00,16:30-20:00", "8:30-13:00,16:30-20:00", "8:30-13:00,16:30-20:00", "8:30-13:00,16:30-20:00", "8:30-13:00,16:30-20:00", "9:00-13:00,16:30-20:00", ""],
       descripcion: "Ambiente maravilloso y vitrina para perder la cabeza. Pide: el cinnamon roll o la tarta de pistacho. Para la merienda del barrio.",
       tags: ["especialidad", "canela", "bolleria"],
     },
     {
       id: "madness-alcazares", nombre: "Madness Los Alcázares", zona: "Los Alcázares", direccion: "C. Rio Borines, 62",
-      precio: null, fuente: "web", ll: [37.7546885,-0.8457531], google: [4.4,573],
+      precio: [3.5], precioVisto: "septiembre de 2026", fuente: "web", ll: [37.7546885,-0.8457531], google: [4.4,573],
       marca: "Madness",
       horario: ["8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00", "8:30-21:00"],
       descripcion: "Terraza en la plaza y muchos platos entre los que elegir. Pide: los benedictinos o la tostada de salmón. Para el brunch del Mar Menor.",
