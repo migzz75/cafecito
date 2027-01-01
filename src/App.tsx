@@ -407,9 +407,12 @@ export default function App() {
     irA('explorar'); verEnMapa(c);
   };
 
+  const avisoArriba = aviso && <p className="aviso" role="status">{aviso} <button onClick={() => setAviso('')} aria-label="Cerrar aviso">×</button></p>;
+
   if (pantalla === 'inicio') {
     return (
       <>
+        {avisoArriba}
         <Inicio ciudad={ciudad} onCiudad={cambiarCiudad} onDetectar={detectarCiudad} cercana={cercana} perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
           precioMax={f.precioMax} onPrecio={v => set({ precioMax: v })}
           onCerca={cercaDeMi} onSos={pedirSos} onExplorar={() => { setVista('mapa'); irA('explorar'); }} onLista={() => { setVista('lista'); irA('explorar'); }}
@@ -452,7 +455,7 @@ export default function App() {
         </button>
       </header>
 
-      {aviso && <p className="aviso" role="status">{aviso} <button onClick={() => setAviso('')} aria-label="Cerrar aviso">×</button></p>}
+      {avisoArriba}
 
       <Filtros ciudad={ciudad} cafes={cafes} f={f} set={set} hayUbicacion={tienesUbicacion}
         perfil={perfil} onPerfil={elegirPerfil} onEditarPerfil={() => setDialogoPerfil('editar')}
